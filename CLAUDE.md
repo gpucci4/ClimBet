@@ -1,0 +1,96 @@
+# ClimBetter — Contesto del progetto per Claude
+
+> Questo file va nella **cartella radice del repository**. Claude Code lo legge automaticamente all'avvio di ogni sessione.
+> Rispondi e commenta sempre in **italiano**. Il codice (nomi di variabili, funzioni, commit) può essere in inglese.
+
+## 1. Cos'è il progetto
+
+**ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
+
+L'idea nasce dalla "Proposta 1" del corso (*Event-Driven Self-Adaptive Architecture for Gamified ITS*), ma con un obiettivo diverso:
+
+- **Obiettivo:** trovare la **zona di flow** del giocatore (né troppo facile/noioso, né troppo difficile/frustrante) e poi **posizionarlo rispetto agli altri giocatori**.
+- Quando il giocatore si annoia, il sistema alza la difficoltà e punta ai suoi punti deboli.
+
+### Flusso di una partita
+1. **Calibrazione iniziale (5–8 domande, numero esatto da tarare con i test):** stima del livello stile **Elo degli scacchi**.
+2. **Partita vera:** quiz infinito con difficoltà dinamica.
+3. **Niente vite:** il giocatore ha un saldo di **punti da puntare su ogni domanda**. La puntata è una scommessa sulla propria sicurezza e serve anche a raccogliere informazioni sul giocatore (risposta giusta con puntata bassa = insicurezza, sbagliata con puntata alta = misconcezione).
+4. **Fine partita:** niente classifica. Il giocatore vede il proprio **livello di apprendimento** e la sua **posizione nella distribuzione statistica** degli altri giocatori (es. grafico a campana con il suo punto).
+
+### Tattiche adattive (in ordine di priorità di implementazione)
+1. **Stima della zona di flow**: combina correttezza, tempo di risposta e sicurezza (puntata). È il cuore del progetto.
+2. **Ripetizione spaziata ("vendetta")**: le domande sbagliate ritornano più avanti.
+3. **Domande incrociate tra categorie**: collegano argomenti diversi.
+4. **Distrattori su misura**: le risposte sbagliate proposte si basano sugli errori tipici del giocatore.
+5. **Bias di posizione**: variare la posizione della risposta corretta per evitare pattern sfruttabili.
+6. **Imprevedibilità della pressione** tramite **multi-armed bandit**: il sistema sceglie quanta pressione applicare (timer, ritmo) e impara cosa funziona per quel giocatore.
+
+Se il tempo stringe, si tagliano le tattiche dal fondo della lista.
+
+## 2. Vincoli obbligatori
+- È una **web app**.
+- **Git** obbligatorio, con branch per funzionalità e PR/merge frequenti (almeno 2 volte a settimana).
+- **Docker** obbligatorio: tutto deve partire con `docker compose up` da una macchina pulita.
+- **Database: MongoDB** (scelto al posto di PostgreSQL).
+- Architettura **event-driven self-adaptive**, coerente con il documento di scelte architetturali già consegnato (vedi `docs/`, se presente: **leggilo prima di proporre scelte architetturali** e segnala se una modifica si discosta da quanto dichiarato).
+
+## 3. Team e divisione del lavoro
+Componenti: **Nitti** (portavoce, coordina integrazione e test end-to-end), **Pucci**, **Senapo**.
+
+| Area | Responsabilità |
+|---|---|
+| **1. Frontend ed esperienza di gioco** | UI del quiz, puntata, timer, calibrazione, schermata finale con livello e distribuzione statistica, stati di gioco (inizio → calibrazione → partita → fine), resa client di bias di posizione e pressione |
+| **2. Backend, dati e infrastruttura** | API (REST o WebSocket), sessioni, regole di punteggio/puntate, schema MongoDB, banca domande, Docker Compose, Git/CI, bus di eventi |
+| **3. Motore adattivo** | Elo/calibrazione, stima del flow, tattiche adattive, statistiche di confronto con la popolazione, simulatore di giocatori finti per tarare i parametri |
+
+**Il mio ruolo (chi usa questa sessione):** `[DA COMPILARE: nome + area]`
+→ Se non è compilato, **chiedimelo prima di iniziare**.
+
+## 4. Stack tecnologico
+- Database: **MongoDB** (deciso).
+- Frontend: `[DA DEFINIRE]`
+- Backend: `[DA DEFINIRE]`
+- Motore adattivo: `[DA DEFINIRE — servizio separato (es. Python) o modulo del backend?]`
+- Bus di eventi: `[DA DEFINIRE]`
+
+Se uno di questi campi è ancora `[DA DEFINIRE]`, **non sceglierlo da solo**: proponimi 2–3 opzioni con pro e contro brevi, tenendo conto che siamo 3 studenti con meno di un mese, e aspetta la mia decisione. Poi aggiorna questo file.
+
+## 5. Contratti condivisi (da definire per primi)
+Prima di scrivere logica, servono contratti stabili tra le tre aree, così ognuno lavora con dati finti (mock):
+- **Endpoint API** (avvio sessione, prossima domanda, invio risposta + puntata, risultato finale).
+- **Formato degli eventi**, almeno: `AnswerSubmitted` (id giocatore, id domanda, risposta, corretta sì/no, puntata, tempo in ms), `QuestionServed`, `SessionEnded`.
+- **Schema MongoDB**, almeno le collezioni: `players`, `sessions`, `answers` (storico), `questions` (testo, categoria, difficoltà/rating Elo, risposta corretta, distrattori con eventuale "tipo di errore" associato).
+
+Mettili in `docs/contracts/` (es. OpenAPI per le API, JSON Schema per eventi e documenti).
+
+## 6. Note tecniche di partenza (proposte, da validare)
+- **Elo:** sia il giocatore sia ogni domanda hanno un rating. Probabilità attesa di risposta corretta: `E = 1 / (1 + 10^((R_domanda − R_giocatore) / 400))`. Aggiornamento: `R' = R + K·(esito − E)`, con **K alto in calibrazione** e più basso dopo.
+- **Flow:** un punto di partenza ragionevole è mantenere la probabilità attesa di successo in una fascia intermedia (es. 60–80%) e correggerla con tempi di risposta e puntate. I valori vanno tarati con il simulatore e con test reali.
+- **Bandit:** iniziare semplice (epsilon-greedy o UCB1) su pochi livelli di pressione discreti.
+
+## 7. Calendario (consegna entro fine dicembre 2026)
+| Periodo | Obiettivo |
+|---|---|
+| **3–6 dic** | Stack deciso, contratti scritti, repo + Docker Compose con i servizi che si avviano, inizio banca domande |
+| **7–13 dic** | **Scheletro funzionante end-to-end**: partita completa giocabile, domande scelte a caso. In parallelo: Elo (motore), puntate e storico (backend), UI quiz (frontend) |
+| **14–20 dic** | Adattività: tattiche in ordine di priorità; schermata finale; simulatore di giocatori |
+| **21–22 dic** | **Blocco delle nuove funzionalità** |
+| **21–27 dic** | Test con persone reali, taratura parametri, correzione bug |
+| **28–31 dic** | Relazione finale, aggiornamento documento architetturale, verifica `docker compose up` da zero, demo |
+
+Regola d'oro: **prima un flusso completo che funziona "in modo stupido", poi lo si rende intelligente.**
+
+## 8. Come voglio che lavori
+- Lavora **a piccoli passi verificabili**: dopo ogni passo dimmi cosa hai fatto e come provarlo.
+- Prima di modifiche grandi (nuove dipendenze, cambi di struttura, cambi ai contratti condivisi) **proponi e aspetta conferma**: i contratti toccano anche il lavoro degli altri due.
+- Scrivi test per la logica del motore adattivo e del punteggio.
+- Tieni aggiornato un `README.md` con come avviare il progetto.
+- Messaggi di commit chiari e brevi; un branch per funzionalità.
+- Se una richiesta è in conflitto con questo file o con il documento architetturale, fammelo notare.
+
+## 9. Primo compito
+1. Controlla cosa c'è già nel repository e riassumimelo in poche righe.
+2. Se i campi `[DA COMPILARE]`/`[DA DEFINIRE]` sono ancora vuoti, chiedimeli.
+3. Proponi la struttura delle cartelle del repo e il `docker-compose.yml` iniziale (MongoDB + servizi dello stack scelto), poi crealo dopo la mia conferma.
+4. Proponi una prima bozza dei contratti (sezione 5).
