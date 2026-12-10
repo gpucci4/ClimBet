@@ -30,7 +30,7 @@ Se il tempo stringe, si tagliano le tattiche dal fondo della lista.
 
 ## 2. Vincoli obbligatori
 - È una **web app**.
-- **Git** obbligatorio, con branch per funzionalità e PR/merge frequenti (almeno 2 volte a settimana).
+- **Git** obbligatorio, con **un branch per persona** (`pucci`, `nitti`, `senapo`) e PR/merge frequenti su `main` (almeno 2 volte a settimana).
 - **Docker** obbligatorio: tutto deve partire con `docker compose up` da una macchina pulita.
 - **Database: MongoDB** (scelto al posto di PostgreSQL).
 - Architettura **event-driven self-adaptive**, coerente con il documento di scelte architetturali già consegnato (vedi `docs/`, se presente: **leggilo prima di proporre scelte architetturali** e segnala se una modifica si discosta da quanto dichiarato).
@@ -86,7 +86,7 @@ Regola d'oro: **prima un flusso completo che funziona "in modo stupido", poi lo 
 - Prima di modifiche grandi (nuove dipendenze, cambi di struttura, cambi ai contratti condivisi) **proponi e aspetta conferma**: i contratti toccano anche il lavoro degli altri due.
 - Scrivi test per la logica del motore adattivo e del punteggio.
 - Tieni aggiornato un `README.md` con come avviare il progetto.
-- Messaggi di commit chiari e brevi; un branch per funzionalità.
+- Messaggi di commit chiari e brevi; un branch per persona (il mio è `pucci`). **Non creare nuovi branch senza autorizzazione.**
 - Se una richiesta è in conflitto con questo file o con il documento architetturale, fammelo notare.
 
 ## 9. Primo compito
