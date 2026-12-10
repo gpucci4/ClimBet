@@ -1,0 +1,241 @@
+openapi: 3.1.0
+info:
+  title: ClimBetter API
+  version: 0.1.0-draft
+  description: |
+    API REST del backend (area 2), usata dal frontend (area 1).
+    BOZZA: da validare con tutto il gruppo prima di implementare.
+    La risposta corretta NON viene mai inviata al client prima che il giocatore risponda.
+security: []  # giocatori anonimi, nessuna autenticazione (vedi domande aperte)
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /sessions:
+    post:
+      operationId: createSession
+      summary: Avvia una nuova partita (parte dalla calibrazione)
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                playerId:
+                  type: string
+                  description: Giocatore esistente; se assente ne viene creato uno nuovo.
+                nickname:
+                  type: string
+                  minLength: 1
+                  maxLength: 30
+      responses:
+        "201":
+          description: Sessione creata
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SessionState" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+
+  /sessions/{sessionId}:
+    get:
+      operationId: getSession
+      summary: Stato corrente della sessione (utile se il client ricarica la pagina)
+      parameters: [ { $ref: "#/components/parameters/SessionId" } ]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SessionState" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /sessions/{sessionId}/next-question:
+    post:
+      operationId: nextQuestion
+      summary: Chiede la prossima domanda
+      description: |
+        POST e non GET perché ha un effetto: registra la domanda come servita ed emette QuestionServed.
+        Se c'è già una domanda in attesa di risposta, restituisce la stessa (idempotente).
+      parameters: [ { $ref: "#/components/parameters/SessionId" } ]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ServedQuestion" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /sessions/{sessionId}/answers:
+    post:
+      operationId: submitAnswer
+      summary: Invia risposta e puntata alla domanda corrente
+      parameters: [ { $ref: "#/components/parameters/SessionId" } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [servedId, optionId, stake, responseTimeMs]
+              properties:
+                servedId:
+                  type: string
+                  description: Id della domanda servita (da ServedQuestion), evita risposte doppie o fuori ordine.
+                optionId:
+                  type: [string, "null"]
+                  description: Opzione scelta; null se il timer è scaduto.
+                stake:
+                  type: integer
+                  minimum: 1
+                  description: Punti puntati; il server verifica che stake <= saldo.
+                responseTimeMs:
+                  type: integer
+                  minimum: 0
+                  description: Misurato dal client; il server lo confronta con il proprio orologio.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnswerResult" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /sessions/{sessionId}/end:
+    post:
+      operationId: endSession
+      summary: Il giocatore termina la partita
+      parameters: [ { $ref: "#/components/parameters/SessionId" } ]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SessionResult" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /sessions/{sessionId}/result:
+    get:
+      operationId: getResult
+      summary: Risultato finale (livello e posizione nella distribuzione)
+      parameters: [ { $ref: "#/components/parameters/SessionId" } ]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SessionResult" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+components:
+  parameters:
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema: { type: string }
+
+  schemas:
+    Phase:
+      type: string
+      enum: [calibration, playing, ended]
+
+    SessionState:
+      type: object
+      required: [sessionId, playerId, phase, balance, questionsAnswered, calibrationTotal]
+      properties:
+        sessionId: { type: string }
+        playerId: { type: string }
+        phase: { $ref: "#/components/schemas/Phase" }
+        balance: { type: integer, minimum: 0, description: Punti disponibili da puntare }
+        questionsAnswered: { type: integer, minimum: 0 }
+        calibrationTotal: { type: integer, description: "Numero di domande di calibrazione (5–8, da tarare)" }
+
+    ServedQuestion:
+      type: object
+      required: [servedId, questionId, text, category, options, phase, balance, timeLimitMs]
+      properties:
+        servedId: { type: string }
+        questionId: { type: string }
+        text: { type: string }
+        category: { type: string }
+        options:
+          type: array
+          minItems: 2
+          description: Già mescolate dal server (bias di posizione); il client le mostra in quest'ordine.
+          items:
+            type: object
+            required: [optionId, text]
+            properties:
+              optionId: { type: string }
+              text: { type: string }
+        phase: { $ref: "#/components/schemas/Phase" }
+        balance: { type: integer, minimum: 0 }
+        timeLimitMs:
+          type: [integer, "null"]
+          description: Timer deciso dalla tattica di pressione; null = nessun timer.
+
+    AnswerResult:
+      type: object
+      required: [correct, correctOptionId, stake, delta, balance, phase]
+      properties:
+        correct: { type: boolean }
+        correctOptionId: { type: string }
+        stake: { type: integer }
+        delta: { type: integer, description: Variazione del saldo (positiva o negativa) }
+        balance: { type: integer, minimum: 0 }
+        phase:
+          $ref: "#/components/schemas/Phase"
+          description: Fase DOPO questa risposta (es. passa da calibration a playing).
+
+    SessionResult:
+      type: object
+      required: [sessionId, playerId, rating, questionsAnswered, accuracy, finalBalance, population]
+      properties:
+        sessionId: { type: string }
+        playerId: { type: string }
+        rating: { type: number, description: Rating Elo finale del giocatore }
+        level: { type: string, description: 'Etichetta leggibile (es. "Intermedio"), opzionale' }
+        questionsAnswered: { type: integer }
+        accuracy: { type: number, minimum: 0, maximum: 1 }
+        finalBalance: { type: integer }
+        population:
+          type: object
+          description: Dati per il grafico a campana con il punto del giocatore.
+          required: [percentile, mean, stdDev, histogram]
+          properties:
+            percentile: { type: number, minimum: 0, maximum: 100 }
+            mean: { type: number }
+            stdDev: { type: number }
+            histogram:
+              type: array
+              items:
+                type: object
+                required: [from, to, count]
+                properties:
+                  from: { type: number }
+                  to: { type: number }
+                  count: { type: integer }
+
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error: { type: string, description: "Codice macchina, es. STAKE_TOO_HIGH" }
+        message: { type: string }
+
+  responses:
+    BadRequest:
+      description: Richiesta non valida (es. STAKE_TOO_HIGH, UNKNOWN_OPTION)
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NotFound:
+      description: Sessione non trovata
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Conflict:
+      description: Operazione non valida nello stato attuale (es. SESSION_ENDED, NO_PENDING_QUESTION, STALE_SERVED_ID)
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/mongo/sessions.schema.json",
+  "title": "sessions",
+  "description": "Una partita. Scritta dal backend.",
+  "type": "object",
+  "required": ["_id", "playerId", "phase", "balance", "startedAt", "questionsAnswered", "correctCount", "calibrationTotal"],
+  "properties": {
+    "_id": { "type": "string", "description": "UUID" },
+    "playerId": { "type": "string" },
+    "phase": { "enum": ["calibration", "playing", "ended"] },
+    "balance": { "type": "integer", "minimum": 0 },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "endedAt": { "type": ["string", "null"], "format": "date-time" },
+    "endReason": { "enum": ["player_quit", "balance_zero", "timeout_inactivity", null] },
+    "questionsAnswered": { "type": "integer", "minimum": 0 },
+    "correctCount": { "type": "integer", "minimum": 0 },
+    "calibrationTotal": { "type": "integer", "minimum": 1 },
+    "pending": {
+      "type": ["object", "null"],
+      "description": "Domanda servita in attesa di risposta",
+      "required": ["servedId", "questionId", "optionIds", "servedAt"],
+      "properties": {
+        "servedId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "optionIds": { "type": "array", "items": { "type": "string" } },
+        "servedAt": { "type": "string", "format": "date-time" },
+        "timeLimitMs": { "type": ["integer", "null"] },
+        "pressureLevel": { "type": ["integer", "null"] }
+      }
+    },
+    "plannedNext": {
+      "type": ["object", "null"],
+      "description": "Ultimo QuestionPlanned ricevuto dall'engine (payload)"
+    },
+    "finalRating": { "type": ["number", "null"] }
+  }
+}

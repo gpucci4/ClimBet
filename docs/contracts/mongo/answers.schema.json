@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/mongo/answers.schema.json",
+  "title": "answers",
+  "description": "Storico di tutte le risposte (append-only). Scritto dal backend; letto dall'engine e per le statistiche.",
+  "type": "object",
+  "required": ["_id", "sessionId", "playerId", "servedId", "questionId", "optionId", "correct", "stake", "delta", "balanceBefore", "responseTimeMs", "phase", "index", "answeredAt"],
+  "properties": {
+    "_id": { "type": "string", "description": "UUID" },
+    "sessionId": { "type": "string" },
+    "playerId": { "type": "string" },
+    "servedId": { "type": "string" },
+    "questionId": { "type": "string" },
+    "category": { "type": "string", "description": "Copiata dalla domanda per query veloci" },
+    "optionId": { "type": ["string", "null"] },
+    "correct": { "type": "boolean" },
+    "errorType": { "type": ["string", "null"] },
+    "stake": { "type": "integer", "minimum": 1 },
+    "delta": { "type": "integer" },
+    "balanceBefore": { "type": "integer", "minimum": 0 },
+    "responseTimeMs": { "type": "integer", "minimum": 0 },
+    "timedOut": { "type": "boolean" },
+    "timeLimitMs": { "type": ["integer", "null"] },
+    "pressureLevel": { "type": ["integer", "null"] },
+    "phase": { "enum": ["calibration", "playing"] },
+    "index": { "type": "integer", "minimum": 0 },
+    "source": { "enum": ["engine", "fallback"] },
+    "servedAt": { "type": "string", "format": "date-time" },
+    "answeredAt": { "type": "string", "format": "date-time" }
+  }
+}

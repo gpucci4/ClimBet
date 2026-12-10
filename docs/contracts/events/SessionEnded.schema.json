@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/events/SessionEnded.schema.json",
+  "title": "SessionEnded (payload)",
+  "description": "Backend → engine. La partita è finita: l'engine aggiorna le statistiche della popolazione.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reason", "questionsAnswered", "correctCount", "finalBalance"],
+  "properties": {
+    "reason": { "enum": ["player_quit", "balance_zero", "timeout_inactivity"] },
+    "questionsAnswered": { "type": "integer", "minimum": 0 },
+    "correctCount": { "type": "integer", "minimum": 0 },
+    "finalBalance": { "type": "integer", "minimum": 0 }
+  }
+}

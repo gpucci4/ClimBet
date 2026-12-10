@@ -1,0 +1,63 @@
+# Contratti condivisi — BOZZA v0.1
+
+> Stato: **bozza da validare** con Nitti (integrazione), Senapo e Pucci.
+> Nessuna area dovrebbe implementare su questi contratti finché non sono approvati in PR.
+> Ogni modifica successiva passa da una PR che tocca questa cartella.
+
+| File | Chi lo produce | Chi lo usa |
+|---|---|---|
+| `openapi.yaml` | backend (area 2) | frontend (area 1) |
+| `events/*.schema.json` | backend ↔ engine | area 2 e area 3 |
+| `mongo/*.schema.json` | backend (+ engine per i rating) | area 2 e area 3 |
+
+## Flusso di una partita
+
+```
+Frontend                 Backend                         Redis Streams                Engine
+   │ POST /sessions         │                                 │                          │
+   │───────────────────────▶│ crea player + session           │                          │
+   │ POST /next-question    │                                 │                          │
+   │───────────────────────▶│ usa plannedNext o caso ─────────▶ QuestionServed ─────────▶│
+   │◀── domanda (no risposta giusta)                          │                          │
+   │ POST /answers          │                                 │                          │
+   │───────────────────────▶│ calcola punteggio, salva answer ▶ AnswerSubmitted ────────▶│ Elo, flow, tattiche
+   │◀── corretta? saldo     │                                 │                          │
+   │                        │◀──────────────────────────────── QuestionPlanned ◀─────────│
+   │ ... ripete ...         │                                 │                          │
+   │ POST /end              │────────────────────────────────▶ SessionEnded ───────────▶│ statistiche popolazione
+   │ GET /result            │                                 │                          │
+```
+
+**Ciclo self-adaptive (MAPE-K):** Monitor = `AnswerSubmitted`; Analyze/Plan = engine (Elo, flow, bandit);
+Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players`, `answers`, `questions`).
+
+**Fallback "stupido":** se l'engine è spento o non ha ancora risposto, il backend sceglie una domanda a caso
+(`source: "fallback"`). Così frontend e backend funzionano anche senza engine (scheletro end-to-end della settimana 7–13 dic).
+
+## Redis Streams
+
+| Stream | Direzione | Eventi |
+|---|---|---|
+| `climbetter:game` | backend → engine | `QuestionServed`, `AnswerSubmitted`, `SessionEnded` |
+| `climbetter:engine` | engine → backend | `QuestionPlanned` |
+
+Ogni messaggio ha un solo campo `data` contenente il JSON della busta (`events/envelope.schema.json`),
+con `payload` conforme allo schema del `type`. Ogni servizio legge con un **consumer group** (`backend`, `engine`).
+
+## Convenzioni
+
+- Id come **stringhe** (UUID; domande con id leggibili tipo `hist-0012`), così sono uguali in JS e Python.
+- Date in ISO 8601 UTC nei contratti (in Mongo salvate come `Date`).
+- Nomi dei campi in `camelCase`.
+- La risposta corretta non lascia mai il backend prima che il giocatore abbia risposto.
+
+## Domande aperte (da decidere insieme)
+
+1. **Come l'engine sceglie la prossima domanda:** proposta = evento `QuestionPlanned` (asincrono, con fallback casuale).
+   Alternativa: chiamata HTTP sincrona backend → engine (più semplice, ma meno event-driven).
+2. **Regole delle puntate:** saldo iniziale (proposta 1000), vincita = +stake / perdita = −stake?
+   Moltiplicatore in base alla difficoltà? Puntata minima?
+3. **Saldo a zero:** fine partita (`balance_zero`) o "ricarica" minima? Il progetto dice "niente vite".
+4. **Timeout:** se il timer scade, conta come risposta sbagliata con perdita della puntata?
+5. **Calibrazione:** quante domande (5–8) e chi decide quando finisce — proposta: l'engine, tramite `phase` in `QuestionPlanned`.
+6. **Giocatori:** solo anonimi con nickname (proposta) o login?

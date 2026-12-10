@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/mongo/questions.schema.json",
+  "title": "questions",
+  "description": "Banca domande. Scritta dal seed (backend); il campo rating è aggiornato dall'engine.",
+  "type": "object",
+  "required": ["_id", "text", "category", "rating", "correct", "distractors"],
+  "properties": {
+    "_id": { "type": "string", "description": "Id leggibile, es. 'hist-0012'" },
+    "text": { "type": "string" },
+    "category": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "relatedCategories": { "type": "array", "items": { "type": "string" }, "description": "Per domande incrociate tra categorie" },
+    "rating": { "type": "number", "description": "Rating Elo della domanda; valore iniziale dal seed (es. 1000–1800)" },
+    "timesServed": { "type": "integer", "minimum": 0 },
+    "correct": {
+      "type": "object",
+      "required": ["optionId", "text"],
+      "properties": { "optionId": { "type": "string" }, "text": { "type": "string" } }
+    },
+    "distractors": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["optionId", "text"],
+        "properties": {
+          "optionId": { "type": "string" },
+          "text": { "type": "string" },
+          "errorType": { "type": "string", "description": "Errore tipico che rappresenta (es. 'confonde_secoli')" }
+        }
+      }
+    }
+  }
+}

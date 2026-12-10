@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/events/envelope.schema.json",
+  "title": "EventEnvelope",
+  "description": "Busta comune a tutti gli eventi su Redis Streams. Il campo 'payload' dipende da 'type'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "type", "version", "occurredAt", "sessionId", "playerId", "payload"],
+  "properties": {
+    "eventId": { "type": "string", "description": "UUID, per deduplicare in caso di riconsegna" },
+    "type": { "enum": ["QuestionServed", "AnswerSubmitted", "SessionEnded", "QuestionPlanned"] },
+    "version": { "const": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "sessionId": { "type": "string" },
+    "playerId": { "type": "string" },
+    "payload": { "type": "object" }
+  }
+}

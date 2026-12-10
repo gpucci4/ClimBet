@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/mongo/players.schema.json",
+  "title": "players",
+  "description": "Giocatori (anonimi, identificati da id + nickname). Creati dal backend; rating e modello aggiornati dall'engine.",
+  "type": "object",
+  "required": ["_id", "nickname", "rating", "createdAt", "gamesPlayed"],
+  "properties": {
+    "_id": { "type": "string", "description": "UUID" },
+    "nickname": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "gamesPlayed": { "type": "integer", "minimum": 0 },
+    "rating": { "type": "number", "description": "Rating Elo globale (iniziale es. 1200)" },
+    "categoryRatings": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Rating per categoria (punti deboli)" },
+    "errorTypeCounts": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "Quante volte ha scelto ogni tipo di errore" },
+    "bandit": { "type": "object", "description": "Stato del multi-armed bandit della pressione; formato deciso dall'engine (area 3)" }
+  }
+}

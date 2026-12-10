@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/events/QuestionServed.schema.json",
+  "title": "QuestionServed (payload)",
+  "description": "Backend → engine. Una domanda è stata mostrata al giocatore.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["servedId", "questionId", "phase", "index", "optionIds", "correctPosition", "timeLimitMs", "source"],
+  "properties": {
+    "servedId": { "type": "string" },
+    "questionId": { "type": "string" },
+    "phase": { "enum": ["calibration", "playing"] },
+    "index": { "type": "integer", "minimum": 0, "description": "Posizione della domanda nella sessione (0 = prima)" },
+    "optionIds": { "type": "array", "items": { "type": "string" }, "description": "Opzioni nell'ordine mostrato" },
+    "correctPosition": { "type": "integer", "minimum": 0, "description": "Indice della risposta giusta in optionIds (bias di posizione)" },
+    "timeLimitMs": { "type": ["integer", "null"] },
+    "pressureLevel": { "type": ["integer", "null"], "description": "Livello di pressione scelto dal bandit, se presente" },
+    "source": { "enum": ["engine", "fallback"], "description": "engine = scelta da QuestionPlanned; fallback = scelta casuale del backend" }
+  }
+}

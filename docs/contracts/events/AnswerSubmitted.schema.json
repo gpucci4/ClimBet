@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climbetter/contracts/events/AnswerSubmitted.schema.json",
+  "title": "AnswerSubmitted (payload)",
+  "description": "Backend → engine. Il giocatore ha risposto (o il timer è scaduto). È l'evento principale per Elo e flow.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["servedId", "questionId", "optionId", "correct", "stake", "balanceBefore", "responseTimeMs", "phase", "timedOut"],
+  "properties": {
+    "servedId": { "type": "string" },
+    "questionId": { "type": "string" },
+    "optionId": { "type": ["string", "null"], "description": "null se timeout" },
+    "correct": { "type": "boolean" },
+    "errorType": { "type": ["string", "null"], "description": "Tipo di errore del distrattore scelto (per distrattori su misura)" },
+    "stake": { "type": "integer", "minimum": 1 },
+    "balanceBefore": { "type": "integer", "minimum": 0, "description": "Serve a calcolare la puntata relativa (stake / balanceBefore) = sicurezza" },
+    "responseTimeMs": { "type": "integer", "minimum": 0 },
+    "timedOut": { "type": "boolean" },
+    "phase": { "enum": ["calibration", "playing"] },
+    "timeLimitMs": { "type": ["integer", "null"] },
+    "pressureLevel": { "type": ["integer", "null"] }
+  }
+}
