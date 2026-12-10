@@ -44,15 +44,15 @@ Componenti: **Nitti** (portavoce, coordina integrazione e test end-to-end), **Pu
 | **2. Backend, dati e infrastruttura** | API (REST o WebSocket), sessioni, regole di punteggio/puntate, schema MongoDB, banca domande, Docker Compose, Git/CI, bus di eventi |
 | **3. Motore adattivo** | Elo/calibrazione, stima del flow, tattiche adattive, statistiche di confronto con la popolazione, simulatore di giocatori finti per tarare i parametri |
 
-**Il mio ruolo (chi usa questa sessione):** `[DA COMPILARE: nome + area]`
+**Il mio ruolo (chi usa questa sessione):** **Pucci — Area 2 (Backend, dati e infrastruttura)**
 → Se non è compilato, **chiedimelo prima di iniziare**.
 
 ## 4. Stack tecnologico
 - Database: **MongoDB** (deciso).
 - Frontend: `[DA DEFINIRE]`
-- Backend: `[DA DEFINIRE]`
-- Motore adattivo: `[DA DEFINIRE — servizio separato (es. Python) o modulo del backend?]`
-- Bus di eventi: `[DA DEFINIRE]`
+- Backend: **Node.js** + **Fastify**
+- Motore adattivo: **servizio separato** (linguaggio da confermare con l'area 3, proposta: Python)
+- Bus di eventi: **Redis Streams**
 
 Se uno di questi campi è ancora `[DA DEFINIRE]`, **non sceglierlo da solo**: proponimi 2–3 opzioni con pro e contro brevi, tenendo conto che siamo 3 studenti con meno di un mese, e aspetta la mia decisione. Poi aggiorna questo file.
 
