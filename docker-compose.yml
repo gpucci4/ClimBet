@@ -41,8 +41,19 @@ services:
       redis:
         condition: service_healthy
 
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # true = dati finti, false = usa il backend (quando /api/sessions esiste)
+        VITE_USE_MOCK: ${VITE_USE_MOCK:-true}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
+
   # engine:   -> area 3 (motore adattivo), da aggiungere quando lo stack è deciso
-  # frontend: -> area 1, da aggiungere quando lo stack è deciso
 
 volumes:
   mongo-data:

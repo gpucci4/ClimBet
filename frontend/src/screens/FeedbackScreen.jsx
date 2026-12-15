@@ -1,0 +1,52 @@
+export default function FeedbackScreen({ question, answer, onNext, onEnd, loading }) {
+  const timedOut = answer.chosenOptionId === null;
+  const ended = answer.phase === 'ended';
+
+  let headline = answer.correct ? 'Giusto!' : 'Sbagliato';
+  if (timedOut) headline = 'Tempo scaduto';
+
+  return (
+    <div className="card stack">
+      <div className={`verdict ${answer.correct ? 'verdict--ok' : 'verdict--ko'}`}>
+        <strong>{headline}</strong>
+        <span className="verdict__delta">
+          {answer.delta > 0 ? '+' : ''}
+          {answer.delta} punti
+        </span>
+      </div>
+
+      <h2 className="question">{question.text}</h2>
+
+      <div className="options">
+        {question.options.map((o) => {
+          let cls = 'option option--static';
+          if (o.optionId === answer.correctOptionId) cls += ' option--correct';
+          else if (o.optionId === answer.chosenOptionId) cls += ' option--wrong';
+          return (
+            <div key={o.optionId} className={cls}>
+              {o.text}
+            </div>
+          );
+        })}
+      </div>
+
+      {ended && <p className="muted">Hai finito i punti: la partita è conclusa.</p>}
+
+      <div className="row">
+        {!ended && (
+          <button className="btn btn--primary" type="button" onClick={onNext} disabled={loading} autoFocus>
+            {loading ? 'Carico…' : 'Prossima domanda'}
+          </button>
+        )}
+        <button
+          className={`btn ${ended ? 'btn--primary' : 'btn--ghost'}`}
+          type="button"
+          onClick={onEnd}
+          disabled={loading}
+        >
+          {ended ? 'Vedi il risultato' : 'Termina partita'}
+        </button>
+      </div>
+    </div>
+  );
+}
