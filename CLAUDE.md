@@ -49,7 +49,7 @@ Componenti: **Nitti** (portavoce, coordina integrazione e test end-to-end), **Pu
 
 ## 4. Stack tecnologico
 - Database: **MongoDB** (deciso).
-- Frontend: `[DA DEFINIRE]`
+- Frontend: **React + Vite** (grafici con Recharts)
 - Backend: **Node.js** + **Fastify**
 - Motore adattivo: **servizio separato** (linguaggio da confermare con l'area 3, proposta: Python)
 - Bus di eventi: **Redis Streams**
