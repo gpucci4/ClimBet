@@ -4,16 +4,19 @@ import { minStake, stakeError, stakeDelta, phaseAfterAnswer, shuffle, RULES } fr
 import { expectedScore, provisionalRating } from '../src/game/elo.js';
 import { populationStats, MIN_REAL_SAMPLE } from '../src/game/population.js';
 
-test('minStake: 20% arrotondato per eccesso, tra 1 e il saldo', () => {
-  assert.equal(minStake(1000), 200);
-  assert.equal(minStake(7), 2);
-  assert.equal(minStake(1), 1);
+test('minStake: sempre 100, oppure tutto il saldo se è sotto 100', () => {
+  assert.equal(minStake(1000), 100);
+  assert.equal(minStake(5000), 100);
+  assert.equal(minStake(100), 100);
+  assert.equal(minStake(70), 70);
   assert.equal(minStake(0), 0);
 });
 
 test('stakeError: valida la puntata in partita', () => {
-  assert.equal(stakeError(200, 1000, 'playing'), null);
-  assert.equal(stakeError(199, 1000, 'playing'), 'STAKE_TOO_LOW');
+  assert.equal(stakeError(100, 1000, 'playing'), null);
+  assert.equal(stakeError(99, 1000, 'playing'), 'STAKE_TOO_LOW');
+  assert.equal(stakeError(70, 70, 'playing'), null);  // saldo < 100: si punta tutto
+  assert.equal(stakeError(50, 70, 'playing'), 'STAKE_TOO_LOW');
   assert.equal(stakeError(1001, 1000, 'playing'), 'STAKE_TOO_HIGH');
   assert.equal(stakeError(0, 1000, 'playing'), 'INVALID_STAKE');
   assert.equal(stakeError(1.5, 1000, 'playing'), 'INVALID_STAKE');

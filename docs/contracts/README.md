@@ -56,7 +56,9 @@ con `payload` conforme allo schema del `type`. Ogni servizio legge con un **cons
 1. **Come l'engine sceglie la prossima domanda:** proposta = evento `QuestionPlanned` (asincrono, con fallback casuale).
    Alternativa: chiamata HTTP sincrona backend → engine (più semplice, ma meno event-driven).
 2. **Regole delle puntate:** saldo iniziale (proposta 1000), vincita = +stake / perdita = −stake?
-   Moltiplicatore in base alla difficoltà? Puntata minima?
+   Moltiplicatore in base alla difficoltà?
+   ✅ **Deciso — puntata minima: 100 fiche fisse** (se il saldo è sotto 100 si punta tutto il saldo;
+   in calibrazione la puntata non conta). Errore se violata: `STAKE_TOO_LOW`.
 3. **Saldo a zero:** fine partita (`balance_zero`) o "ricarica" minima? Il progetto dice "niente vite".
 4. **Timeout:** se il timer scade, conta come risposta sbagliata con perdita della puntata?
 5. **Calibrazione:** quante domande (5–8) e chi decide quando finisce — proposta: l'engine, tramite `phase` in `QuestionPlanned`.

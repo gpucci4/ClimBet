@@ -1,19 +1,19 @@
 // Regole di gioco lato server, tutte in un posto solo.
-// ATTENZIONE: questi valori sono le PROPOSTE ancora aperte in docs/contracts/README.md
-// (domande 2–5), allineate al mock del frontend. Quando il gruppo decide, si cambiano solo qui.
+// ATTENZIONE: alcuni valori sono ancora PROPOSTE aperte in docs/contracts/README.md
+// (domande 2–5); la puntata minima fissa è decisa. Quando il gruppo decide, si cambiano solo qui.
 export const RULES = Object.freeze({
   startBalance: 1000,          // saldo iniziale
   calibrationTotal: 6,         // domande di calibrazione (tutorial: fiche infinite, il saldo non cambia)
-  minStakeFraction: 0.2,       // puntata minima = 20% del saldo (proposta di Senapo)
+  minStake: 100,               // puntata minima fissa (deciso); con saldo < 100 si punta tutto
   timeLimits: [null, 20000, 15000, 10000], // pressione casuale finché non c'è il bandit dell'engine
   startRating: 1000,           // rating Elo iniziale del giocatore
   eloK: 32,                    // K del rating segnaposto (il vero Elo è dell'engine)
 });
 
-// Puntata minima: frazione del saldo arrotondata per eccesso, mai meno di 1 né più del saldo.
+// Puntata minima: valore fisso (100); se il saldo è più basso, il minimo è tutto il saldo.
 export function minStake(balance, rules = RULES) {
   if (balance <= 0) return 0;
-  return Math.min(balance, Math.max(1, Math.ceil(balance * rules.minStakeFraction)));
+  return Math.min(balance, rules.minStake);
 }
 
 // Restituisce il codice d'errore se la puntata non è valida, altrimenti null.
