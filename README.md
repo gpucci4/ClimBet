@@ -24,6 +24,25 @@ Prova rapida: `curl localhost:3000/health` → `{"status":"ok","mongo":"up","red
 
 Configurazione opzionale: copia `.env.example` in `.env`.
 
+## API di gioco (backend)
+
+Gli endpoint di `docs/contracts/openapi.yaml` sono implementati sotto `/api` (es. `POST /api/sessions`).
+Per ora la domanda è scelta **a caso** (`source: "fallback"`) finché l'engine non pubblica `QuestionPlanned`.
+
+- **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend
+  (aggiunge solo le domande nuove, non tocca i rating già aggiornati).
+- **Regole provvisorie** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.
+- **Eventi:** `QuestionServed`, `AnswerSubmitted`, `SessionEnded` sullo stream Redis `climbetter:game`.
+  Per vederli: `docker compose exec redis redis-cli XRANGE climbetter:game - +`
+- **Rating finale:** stima Elo segnaposto calcolata dal backend, finché l'engine non scrive `sessions.finalRating`.
+
+Prova rapida:
+
+```bash
+curl -s -XPOST localhost:3000/api/sessions -H 'content-type: application/json' -d '{"nickname":"prova"}'
+curl -s -XPOST localhost:3000/api/sessions/<sessionId>/next-question
+```
+
 ## Test del backend
 
 ```bash
@@ -40,8 +59,8 @@ npm run dev     # http://localhost:5173, ricarica a ogni modifica
 npm test        # test della logica di gioco (Vitest)
 ```
 
-Finché gli endpoint `/api/sessions...` non esistono, il frontend usa un **finto backend** (`frontend/src/api/mock.js`)
-con le stesse risposte di `docs/contracts/openapi.yaml`. Per usare il backend vero:
+Di default il frontend usa ancora il **finto backend** (`frontend/src/api/mock.js`)
+con le stesse risposte di `docs/contracts/openapi.yaml`. Gli endpoint veri ora esistono; per usarli:
 `VITE_USE_MOCK=false npm run dev` (backend su localhost:3000), oppure `VITE_USE_MOCK=false` nel `.env` per Docker.
 
 ## Struttura

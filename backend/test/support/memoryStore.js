@@ -1,0 +1,52 @@
+// Store in memoria con la stessa interfaccia di src/store/mongoStore.js, solo per i test.
+const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+const clone = (x) => structuredClone(x);
+
+export function createMemoryStore({ questions = [] } = {}) {
+  const qs = new Map(questions.map((q) => [q._id, clone(q)]));
+  const players = new Map();
+  const sessions = new Map();
+  const answers = [];
+
+  return {
+    qs, players, sessions, answers, // esposti per le asserzioni
+    async init() {},
+    async upsertQuestions(docs) {
+      let n = 0;
+      for (const d of docs) if (!qs.has(d._id)) { qs.set(d._id, clone(d)); n++; }
+      return n;
+    },
+    async randomQuestion(excludeIds = []) {
+      const pool = [...qs.values()].filter((q) => !excludeIds.includes(q._id));
+      return pool.length ? clone(pool[0]) : null; // deterministico
+    },
+    async getQuestion(id) { return qs.has(id) ? clone(qs.get(id)) : null; },
+    async getPlayer(id) { return players.has(id) ? clone(players.get(id)) : null; },
+    async insertPlayer(doc) { players.set(doc._id, clone(doc)); },
+    async incGamesPlayed(id) { players.get(id).gamesPlayed++; },
+    async getSession(id) { return sessions.has(id) ? clone(sessions.get(id)) : null; },
+    async insertSession(doc) { sessions.set(doc._id, clone(doc)); },
+    async updateSession(id, set, expect = {}) {
+      const s = sessions.get(id);
+      if (!s) return false;
+      for (const [k, v] of Object.entries(expect)) if ((get(s, k) ?? null) !== v) return false;
+      Object.assign(s, clone(set));
+      return true;
+    },
+    async insertAnswer(doc) { answers.push(clone(doc)); },
+    async listAnswers(sessionId) {
+      return answers.filter((a) => a.sessionId === sessionId).sort((a, b) => a.index - b.index).map(clone);
+    },
+    async endedRatings() {
+      return [...sessions.values()].filter((s) => s.phase === 'ended' && s.finalRating != null).map((s) => s.finalRating);
+    },
+  };
+}
+
+export function fakeEvents() {
+  const published = [];
+  return {
+    published,
+    async publish(type, ids, payload) { published.push({ type, ...ids, payload }); },
+  };
+}

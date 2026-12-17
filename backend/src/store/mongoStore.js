@@ -1,0 +1,58 @@
+// Accesso a MongoDB (collezioni descritte in docs/contracts/mongo/).
+// Stessa interfaccia di test/support/memoryStore.js, usato nei test.
+export function createMongoStore(db) {
+  const questions = db.collection('questions');
+  const players = db.collection('players');
+  const sessions = db.collection('sessions');
+  const answers = db.collection('answers');
+
+  return {
+    async init() {
+      await answers.createIndex({ sessionId: 1, index: 1 });
+      await answers.createIndex({ playerId: 1 });
+      await sessions.createIndex({ phase: 1, finalRating: 1 });
+    },
+
+    // Inserisce solo le domande che mancano (non sovrascrive i rating aggiornati dall'engine).
+    async upsertQuestions(docs) {
+      if (!docs.length) return 0;
+      const res = await questions.bulkWrite(
+        docs.map((doc) => ({ updateOne: { filter: { _id: doc._id }, update: { $setOnInsert: doc }, upsert: true } })),
+      );
+      return res.upsertedCount;
+    },
+
+    async randomQuestion(excludeIds = []) {
+      const [q] = await questions
+        .aggregate([{ $match: { _id: { $nin: excludeIds } } }, { $sample: { size: 1 } }])
+        .toArray();
+      return q ?? null;
+    },
+
+    getQuestion: (id) => questions.findOne({ _id: id }),
+
+    getPlayer: (id) => players.findOne({ _id: id }),
+    insertPlayer: (doc) => players.insertOne(doc),
+    incGamesPlayed: (id) => players.updateOne({ _id: id }, { $inc: { gamesPlayed: 1 } }),
+
+    getSession: (id) => sessions.findOne({ _id: id }),
+    insertSession: (doc) => sessions.insertOne(doc),
+
+    // Aggiorna solo se il documento soddisfa ancora `expect` (evita risposte doppie / gare).
+    async updateSession(id, set, expect = {}) {
+      const res = await sessions.updateOne({ _id: id, ...expect }, { $set: set });
+      return res.matchedCount === 1;
+    },
+
+    insertAnswer: (doc) => answers.insertOne(doc),
+    listAnswers: (sessionId) => answers.find({ sessionId }).sort({ index: 1 }).toArray(),
+
+    async endedRatings() {
+      const docs = await sessions
+        .find({ phase: 'ended', finalRating: { $ne: null } }, { projection: { finalRating: 1 } })
+        .limit(10000)
+        .toArray();
+      return docs.map((d) => d.finalRating);
+    },
+  };
+}
