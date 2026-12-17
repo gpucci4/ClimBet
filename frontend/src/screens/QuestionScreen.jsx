@@ -3,9 +3,16 @@ import StakeSlider from '../components/StakeSlider.jsx';
 import Timer from '../components/Timer.jsx';
 import { minStake } from '../game/stakeRules.js';
 
+// Nel tutorial (fase calibration) non si punta: fiche infinite.
+// Il contratto vuole comunque stake >= 1, quindi si invia 1 e il backend non deve toccare il saldo
+// (PROPOSTA da concordare con l'area 2).
+const TUTORIAL_STAKE = 1;
+
 export default function QuestionScreen({ question, balance, onSubmit, loading }) {
+  const isTutorial = question.phase === 'calibration';
   const [optionId, setOptionId] = useState(null);
-  const [stake, setStake] = useState(minStake(balance));
+  const [chosenStake, setStake] = useState(minStake(balance));
+  const stake = isTutorial ? TUTORIAL_STAKE : chosenStake;
   const shownAt = useRef(performance.now());
   const sent = useRef(false);
 
@@ -49,7 +56,13 @@ export default function QuestionScreen({ question, balance, onSubmit, loading })
         ))}
       </div>
 
-      <StakeSlider value={stake} balance={balance} onChange={setStake} disabled={loading} />
+      {isTutorial ? (
+        <p className="chips-infinite">
+          <span aria-hidden="true">∞</span> Fiche infinite: nel tutorial non si punta, rispondi e basta.
+        </p>
+      ) : (
+        <StakeSlider value={stake} balance={balance} onChange={setStake} disabled={loading} />
+      )}
 
       <button
         className="btn btn--primary"
@@ -57,7 +70,7 @@ export default function QuestionScreen({ question, balance, onSubmit, loading })
         disabled={!optionId || loading}
         onClick={() => submit(optionId)}
       >
-        {loading ? 'Invio…' : `Rispondi e punta ${stake}`}
+        {loading ? 'Invio…' : isTutorial ? 'Rispondi' : `Rispondi e punta ${stake}`}
       </button>
     </div>
   );

@@ -1,5 +1,3 @@
-import { minStake } from '../game/stakeRules.js';
-
 // Prima della calibrazione: spiega al giocatore che sta per iniziare il tutorial.
 export default function TutorialIntroScreen({ session, onContinue, loading }) {
   return (
@@ -13,14 +11,14 @@ export default function TutorialIntroScreen({ session, onContinue, loading }) {
 
       <ul className="steps">
         <li>
-          <strong>Scegli la risposta</strong> tra quelle proposte.
+          <strong>Fiche infinite:</strong> nel tutorial non si punta e non si perde niente.
         </li>
         <li>
-          <strong>Punta</strong> parte del tuo saldo ({session.balance} punti): se indovini li vinci, se sbagli li perdi.
-          La puntata minima è il 20% del saldo ({minStake(session.balance)} punti adesso).
+          <strong>Rispondi come sai</strong>, senza tirare a indovinare: più la stima è giusta, più la partita sarà
+          su misura per te.
         </li>
         <li>
-          <strong>Punta tanto solo se sei sicuro.</strong> Quanto punti ci dice anche quanto sei sicuro della risposta.
+          <strong>Dopo il tutorial si punta</strong> sul serio, con un saldo di {session.balance} punti.
         </li>
       </ul>
 

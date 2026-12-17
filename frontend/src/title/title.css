@@ -1,0 +1,201 @@
+/* Schermata titolo — portata da ClimBetter_schermata_animata.html.
+   Tutto è dentro .title-screen per non toccare il resto dell'app. */
+
+.title-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #0b0f2a;
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  overflow: hidden;
+}
+
+/* la cornice ha la larghezza della scena e definisce l'unità --u per scena e riquadro */
+.title-frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 1672 / 941));
+  width: min(100vw, calc(100dvh * 1672 / 941));
+  container-type: inline-size;
+  --u: calc(100cqw / 1672); /* 1u = 1 pixel dell'immagine originale */
+}
+
+/* il palco mantiene le proporzioni dell'immagine e si adatta alla finestra */
+.title-screen #stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.title-screen #stage.is-started { cursor: default; }
+
+.title-screen #world { position: absolute; inset: 0; transform-origin: 50% 60%; animation: camera 18s ease-in-out infinite alternate; }
+@keyframes camera { from { transform: scale(1); } to { transform: scale(1.035); } }
+.title-screen .layer { position: absolute; display: block; pointer-events: none; }
+.title-screen #base { inset: 0; width: 100%; height: 100%; }
+
+/* nuvole che scorrono */
+.title-screen .cloud { animation: drift var(--dur, 30s) ease-in-out var(--delay, 0s) infinite alternate; }
+@keyframes drift { from { transform: translateX(calc(var(--u) * var(--a1, -40))); } to { transform: translateX(calc(var(--u) * var(--a2, 70))); } }
+
+/* raggi e alone del sole */
+.title-screen #rays {
+  left: calc(var(--u) * 320); top: calc(var(--u) * -410);
+  width: calc(var(--u) * 1040); height: calc(var(--u) * 1040);
+  background: repeating-conic-gradient(from 0deg, rgba(255,246,190,.55) 0deg 5deg, rgba(255,246,190,0) 5deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 30%, transparent 62%), linear-gradient(to bottom, #000 0 36%, transparent 50%);
+          mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 30%, transparent 62%), linear-gradient(to bottom, #000 0 36%, transparent 50%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mix-blend-mode: screen; opacity: .35;
+  animation: spin 40s linear infinite, breathe-light 4s ease-in-out infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe-light { 0%,100% { opacity: .22; } 50% { opacity: .5; } }
+.title-screen #glow {
+  left: calc(var(--u) * 580); top: calc(var(--u) * -100);
+  width: calc(var(--u) * 520); height: calc(var(--u) * 400);
+  background: radial-gradient(closest-side, rgba(255,250,210,.9), rgba(255,240,170,.35) 45%, transparent 75%);
+  mix-blend-mode: screen; animation: glow 3.2s ease-in-out infinite;
+}
+@keyframes glow { 0%,100% { opacity: .25; transform: scale(.9); } 50% { opacity: .65; transform: scale(1.08); } }
+
+/* alberi: ondeggiano ancorati alla base */
+.title-screen .tree { animation: sway var(--dur, 3.1s) ease-in-out var(--delay, 0s) infinite alternate; }
+@keyframes sway {
+  from { transform: skewX(-2.2deg) rotate(-.4deg); }
+  50%  { transform: skewX(.6deg) rotate(.15deg); }
+  to   { transform: skewX(2.4deg) rotate(.5deg); }
+}
+
+/* gradini: spenti, poi si accendono uno a uno dal basso verso l'alto */
+.title-screen .stairs { opacity: 0; clip-path: inset(100% 0 0 0); }
+.title-screen #stairsLo { animation: stLo 7s linear infinite; }
+.title-screen #stairsUp { animation: stUp 7s linear infinite; }
+@keyframes stLo {
+  0%    { opacity: 1; clip-path: inset(100% 0 0 0); animation-timing-function: steps(5, end); }
+  7.1%  { opacity: 1; clip-path: inset(0 0 0 0); }
+  77%   { opacity: 1; clip-path: inset(0 0 0 0); }
+  84%   { opacity: 0; clip-path: inset(0 0 0 0); }
+  84.1%,100% { opacity: 0; clip-path: inset(100% 0 0 0); }
+}
+@keyframes stUp {
+  0%, 7.1% { opacity: 1; clip-path: inset(100% 0 0 0); animation-timing-function: steps(13, end); }
+  23%   { opacity: 1; clip-path: inset(0 0 0 0); }
+  77%   { opacity: 1; clip-path: inset(0 0 0 0); }
+  84%   { opacity: 0; clip-path: inset(0 0 0 0); }
+  84.1%,100% { opacity: 0; clip-path: inset(100% 0 0 0); }
+}
+
+/* rombo: giro 3D come una moneta */
+.title-screen #diamond { animation: spin3d 3.4s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes spin3d {
+  0%, 35% { transform: perspective(calc(var(--u) * 420)) rotateY(0deg) scale(1); filter: brightness(1); }
+  55%     { transform: perspective(calc(var(--u) * 420)) rotateY(180deg) scale(1.12); filter: brightness(1.35); }
+  75%, 100% { transform: perspective(calc(var(--u) * 420)) rotateY(360deg) scale(1); filter: brightness(1); }
+}
+
+/* nani: respirano + occhiolino */
+.title-screen .gnome { transform-origin: 50% 100%; }
+.title-screen #gl { animation: breathe 3.4s ease-in-out infinite; }
+.title-screen #gr { animation: breathe-r 3.4s ease-in-out -1.7s infinite; }
+@keyframes breathe   { 0%,100% { transform: scale(1,1) rotate(0deg); }  50% { transform: scale(1.012,1.022) rotate(.6deg); } }
+@keyframes breathe-r { 0%,100% { transform: scale(1,1) rotate(0deg); }  50% { transform: scale(1.012,1.022) rotate(-.6deg); } }
+.title-screen .gnome img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.title-screen .gnome .wink { opacity: 0; width: auto; height: auto; }
+.title-screen #gl .wink { animation: winkL 6s steps(1, end) infinite; }
+.title-screen #gr .wink { animation: winkR 7.4s steps(1, end) 0s infinite; }
+@keyframes winkL { 0%, 41% { opacity: 0; } 42%, 47% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes winkR { 0%, 61% { opacity: 0; } 62%, 66% { opacity: 1; } 67%, 100% { opacity: 0; } }
+
+/* riflesso che attraversa la scritta da destra a sinistra */
+.title-screen #shine {
+  background: linear-gradient(100deg, transparent 43%, rgba(255,247,200,.6) 47%, #fff 50%, rgba(255,247,200,.6) 53%, transparent 57%) no-repeat;
+  background-size: 300% 100%;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: shine 3.6s cubic-bezier(.5,0,.35,1) infinite;
+}
+@keyframes shine { 0% { background-position: 0% 0; } 38%, 100% { background-position: 100% 0; } }
+
+/* scintille */
+.title-screen .spark {
+  position: absolute; pointer-events: none; transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, #fff 0 18%, #ffe27a 30%, rgba(255,210,70,0) 70%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: twinkle var(--d, 1.4s) ease-in-out forwards;
+}
+@keyframes twinkle {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+  40%  { transform: translate(-50%, -50%) scale(1) rotate(45deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0) rotate(90deg); opacity: 0; }
+}
+
+/* "PREMI PER INIZIARE" */
+.title-screen #start {
+  position: absolute; left: 50%; bottom: 3.4%; transform: translateX(-50%);
+  font-size: calc(var(--u) * 26); color: #fff3b0; white-space: nowrap; letter-spacing: .04em;
+  text-shadow: 0 calc(var(--u)*3) 0 #7a3b05, calc(var(--u)*-2) 0 0 #1a1033, calc(var(--u)*2) 0 0 #1a1033, 0 calc(var(--u)*-2) 0 #1a1033;
+  animation: blink 1s steps(2, jump-none) infinite;
+  background: none; border: 0; cursor: pointer; font-family: inherit;
+}
+@keyframes blink { 50% { opacity: .15; } }
+
+/* pulsante musica */
+.title-screen #mute {
+  position: absolute; right: calc(var(--u) * 24); top: calc(var(--u) * 24);
+  width: max(32px, calc(var(--u) * 64)); height: max(32px, calc(var(--u) * 64)); border-radius: calc(var(--u) * 12);
+  border: max(2px, calc(var(--u) * 4)) solid #1a1033; background: #f6b932; color: #1a1033;
+  font-size: max(16px, calc(var(--u) * 30)); cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 calc(var(--u) * 5) 0 #7a3b05; font-family: system-ui, sans-serif; line-height: 1;
+}
+.title-screen #mute:active { transform: translateY(calc(var(--u) * 3)); box-shadow: 0 calc(var(--u) * 2) 0 #7a3b05; }
+
+/* riquadro nickname, compare dopo "PREMI PER INIZIARE" */
+.title-panel {
+  position: absolute; left: 50%; bottom: 2.5%; transform: translateX(-50%);
+  display: flex; gap: 12px; align-items: stretch;
+  padding: 10px; border: 4px solid #1a1033; border-radius: 10px;
+  background: rgba(26, 16, 51, .82);
+  box-shadow: 0 5px 0 #7a3b05;
+  animation: panel-in .35s ease-out both;
+  font-size: clamp(10px, calc(var(--u) * 18), 16px);
+}
+@keyframes panel-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.title-panel input {
+  width: 16em; padding: .8em 1em; border: 3px solid #f6b932; border-radius: 6px;
+  background: #0b0f2a; color: #fff3b0; font: inherit;
+}
+.title-panel input::placeholder { color: #8f86b8; }
+.title-panel input:focus { outline: 3px solid #fff3b0; outline-offset: 2px; }
+.title-panel button {
+  padding: .8em 1.2em; border: 3px solid #1a1033; border-radius: 6px;
+  background: #f6b932; color: #1a1033; font: inherit; cursor: pointer;
+  box-shadow: 0 4px 0 #7a3b05;
+}
+.title-panel button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7a3b05; }
+.title-panel button:disabled { opacity: .6; cursor: wait; }
+.title-error {
+  position: absolute; left: 50%; top: 3%; transform: translateX(-50%);
+  padding: 8px 14px; border: 3px solid #1a1033; border-radius: 6px;
+  background: #c0392b; color: #fff; font-size: clamp(10px, calc(var(--u) * 16), 14px);
+}
+
+/* Schermi stretti e verticali (telefono): la scena è bassa, il riquadro va sotto la scena */
+@media (max-aspect-ratio: 1/1) {
+  .title-panel {
+    position: static; transform: none; animation: none;
+    flex-direction: column; margin: 16px; font-size: 12px;
+  }
+  .title-panel input { width: 100%; }
+  .title-screen #start { font-size: max(9px, calc(var(--u) * 26)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-screen #world, .title-screen .cloud, .title-screen #rays, .title-screen #glow, .title-screen .tree,
+  .title-screen #diamond, .title-screen .gnome, .title-screen .gnome .wink, .title-screen #shine,
+  .title-screen #start, .title-panel { animation: none !important; }
+  .title-screen .stairs { opacity: 1; clip-path: none; animation: none !important; }
+}

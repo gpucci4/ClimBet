@@ -50,14 +50,19 @@ export default function App() {
       dispatch({ type: 'RESULT_LOADED', result: r });
     });
 
+  // La schermata titolo occupa tutto lo schermo, senza barra in alto
+  if (screen === 'start') return <StartScreen onStart={start} loading={loading} error={error} />;
+
   return (
     <div className="app">
       <header className="topbar">
         <span className="brand">ClimBetter</span>
-        {session && screen !== 'result' && screen !== 'start' && (
+        {session && screen !== 'result' && (
           <>
             <span className={`phase phase--${session.phase}`}>{progressLabel(session)}</span>
-            <span className="balance" aria-label="Saldo">{session.balance} pt</span>
+            <span className="balance" aria-label="Saldo">
+              {session.phase === 'calibration' ? '∞ fiche' : `${session.balance} pt`}
+            </span>
           </>
         )}
       </header>
@@ -68,8 +73,6 @@ export default function App() {
             {error}
           </div>
         )}
-
-        {screen === 'start' && <StartScreen onStart={start} loading={loading} />}
 
         {screen === 'intro' && <TutorialIntroScreen session={session} onContinue={loadQuestion} loading={loading} />}
 

@@ -1,4 +1,5 @@
 export default function FeedbackScreen({ question, answer, onNext, onEnd, loading }) {
+  const isTutorial = question.phase === 'calibration'; // nel tutorial non si vince né si perde
   const timedOut = answer.chosenOptionId === null;
   const ended = answer.phase === 'ended';
 
@@ -9,10 +10,12 @@ export default function FeedbackScreen({ question, answer, onNext, onEnd, loadin
     <div className="card stack">
       <div className={`verdict ${answer.correct ? 'verdict--ok' : 'verdict--ko'}`}>
         <strong>{headline}</strong>
-        <span className="verdict__delta">
-          {answer.delta > 0 ? '+' : ''}
-          {answer.delta} punti
-        </span>
+        {!isTutorial && (
+          <span className="verdict__delta">
+            {answer.delta > 0 ? '+' : ''}
+            {answer.delta} punti
+          </span>
+        )}
       </div>
 
       <h2 className="question">{question.text}</h2>

@@ -1,3 +1,5 @@
+import { minStake } from '../game/stakeRules.js';
+
 // Tra l'ultima domanda di calibrazione e la prima della partita vera.
 export default function TutorialDoneScreen({ session, onContinue, loading }) {
   return (
@@ -9,6 +11,13 @@ export default function TutorialDoneScreen({ session, onContinue, loading }) {
       </p>
 
       <ul className="steps">
+        <li>
+          <strong>Ora si punta:</strong> su ogni domanda scommetti parte del saldo. Se indovini vinci la puntata, se
+          sbagli la perdi. La puntata minima è il 20% del saldo ({minStake(session.balance)} punti adesso).
+        </li>
+        <li>
+          <strong>Punta tanto solo se sei sicuro.</strong> Quanto punti ci dice anche quanto sei sicuro della risposta.
+        </li>
         <li>
           <strong>La difficoltà cambia</strong> in base a come rispondi, quanto punti e quanto ci metti.
         </li>
