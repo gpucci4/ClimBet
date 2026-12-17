@@ -123,6 +123,7 @@ button, input { font: inherit; color: inherit; }
 .stake__value { font-variant-numeric: tabular-nums; }
 .stake input[type='range'] { width: 100%; margin: 10px 0; accent-color: var(--accent); }
 .stake__presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.stake__hint { margin: 8px 0 0; font-size: 13px; color: var(--text-muted); }
 .chip {
   padding: 4px 12px;
   border-radius: 999px;

@@ -1,6 +1,8 @@
+import { minStake } from '../game/stakeRules.js';
+
 // Finto backend in memoria: risponde come descritto in docs/contracts/openapi.yaml.
 // Serve solo finché gli endpoint veri non sono pronti. Le regole qui (saldo iniziale 1000,
-// vincita = +stake, perdita = -stake, 6 domande di calibrazione) sono le PROPOSTE ancora aperte
+// vincita = +stake, perdita = -stake, puntata minima 20%, 6 domande di calibrazione) sono le PROPOSTE ancora aperte
 // nei contratti, non decisioni.
 
 const QUESTIONS = [
@@ -138,6 +140,7 @@ export const mockApi = {
     if (servedId !== s.pending.servedId) fail('STALE_SERVED_ID', 'Domanda non più valida');
     if (!Number.isInteger(stake) || stake < 1) fail('INVALID_STAKE', 'Puntata non valida');
     if (stake > s.balance) fail('STAKE_TOO_HIGH', 'Puntata superiore al saldo');
+    if (stake < minStake(s.balance)) fail('STAKE_TOO_LOW', 'Puntata sotto il minimo (20% del saldo)');
 
     const correct = optionId === s.pending.correctOptionId;
     const delta = correct ? stake : -stake;

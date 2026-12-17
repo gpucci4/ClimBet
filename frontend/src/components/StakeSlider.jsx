@@ -1,13 +1,15 @@
-// Scelta della puntata: da 1 al saldo disponibile.
+import { clampStake, minStake } from '../game/stakeRules.js';
+
+// Scelta della puntata: dal minimo (20% del saldo) al saldo disponibile.
 const PRESETS = [
-  { label: '10%', fraction: 0.1 },
-  { label: '25%', fraction: 0.25 },
+  { label: 'Minimo', fraction: 0 },
   { label: '50%', fraction: 0.5 },
+  { label: '75%', fraction: 0.75 },
   { label: 'Tutto', fraction: 1 },
 ];
 
 export default function StakeSlider({ value, balance, onChange, disabled }) {
-  const clamp = (n) => Math.min(balance, Math.max(1, Math.round(n) || 1));
+  const min = minStake(balance);
 
   return (
     <div className="stake">
@@ -18,11 +20,11 @@ export default function StakeSlider({ value, balance, onChange, disabled }) {
       <input
         id="stake-range"
         type="range"
-        min={1}
+        min={min}
         max={balance}
         value={value}
-        disabled={disabled}
-        onChange={(e) => onChange(clamp(Number(e.target.value)))}
+        disabled={disabled || min === balance}
+        onChange={(e) => onChange(clampStake(e.target.value, balance))}
       />
       <div className="stake__presets">
         {PRESETS.map((p) => (
@@ -31,12 +33,13 @@ export default function StakeSlider({ value, balance, onChange, disabled }) {
             type="button"
             className="chip"
             disabled={disabled}
-            onClick={() => onChange(clamp(balance * p.fraction))}
+            onClick={() => onChange(clampStake(balance * p.fraction, balance))}
           >
             {p.label}
           </button>
         ))}
       </div>
+      <p className="stake__hint">Puntata minima: {min} (20% del saldo)</p>
     </div>
   );
 }

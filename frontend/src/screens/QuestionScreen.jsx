@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
 import StakeSlider from '../components/StakeSlider.jsx';
 import Timer from '../components/Timer.jsx';
+import { minStake } from '../game/stakeRules.js';
 
 export default function QuestionScreen({ question, balance, onSubmit, loading }) {
   const [optionId, setOptionId] = useState(null);
-  const [stake, setStake] = useState(Math.max(1, Math.round(balance * 0.1)));
+  const [stake, setStake] = useState(minStake(balance));
   const shownAt = useRef(performance.now());
   const sent = useRef(false);
 
