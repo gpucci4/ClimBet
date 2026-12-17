@@ -1,6 +1,7 @@
-import { useReducer } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { api, useMock } from './api/client.js';
 import { gameReducer, initialState, progressLabel } from './game/gameReducer.js';
+import { resumeSession, savedSession } from './game/resume.js';
 import StartScreen from './screens/StartScreen.jsx';
 import QuestionScreen from './screens/QuestionScreen.jsx';
 import FeedbackScreen from './screens/FeedbackScreen.jsx';
@@ -11,6 +12,31 @@ import TutorialDoneScreen from './screens/TutorialDoneScreen.jsx';
 export default function App() {
   const [state, dispatch] = useReducer(gameReducer, initialState);
   const { screen, session, question, lastAnswer, result, loading, error, tutorialJustEnded } = state;
+
+  // Se c'è una partita salvata, al caricamento della pagina si prova a riprenderla
+  const [restoring, setRestoring] = useState(() => savedSession.get() !== null);
+  const restoreStarted = useRef(false); // in sviluppo StrictMode esegue gli effetti due volte
+
+  useEffect(() => {
+    const sessionId = savedSession.get();
+    if (!sessionId || restoreStarted.current) return;
+    restoreStarted.current = true;
+    resumeSession(api, sessionId)
+      .then((r) => {
+        if (!r) {
+          savedSession.clear(); // la partita non esiste più: si riparte dal titolo
+          return;
+        }
+        dispatch({ type: 'SESSION_STARTED', session: r.session });
+        if (r.result) dispatch({ type: 'RESULT_LOADED', result: r.result });
+        else dispatch({ type: 'QUESTION_LOADED', question: r.question });
+      })
+      .catch(() => {
+        // backend irraggiungibile: si resta sul titolo, il sessionId resta salvato per il prossimo tentativo
+        dispatch({ type: 'FAILED', message: 'Non riesco a riprendere la partita in corso.' });
+      })
+      .finally(() => setRestoring(false));
+  }, []);
 
   // Esegue una chiamata API mostrando il caricamento e gli eventuali errori
   async function run(fn) {
@@ -28,6 +54,7 @@ export default function App() {
   const start = (nickname) =>
     run(async () => {
       const s = await api.createSession(nickname || undefined);
+      savedSession.save(s.sessionId);
       dispatch({ type: 'SESSION_STARTED', session: s });
       // In calibrazione si passa prima dalla schermata del tutorial
       if (s.phase !== 'calibration') await loadNextQuestion(s.sessionId);
@@ -49,6 +76,19 @@ export default function App() {
       const r = await api.endSession(session.sessionId);
       dispatch({ type: 'RESULT_LOADED', result: r });
     });
+
+  const restart = () => {
+    savedSession.clear();
+    dispatch({ type: 'RESET' });
+  };
+
+  if (restoring) {
+    return (
+      <div className="restoring" role="status">
+        Riprendo la partita…
+      </div>
+    );
+  }
 
   // La schermata titolo occupa tutto lo schermo, senza barra in alto
   if (screen === 'start') return <StartScreen onStart={start} loading={loading} error={error} />;
@@ -94,7 +134,7 @@ export default function App() {
           <FeedbackScreen question={question} answer={lastAnswer} onNext={next} onEnd={end} loading={loading} />
         )}
 
-        {screen === 'result' && <ResultScreen result={result} onRestart={() => dispatch({ type: 'RESET' })} />}
+        {screen === 'result' && <ResultScreen result={result} onRestart={restart} />}
       </main>
 
       {useMock && <footer className="mock-badge">Dati finti (mock)</footer>}

@@ -23,7 +23,27 @@ const START_BALANCE = 1000;
 const CALIBRATION_TOTAL = 6;
 const TIME_LIMITS = [null, 20000, 15000, 10000]; // pressione: a volte niente timer
 
-const sessions = new Map();
+// Le partite finte sono salvate nel browser, così sopravvivono al ricaricamento della pagina
+// (serve per provare la ripresa della partita). Fuori dal browser restano solo in memoria.
+const STORAGE_KEY = 'climbetter.mockSessions';
+
+function loadSessions() {
+  try {
+    return new Map(JSON.parse(globalThis.localStorage?.getItem(STORAGE_KEY) ?? '[]'));
+  } catch {
+    return new Map();
+  }
+}
+
+function persist() {
+  try {
+    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify([...sessions]));
+  } catch {
+    /* solo in memoria */
+  }
+}
+
+const sessions = loadSessions();
 let counter = 0;
 
 const delay = (ms = 250) => new Promise((r) => setTimeout(r, ms));
@@ -102,6 +122,7 @@ export const mockApi = {
       pending: null,
     };
     sessions.set(s.sessionId, s);
+    persist();
     return state(s);
   },
 
@@ -129,6 +150,7 @@ export const mockApi = {
           timeLimitMs: s.phase === 'calibration' ? null : pick(TIME_LIMITS),
         },
       };
+      persist();
     }
     return { servedId: s.pending.servedId, ...s.pending.served, phase: s.phase, balance: s.balance };
   },
@@ -155,6 +177,7 @@ export const mockApi = {
 
     if (s.phase === 'calibration' && s.answers.length >= CALIBRATION_TOTAL) s.phase = 'playing';
     if (s.balance === 0) s.phase = 'ended';
+    persist();
 
     return { correct, correctOptionId, stake, delta, balance: s.balance, phase: s.phase };
   },
@@ -164,6 +187,7 @@ export const mockApi = {
     const s = getOrFail(sessionId);
     s.phase = 'ended';
     s.pending = null;
+    persist();
     return result(s);
   },
 

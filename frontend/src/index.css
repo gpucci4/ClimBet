@@ -215,6 +215,13 @@ button, input { font: inherit; color: inherit; }
   color: var(--ko);
 }
 
+.restoring {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
 .mock-badge {
   text-align: center;
   font-size: 12px;
