@@ -3,6 +3,29 @@
 > Questo file va nella **cartella radice del repository**. Claude Code lo legge automaticamente all'avvio di ogni sessione.
 > Rispondi e commenta sempre in **italiano**. Il codice (nomi di variabili, funzioni, commit) può essere in inglese.
 
+## 0. ⚠️ Avvisi tra aree (leggere PRIMA di tutto)
+
+Istruzioni per Claude: all'inizio della sessione controlla chi sta usando questa sessione (ruolo in sezione 3,
+oppure `git config user.name`, oppure il branch corrente). Se c'è un avviso **non ancora letto** indirizzato a
+quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qualsiasi altra cosa**, anche se
+sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
+`[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
+
+### Per Senapo (Area 1 — frontend) · da Pucci, 17 dic 2026 · [NON LETTO]
+**Cambiate le regole delle puntate (decisione presa):**
+- In partita le puntate vanno **solo a multipli di 100**, con **minimo 100** e massimo il saldo (100, 200, 300…).
+  Il vecchio minimo del **20% del saldo è stato abbandonato**.
+- Partendo da 1000 fiche il saldo resta sempre multiplo di 100; in calibrazione la puntata continua a non contare.
+- Il backend ora rifiuta con `400` le puntate non valide: `STAKE_TOO_LOW` (sotto 100), `STAKE_NOT_MULTIPLE`
+  (es. 250), `STAKE_TOO_HIGH` (sopra il saldo).
+- **Da aggiornare nel frontend:** `frontend/src/game/stakeRules.js` (minimo 100 fisso, arrotondamento ai multipli
+  di 100), lo slider della puntata (`step` 100), `frontend/src/api/mock.js` (stesse regole e nuovo errore),
+  e i relativi test.
+- Riferimenti: `docs/contracts/openapi.yaml` (campo `stake`), `docs/contracts/README.md` (domanda aperta n. 2),
+  `backend/src/game/rules.js`.
+- Inoltre: gli endpoint veri `/api/sessions/...` ora esistono. Si può provare il frontend sul backend vero con
+  `VITE_USE_MOCK=false docker compose up --build`. Gli `optionId` ricevuti sono opachi e cambiano a ogni domanda.
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
