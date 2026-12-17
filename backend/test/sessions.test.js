@@ -108,6 +108,8 @@ test('errori: servedId vecchio, opzione inesistente, puntata troppo bassa', asyn
   assert.deepEqual([r.status, r.body.error], [400, 'UNKNOWN_OPTION']);
   r = await call('POST', `/sessions/${sessionId}/answers`, { ...base, stake: 99 });
   assert.deepEqual([r.status, r.body.error], [400, 'STAKE_TOO_LOW']);
+  r = await call('POST', `/sessions/${sessionId}/answers`, { ...base, stake: 250 });
+  assert.deepEqual([r.status, r.body.error], [400, 'STAKE_NOT_MULTIPLE']);
   r = await call('POST', `/sessions/${sessionId}/answers`, { ...base, stake: 'tanto' });
   assert.deepEqual([r.status, r.body.error], [400, 'VALIDATION_ERROR']);
 

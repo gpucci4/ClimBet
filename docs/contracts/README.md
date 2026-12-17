@@ -57,8 +57,9 @@ con `payload` conforme allo schema del `type`. Ogni servizio legge con un **cons
    Alternativa: chiamata HTTP sincrona backend → engine (più semplice, ma meno event-driven).
 2. **Regole delle puntate:** saldo iniziale (proposta 1000), vincita = +stake / perdita = −stake?
    Moltiplicatore in base alla difficoltà?
-   ✅ **Deciso — puntata minima: 100 fiche fisse** (se il saldo è sotto 100 si punta tutto il saldo;
-   in calibrazione la puntata non conta). Errore se violata: `STAKE_TOO_LOW`.
+   ✅ **Deciso — puntate a multipli di 100, minimo 100** (100, 200, 300… fino al saldo).
+   Con saldo iniziale multiplo di 100 il saldo resta sempre multiplo di 100. In calibrazione la puntata non conta.
+   Errori: `STAKE_TOO_LOW`, `STAKE_NOT_MULTIPLE`, `STAKE_TOO_HIGH`.
 3. **Saldo a zero:** fine partita (`balance_zero`) o "ricarica" minima? Il progetto dice "niente vite".
 4. **Timeout:** se il timer scade, conta come risposta sbagliata con perdita della puntata?
 5. **Calibrazione:** quante domande (5–8) e chi decide quando finisce — proposta: l'engine, tramite `phase` in `QuestionPlanned`.

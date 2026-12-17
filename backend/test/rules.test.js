@@ -18,6 +18,9 @@ test('stakeError: valida la puntata in partita', () => {
   assert.equal(stakeError(70, 70, 'playing'), null);  // saldo < 100: si punta tutto
   assert.equal(stakeError(50, 70, 'playing'), 'STAKE_TOO_LOW');
   assert.equal(stakeError(1001, 1000, 'playing'), 'STAKE_TOO_HIGH');
+  assert.equal(stakeError(300, 1000, 'playing'), null);
+  assert.equal(stakeError(150, 1000, 'playing'), 'STAKE_NOT_MULTIPLE');
+  assert.equal(stakeError(1000, 1000, 'playing'), null);
   assert.equal(stakeError(0, 1000, 'playing'), 'INVALID_STAKE');
   assert.equal(stakeError(1.5, 1000, 'playing'), 'INVALID_STAKE');
 });

@@ -91,8 +91,9 @@ paths:
                   type: integer
                   minimum: 1
                   description: |
-                    Punti puntati. In partita (phase=playing): minimo 100 (se il saldo è sotto 100,
-                    va puntato tutto il saldo) e massimo il saldo, altrimenti 400 STAKE_TOO_LOW / STAKE_TOO_HIGH.
+                    Punti puntati. In partita (phase=playing): multipli di 100, minimo 100, massimo il saldo,
+                    altrimenti 400 STAKE_NOT_MULTIPLE / STAKE_TOO_LOW / STAKE_TOO_HIGH.
+                    (Il saldo resta sempre multiplo di 100; se per qualche motivo fosse sotto 100 si punta tutto.)
                     In calibrazione la puntata non conta (basta stake >= 1).
                 responseTimeMs:
                   type: integer
@@ -234,7 +235,7 @@ components:
 
   responses:
     BadRequest:
-      description: Richiesta non valida (es. STAKE_TOO_HIGH, STAKE_TOO_LOW, UNKNOWN_OPTION)
+      description: Richiesta non valida (es. STAKE_TOO_HIGH, STAKE_TOO_LOW, STAKE_NOT_MULTIPLE, UNKNOWN_OPTION)
       content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
     NotFound:
       description: Sessione non trovata

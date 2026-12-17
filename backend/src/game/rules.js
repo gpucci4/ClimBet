@@ -1,16 +1,18 @@
 // Regole di gioco lato server, tutte in un posto solo.
 // ATTENZIONE: alcuni valori sono ancora PROPOSTE aperte in docs/contracts/README.md
-// (domande 2–5); la puntata minima fissa è decisa. Quando il gruppo decide, si cambiano solo qui.
+// (domande 2–5); la puntata minima e i multipli di 100 sono decisi. Quando il gruppo decide, si cambiano solo qui.
 export const RULES = Object.freeze({
   startBalance: 1000,          // saldo iniziale
   calibrationTotal: 6,         // domande di calibrazione (tutorial: fiche infinite, il saldo non cambia)
-  minStake: 100,               // puntata minima fissa (deciso); con saldo < 100 si punta tutto
+  minStake: 100,               // puntata minima fissa (deciso)
+  stakeStep: 100,              // le puntate vanno a multipli di 100 (deciso)
   timeLimits: [null, 20000, 15000, 10000], // pressione casuale finché non c'è il bandit dell'engine
   startRating: 1000,           // rating Elo iniziale del giocatore
   eloK: 32,                    // K del rating segnaposto (il vero Elo è dell'engine)
 });
 
-// Puntata minima: valore fisso (100); se il saldo è più basso, il minimo è tutto il saldo.
+// Puntata minima: valore fisso (100). Con saldo iniziale e puntate multipli di 100 il saldo
+// resta sempre multiplo di 100; il caso "saldo < 100 → si punta tutto" è solo una protezione.
 export function minStake(balance, rules = RULES) {
   if (balance <= 0) return 0;
   return Math.min(balance, rules.minStake);
@@ -22,6 +24,7 @@ export function stakeError(stake, balance, phase, rules = RULES) {
   if (phase === 'calibration') return null; // tutorial: la puntata non conta
   if (stake > balance) return 'STAKE_TOO_HIGH';
   if (stake < minStake(balance, rules)) return 'STAKE_TOO_LOW';
+  if (stake % rules.stakeStep !== 0 && stake !== balance) return 'STAKE_NOT_MULTIPLE';
   return null;
 }
 

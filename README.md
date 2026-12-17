@@ -32,7 +32,7 @@ Per ora la domanda è scelta **a caso** (`source: "fallback"`) finché l'engine 
 - **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend
   (aggiunge solo le domande nuove, non tocca i rating già aggiornati).
 - **Regole** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.
-  Puntata minima: **100 fiche** (con saldo sotto 100 si punta tutto); saldo iniziale 1000 (ancora proposta).
+  Puntate: **multipli di 100, minimo 100** (100, 200, 300… fino al saldo); saldo iniziale 1000 (ancora proposta).
 - **Eventi:** `QuestionServed`, `AnswerSubmitted`, `SessionEnded` sullo stream Redis `climbetter:game`.
   Per vederli: `docker compose exec redis redis-cli XRANGE climbetter:game - +`
 - **Rating finale:** stima Elo segnaposto calcolata dal backend, finché l'engine non scrive `sessions.finalRating`.

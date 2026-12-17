@@ -15,6 +15,7 @@ const STAKE_MESSAGES = {
   INVALID_STAKE: 'Puntata non valida',
   STAKE_TOO_HIGH: 'Puntata superiore al saldo',
   STAKE_TOO_LOW: 'Puntata sotto il minimo',
+  STAKE_NOT_MULTIPLE: 'La puntata deve essere un multiplo di 100',
 };
 
 // Logica di una partita. Versione "stupida": domanda scelta a caso (source = fallback).
