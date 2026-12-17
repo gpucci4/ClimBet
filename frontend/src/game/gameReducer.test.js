@@ -29,6 +29,42 @@ describe('gameReducer', () => {
     expect(initialState.screen).toBe('start');
   });
 
+  it('in calibrazione la partita inizia dalla schermata del tutorial', () => {
+    expect(started().screen).toBe('intro');
+  });
+
+  it('senza calibrazione salta il tutorial', () => {
+    const s = gameReducer(initialState, { type: 'SESSION_STARTED', session: { ...session, phase: 'playing' } });
+    expect(s.screen).toBe('start');
+  });
+
+  it("segna la fine del tutorial quando la fase passa da calibration a playing", () => {
+    const s = gameReducer(withQuestion(), {
+      type: 'ANSWER_RESULT',
+      chosenOptionId: 'a',
+      result: { correct: true, correctOptionId: 'a', stake: 200, delta: 200, balance: 1200, phase: 'playing' },
+    });
+    expect(s.tutorialJustEnded).toBe(true);
+    const done = gameReducer(s, { type: 'SHOW_TUTORIAL_DONE' });
+    expect(done.screen).toBe('tutorialDone');
+    expect(done.tutorialJustEnded).toBe(false);
+  });
+
+  it('non segna la fine del tutorial durante la partita', () => {
+    const playing = gameReducer(withQuestion(), {
+      type: 'ANSWER_RESULT',
+      chosenOptionId: 'a',
+      result: { correct: true, correctOptionId: 'a', stake: 200, delta: 200, balance: 1200, phase: 'playing' },
+    });
+    const q2 = gameReducer(playing, { type: 'QUESTION_LOADED', question: { ...question, servedId: 'sv2', phase: 'playing' } });
+    const s = gameReducer(q2, {
+      type: 'ANSWER_RESULT',
+      chosenOptionId: 'b',
+      result: { correct: false, correctOptionId: 'a', stake: 240, delta: -240, balance: 960, phase: 'playing' },
+    });
+    expect(s.tutorialJustEnded).toBe(false);
+  });
+
   it('mostra la domanda appena caricata', () => {
     const s = withQuestion();
     expect(s.screen).toBe('question');
@@ -78,7 +114,7 @@ describe('gameReducer', () => {
 
 describe('progressLabel', () => {
   it('in calibrazione mostra n/totale', () => {
-    expect(progressLabel(session)).toBe('Calibrazione 1/6');
+    expect(progressLabel(session)).toBe('Tutorial 1/6');
   });
   it('in partita mostra il numero di domanda', () => {
     expect(progressLabel({ ...session, phase: 'playing', questionsAnswered: 9 })).toBe('Domanda 10');

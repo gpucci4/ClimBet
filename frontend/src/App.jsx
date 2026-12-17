@@ -5,10 +5,12 @@ import StartScreen from './screens/StartScreen.jsx';
 import QuestionScreen from './screens/QuestionScreen.jsx';
 import FeedbackScreen from './screens/FeedbackScreen.jsx';
 import ResultScreen from './screens/ResultScreen.jsx';
+import TutorialIntroScreen from './screens/TutorialIntroScreen.jsx';
+import TutorialDoneScreen from './screens/TutorialDoneScreen.jsx';
 
 export default function App() {
   const [state, dispatch] = useReducer(gameReducer, initialState);
-  const { screen, session, question, lastAnswer, result, loading, error } = state;
+  const { screen, session, question, lastAnswer, result, loading, error, tutorialJustEnded } = state;
 
   // Esegue una chiamata API mostrando il caricamento e gli eventuali errori
   async function run(fn) {
@@ -27,7 +29,8 @@ export default function App() {
     run(async () => {
       const s = await api.createSession(nickname || undefined);
       dispatch({ type: 'SESSION_STARTED', session: s });
-      await loadNextQuestion(s.sessionId);
+      // In calibrazione si passa prima dalla schermata del tutorial
+      if (s.phase !== 'calibration') await loadNextQuestion(s.sessionId);
     });
 
   const answer = (payload) =>
@@ -36,7 +39,10 @@ export default function App() {
       dispatch({ type: 'ANSWER_RESULT', chosenOptionId: payload.optionId, result: r });
     });
 
-  const next = () => run(() => loadNextQuestion(session.sessionId));
+  const loadQuestion = () => run(() => loadNextQuestion(session.sessionId));
+
+  // Dopo l'ultima domanda del tutorial mostra prima l'avviso di fine tutorial
+  const next = () => (tutorialJustEnded ? dispatch({ type: 'SHOW_TUTORIAL_DONE' }) : loadQuestion());
 
   const end = () =>
     run(async () => {
@@ -48,7 +54,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <span className="brand">ClimBetter</span>
-        {session && screen !== 'result' && (
+        {session && screen !== 'result' && screen !== 'start' && (
           <>
             <span className={`phase phase--${session.phase}`}>{progressLabel(session)}</span>
             <span className="balance" aria-label="Saldo">{session.balance} pt</span>
@@ -64,6 +70,12 @@ export default function App() {
         )}
 
         {screen === 'start' && <StartScreen onStart={start} loading={loading} />}
+
+        {screen === 'intro' && <TutorialIntroScreen session={session} onContinue={loadQuestion} loading={loading} />}
+
+        {screen === 'tutorialDone' && (
+          <TutorialDoneScreen session={session} onContinue={loadQuestion} loading={loading} />
+        )}
 
         {screen === 'question' && (
           <QuestionScreen

@@ -1,9 +1,12 @@
-// Stati di gioco: start → question ⇄ feedback → result.
+// Stati di gioco:
+//   start → intro (tutorial) → question ⇄ feedback → tutorialDone → question ⇄ feedback → result
 // La fase (calibration / playing / ended) arriva sempre dal backend; il client non la decide.
+// "Tutorial" è il nome mostrato al giocatore per la fase di calibrazione.
 
 export const initialState = {
-  screen: 'start', // start | question | feedback | result
+  screen: 'start', // start | intro | question | feedback | tutorialDone | result
   loading: false,
+  tutorialJustEnded: false, // l'ultima risposta ha chiuso la calibrazione
   error: null,
   session: null, // SessionState (openapi)
   question: null, // ServedQuestion
@@ -20,7 +23,15 @@ export function gameReducer(state, action) {
       return { ...state, loading: false, error: action.message };
 
     case 'SESSION_STARTED':
-      return { ...initialState, session: action.session };
+      return {
+        ...initialState,
+        session: action.session,
+        // Se il backend riparte già in partita (es. calibrazione saltata) niente introduzione
+        screen: action.session.phase === 'calibration' ? 'intro' : 'start',
+      };
+
+    case 'SHOW_TUTORIAL_DONE':
+      return { ...state, screen: 'tutorialDone', tutorialJustEnded: false };
 
     case 'QUESTION_LOADED':
       return {
@@ -37,6 +48,7 @@ export function gameReducer(state, action) {
         ...state,
         loading: false,
         screen: 'feedback',
+        tutorialJustEnded: state.session.phase === 'calibration' && action.result.phase === 'playing',
         lastAnswer: { chosenOptionId: action.chosenOptionId, ...action.result },
         session: {
           ...state.session,
@@ -68,7 +80,7 @@ export function gameReducer(state, action) {
 export function progressLabel(session) {
   if (!session) return '';
   if (session.phase === 'calibration') {
-    return `Calibrazione ${Math.min(session.questionsAnswered + 1, session.calibrationTotal)}/${session.calibrationTotal}`;
+    return `Tutorial ${Math.min(session.questionsAnswered + 1, session.calibrationTotal)}/${session.calibrationTotal}`;
   }
   if (session.phase === 'playing') return `Domanda ${session.questionsAnswered + 1}`;
   return 'Partita finita';
