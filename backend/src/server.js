@@ -3,6 +3,7 @@ import { buildApp } from './app.js';
 import { connectMongo } from './db/mongo.js';
 import { seedQuestions } from './db/seed.js';
 import { connectRedis } from './events/redis.js';
+import { createEngineConsumer } from './events/consumer.js';
 import { createMongoStore } from './store/mongoStore.js';
 
 const { client, db } = await connectMongo(config.mongoUrl);
@@ -15,7 +16,16 @@ const added = await seedQuestions(store);
 const app = buildApp({ db, redis, store });
 app.log.info({ added }, 'banca domande: seed completato');
 
+// Seconda connessione Redis, dedicata alla lettura bloccante dello stream dell'engine.
+const engineConsumer = createEngineConsumer({
+  redis: connectRedis(config.redisUrl),
+  handle: (envelope) => app.game.applyPlan(envelope),
+  logger: app.log,
+});
+await engineConsumer.start();
+
 const shutdown = async () => {
+  await engineConsumer.stop();
   await app.close();
   await client.close();
   redis.disconnect();

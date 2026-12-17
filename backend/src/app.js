@@ -5,7 +5,7 @@ import { createEventPublisher } from './events/publisher.js';
 import { createGameService, GameError } from './services/gameService.js';
 
 // Costruisce l'app senza avviarla: così i test possono iniettare db/redis/store finti.
-export function buildApp({ db, redis, logger = true, store, events, rng }) {
+export function buildApp({ db, redis, logger = true, store, events, rng, planWaitMs }) {
   const app = Fastify({ logger });
 
   // Errori sempre nel formato { error, message } (schema Error dell'OpenAPI).
@@ -28,7 +28,9 @@ export function buildApp({ db, redis, logger = true, store, events, rng }) {
       store,
       events: events ?? createEventPublisher({ redis, logger: app.log }),
       ...(rng ? { rng } : {}),
+      ...(planWaitMs !== undefined ? { planWaitMs } : {}),
     });
+    app.decorate('game', game); // usato da server.js per collegare il consumer dell'engine
     app.register(sessionRoutes, { prefix: '/api', game });
   }
   return app;

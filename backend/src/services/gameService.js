@@ -18,9 +18,22 @@ const STAKE_MESSAGES = {
   STAKE_NOT_MULTIPLE: 'La puntata deve essere un multiplo di 100',
 };
 
-// Logica di una partita. Versione "stupida": domanda scelta a caso (source = fallback).
-// Quando l'engine pubblicherà QuestionPlanned, la scelta userà session.plannedNext.
-export function createGameService({ store, events, rules = RULES, rng = Math.random, now = () => new Date() }) {
+// Logica di una partita. La prossima domanda viene dal piano dell'engine (QuestionPlanned, salvato in
+// session.plannedNext) se è arrivato in tempo; altrimenti è scelta a caso (source = fallback).
+// planWaitMs: dopo una risposta, quanto aspettare al massimo il QuestionPlanned dell'engine prima del
+// fallback. Si aspetta solo se l'engine si è fatto vivo di recente (altrimenti nessun ritardo).
+export function createGameService({
+  store,
+  events,
+  rules = RULES,
+  rng = Math.random,
+  now = () => new Date(),
+  planWaitMs = 400,
+  engineAliveMs = 10 * 60 * 1000,
+  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+}) {
+  let engineSeenAt = 0; // ultimo QuestionPlanned ricevuto (in memoria)
+
   async function getOrFail(sessionId) {
     const s = await store.getSession(sessionId);
     if (!s) throw new GameError(404, 'SESSION_NOT_FOUND', 'Sessione non trovata');
@@ -85,6 +98,57 @@ export function createGameService({ store, events, rules = RULES, rng = Math.ran
     };
   }
 
+  // Piano dell'engine valido per la prossima domanda di questa sessione, se c'è.
+  const usablePlan = (s) =>
+    s.plannedNext && s.plannedNext.afterIndex === s.questionsAnswered - 1 ? s.plannedNext : null;
+
+  // Dopo una risposta l'engine ha bisogno di qualche millisecondo: se è attivo, aspettiamo un po'.
+  async function waitForPlan(s) {
+    let plan = usablePlan(s);
+    const engineAlive = Date.now() - engineSeenAt < engineAliveMs;
+    if (plan || !engineAlive || s.questionsAnswered === 0 || planWaitMs <= 0) return plan;
+    const step = Math.min(50, planWaitMs);
+    for (let waited = 0; waited < planWaitMs && !plan; waited += step) {
+      await sleep(step);
+      plan = usablePlan((await store.getSession(s._id)) ?? s);
+    }
+    return plan;
+  }
+
+  // Applica il piano: domanda, distrattori su misura, posizione della risposta giusta, pressione.
+  // Se il piano non è applicabile (domanda inesistente) restituisce null → fallback.
+  async function fromPlan(s, plan) {
+    const q = await store.getQuestion(plan.questionId);
+    if (!q) return null;
+    let distractors = q.distractors;
+    if (Array.isArray(plan.distractorIds)) {
+      const chosen = q.distractors.filter((d) => plan.distractorIds.includes(d.optionId));
+      if (chosen.length) distractors = chosen;
+    }
+    const others = shuffle(distractors.map((d) => d.optionId), rng);
+    const pos = Number.isInteger(plan.correctPosition)
+      ? Math.max(0, Math.min(plan.correctPosition, others.length))
+      : Math.floor(rng() * (others.length + 1));
+    const optionIds = [...others.slice(0, pos), q.correct.optionId, ...others.slice(pos)];
+    return {
+      q,
+      optionIds,
+      timeLimitMs: 'timeLimitMs' in plan ? plan.timeLimitMs ?? null : defaultTimeLimit(s),
+      pressureLevel: plan.pressureLevel ?? null,
+      source: 'engine',
+    };
+  }
+
+  // Versione "stupida": domanda a caso non ancora vista, opzioni mescolate, timer casuale.
+  async function fallback(s) {
+    const q = (await store.randomQuestion(s.askedQuestionIds)) ?? (await store.randomQuestion([]));
+    if (!q) throw new GameError(503, 'NO_QUESTIONS', 'La banca domande è vuota');
+    const optionIds = shuffle([q.correct, ...q.distractors].map((o) => o.optionId), rng);
+    return { q, optionIds, timeLimitMs: defaultTimeLimit(s), pressureLevel: null, source: 'fallback' };
+  }
+
+  const defaultTimeLimit = (s) => (s.phase === 'calibration' ? null : pick(rules.timeLimits, rng));
+
   return {
     async createSession({ playerId, nickname } = {}) {
       let player = null;
@@ -134,23 +198,22 @@ export function createGameService({ store, events, rules = RULES, rng = Math.ran
       // Idempotente: se c'è già una domanda in attesa, restituisce la stessa.
       if (s.pending) return toServed(s, await store.getQuestion(s.pending.questionId), s.pending);
 
-      const q = (await store.randomQuestion(s.askedQuestionIds)) ?? (await store.randomQuestion([]));
-      if (!q) throw new GameError(503, 'NO_QUESTIONS', 'La banca domande è vuota');
-
-      const optionIds = shuffle([q.correct, ...q.distractors].map((o) => o.optionId), rng);
+      const plan = attempt === 0 ? await waitForPlan(s) : usablePlan(s);
+      const choice = (plan && (await fromPlan(s, plan))) || (await fallback(s));
+      const { q, optionIds } = choice;
       const pending = {
         servedId: randomUUID(),
         questionId: q._id,
         optionIds,
         clientOptionIds: optionIds.map(() => randomUUID().slice(0, 8)),
         servedAt: now(),
-        timeLimitMs: s.phase === 'calibration' ? null : pick(rules.timeLimits, rng),
-        pressureLevel: null,
-        source: 'fallback',
+        timeLimitMs: choice.timeLimitMs,
+        pressureLevel: choice.pressureLevel,
+        source: choice.source,
       };
       const ok = await store.updateSession(
         s._id,
-        { pending, askedQuestionIds: [...s.askedQuestionIds, q._id] },
+        { pending, plannedNext: null, askedQuestionIds: [...s.askedQuestionIds, q._id] },
         { pending: null },
       );
       // Due richieste in parallelo: ha vinto l'altra, restituiamo la sua domanda.
@@ -167,10 +230,25 @@ export function createGameService({ store, events, rules = RULES, rng = Math.ran
         optionIds,
         correctPosition: optionIds.indexOf(q.correct.optionId),
         timeLimitMs: pending.timeLimitMs,
-        pressureLevel: null,
-        source: 'fallback',
+        pressureLevel: pending.pressureLevel,
+        source: pending.source,
       });
       return toServed(s, q, pending);
+    },
+
+    // Riceve un QuestionPlanned (busta completa) dallo stream climbetter:engine.
+    // Restituisce 'stored' oppure il motivo per cui è stato ignorato (utile per log e test).
+    async applyPlan(envelope) {
+      if (envelope?.type !== 'QuestionPlanned') return 'ignored_type';
+      engineSeenAt = Date.now();
+      const plan = envelope.payload ?? {};
+      if (typeof plan.questionId !== 'string' || !Number.isInteger(plan.afterIndex)) return 'invalid';
+      const s = await store.getSession(envelope.sessionId);
+      if (!s || s.phase === 'ended') return 'no_session';
+      // Il piano vale solo per la domanda subito dopo la risposta n. afterIndex.
+      if (plan.afterIndex !== s.questionsAnswered - 1) return 'stale';
+      const ok = await store.updateSession(s._id, { plannedNext: plan }, { questionsAnswered: s.questionsAnswered, pending: null });
+      return ok ? 'stored' : 'stale';
     },
 
     async submitAnswer(sessionId, { servedId, optionId, stake, responseTimeMs }) {

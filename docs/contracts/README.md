@@ -31,6 +31,17 @@ Frontend                 Backend                         Redis Streams          
 **Ciclo self-adaptive (MAPE-K):** Monitor = `AnswerSubmitted`; Analyze/Plan = engine (Elo, flow, bandit);
 Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players`, `answers`, `questions`).
 
+**Come il backend usa `QuestionPlanned`** (implementato):
+- Il backend legge `climbetter:engine` con il consumer group `backend` e salva il payload in `sessions.plannedNext`.
+- Un piano vale solo se `afterIndex` = indice dell'ultima risposta data (cioè `questionsAnswered − 1`); altrimenti è ignorato.
+- Alla richiesta della domanda successiva, se l'engine ha pubblicato qualcosa negli ultimi 10 minuti e il piano non è
+  ancora arrivato, il backend **aspetta fino a 400 ms**; poi usa il fallback.
+- Dal piano usa: `questionId`, `distractorIds` (sottoinsieme dei distrattori della domanda), `correctPosition`,
+  `timeLimitMs`, `pressureLevel`. Il campo `phase` per ora è **ignorato**: la calibrazione finisce dopo
+  `calibrationTotal` risposte (domanda aperta n. 5).
+- Un piano con domanda inesistente viene ignorato (fallback). Le domande pianificate possono ripetersi
+  (ripetizione spaziata), quelle del fallback no.
+
 **Fallback "stupido":** se l'engine è spento o non ha ancora risposto, il backend sceglie una domanda a caso
 (`source: "fallback"`). Così frontend e backend funzionano anche senza engine (scheletro end-to-end della settimana 7–13 dic).
 

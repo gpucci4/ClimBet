@@ -5,15 +5,15 @@ import { loadSeedQuestions } from '../src/db/seed.js';
 import { RULES } from '../src/game/rules.js';
 import { createMemoryStore, fakeEvents } from './support/memoryStore.js';
 
-async function setup() {
+async function setup({ planWaitMs = 0 } = {}) {
   const store = createMemoryStore({ questions: await loadSeedQuestions() });
   const events = fakeEvents();
-  const app = buildApp({ store, events, logger: false });
+  const app = buildApp({ store, events, logger: false, planWaitMs });
   const call = async (method, url, payload) => {
     const res = await app.inject({ method, url: `/api${url}`, payload });
     return { status: res.statusCode, body: res.json() };
   };
-  return { store, events, call };
+  return { store, events, call, game: app.game };
 }
 
 // Id (lato client) della risposta giusta alla domanda in attesa.
@@ -164,4 +164,66 @@ test('le domande non si ripetono finché la banca non è esaurita', async () => 
     await call('POST', `/sessions/${sessionId}/answers`, { servedId: q.servedId, optionId: q.options[0].optionId, stake: 1, responseTimeMs: 1 });
   }
   assert.equal(seen.size, RULES.calibrationTotal);
+});
+
+// ---- Piano dell'engine (QuestionPlanned) ----
+
+const planned = (sessionId, payload) => ({
+  eventId: 'e1', type: 'QuestionPlanned', version: 1, occurredAt: new Date().toISOString(),
+  sessionId, playerId: 'p', payload,
+});
+
+test('QuestionPlanned: domanda, distrattori, posizione e timer decisi dall\'engine', async () => {
+  const ctx = await setup();
+  const { call, store, events, game } = ctx;
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  await answer(ctx, sessionId, { right: true, stake: 1 }); // risposta n. 0
+
+  const result = await game.applyPlan(planned(sessionId, {
+    questionId: 'geo-0002', afterIndex: 0,
+    distractorIds: ['geo-0002-b', 'geo-0002-c'], correctPosition: 2,
+    timeLimitMs: 12000, pressureLevel: 2, reason: 'flow',
+  }));
+  assert.equal(result, 'stored');
+
+  const q = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  assert.equal(q.questionId, 'geo-0002');
+  assert.equal(q.options.length, 3);           // solo i distrattori scelti
+  assert.equal(q.options[2].text, 'Canberra'); // risposta giusta in posizione 2
+  assert.equal(q.timeLimitMs, 12000);
+
+  const served = events.published.filter((e) => e.type === 'QuestionServed').at(-1).payload;
+  assert.equal(served.source, 'engine');
+  assert.equal(served.correctPosition, 2);
+  assert.equal(served.pressureLevel, 2);
+  assert.equal(store.sessions.get(sessionId).plannedNext, null); // usato una volta sola
+});
+
+test('QuestionPlanned vecchio o con domanda inesistente → fallback', async () => {
+  const ctx = await setup();
+  const { call, events, game } = ctx;
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  await answer(ctx, sessionId, { right: true, stake: 1 });
+
+  assert.equal(await game.applyPlan(planned(sessionId, { questionId: 'geo-0002', afterIndex: 5 })), 'stale');
+  assert.equal(await game.applyPlan(planned('nessuna', { questionId: 'geo-0002', afterIndex: 0 })), 'no_session');
+  assert.equal(await game.applyPlan(planned(sessionId, { afterIndex: 0 })), 'invalid');
+  assert.equal(await game.applyPlan(planned(sessionId, { questionId: 'non-esiste', afterIndex: 0 })), 'stored');
+
+  await call('POST', `/sessions/${sessionId}/next-question`);
+  assert.equal(events.published.filter((e) => e.type === 'QuestionServed').at(-1).payload.source, 'fallback');
+});
+
+test('se l\'engine è attivo, next-question aspetta un po\' il suo piano', async () => {
+  const ctx = await setup({ planWaitMs: 500 });
+  const { call, game } = ctx;
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  // un primo piano "segna" l'engine come attivo
+  await game.applyPlan(planned(sessionId, { questionId: 'x', afterIndex: 99 }));
+  await answer(ctx, sessionId, { right: true, stake: 1 });
+
+  // il piano arriva 100 ms DOPO la richiesta della domanda
+  setTimeout(() => game.applyPlan(planned(sessionId, { questionId: 'lit-0003', afterIndex: 0 })), 100);
+  const q = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  assert.equal(q.questionId, 'lit-0003');
 });
