@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Prova di fumo dello stack avviato con `docker compose up`:
+# gioca una partita breve passando dal frontend (nginx → /api → backend) e controlla Mongo e Redis.
+# Uso: ./scripts/smoke-test.sh [URL]   (default http://localhost:8080)
+set -euo pipefail
+
+BASE="${1:-http://localhost:${FRONTEND_PORT:-8080}}"
+API="$BASE/api"
+json() { python3 -c "import sys, json; d = json.load(sys.stdin); print($1)"; }
+post() { curl -sf -X POST "$API$1" -H 'content-type: application/json' -d "${2:-{\}}"; }
+fail() { echo "❌ $*" >&2; exit 1; }
+
+echo "→ attendo il backend su $BASE ..."
+for i in $(seq 1 60); do
+  curl -sf "$BASE/health" > /dev/null 2>&1 && break
+  [ "$i" = 60 ] && fail "il backend non risponde su $BASE/health"
+  sleep 2
+done
+curl -sf "$BASE/" > /dev/null || fail "il frontend non risponde su $BASE/"
+echo "✓ frontend e backend attivi"
+
+SID=$(post /sessions '{"nickname":"smoke-test"}' | json 'd["sessionId"]')
+echo "✓ sessione creata: $SID"
+
+# 3 risposte di calibrazione (sempre la prima opzione, puntata 1).
+for n in 1 2 3; do
+  Q=$(post "/sessions/$SID/next-question")
+  SERVED=$(echo "$Q" | json 'd["servedId"]')
+  OPT=$(echo "$Q" | json 'd["options"][0]["optionId"]')
+  post "/sessions/$SID/answers" "{\"servedId\":\"$SERVED\",\"optionId\":\"$OPT\",\"stake\":1,\"responseTimeMs\":1000}" > /dev/null \
+    || fail "risposta n. $n rifiutata"
+done
+echo "✓ 3 domande servite e risposte"
+
+post "/sessions/$SID/end" > /dev/null || fail "fine partita non riuscita"
+RESULT=$(curl -sf "$API/sessions/$SID/result") || fail "risultato non disponibile"
+echo "✓ risultato: $(echo "$RESULT" | json '"livello " + d["level"] + ", rating " + str(d["rating"])')"
+
+N=$(docker compose exec -T mongo mongosh climbetter --quiet --eval "db.answers.countDocuments({sessionId: '$SID'})")
+[ "$N" = 3 ] || fail "in Mongo ci sono $N risposte invece di 3"
+EV=$(docker compose exec -T redis redis-cli XLEN climbetter:game)
+[ "$EV" -ge 7 ] || fail "sullo stream climbetter:game ci sono solo $EV eventi"
+echo "✓ Mongo (3 risposte) e Redis ($EV eventi) aggiornati"
+echo "✅ smoke test superato"

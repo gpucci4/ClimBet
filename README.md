@@ -60,6 +60,18 @@ cd backend && npm install && npm test
 docker run --rm -v "$PWD":/app -w /app node:22-alpine sh -c "npm install && npm test"
 ```
 
+## Prova dello stack completo e CI
+
+Con lo stack avviato (`docker compose up -d --build`), una partita di prova end-to-end passando da nginx:
+
+```bash
+./scripts/smoke-test.sh          # default http://localhost:8080; serve python3 e curl
+```
+
+Su GitHub (`.github/workflows/ci.yml`) a ogni push e a ogni PR verso `main` girano:
+test del backend, test + build del frontend, e `docker compose up` con lo smoke test (backend vero, `VITE_USE_MOCK=false`).
+Prima di un merge su `main` controllate che il CI sia verde (tab **Actions** del repo).
+
 ## Frontend in sviluppo
 
 ```bash
@@ -76,6 +88,8 @@ con le stesse risposte di `docs/contracts/openapi.yaml`. Gli endpoint veri ora e
 
 ```
 backend/        API (area 2)
+.github/        CI (GitHub Actions)
+scripts/        smoke-test.sh: partita di prova sullo stack avviato
 engine/         motore adattivo (area 3), da creare
 frontend/       UI (area 1): React + Vite, schermate in src/screens, stati di gioco in src/game
 docs/contracts/ contratti condivisi: OpenAPI, eventi, schema MongoDB
