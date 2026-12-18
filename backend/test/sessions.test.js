@@ -180,16 +180,16 @@ test('QuestionPlanned: domanda, distrattori, posizione e timer decisi dall\'engi
   await answer(ctx, sessionId, { right: true, stake: 1 }); // risposta n. 0
 
   const result = await game.applyPlan(planned(sessionId, {
-    questionId: 'geo-0002', afterIndex: 0,
-    distractorIds: ['geo-0002-b', 'geo-0002-c'], correctPosition: 2,
+    questionId: 'net-0002', afterIndex: 0,
+    distractorIds: ['net-0002-b', 'net-0002-c'], correctPosition: 2,
     timeLimitMs: 12000, pressureLevel: 2, reason: 'flow',
   }));
   assert.equal(result, 'stored');
 
   const q = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
-  assert.equal(q.questionId, 'geo-0002');
+  assert.equal(q.questionId, 'net-0002');
   assert.equal(q.options.length, 3);           // solo i distrattori scelti
-  assert.equal(q.options[2].text, 'Canberra'); // risposta giusta in posizione 2
+  assert.equal(q.options[2].text, '32');       // risposta giusta in posizione 2
   assert.equal(q.timeLimitMs, 12000);
 
   const served = events.published.filter((e) => e.type === 'QuestionServed').at(-1).payload;
@@ -205,8 +205,8 @@ test('QuestionPlanned vecchio o con domanda inesistente → fallback', async () 
   const { sessionId } = (await call('POST', '/sessions')).body;
   await answer(ctx, sessionId, { right: true, stake: 1 });
 
-  assert.equal(await game.applyPlan(planned(sessionId, { questionId: 'geo-0002', afterIndex: 5 })), 'stale');
-  assert.equal(await game.applyPlan(planned('nessuna', { questionId: 'geo-0002', afterIndex: 0 })), 'no_session');
+  assert.equal(await game.applyPlan(planned(sessionId, { questionId: 'net-0002', afterIndex: 5 })), 'stale');
+  assert.equal(await game.applyPlan(planned('nessuna', { questionId: 'net-0002', afterIndex: 0 })), 'no_session');
   assert.equal(await game.applyPlan(planned(sessionId, { afterIndex: 0 })), 'invalid');
   assert.equal(await game.applyPlan(planned(sessionId, { questionId: 'non-esiste', afterIndex: 0 })), 'stored');
 
@@ -223,7 +223,42 @@ test('se l\'engine è attivo, next-question aspetta un po\' il suo piano', async
   await answer(ctx, sessionId, { right: true, stake: 1 });
 
   // il piano arriva 100 ms DOPO la richiesta della domanda
-  setTimeout(() => game.applyPlan(planned(sessionId, { questionId: 'lit-0003', afterIndex: 0 })), 100);
+  setTimeout(() => game.applyPlan(planned(sessionId, { questionId: 'os-0003', afterIndex: 0 })), 100);
   const q = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
-  assert.equal(q.questionId, 'lit-0003');
+  assert.equal(q.questionId, 'os-0003');
+});
+
+test('seed: aggiunge le domande nuove e toglie quelle non più nel file', async () => {
+  const { seedQuestions } = await import('../src/db/seed.js');
+  const store = createMemoryStore({ questions: [{ _id: 'old-0001', category: 'Vecchia', rating: 1000 }] });
+  const { added, removed } = await seedQuestions(store);
+  assert.equal(removed, 1);
+  assert.equal(added, (await loadSeedQuestions()).length);
+  assert.equal(store.qs.has('old-0001'), false);
+  assert.deepEqual(await seedQuestions(store), { added: 0, removed: 0 });
+});
+
+test('domanda in attesa tolta dalla banca: next-question ne serve un\'altra', async () => {
+  const { call, store } = await setup();
+  const { body: s } = await call('POST', '/sessions', { nickname: 'pucci' });
+  const first = (await call('POST', `/sessions/${s.sessionId}/next-question`)).body;
+  store.qs.delete(first.questionId);
+  const { status, body } = await call('POST', `/sessions/${s.sessionId}/next-question`);
+  assert.equal(status, 200);
+  assert.notEqual(body.servedId, first.servedId);
+  assert.notEqual(body.questionId, first.questionId);
+});
+
+test('domanda in attesa tolta dalla banca: la risposta dà 409 e si può continuare', async () => {
+  const { call, store } = await setup();
+  const { body: s } = await call('POST', '/sessions', { nickname: 'pucci' });
+  const q = (await call('POST', `/sessions/${s.sessionId}/next-question`)).body;
+  store.qs.delete(q.questionId);
+  const res = await call('POST', `/sessions/${s.sessionId}/answers`, {
+    servedId: q.servedId, optionId: q.options[0].optionId, stake: 100, responseTimeMs: 1000,
+  });
+  assert.equal(res.status, 409);
+  assert.equal(res.body.error, 'STALE_SERVED_ID');
+  assert.equal(store.sessions.get(s.sessionId).pending, null);
+  assert.equal((await call('POST', `/sessions/${s.sessionId}/next-question`)).status, 200);
 });

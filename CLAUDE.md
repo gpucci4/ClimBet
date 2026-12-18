@@ -25,6 +25,11 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   `backend/src/game/rules.js`.
 - Inoltre: gli endpoint veri `/api/sessions/...` ora esistono. Si può provare il frontend sul backend vero con
   `VITE_USE_MOCK=false docker compose up --build`. Gli `optionId` ricevuti sono opachi e cambiano a ogni domanda.
+- **Banca domande cambiata (18 dic):** ora le domande sono sulle materie dei corsi DEI del Poliba, con 8 categorie:
+  Analisi matematica, Fisica, Programmazione, Algoritmi e strutture dati, Basi di dati, Reti di calcolatori,
+  Sistemi operativi, Calcolatori elettronici. Le categorie di cultura generale (Storia, Arte, Sport…) non esistono
+  più: conviene aggiornare le domande di `frontend/src/api/mock.js` prendendole da `backend/src/db/questions.seed.json`.
+  I nomi di categoria sono più lunghi di prima (es. "Algoritmi e strutture dati"): controllare il tag nella UI.
 
 ## 1. Cos'è il progetto
 

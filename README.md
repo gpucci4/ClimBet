@@ -29,11 +29,15 @@ Configurazione opzionale: copia `.env.example` in `.env`.
 Gli endpoint di `docs/contracts/openapi.yaml` sono implementati sotto `/api` (es. `POST /api/sessions`).
 Per ora la domanda è scelta **a caso** (`source: "fallback"`) finché l'engine non pubblica `QuestionPlanned`.
 
-- **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend
-  (aggiunge solo le domande nuove, non tocca i rating già aggiornati). Oggi: **120 domande**, 15 per
-  categoria (Storia, Geografia, Scienze, Matematica, Informatica, Arte, Letteratura, Sport), rating iniziali
-  tra 700 e 1600. Per aggiungerne: nuovo `_id` (es. `hist-0016`), risposta giusta con optionId `…-a`,
-  3 distrattori `…-b/-c/-d` (con `errorType` facoltativo), `relatedCategories` per le domande incrociate.
+- **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend. Il file è
+  l'elenco ufficiale: aggiunge le domande nuove (senza toccare i rating già aggiornati dall'engine) e
+  **toglie dal database quelle non più presenti** (lo storico delle risposte resta).
+  Contenuto: **120 domande sulle materie dei corsi DEI del Politecnico di Bari**, livello triennale
+  (dal I anno, rating ~700, al III anno, rating ~1550), 15 per categoria:
+  Analisi matematica (`an-`), Fisica (`fis-`), Programmazione (`prog-`), Algoritmi e strutture dati (`asd-`),
+  Basi di dati (`db-`), Reti di calcolatori (`net-`), Sistemi operativi (`os-`), Calcolatori elettronici (`arch-`).
+  Per aggiungerne: nuovo `_id` (es. `net-0016`), risposta giusta con optionId `…-a`, 3 distrattori
+  `…-b/-c/-d` (con `errorType` facoltativo), `relatedCategories` per le domande incrociate.
   `backend/test/seed.test.js` controlla che il file sia valido.
 - **Regole** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.
   Puntate: **multipli di 100, minimo 100** (100, 200, 300… fino al saldo); saldo iniziale 1000 (ancora proposta).

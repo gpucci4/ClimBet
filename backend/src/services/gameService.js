@@ -196,7 +196,14 @@ export function createGameService({
       if (s.phase === 'ended') throw new GameError(409, 'SESSION_ENDED', 'La partita è finita');
 
       // Idempotente: se c'è già una domanda in attesa, restituisce la stessa.
-      if (s.pending) return toServed(s, await store.getQuestion(s.pending.questionId), s.pending);
+      if (s.pending) {
+        const pendingQ = await store.getQuestion(s.pending.questionId);
+        if (pendingQ) return toServed(s, pendingQ, s.pending);
+        // La domanda è stata tolta dalla banca (nuovo seed): la scartiamo e ne serviamo un'altra.
+        await store.updateSession(s._id, { pending: null }, { 'pending.servedId': s.pending.servedId });
+        if (attempt > 2) throw new GameError(409, 'CONFLICT', 'Richieste concorrenti');
+        return this.nextQuestion(sessionId, attempt + 1);
+      }
 
       const plan = attempt === 0 ? await waitForPlan(s) : usablePlan(s);
       const choice = (plan && (await fromPlan(s, plan))) || (await fallback(s));
@@ -265,6 +272,10 @@ export function createGameService({
       if (err) throw new GameError(400, err, STAKE_MESSAGES[err]);
 
       const q = await store.getQuestion(s.pending.questionId);
+      if (!q) {
+        await store.updateSession(s._id, { pending: null }, { 'pending.servedId': servedId });
+        throw new GameError(409, 'STALE_SERVED_ID', 'Domanda non più disponibile: chiedine un\'altra');
+      }
       const timedOut = optionId === null;
       const chosenId = timedOut ? null : optionIds[position]; // id vero della domanda
       const correct = chosenId === q.correct.optionId;

@@ -7,7 +7,11 @@ export async function loadSeedQuestions() {
   return docs.map((q) => ({ timesServed: 0, tags: [], relatedCategories: [], ...q }));
 }
 
-// Eseguito a ogni avvio: aggiunge solo le domande nuove, quindi è sicuro ripeterlo.
+// Eseguito a ogni avvio, quindi è sicuro ripeterlo: il file del seed è l'elenco ufficiale delle domande.
+// Aggiunge quelle nuove (senza toccare i rating già aggiornati) e toglie quelle non più presenti.
 export async function seedQuestions(store) {
-  return store.upsertQuestions(await loadSeedQuestions());
+  const docs = await loadSeedQuestions();
+  const added = await store.upsertQuestions(docs);
+  const removed = await store.removeQuestionsNotIn(docs.map((q) => q._id));
+  return { added, removed };
 }

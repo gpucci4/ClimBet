@@ -11,10 +11,10 @@ const redis = connectRedis(config.redisUrl);
 
 const store = createMongoStore(db);
 await store.init();
-const added = await seedQuestions(store);
+const { added, removed } = await seedQuestions(store);
 
 const app = buildApp({ db, redis, store });
-app.log.info({ added }, 'banca domande: seed completato');
+app.log.info({ added, removed }, 'banca domande: seed completato');
 
 // Seconda connessione Redis, dedicata alla lettura bloccante dello stream dell'engine.
 const engineConsumer = createEngineConsumer({

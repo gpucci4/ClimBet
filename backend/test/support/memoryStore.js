@@ -16,6 +16,11 @@ export function createMemoryStore({ questions = [] } = {}) {
       for (const d of docs) if (!qs.has(d._id)) { qs.set(d._id, clone(d)); n++; }
       return n;
     },
+    async removeQuestionsNotIn(ids) {
+      let n = 0;
+      for (const id of [...qs.keys()]) if (!ids.includes(id)) { qs.delete(id); n++; }
+      return n;
+    },
     async randomQuestion(excludeIds = []) {
       const pool = [...qs.values()].filter((q) => !excludeIds.includes(q._id));
       return pool.length ? clone(pool[0]) : null; // deterministico

@@ -22,6 +22,12 @@ export function createMongoStore(db) {
       return res.upsertedCount;
     },
 
+    // Toglie le domande che non sono più nel seed (lo storico in answers resta).
+    async removeQuestionsNotIn(ids) {
+      const res = await questions.deleteMany({ _id: { $nin: ids } });
+      return res.deletedCount;
+    },
+
     async randomQuestion(excludeIds = []) {
       const [q] = await questions
         .aggregate([{ $match: { _id: { $nin: excludeIds } } }, { $sample: { size: 1 } }])
