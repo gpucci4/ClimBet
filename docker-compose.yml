@@ -53,7 +53,24 @@ services:
     depends_on:
       - backend
 
-  # engine:   -> area 3 (motore adattivo), da aggiungere quando lo stack è deciso
+  # Motore adattivo (area 3, Python): legge climbetter:game e pubblica QuestionPlanned su climbetter:engine.
+  # Se è spento il gioco funziona lo stesso (il backend sceglie le domande a caso).
+  engine:
+    build: ./engine
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MONGO_URL: ${MONGO_URL:-mongodb://mongo:27017/climbetter}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_started
 
 volumes:
   mongo-data:

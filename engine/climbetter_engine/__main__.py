@@ -1,0 +1,88 @@
+"""Avvio: python -m climbetter_engine. Legge climbetter:game, pubblica QuestionPlanned su climbetter:engine."""
+import json
+import logging
+import os
+import signal
+import socket
+import time
+
+import redis
+from pymongo import MongoClient
+
+from .engine import Engine
+
+GAME_STREAM = "climbetter:game"
+ENGINE_STREAM = "climbetter:engine"
+GROUP = "engine"
+REFRESH_S = 60
+
+log = logging.getLogger("engine")
+
+
+class QuestionCache:
+    """Rating delle domande letti da Mongo, ricaricati ogni REFRESH_S secondi (il seed lo fa il backend)."""
+
+    def __init__(self, collection):
+        self.collection = collection
+        self.data: dict[str, float] = {}
+        self.loaded_at = 0.0
+
+    def __call__(self) -> dict[str, float]:
+        if not self.data or time.monotonic() - self.loaded_at > REFRESH_S:
+            self.data = {q["_id"]: float(q["rating"]) for q in self.collection.find({}, {"rating": 1})}
+            self.loaded_at = time.monotonic()
+            log.info("domande caricate: %d", len(self.data))
+        return self.data
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    r = redis.Redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)
+    db = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017/climbetter")).get_default_database()
+    engine = Engine(QuestionCache(db.questions))
+    consumer = socket.gethostname()
+
+    try:
+        r.xgroup_create(GAME_STREAM, GROUP, id="$", mkstream=True)
+    except redis.ResponseError as err:
+        if "BUSYGROUP" not in str(err):
+            raise
+
+    running = True
+
+    def stop(*_):
+        nonlocal running
+        running = False
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    log.info("engine in ascolto su %s (gruppo %s, consumer %s)", GAME_STREAM, GROUP, consumer)
+
+    pending = True  # prima i messaggi consegnati ma non confermati (es. dopo un crash), poi quelli nuovi
+    while running:
+        try:
+            res = r.xreadgroup(GROUP, consumer, {GAME_STREAM: "0" if pending else ">"},
+                               count=50, block=None if pending else 5000)
+        except redis.ConnectionError as err:
+            log.warning("redis non raggiungibile: %s", err)
+            time.sleep(2)
+            continue
+        messages = res[0][1] if res else []
+        if pending and not messages:
+            pending = False
+            continue
+        for msg_id, fields in messages:
+            try:
+                env = json.loads(fields["data"])
+                for out in engine.handle(env):
+                    r.xadd(ENGINE_STREAM, {"data": json.dumps(out)}, maxlen=100000, approximate=True)
+                    log.info("%s %s -> %s", out["type"], out["sessionId"][:8], out["payload"]["questionId"])
+            except Exception:  # un messaggio rotto non deve fermare l'engine
+                log.exception("errore gestendo il messaggio %s", msg_id)
+            finally:
+                r.xack(GAME_STREAM, GROUP, msg_id)
+    log.info("engine fermato")
+
+
+if __name__ == "__main__":
+    main()

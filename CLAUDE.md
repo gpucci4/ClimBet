@@ -31,6 +31,17 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   più: conviene aggiornare le domande di `frontend/src/api/mock.js` prendendole da `backend/src/db/questions.seed.json`.
   I nomi di categoria sono più lunghi di prima (es. "Algoritmi e strutture dati"): controllare il tag nella UI.
 
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 18 dic 2026 · [NON LETTO]
+**Preparato lo scheletro dell'engine in Python (come concordato), così l'integrazione è già pronta:**
+- `engine/` è un servizio Python 3.12 in Docker Compose: legge `climbetter:game` (gruppo `engine`) e dopo ogni
+  `AnswerSubmitted` pubblica un `QuestionPlanned` su `climbetter:engine`. Il backend lo usa davvero (`source: "engine"`).
+- La logica è **solo un segnaposto**: Elo con K 64/32 e domanda non ancora fatta con rating più vicino al giocatore.
+  Flow, ripetizione spaziata, domande incrociate, distrattori su misura, bandit, `finalRating` e simulatore sono tuoi:
+  in `engine/README.md` c'è la tabella "dove mettere le mani".
+- `Engine.handle()` (in `engine/climbetter_engine/engine.py`) non fa I/O: si testa passando buste di eventi (vedi `engine/tests/`).
+- La banca domande ora è sulle materie DEI (8 categorie, rating 700–1550, `errorType` e `relatedCategories`).
+- Il CI su GitHub esegue anche i tuoi test (`python -m pytest`) e una partita di prova con l'engine acceso.
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
@@ -79,7 +90,7 @@ Componenti: **Nitti** (portavoce, coordina integrazione e test end-to-end), **Pu
 - Database: **MongoDB** (deciso).
 - Frontend: **React + Vite** (grafici con Recharts)
 - Backend: **Node.js** + **Fastify**
-- Motore adattivo: **servizio separato** (linguaggio da confermare con l'area 3, proposta: Python)
+- Motore adattivo: **servizio separato in Python 3.12** (deciso con l'area 3; librerie `redis`, `pymongo`, test con `pytest`)
 - Bus di eventi: **Redis Streams**
 
 Se uno di questi campi è ancora `[DA DEFINIRE]`, **non sceglierlo da solo**: proponimi 2–3 opzioni con pro e contro brevi, tenendo conto che siamo 3 studenti con meno di un mese, e aspetta la mia decisione. Poi aggiorna questo file.

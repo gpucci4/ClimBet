@@ -19,6 +19,7 @@ Servizi:
 | backend (Node.js + Fastify) | 3000 | `GET /health` controlla Mongo e Redis |
 | mongo (MongoDB 7) | 27017 | dati nel volume `mongo-data` |
 | redis (Redis 7) | 6379 | bus di eventi (Redis Streams) |
+| engine (Python 3.12) | — | motore adattivo: legge `climbetter:game`, pubblica `QuestionPlanned` (vedi `engine/README.md`) |
 
 Prova rapida: `curl localhost:3000/health` → `{"status":"ok","mongo":"up","redis":"up"}`
 
@@ -27,7 +28,8 @@ Configurazione opzionale: copia `.env.example` in `.env`.
 ## API di gioco (backend)
 
 Gli endpoint di `docs/contracts/openapi.yaml` sono implementati sotto `/api` (es. `POST /api/sessions`).
-Per ora la domanda è scelta **a caso** (`source: "fallback"`) finché l'engine non pubblica `QuestionPlanned`.
+La domanda la sceglie l'engine (`source: "engine"`, oggi con uno scheletro che cerca il rating più vicino);
+se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "fallback"`).
 
 - **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend. Il file è
   l'elenco ufficiale: aggiunge le domande nuove (senza toccare i rating già aggiornati dall'engine) e
@@ -69,7 +71,7 @@ Con lo stack avviato (`docker compose up -d --build`), una partita di prova end-
 ```
 
 Su GitHub (`.github/workflows/ci.yml`) a ogni push e a ogni PR verso `main` girano:
-test del backend, test + build del frontend, e `docker compose up` con lo smoke test (backend vero, `VITE_USE_MOCK=false`).
+test del backend, test + build del frontend, test dell'engine (pytest), e `docker compose up` con lo smoke test (backend vero, `VITE_USE_MOCK=false`).
 Prima di un merge su `main` controllate che il CI sia verde (tab **Actions** del repo).
 
 ## Frontend in sviluppo
@@ -90,7 +92,7 @@ con le stesse risposte di `docs/contracts/openapi.yaml`. Gli endpoint veri ora e
 backend/        API (area 2)
 .github/        CI (GitHub Actions)
 scripts/        smoke-test.sh: partita di prova sullo stack avviato
-engine/         motore adattivo (area 3), da creare
+engine/         motore adattivo (area 3): Python, scheletro funzionante — vedi engine/README.md
 frontend/       UI (area 1): React + Vite, schermate in src/screens, stati di gioco in src/game
 docs/contracts/ contratti condivisi: OpenAPI, eventi, schema MongoDB
 ```

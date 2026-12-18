@@ -41,4 +41,10 @@ N=$(docker compose exec -T mongo mongosh climbetter --quiet --eval "db.answers.c
 EV=$(docker compose exec -T redis redis-cli XLEN climbetter:game)
 [ "$EV" -ge 7 ] || fail "sullo stream climbetter:game ci sono solo $EV eventi"
 echo "✓ Mongo (3 risposte) e Redis ($EV eventi) aggiornati"
+
+# Engine: dopo ogni risposta deve pubblicare un QuestionPlanned per questa sessione.
+PLANS=$(docker compose exec -T redis redis-cli XRANGE climbetter:engine - + | grep -c "$SID" || true)
+[ "$PLANS" -ge 1 ] || fail "l'engine non ha pubblicato piani per la sessione (docker compose logs engine)"
+FROM_ENGINE=$(docker compose exec -T redis redis-cli XRANGE climbetter:game - + | grep "$SID" | grep -c '"source":"engine"' || true)
+echo "✓ engine: $PLANS piani pubblicati, $FROM_ENGINE domande servite dal piano dell'engine"
 echo "✅ smoke test superato"
