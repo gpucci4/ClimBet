@@ -59,6 +59,8 @@ con `payload` conforme allo schema del `type`. Ogni servizio legge con un **cons
 
 - Id come **stringhe** (UUID; domande con id leggibili tipo `hist-0012`), così sono uguali in JS e Python.
 - Date in ISO 8601 UTC nei contratti (in Mongo salvate come `Date`).
+- Gli schemi `mongo/*.schema.json` sono **applicati davvero** come validatori MongoDB dal backend all'avvio
+  (conversione in `backend/src/db/validators.js`): modificarli cambia cosa Mongo accetta.
 - Nomi dei campi in `camelCase`.
 - La risposta corretta non lascia mai il backend prima che il giocatore abbia risposto.
 

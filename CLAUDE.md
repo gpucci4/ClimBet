@@ -41,6 +41,9 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
 - `Engine.handle()` (in `engine/climbetter_engine/engine.py`) non fa I/O: si testa passando buste di eventi (vedi `engine/tests/`).
 - La banca domande ora è sulle materie DEI (8 categorie, rating 700–1550, `errorType` e `relatedCategories`).
 - Il CI su GitHub esegue anche i tuoi test (`python -m pytest`) e una partita di prova con l'engine acceso.
+- **Mongo ora valida i documenti** con gli schemi di `docs/contracts/mongo/`: quando l'engine scrive (rating delle
+  domande, `finalRating`, `players.categoryRatings`…) i tipi devono rispettare i contratti, altrimenti la scrittura
+  fallisce. Le date vanno scritte come `datetime` (diventano `Date`). Per provare senza blocchi: `MONGO_VALIDATION=warn`.
 
 ## 1. Cos'è il progetto
 

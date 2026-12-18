@@ -43,6 +43,10 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   `backend/test/seed.test.js` controlla che il file sia valido.
 - **Regole** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.
   Puntate: **multipli di 100, minimo 100** (100, 200, 300… fino al saldo); saldo iniziale 1000 (ancora proposta).
+- **Validatori Mongo:** all'avvio il backend applica gli schemi di `docs/contracts/mongo/` come validatori delle
+  collezioni (`backend/src/db/validators.js` li converte: date-time → `Date`, integer → int/long).
+  `MONGO_VALIDATION=error` (default) rifiuta i documenti non validi, `warn` li accetta segnalandoli nel log di Mongo,
+  `off` li disattiva. Se l'engine (o altro) scrive in Mongo, i documenti devono rispettare i contratti.
 - **Eventi:** `QuestionServed`, `AnswerSubmitted`, `SessionEnded` sullo stream Redis `climbetter:game`.
   Per vederli: `docker compose exec redis redis-cli XRANGE climbetter:game - +`
 - **Rating finale:** stima Elo segnaposto calcolata dal backend, finché l'engine non scrive `sessions.finalRating`.

@@ -2,6 +2,7 @@ import { config } from './config.js';
 import { buildApp } from './app.js';
 import { connectMongo } from './db/mongo.js';
 import { seedQuestions } from './db/seed.js';
+import { applyValidators } from './db/validators.js';
 import { connectRedis } from './events/redis.js';
 import { createEngineConsumer } from './events/consumer.js';
 import { createMongoStore } from './store/mongoStore.js';
@@ -9,11 +10,13 @@ import { createMongoStore } from './store/mongoStore.js';
 const { client, db } = await connectMongo(config.mongoUrl);
 const redis = connectRedis(config.redisUrl);
 
+const validation = await applyValidators(db, { action: config.mongoValidation });
 const store = createMongoStore(db);
 await store.init();
 const { added, removed } = await seedQuestions(store);
 
 const app = buildApp({ db, redis, store });
+app.log.info(validation, 'validatori Mongo dai contratti');
 app.log.info({ added, removed }, 'banca domande: seed completato');
 
 // Seconda connessione Redis, dedicata alla lettura bloccante dello stream dell'engine.

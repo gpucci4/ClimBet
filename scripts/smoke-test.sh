@@ -42,6 +42,13 @@ EV=$(docker compose exec -T redis redis-cli XLEN climbetter:game)
 [ "$EV" -ge 7 ] || fail "sullo stream climbetter:game ci sono solo $EV eventi"
 echo "✓ Mongo (3 risposte) e Redis ($EV eventi) aggiornati"
 
+if [ "${MONGO_VALIDATION:-error}" != off ]; then
+  V=$(docker compose exec -T mongo mongosh climbetter --quiet --eval \
+    'db.getCollectionInfos({name: {$in: ["players","sessions","answers","questions"]}}).filter(c => c.options.validator).length')
+  [ "$V" = 4 ] || fail "validatori Mongo attivi su $V collezioni invece di 4"
+  echo "✓ validatori Mongo attivi sulle 4 collezioni"
+fi
+
 # Engine: dopo ogni risposta deve pubblicare un QuestionPlanned per questa sessione.
 PLANS=$(docker compose exec -T redis redis-cli XRANGE climbetter:engine - + | grep -c "$SID" || true)
 [ "$PLANS" -ge 1 ] || fail "l'engine non ha pubblicato piani per la sessione (docker compose logs engine)"
