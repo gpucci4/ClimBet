@@ -30,7 +30,11 @@ Gli endpoint di `docs/contracts/openapi.yaml` sono implementati sotto `/api` (es
 Per ora la domanda è scelta **a caso** (`source: "fallback"`) finché l'engine non pubblica `QuestionPlanned`.
 
 - **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend
-  (aggiunge solo le domande nuove, non tocca i rating già aggiornati).
+  (aggiunge solo le domande nuove, non tocca i rating già aggiornati). Oggi: **120 domande**, 15 per
+  categoria (Storia, Geografia, Scienze, Matematica, Informatica, Arte, Letteratura, Sport), rating iniziali
+  tra 700 e 1600. Per aggiungerne: nuovo `_id` (es. `hist-0016`), risposta giusta con optionId `…-a`,
+  3 distrattori `…-b/-c/-d` (con `errorType` facoltativo), `relatedCategories` per le domande incrociate.
+  `backend/test/seed.test.js` controlla che il file sia valido.
 - **Regole** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.
   Puntate: **multipli di 100, minimo 100** (100, 200, 300… fino al saldo); saldo iniziale 1000 (ancora proposta).
 - **Eventi:** `QuestionServed`, `AnswerSubmitted`, `SessionEnded` sullo stream Redis `climbetter:game`.
