@@ -19,6 +19,12 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
    - **tempo per rispondere** (`timeLimitMs`, solo in partita): 30 s di base, fino a 20 s se il giocatore va bene
      e veloce, fino a 40 s se è in difficoltà (segue il flow index). In calibrazione non viene mandato:
      il backend lascia la domanda senza timer.
+   - **ripetizione spaziata, la "vendetta"** (`reason: "spaced_repetition"`, `climbetter_engine/repetition.py`):
+     una domanda sbagliata torna più avanti nella partita, dentro una finestra (dalla 3ª alla 6ª domanda dopo
+     l'errore; se sbaglia ancora, dalla 6ª alla 10ª; massimo 2 ritorni). Dentro la finestra arriva con probabilità
+     crescente e non mentre il giocatore è in difficoltà; all'ultima domanda torna comunque. Tra due ripetizioni
+     ci sono almeno 2 domande nuove (al massimo una su tre è già vista); gli errori della calibrazione tornano in
+     partita, scaglionati. La risposta a una domanda ripetuta **non cambia rating né flow** (misura la memoria).
 4. Dopo ogni `AnswerSubmitted` scrive il proprio rating (arrotondato) in **`sessions.finalRating`**: quando il backend
    chiude la partita usa quel valore, quindi il risultato mostra il rating dell'engine. Va scritto a ogni risposta e
    non a fine partita, perché il backend calcola il risultato subito alla chiusura. Se l'engine non ha visto la
@@ -34,7 +40,8 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 |---|---|---|
 | `climbetter_engine/elo.py` | Formula Elo, K | Tarare K e start; aggiornare anche il **rating delle domande** in Mongo |
 | `climbetter_engine/flow.py` | Stima del flow e tempo per rispondere (fatti, prima versione) | Tarare i parametri col simulatore |
-| `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Ripetizione spaziata, domande incrociate (`relatedCategories`) |
+| `climbetter_engine/repetition.py` | Ripetizione spaziata (fatta) | Tarare finestre e ritmo col simulatore |
+| `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Domande incrociate (`relatedCategories`) |
 | `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `timeLimitMs`/`pressureLevel` (bandit), `phase` |
 | `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating` dopo ogni risposta (fatto) | Rating globale del giocatore (`players.rating`, `categoryRatings`) |
 

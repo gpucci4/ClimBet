@@ -8,6 +8,7 @@ from typing import Callable
 from .elo import K_CALIBRATION, K_PLAYING, START_RATING, expected_score, update_rating
 from .flow import FlowState, answer_signal, target_rating, time_limit_ms
 from .planner import choose_question
+from .repetition import RepetitionState, pick_repeat
 
 
 @dataclass
@@ -19,6 +20,7 @@ class SessionState:
     # True se l'engine ha visto la partita dalla prima domanda: solo allora il suo rating è affidabile
     # (se si avvia a partita in corso riparte da 1000 e il rating finale lo stima il backend).
     from_start: bool = False
+    repetition: RepetitionState = field(default_factory=RepetitionState)
 
 
 class Engine:
@@ -65,30 +67,43 @@ class Engine:
         questions = self.questions()
         phase = payload.get("phase", "playing")
         correct = bool(payload.get("correct"))
+        question_id = payload["questionId"]
         k = K_CALIBRATION if phase == "calibration" else K_PLAYING
-        q_rating = questions.get(payload["questionId"], START_RATING)
+        q_rating = questions.get(question_id, START_RATING)
+        # Domanda ripetuta (vendetta): misura la memoria, non il livello → non tocca né rating né flow.
+        is_repeat = state.repetition.is_repeat(question_id)
 
-        if phase == "playing":  # in calibrazione si stima solo il livello, il flow parte dalla partita
+        if phase == "playing" and not is_repeat:  # in calibrazione si stima solo il livello, il flow parte dalla partita
             expected = expected_score(state.rating, q_rating)  # prima dell'aggiornamento: è la previsione
             state.flow.update(answer_signal(
                 expected, correct,
                 payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
                 payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
             ))
-        state.rating = update_rating(state.rating, q_rating, correct, k)
+        if not is_repeat:
+            state.rating = update_rating(state.rating, q_rating, correct, k)
 
         index = state.served_index.pop(payload.get("servedId"), None)
         if index is None:  # QuestionServed perso (es. engine avviato a metà partita): niente piano, il backend va in fallback
             return []
-        target = target_rating(state.rating, state.flow, phase)
-        question_id = choose_question(questions, target, state.asked, self.rng)
-        if question_id is None:
+        state.repetition.record(question_id, index, correct, phase, is_repeat)
+
+        repeat = None
+        if phase == "playing":  # in calibrazione le domande sbagliate non tornano
+            repeat = pick_repeat(state.repetition, index + 1, state.flow.index, questions, self.rng)
+        state.repetition.planned(repeat is not None)
+        if repeat:
+            next_id, reason = repeat, "spaced_repetition"
+        else:
+            next_id = choose_question(questions, target_rating(state.rating, state.flow, phase), state.asked, self.rng)
+            reason = "calibration" if phase == "calibration" else "flow"
+        if next_id is None:
             return []
         plan = {
-            "questionId": question_id,
+            "questionId": next_id,
             "afterIndex": index,
             "playerRating": round(state.rating, 1),
-            "reason": "calibration" if phase == "calibration" else "flow",
+            "reason": reason,
         }
         if phase == "playing":
             # in calibrazione niente timeLimitMs: il backend usa il suo default (nessun timer nel tutorial)
