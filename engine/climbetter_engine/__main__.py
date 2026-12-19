@@ -42,8 +42,11 @@ def main() -> None:
     engine = Engine(QuestionCache(db.questions))
     consumer = socket.gethostname()
 
+    # Al primo avvio il gruppo legge lo stream dall'inizio ("0", non "$"): gli eventi pubblicati prima che
+    # l'engine fosse pronto (partita iniziata durante l'avvio, smoke test del CI) non vanno persi.
+    # Ai riavvii successivi il gruppo esiste già e Redis riparte da dove era arrivato.
     try:
-        r.xgroup_create(GAME_STREAM, GROUP, id="$", mkstream=True)
+        r.xgroup_create(GAME_STREAM, GROUP, id="0", mkstream=True)
     except redis.ResponseError as err:
         if "BUSYGROUP" not in str(err):
             raise
