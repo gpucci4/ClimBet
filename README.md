@@ -49,7 +49,9 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   `off` li disattiva. Se l'engine (o altro) scrive in Mongo, i documenti devono rispettare i contratti.
 - **Eventi:** `QuestionServed`, `AnswerSubmitted`, `SessionEnded` sullo stream Redis `climbetter:game`.
   Per vederli: `docker compose exec redis redis-cli XRANGE climbetter:game - +`
-- **Rating finale:** stima Elo segnaposto calcolata dal backend, finché l'engine non scrive `sessions.finalRating`.
+- **Rating finale:** lo scrive l'engine in `sessions.finalRating` dopo ogni risposta (il suo Elo, arrotondato);
+  a fine partita il backend usa quel valore. La stima segnaposto del backend resta solo come riserva, se l'engine
+  non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
 
 Prova rapida:
 

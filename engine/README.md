@@ -19,7 +19,11 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
    - **tempo per rispondere** (`timeLimitMs`, solo in partita): 30 s di base, fino a 20 s se il giocatore va bene
      e veloce, fino a 40 s se è in difficoltà (segue il flow index). In calibrazione non viene mandato:
      il backend lascia la domanda senza timer.
-4. `SessionEnded` → dimentica la sessione.
+4. Dopo ogni `AnswerSubmitted` scrive il proprio rating (arrotondato) in **`sessions.finalRating`**: quando il backend
+   chiude la partita usa quel valore, quindi il risultato mostra il rating dell'engine. Va scritto a ogni risposta e
+   non a fine partita, perché il backend calcola il risultato subito alla chiusura. Se l'engine non ha visto la
+   partita dalla domanda 0 (avviato o riavviato a partita in corso) non scrive niente e resta la stima del backend.
+5. `SessionEnded` → dimentica la sessione.
 
 Il backend applica il piano alla richiesta successiva (dettagli in `docs/contracts/README.md`). Se l'engine è spento
 o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
@@ -32,7 +36,7 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | `climbetter_engine/flow.py` | Stima del flow e tempo per rispondere (fatti, prima versione) | Tarare i parametri col simulatore |
 | `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Ripetizione spaziata, domande incrociate (`relatedCategories`) |
 | `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `timeLimitMs`/`pressureLevel` (bandit), `phase` |
-| `climbetter_engine/__main__.py` | Ciclo Redis/Mongo | Scrivere `sessions.finalRating` a fine partita (oggi lo stima il backend) |
+| `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating` dopo ogni risposta (fatto) | Rating globale del giocatore (`players.rating`, `categoryRatings`) |
 
 Lo stato delle sessioni è **in memoria**: se l'engine si riavvia, le partite in corso ripartono da rating 1000.
 Lo storico completo è comunque in Mongo (`answers`), se serve ricostruirlo.

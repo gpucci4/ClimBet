@@ -16,6 +16,9 @@ class SessionState:
     asked: set[str] = field(default_factory=set)
     served_index: dict[str, int] = field(default_factory=dict)  # servedId -> indice della domanda
     flow: FlowState = field(default_factory=FlowState)
+    # True se l'engine ha visto la partita dalla prima domanda: solo allora il suo rating è affidabile
+    # (se si avvia a partita in corso riparte da 1000 e il rating finale lo stima il backend).
+    from_start: bool = False
 
 
 class Engine:
@@ -35,7 +38,10 @@ class Engine:
         if kind == "SessionEnded":
             self.sessions.pop(session_id, None)
             return []
-        state = self.sessions.setdefault(session_id, SessionState())
+        state = self.sessions.get(session_id)
+        if state is None:
+            state = self.sessions[session_id] = SessionState(
+                from_start=kind == "QuestionServed" and payload.get("index") == 0)
         if kind == "QuestionServed":
             state.asked.add(payload["questionId"])
             state.served_index[payload["servedId"]] = payload["index"]
@@ -43,6 +49,17 @@ class Engine:
         if kind == "AnswerSubmitted":
             return self._on_answer(env, state, payload)
         return []
+
+    def final_rating(self, session_id: str) -> int | None:
+        """Rating da scrivere in sessions.finalRating, o None se l'engine non ha visto la partita dall'inizio.
+
+        Va scritto dopo ogni risposta, non a fine partita: il backend, quando chiude la sessione, usa
+        sessions.finalRating se c'è già, altrimenti calcola la sua stima provvisoria.
+        """
+        state = self.sessions.get(session_id)
+        if state is None or not state.from_start:
+            return None
+        return round(state.rating)
 
     def _on_answer(self, env: dict, state: SessionState, payload: dict) -> list[dict]:
         questions = self.questions()

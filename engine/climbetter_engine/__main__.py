@@ -35,6 +35,15 @@ class QuestionCache:
         return self.data
 
 
+def write_final_rating(db, engine: Engine, session_id: str) -> None:
+    """Aggiorna sessions.finalRating dopo ogni risposta (vedi Engine.final_rating)."""
+    rating = engine.final_rating(session_id)
+    if rating is None:
+        return
+    db.sessions.update_one({"_id": session_id}, {"$set": {"finalRating": rating}})
+    log.info("finalRating %s = %d", session_id[:8], rating)
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     r = redis.Redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)
@@ -80,6 +89,8 @@ def main() -> None:
                 for out in engine.handle(env):
                     r.xadd(ENGINE_STREAM, {"data": json.dumps(out)}, maxlen=100000, approximate=True)
                     log.info("%s %s -> %s", out["type"], out["sessionId"][:8], out["payload"]["questionId"])
+                if env.get("type") == "AnswerSubmitted":
+                    write_final_rating(db, engine, env["sessionId"])
             except Exception:  # un messaggio rotto non deve fermare l'engine
                 log.exception("errore gestendo il messaggio %s", msg_id)
             finally:
