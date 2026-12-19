@@ -16,6 +16,9 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      tempo di risposta relativo al limite e puntata relativa (`stake / balanceBefore`); la media mobile dei segnali
      abbassa l'obiettivo se il giocatore si annoia (domande più difficili) e lo alza se è in difficoltà.
      I parametri sono in cima a `flow.py`, da tarare col simulatore.
+   - **tempo per rispondere** (`timeLimitMs`, solo in partita): 30 s di base, fino a 20 s se il giocatore va bene
+     e veloce, fino a 40 s se è in difficoltà (segue il flow index). In calibrazione non viene mandato:
+     il backend lascia la domanda senza timer.
 4. `SessionEnded` → dimentica la sessione.
 
 Il backend applica il piano alla richiesta successiva (dettagli in `docs/contracts/README.md`). Se l'engine è spento
@@ -26,7 +29,7 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | File | Contenuto | Cosa c'è da fare (area 3) |
 |---|---|---|
 | `climbetter_engine/elo.py` | Formula Elo, K | Tarare K e start; aggiornare anche il **rating delle domande** in Mongo |
-| `climbetter_engine/flow.py` | Stima del flow (fatta, prima versione) | Tarare i parametri col simulatore |
+| `climbetter_engine/flow.py` | Stima del flow e tempo per rispondere (fatti, prima versione) | Tarare i parametri col simulatore |
 | `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Ripetizione spaziata, domande incrociate (`relatedCategories`) |
 | `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `timeLimitMs`/`pressureLevel` (bandit), `phase` |
 | `climbetter_engine/__main__.py` | Ciclo Redis/Mongo | Scrivere `sessions.finalRating` a fine partita (oggi lo stima il backend) |

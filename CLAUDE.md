@@ -45,6 +45,19 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   domande, `finalRating`, `players.categoryRatings`…) i tipi devono rispettare i contratti, altrimenti la scrittura
   fallisce. Le date vanno scritte come `datetime` (diventano `Date`). Per provare senza blocchi: `MONGO_VALIDATION=warn`.
 
+### Per Pucci (Area 2 — backend) · da Nitti, 19 dic 2026 · [NON LETTO]
+**Il tempo per rispondere ora lo decide l'engine (proposta: allungare anche i tempi di riserva del backend):**
+- In partita l'engine manda `timeLimitMs` in ogni `QuestionPlanned`: **30 s di base, 20 s** se il giocatore va bene
+  e veloce, **40 s** se è in difficoltà (segue la stima del flow, `engine/climbetter_engine/flow.py`).
+  In calibrazione non lo manda, quindi resta senza timer. Nessun contratto cambiato.
+- Restano i tempi casuali di `backend/src/game/rules.js` (`timeLimits: [null, 20000, 15000, 10000]`), usati quando
+  l'engine è spento/in ritardo e sulla **prima domanda dopo la calibrazione**. Per domande universitarie 10–15 s
+  sono troppo pochi: **proposta** `[30000, 40000]` (o almeno togliere 10 e 15 s). Stessa cosa nel mock del frontend
+  (`TIME_LIMITS` in `frontend/src/api/mock.js`, area di Senapo).
+- **Da decidere insieme (domanda aperta n. 5):** la prima domanda dopo la calibrazione viene pianificata dall'engine
+  come se fosse ancora calibrazione (niente timer nel piano → timer casuale del backend). Si risolve se il backend
+  usa il campo `phase` di `QuestionPlanned` per far decidere all'engine la fine della calibrazione.
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).

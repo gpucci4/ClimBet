@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from .elo import K_CALIBRATION, K_PLAYING, START_RATING, expected_score, update_rating
-from .flow import FlowState, answer_signal, target_rating
+from .flow import FlowState, answer_signal, target_rating, time_limit_ms
 from .planner import choose_question
 
 
@@ -67,12 +67,16 @@ class Engine:
         question_id = choose_question(questions, target, state.asked, self.rng)
         if question_id is None:
             return []
-        return [envelope("QuestionPlanned", env, {
+        plan = {
             "questionId": question_id,
             "afterIndex": index,
             "playerRating": round(state.rating, 1),
             "reason": "calibration" if phase == "calibration" else "flow",
-        })]
+        }
+        if phase == "playing":
+            # in calibrazione niente timeLimitMs: il backend usa il suo default (nessun timer nel tutorial)
+            plan["timeLimitMs"] = time_limit_ms(state.flow)
+        return [envelope("QuestionPlanned", env, plan)]
 
 
 def envelope(kind: str, cause: dict, payload: dict) -> dict:

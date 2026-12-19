@@ -26,6 +26,9 @@ LOW_CONF, HIGH_CONF = 0.15, 0.40  # soglie sulla puntata relativa
 W_SPEED = 0.3               # peso del tempo nel segnale
 W_CONF = 0.2                # peso della sicurezza nel segnale
 MIN_STAKE = 100             # con saldo <= puntata minima si punta tutto per forza: la puntata non dice nulla
+# Tempo per rispondere in partita (deciso con l'area 3, 19 dic): 30 s di base, 20 s se il giocatore
+# va bene e veloce (flow index +1), 40 s se è in difficoltà (flow index −1); in mezzo cresce in modo lineare.
+TIME_BASE_MS, TIME_MIN_MS, TIME_MAX_MS = 30000, 20000, 40000
 
 
 def clamp(x: float, lo: float, hi: float) -> float:
@@ -78,6 +81,13 @@ class FlowState:
 
     def target_probability(self) -> float:
         return clamp(TARGET_BASE - TARGET_SPAN * self.index, TARGET_MIN, TARGET_MAX)
+
+
+def time_limit_ms(flow: FlowState) -> int:
+    """Tempo per la prossima domanda in partita, arrotondato al secondo."""
+    span = (TIME_MAX_MS - TIME_MIN_MS) / 2
+    ms = clamp(TIME_BASE_MS - span * flow.index, TIME_MIN_MS, TIME_MAX_MS)
+    return int(round(ms / 1000)) * 1000
 
 
 def target_rating(player_rating: float, flow: FlowState, phase: str) -> float:
