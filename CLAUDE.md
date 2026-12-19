@@ -73,6 +73,21 @@ giocatore debole (rating ~800–850) servono domande sotto ~700, ma ce ne sono c
 lunga finiscono presto e l'engine deve proporre domande lontane dal livello giusto. Proposta: aggiungere domande
 facili (rating 500–750, I anno) in `backend/src/db/questions.seed.json`.
 
+**Frontend in modalità finta (vedi l'avviso per Senapo qui sotto):** proposto che Senapo metta `VITE_USE_MOCK=false`
+come default anche in `docker-compose.yml` (riga `VITE_USE_MOCK: ${VITE_USE_MOCK:-true}`), che è un tuo file:
+serve il tuo ok, per evitare conflitti se ci stai lavorando.
+
+### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
+**Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da
+`frontend/src/api/mock.js`, quindi nel browser non si vede niente del backend vero né dell'engine (flow, timer).
+- Il default va cambiato in **due posti**, nello stesso commit: `frontend/Dockerfile` (`ARG VITE_USE_MOCK=false`) e
+  `docker-compose.yml` (`VITE_USE_MOCK: ${VITE_USE_MOCK:-false}`). Il valore del compose **sovrascrive** quello del
+  Dockerfile, quindi cambiare solo il Dockerfile non basta. Il compose è di Pucci: avvisalo prima.
+- Il mock resta disponibile per lo sviluppo: `VITE_USE_MOCK=true npm run dev` (o nel `.env`).
+- Prima **aggiorna il tuo branch da `main`**: `senapo` è fermo al 17 dic (mancano le nuove regole delle puntate e le
+  domande DEI, vedi l'avviso di Pucci qui sopra).
+- Il CI prova già il frontend col backend vero (`VITE_USE_MOCK=false`), quindi dopo il cambio deve restare verde.
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
