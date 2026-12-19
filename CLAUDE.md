@@ -73,14 +73,6 @@ giocatore debole (rating ~800–850) servono domande sotto ~700, ma ce ne sono c
 lunga finiscono presto e l'engine deve proporre domande lontane dal livello giusto. Proposta: aggiungere domande
 facili (rating 500–750, I anno) in `backend/src/db/questions.seed.json`.
 
-### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
-**Aggiorna il tuo branch da `main`:** il branch `senapo` è fermo al 17 dic. Su `main` ci sono le nuove regole delle
-puntate e le domande DEI (vedi l'avviso di Pucci qui sopra), l'engine con stima del flow e il CI verde.
-**Tempo per rispondere:** in partita ora lo decide l'engine (`timeLimitMs`: 30 s di base, da 20 a 40 s in base a come
-va il giocatore; niente timer in calibrazione). Nel mock (`TIME_LIMITS` in `frontend/src/api/mock.js`) ci sono ancora
-tempi casuali fino a 10 s, troppo pochi per domande universitarie: conviene usare 30 s (o 20/30/40 s). Il timer
-nella UI (`Timer.jsx`) va già bene: usa il `timeLimitMs` che arriva dal backend.
-
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
