@@ -11,9 +11,12 @@ post() { curl -sf -X POST "$API$1" -H 'content-type: application/json' -d "${2:-
 fail() { echo "❌ $*" >&2; exit 1; }
 
 echo "→ attendo il backend su $BASE ..."
+# /health va chiesto al backend: nginx inoltra solo /api/, e per ogni altro percorso
+# risponde con index.html (200), quindi "$BASE/health" risulterebbe ok anche a backend spento.
+BACKEND="${BACKEND_URL:-http://localhost:${BACKEND_PORT:-3000}}"
 for i in $(seq 1 60); do
-  curl -sf "$BASE/health" > /dev/null 2>&1 && break
-  [ "$i" = 60 ] && fail "il backend non risponde su $BASE/health"
+  curl -sf "$BACKEND/health" > /dev/null 2>&1 && break
+  [ "$i" = 60 ] && fail "il backend non risponde su $BACKEND/health"
   sleep 2
 done
 curl -sf "$BASE/" > /dev/null || fail "il frontend non risponde su $BASE/"
