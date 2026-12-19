@@ -87,6 +87,11 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - Prima **aggiorna il tuo branch da `main`**: `senapo` è fermo al 17 dic (mancano le nuove regole delle puntate e le
   domande DEI, vedi l'avviso di Pucci qui sopra).
 - Il CI prova già il frontend col backend vero (`VITE_USE_MOCK=false`), quindi dopo il cambio deve restare verde.
+- **Urgente: col backend vero il gioco si blocca sulle puntate.** `frontend/src/game/stakeRules.js` ha ancora il minimo
+  del 20% del saldo e lo slider (`StakeSlider.jsx`) va di 1 in 1, quindi si possono scegliere puntate come 160 o 350.
+  Il backend accetta solo multipli di 100 (minimo 100) e risponde `400 STAKE_NOT_MULTIPLE`: la partita resta ferma.
+  Da fare: minimo 100 fisso, `step={100}` sullo slider, arrotondamento ai multipli di 100 in `clampStake`, stesse
+  regole in `mock.js`, e mostrare l'errore del backend se una puntata viene rifiutata (provato il 19 dic da Nitti).
 
 ## 1. Cos'è il progetto
 
