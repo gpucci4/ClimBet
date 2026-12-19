@@ -5,7 +5,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable
 
-from .elo import K_CALIBRATION, K_PLAYING, START_RATING, update_rating
+from .elo import K_CALIBRATION, K_PLAYING, START_RATING, expected_score, update_rating
+from .flow import FlowState, answer_signal, target_rating
 from .planner import choose_question
 
 
@@ -14,6 +15,7 @@ class SessionState:
     rating: float = START_RATING
     asked: set[str] = field(default_factory=set)
     served_index: dict[str, int] = field(default_factory=dict)  # servedId -> indice della domanda
+    flow: FlowState = field(default_factory=FlowState)
 
 
 class Engine:
@@ -44,21 +46,32 @@ class Engine:
 
     def _on_answer(self, env: dict, state: SessionState, payload: dict) -> list[dict]:
         questions = self.questions()
-        k = K_CALIBRATION if payload.get("phase") == "calibration" else K_PLAYING
+        phase = payload.get("phase", "playing")
+        correct = bool(payload.get("correct"))
+        k = K_CALIBRATION if phase == "calibration" else K_PLAYING
         q_rating = questions.get(payload["questionId"], START_RATING)
-        state.rating = update_rating(state.rating, q_rating, bool(payload.get("correct")), k)
+
+        if phase == "playing":  # in calibrazione si stima solo il livello, il flow parte dalla partita
+            expected = expected_score(state.rating, q_rating)  # prima dell'aggiornamento: è la previsione
+            state.flow.update(answer_signal(
+                expected, correct,
+                payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
+                payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
+            ))
+        state.rating = update_rating(state.rating, q_rating, correct, k)
 
         index = state.served_index.pop(payload.get("servedId"), None)
         if index is None:  # QuestionServed perso (es. engine avviato a metà partita): niente piano, il backend va in fallback
             return []
-        question_id = choose_question(questions, state.rating, state.asked, self.rng)
+        target = target_rating(state.rating, state.flow, phase)
+        question_id = choose_question(questions, target, state.asked, self.rng)
         if question_id is None:
             return []
         return [envelope("QuestionPlanned", env, {
             "questionId": question_id,
             "afterIndex": index,
             "playerRating": round(state.rating, 1),
-            "reason": "nearest_rating",
+            "reason": "calibration" if phase == "calibration" else "flow",
         })]
 
 

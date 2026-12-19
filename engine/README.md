@@ -7,9 +7,15 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
 
 1. Legge lo stream Redis `climbetter:game` con il consumer group `engine`.
 2. `QuestionServed` → si segna la domanda fatta e il suo indice (`servedId → index`).
-3. `AnswerSubmitted` → aggiorna l'Elo del giocatore (K 64 in calibrazione, 32 dopo) e pubblica su
-   `climbetter:engine` un `QuestionPlanned` con `afterIndex` = indice della risposta e una domanda **non ancora fatta**
-   scelta a caso tra le 3 con rating più vicino a quello del giocatore (`reason: "nearest_rating"`).
+3. `AnswerSubmitted` → aggiorna l'Elo del giocatore (K 64 in calibrazione, 32 dopo) e la **stima del flow**,
+   poi pubblica su `climbetter:engine` un `QuestionPlanned` con `afterIndex` = indice della risposta e una domanda
+   **non ancora fatta** scelta a caso tra le 3 con rating più vicino al **rating obiettivo**:
+   - calibrazione (`reason: "calibration"`): domanda con il 50% di successo atteso (la più informativa per l'Elo);
+   - partita (`reason: "flow"`): successo atteso tra 60% e 80%, spostato dal *flow index* (`climbetter_engine/flow.py`).
+     Ogni risposta dà un segnale da −1 (troppo difficile) a +1 (troppo facile) che combina sorpresa rispetto all'Elo,
+     tempo di risposta relativo al limite e puntata relativa (`stake / balanceBefore`); la media mobile dei segnali
+     abbassa l'obiettivo se il giocatore si annoia (domande più difficili) e lo alza se è in difficoltà.
+     I parametri sono in cima a `flow.py`, da tarare col simulatore.
 4. `SessionEnded` → dimentica la sessione.
 
 Il backend applica il piano alla richiesta successiva (dettagli in `docs/contracts/README.md`). Se l'engine è spento
@@ -20,7 +26,8 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | File | Contenuto | Cosa c'è da fare (area 3) |
 |---|---|---|
 | `climbetter_engine/elo.py` | Formula Elo, K | Tarare K e start; aggiornare anche il **rating delle domande** in Mongo |
-| `climbetter_engine/planner.py` | Scelta della domanda | Flow (60–80% di successo atteso + tempo + puntata), ripetizione spaziata, domande incrociate (`relatedCategories`) |
+| `climbetter_engine/flow.py` | Stima del flow (fatta, prima versione) | Tarare i parametri col simulatore |
+| `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Ripetizione spaziata, domande incrociate (`relatedCategories`) |
 | `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `timeLimitMs`/`pressureLevel` (bandit), `phase` |
 | `climbetter_engine/__main__.py` | Ciclo Redis/Mongo | Scrivere `sessions.finalRating` a fine partita (oggi lo stima il backend) |
 

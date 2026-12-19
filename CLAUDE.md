@@ -31,7 +31,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   più: conviene aggiornare le domande di `frontend/src/api/mock.js` prendendole da `backend/src/db/questions.seed.json`.
   I nomi di categoria sono più lunghi di prima (es. "Algoritmi e strutture dati"): controllare il tag nella UI.
 
-### Per Nitti (Area 3 — motore adattivo) · da Pucci, 18 dic 2026 · [NON LETTO]
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 18 dic 2026 · [LETTO il 19 dic 2026]
 **Preparato lo scheletro dell'engine in Python (come concordato), così l'integrazione è già pronta:**
 - `engine/` è un servizio Python 3.12 in Docker Compose: legge `climbetter:game` (gruppo `engine`) e dopo ogni
   `AnswerSubmitted` pubblica un `QuestionPlanned` su `climbetter:engine`. Il backend lo usa davvero (`source: "engine"`).
