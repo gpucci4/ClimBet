@@ -73,6 +73,14 @@ giocatore debole (rating ~800–850) servono domande sotto ~700, ma ce ne sono c
 lunga finiscono presto e l'engine deve proporre domande lontane dal livello giusto. Proposta: aggiungere domande
 facili (rating 500–750, I anno) in `backend/src/db/questions.seed.json`.
 
+**Rating finale ora calcolato dall'engine:** dopo ogni `AnswerSubmitted` l'engine scrive il suo rating (arrotondato)
+in `sessions.finalRating`, quindi `finish()` in `gameService.js` lo trova già e il risultato mostra il rating
+dell'engine; `provisionalRating` resta solo come riserva (engine spento o riavviato a partita in corso).
+**Proposta:** quando la partita finisce per `balance_zero`, `finish()` gira nella stessa richiesta dell'ultima
+risposta, prima che l'engine abbia elaborato quell'`AnswerSubmitted`: il risultato mostra il rating di **una risposta
+prima** (provato: schermata 1087, valore salvato poco dopo 1063). Si risolve facendo aspettare a `finish()` (o a
+`GET /result`) l'aggiornamento dell'engine per qualche centinaio di ms, come già fa `planWaitMs` per i piani.
+
 **Frontend in modalità finta (vedi l'avviso per Senapo qui sotto):** proposto che Senapo metta `VITE_USE_MOCK=false`
 come default anche in `docker-compose.yml` (riga `VITE_USE_MOCK: ${VITE_USE_MOCK:-true}`), che è un tuo file:
 serve il tuo ok, per evitare conflitti se ci stai lavorando.
