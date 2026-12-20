@@ -38,13 +38,16 @@ export default function App() {
       .finally(() => setRestoring(false));
   }, []);
 
-  // Esegue una chiamata API mostrando il caricamento e gli eventuali errori
+  // Esegue una chiamata API mostrando il caricamento e gli eventuali errori.
+  // Restituisce true se è andata bene, false se il backend (o la rete) ha dato errore.
   async function run(fn) {
     dispatch({ type: 'REQUEST' });
     try {
       await fn();
+      return true;
     } catch (e) {
       dispatch({ type: 'FAILED', message: e.message || 'Errore di rete' });
+      return false;
     }
   }
 

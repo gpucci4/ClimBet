@@ -4,8 +4,7 @@ import Timer from '../components/Timer.jsx';
 import { minStake } from '../game/stakeRules.js';
 
 // Nel tutorial (fase calibration) non si punta: fiche infinite.
-// Il contratto vuole comunque stake >= 1, quindi si invia 1 e il backend non deve toccare il saldo
-// (PROPOSTA da concordare con l'area 2).
+// Il contratto vuole comunque stake >= 1: si invia 1 e il backend non tocca il saldo (deciso).
 const TUTORIAL_STAKE = 1;
 
 export default function QuestionScreen({ question, balance, onSubmit, loading }) {
@@ -16,15 +15,17 @@ export default function QuestionScreen({ question, balance, onSubmit, loading })
   const shownAt = useRef(performance.now());
   const sent = useRef(false);
 
-  const submit = (chosen) => {
+  const submit = async (chosen) => {
     if (sent.current) return;
     sent.current = true;
-    onSubmit({
+    const ok = await onSubmit({
       servedId: question.servedId,
       optionId: chosen,
       stake,
       responseTimeMs: Math.round(performance.now() - shownAt.current),
     });
+    // Risposta rifiutata (es. puntata non valida, rete giù): si può correggere e riprovare
+    if (!ok) sent.current = false;
   };
 
   return (

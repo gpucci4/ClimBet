@@ -1,27 +1,41 @@
-import { minStake } from '../game/stakeRules.js';
+import { stakeError } from '../game/stakeRules.js';
 
-// Finto backend in memoria: risponde come descritto in docs/contracts/openapi.yaml.
-// Serve solo finché gli endpoint veri non sono pronti. Le regole qui (saldo iniziale 1000,
-// vincita = +stake, perdita = -stake, puntata minima 20%, 6 domande di calibrazione senza puntate) sono le PROPOSTE ancora aperte
-// nei contratti, non decisioni.
+// Finto backend in memoria per sviluppare il frontend senza Docker (npm run dev:mock).
+// Imita backend/src/game/rules.js: saldo iniziale 1000, vincita = +stake, perdita = -stake,
+// puntate a multipli di 100 (minimo 100), tutorial di 6 domande senza puntate, timer 30 o 40 s.
+// Il gioco vero (docker compose up) usa il backend, non questo file.
 
+// 2 domande per categoria (la più facile e la più difficile) da backend/src/db/questions.seed.json
 const QUESTIONS = [
-  { questionId: 'hist-0001', category: 'Storia', text: 'In che anno è caduto il Muro di Berlino?', options: ['1989', '1991', '1985', '1979'] },
-  { questionId: 'geo-0001', category: 'Geografia', text: 'Qual è il fiume più lungo d\'Italia?', options: ['Po', 'Tevere', 'Adige', 'Arno'] },
-  { questionId: 'sci-0001', category: 'Scienze', text: 'Qual è il simbolo chimico dell\'oro?', options: ['Au', 'Ag', 'Go', 'Or'] },
-  { questionId: 'math-0001', category: 'Matematica', text: 'Quanto fa 7 × 8?', options: ['56', '54', '64', '48'] },
-  { questionId: 'cs-0001', category: 'Informatica', text: 'Cosa significa "HTTP"?', options: ['HyperText Transfer Protocol', 'High Transfer Text Protocol', 'Hyperlink Text Transport Program', 'Host Transfer Type Protocol'] },
-  { questionId: 'art-0001', category: 'Arte', text: 'Chi ha dipinto "La nascita di Venere"?', options: ['Botticelli', 'Leonardo', 'Raffaello', 'Caravaggio'] },
-  { questionId: 'sci-0002', category: 'Scienze', text: 'Qual è il pianeta più vicino al Sole?', options: ['Mercurio', 'Venere', 'Marte', 'Terra'] },
-  { questionId: 'lit-0001', category: 'Letteratura', text: 'Chi ha scritto "I promessi sposi"?', options: ['Manzoni', 'Leopardi', 'Foscolo', 'Verga'] },
-  { questionId: 'geo-0002', category: 'Geografia', text: 'Qual è la capitale dell\'Australia?', options: ['Canberra', 'Sydney', 'Melbourne', 'Perth'] },
-  { questionId: 'math-0002', category: 'Matematica', text: 'Qual è la radice quadrata di 144?', options: ['12', '14', '11', '16'] },
+  {"questionId":"an-0016","category":"Analisi matematica","text":"Quanto vale ln(1)?","options":["0","1","e","Non è definito"]},
+  {"questionId":"an-0045","category":"Analisi matematica","text":"Qual è lo sviluppo di Taylor di sin(x) in 0 fino al terzo ordine?","options":["x − x³/6","x + x³/6","1 − x²/2","x − x³/3"]},
+  {"questionId":"fis-0016","category":"Fisica","text":"Qual è l'unità di misura dell'energia nel Sistema internazionale?","options":["Joule","Watt","Newton","Pascal"]},
+  {"questionId":"fis-0045","category":"Fisica","text":"Qual è la frequenza di risonanza (in hertz) di un circuito LC?","options":["1/(2π·√(L·C))","2π·√(L·C)","1/√(L·C)","√(L/C)"]},
+  {"questionId":"prog-0016","category":"Programmazione","text":"In C, quale funzione si usa per stampare a video?","options":["printf","scanf","print","System.out.println"]},
+  {"questionId":"prog-0045","category":"Programmazione","text":"In Java, cosa stampa System.out.println(0.1 + 0.2 == 0.3);?","options":["false","true","0.3","Errore di compilazione"]},
+  {"questionId":"asd-0016","category":"Algoritmi e strutture dati","text":"Cos'è un algoritmo?","options":["Una sequenza finita di passi che risolve un problema","Un linguaggio di programmazione","Un programma già compilato","Un tipo di dato"]},
+  {"questionId":"asd-0045","category":"Algoritmi e strutture dati","text":"Cosa sostiene la congettura P ≠ NP?","options":["Esistono problemi verificabili in tempo polinomiale ma non risolvibili in tempo polinomiale","Nessun problema è risolvibile in tempo polinomiale","I problemi NP sono indecidibili","Ogni problema NP è anche in P"]},
+  {"questionId":"db-0016","category":"Basi di dati","text":"Come si chiama una riga di una tabella relazionale?","options":["Tupla","Attributo","Dominio","Schema"]},
+  {"questionId":"db-0045","category":"Basi di dati","text":"Cosa garantisce una decomposizione senza perdita (lossless join)?","options":["Il join naturale delle relazioni ottenute ricostruisce esattamente quella originale","Che tutte le dipendenze funzionali siano conservate","Che ogni relazione ottenuta sia in BCNF","Che nessun attributo compaia in più relazioni"]},
+  {"questionId":"net-0016","category":"Reti di calcolatori","text":"Cosa significa la sigla LAN?","options":["Local Area Network","Long Area Network","Large Access Network","Linked Area Node"]},
+  {"questionId":"net-0045","category":"Reti di calcolatori","text":"Quale algoritmo usa un protocollo distance vector come RIP?","options":["Bellman-Ford","Dijkstra","Kruskal","Prim"]},
+  {"questionId":"os-0016","category":"Sistemi operativi","text":"Quale di questi NON è un sistema operativo?","options":["Microsoft Word","Linux","Windows","macOS"]},
+  {"questionId":"os-0045","category":"Sistemi operativi","text":"Cos'è un i-node nei file system Unix?","options":["La struttura con i metadati e i puntatori ai blocchi di un file","Il nome del file","Una cartella","Un processo del kernel"]},
+  {"questionId":"arch-0016","category":"Calcolatori elettronici","text":"Quali cifre usa il sistema di numerazione binario?","options":["0 e 1","Da 0 a 9","Da 0 a F","1 e 2"]},
+  {"questionId":"arch-0045","category":"Calcolatori elettronici","text":"Per la legge di Amdahl, se il 50% di un programma è parallelizzabile, qual è lo speedup massimo con infiniti processori?","options":["2","Infinito","50","1,5"]},
 ];
 // La prima opzione di ogni domanda è quella giusta; il mock le mescola prima di inviarle.
 
 const START_BALANCE = 1000;
-const CALIBRATION_TOTAL = 6;
-const TIME_LIMITS = [null, 20000, 15000, 10000]; // pressione: a volte niente timer
+const CALIBRATION_TOTAL = 6; // come il backend a engine spento (con l'engine: da 5 a 8)
+const TIME_LIMITS = [30000, 40000]; // timer di riserva del backend
+
+const STAKE_MESSAGES = {
+  INVALID_STAKE: 'Puntata non valida',
+  STAKE_TOO_HIGH: 'Puntata superiore al saldo',
+  STAKE_TOO_LOW: 'Puntata sotto il minimo',
+  STAKE_NOT_MULTIPLE: 'La puntata deve essere un multiplo di 100',
+};
 
 // Le partite finte sono salvate nel browser, così sopravvivono al ricaricamento della pagina
 // (serve per provare la ripresa della partita). Fuori dal browser restano solo in memoria.
@@ -106,6 +120,7 @@ function result(s) {
     questionsAnswered: s.answers.length,
     accuracy,
     finalBalance: s.balance,
+    endReason: s.endReason ?? null,
     population: { percentile, mean, stdDev, histogram },
   };
 }
@@ -160,13 +175,10 @@ export const mockApi = {
     const s = getOrFail(sessionId);
     if (!s.pending) fail('NO_PENDING_QUESTION', 'Nessuna domanda in attesa');
     if (servedId !== s.pending.servedId) fail('STALE_SERVED_ID', 'Domanda non più valida');
-    if (!Number.isInteger(stake) || stake < 1) fail('INVALID_STAKE', 'Puntata non valida');
-    // Tutorial (calibration): fiche infinite, la puntata non conta e il saldo non cambia
+    // Stesse regole del backend; nel tutorial (calibration) la puntata non conta e il saldo non cambia
+    const err = stakeError(stake, s.balance, s.phase);
+    if (err) fail(err, STAKE_MESSAGES[err]);
     const isTutorial = s.phase === 'calibration';
-    if (!isTutorial) {
-      if (stake > s.balance) fail('STAKE_TOO_HIGH', 'Puntata superiore al saldo');
-      if (stake < minStake(s.balance)) fail('STAKE_TOO_LOW', 'Puntata sotto il minimo (20% del saldo)');
-    }
 
     const correct = optionId === s.pending.correctOptionId;
     const delta = isTutorial ? 0 : correct ? stake : -stake;
@@ -176,16 +188,24 @@ export const mockApi = {
     s.pending = null;
 
     if (s.phase === 'calibration' && s.answers.length >= CALIBRATION_TOTAL) s.phase = 'playing';
-    if (s.balance === 0) s.phase = 'ended';
+    let endReason = null;
+    if (s.balance === 0) {
+      s.phase = 'ended';
+      endReason = 'balance_zero';
+      s.endReason = endReason;
+    }
     persist();
 
-    return { correct, correctOptionId, stake, delta, balance: s.balance, phase: s.phase };
+    return { correct, correctOptionId, stake, delta, balance: s.balance, phase: s.phase, endReason };
   },
 
   async endSession(sessionId) {
     await delay();
     const s = getOrFail(sessionId);
-    s.phase = 'ended';
+    if (s.phase !== 'ended') {
+      s.phase = 'ended';
+      s.endReason = 'player_quit';
+    }
     s.pending = null;
     persist();
     return result(s);

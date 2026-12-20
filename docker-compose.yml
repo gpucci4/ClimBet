@@ -50,8 +50,8 @@ services:
     build:
       context: ./frontend
       args:
-        # true = dati finti, false = usa il backend (quando /api/sessions esiste)
-        VITE_USE_MOCK: ${VITE_USE_MOCK:-true}
+        # false = usa il backend (default), true = dati finti (src/api/mock.js)
+        VITE_USE_MOCK: ${VITE_USE_MOCK:-false}
     restart: unless-stopped
     ports:
       - "${FRONTEND_PORT:-8080}:80"

@@ -32,6 +32,7 @@ const realApi = {
   getResult: (sessionId) => request('GET', `/sessions/${sessionId}/result`),
 };
 
-// Mock attivo di default finché gli endpoint veri non esistono: VITE_USE_MOCK=false per il backend vero.
-export const useMock = import.meta.env.VITE_USE_MOCK !== 'false';
+// Di default si usa il backend vero. Il mock si accende con `npm run dev:mock` (modalità "mock")
+// oppure con VITE_USE_MOCK=true.
+export const useMock = import.meta.env.VITE_USE_MOCK === 'true' || import.meta.env.MODE === 'mock';
 export const api = useMock ? mockApi : realApi;
