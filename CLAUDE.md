@@ -106,6 +106,12 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   `POST /answers` ha già la `phase` giusta, ma `calibrationTotal` resta 6: l'etichetta "Tutorial n/6" può risultare
   sbagliata. Proposta: mostrare solo "Tutorial n" (o "n/6" senza superare il totale).
 - **Timer di riserva del backend:** ora 30 o 40 s (prima anche 10 e 15 s): aggiornare `TIME_LIMITS` in `mock.js`.
+- **nginx e IP del backend (problema già presente):** `frontend/nginx.conf` risolve `backend` una volta sola all'avvio.
+  Se il backend viene ricreato (`docker compose up -d --build backend`) cambia IP e tutte le chiamate `/api` danno
+  **502** finché non si riavvia anche il frontend. Correzione proposta: `resolver 127.0.0.11 valid=10s;` e
+  `set $backend http://backend:3000;` + `proxy_pass $backend;` nel `location /api/` (attenzione: con una variabile
+  `proxy_pass` non riscrive il percorso, quindi va passato l'URI completo così com'è). Dopo la modifica lo smoke
+  test del CI deve restare verde.
 - **Banca domande triplicata:** 360 domande (45 per categoria), stesse 8 categorie.
 
 ### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
