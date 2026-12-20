@@ -10,7 +10,13 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
 3. `AnswerSubmitted` → aggiorna il rating **Glicko** del giocatore (rating + incertezza RD, che parte da 350 e scende
    a ogni risposta; in partita non sotto 70) e la **stima del flow**,
    poi pubblica su `climbetter:engine` un `QuestionPlanned` con `afterIndex` = indice della risposta e una domanda
-   **non ancora fatta** scelta a caso tra le 3 con rating più vicino al **rating obiettivo**:
+   **non ancora fatta** scelta a caso tra le 3 con rating più vicino al **rating obiettivo**.
+   **Prima sceglie la categoria** (`climbetter_engine/categories.py`), poi la domanda dentro quella categoria, con il
+   rating obiettivo calcolato dal **rating del giocatore in quella categoria** (Glicko, parte dal rating generale):
+   - nel tutorial: una delle categorie viste meno volte (così il giocatore viene stimato su tante materie);
+   - in partita: tutte le categorie girano; la più debole esce fino al doppio delle altre, la più forte almeno la
+     metà (tattica "pressione sulla categoria debole"); mai la stessa categoria 3 volte di fila.
+   Obiettivo per fase:
    - calibrazione (`reason: "calibration"`): domanda con il 50% di successo atteso (la più informativa);
    - **fine della calibrazione** (`phase`): l'engine manda `"playing"` quando l'RD è sotto 150 e il rating è stabile
      (le ultime due variazioni in direzioni opposte), non prima della 5ª risposta e comunque alla 8ª; altrimenti
@@ -42,13 +48,14 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 
 | File | Contenuto | Cosa c'è da fare (area 3) |
 |---|---|---|
-| `climbetter_engine/rating.py` | Pattern **Adapter**: `ModelloRating` con `AdattatoreGlicko` (usato) e `AdattatoreElo`; `Valutazione` (rating, RD, rating prudente θ−2RD) | Rating per categoria; aggiornare anche il **rating delle domande** in Mongo |
+| `climbetter_engine/categories.py` | Rating per categoria e scelta della categoria (fatti) | Tarare pesi col simulatore; domande incrociate (`relatedCategories`) |
+| `climbetter_engine/rating.py` | Pattern **Adapter**: `ModelloRating` con `AdattatoreGlicko` (usato) e `AdattatoreElo`; `Valutazione` (rating, RD, rating prudente θ−2RD) | Livello finale = media dei rating prudenti per categoria (da concordare); aggiornare il **rating delle domande** in Mongo |
 | `climbetter_engine/glicko.py`, `elo.py` | Formule Glicko e Elo (le classi "adattate") | Tarare RD iniziale, minimo e soglia di calibrazione col simulatore |
 | `climbetter_engine/flow.py` | Stima del flow e tempo per rispondere (fatti, prima versione) | Tarare i parametri col simulatore |
 | `climbetter_engine/repetition.py` | Ripetizione spaziata (fatta) | Tarare finestre e ritmo col simulatore |
 | `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Domande incrociate (`relatedCategories`) |
 | `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `pressureLevel` (bandit); `phase` fatto |
-| `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating` dopo ogni risposta (fatto) | Rating globale del giocatore (`players.rating`, `categoryRatings`) |
+| `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating` e `players.categoryRatings` (categorie viste nella partita) dopo ogni risposta | Rating globale del giocatore (`players.rating`); usare `categoryRatings` nella partita successiva |
 
 Lo stato delle sessioni è **in memoria**: se l'engine si riavvia, le partite in corso ripartono da rating 1000.
 Lo storico completo è comunque in Mongo (`answers`), se serve ricostruirlo.

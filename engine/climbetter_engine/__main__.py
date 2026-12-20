@@ -20,19 +20,29 @@ log = logging.getLogger("engine")
 
 
 class QuestionCache:
-    """Rating delle domande letti da Mongo, ricaricati ogni REFRESH_S secondi (il seed lo fa il backend)."""
+    """Rating e categorie delle domande letti da Mongo, ricaricati ogni REFRESH_S secondi (il seed lo fa il backend)."""
 
     def __init__(self, collection):
         self.collection = collection
         self.data: dict[str, float] = {}
+        self.cats: dict[str, str] = {}
         self.loaded_at = 0.0
 
-    def __call__(self) -> dict[str, float]:
+    def _refresh(self) -> None:
         if not self.data or time.monotonic() - self.loaded_at > REFRESH_S:
-            self.data = {q["_id"]: float(q["rating"]) for q in self.collection.find({}, {"rating": 1})}
+            docs = list(self.collection.find({}, {"rating": 1, "category": 1}))
+            self.data = {q["_id"]: float(q["rating"]) for q in docs}
+            self.cats = {q["_id"]: q["category"] for q in docs if q.get("category")}
             self.loaded_at = time.monotonic()
             log.info("domande caricate: %d", len(self.data))
+
+    def __call__(self) -> dict[str, float]:
+        self._refresh()
         return self.data
+
+    def categories(self) -> dict[str, str]:
+        self._refresh()
+        return self.cats
 
 
 def write_final_rating(db, engine: Engine, session_id: str) -> None:
@@ -44,11 +54,21 @@ def write_final_rating(db, engine: Engine, session_id: str) -> None:
     log.info("finalRating %s = %d", session_id[:8], rating)
 
 
+def write_category_ratings(db, engine: Engine, session_id: str, player_id: str) -> None:
+    """Aggiorna players.categoryRatings con le categorie viste in questa partita (le altre restano com'erano)."""
+    ratings = engine.category_ratings(session_id)
+    if not ratings or not player_id:
+        return
+    db.players.update_one({"_id": player_id}, {"$set": {f"categoryRatings.{c}": r for c, r in ratings.items()
+                                                       if "." not in c and not c.startswith("$")}})  # nomi validi in Mongo
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     r = redis.Redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)
     db = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017/climbetter")).get_default_database()
-    engine = Engine(QuestionCache(db.questions))
+    cache = QuestionCache(db.questions)
+    engine = Engine(cache, categories=cache.categories)
     consumer = socket.gethostname()
 
     # Al primo avvio il gruppo legge lo stream dall'inizio ("0", non "$"): gli eventi pubblicati prima che
@@ -91,6 +111,7 @@ def main() -> None:
                 # piano come segnale che finalRating è aggiornato anche con l'ultima risposta.
                 if env.get("type") == "AnswerSubmitted":
                     write_final_rating(db, engine, env["sessionId"])
+                    write_category_ratings(db, engine, env["sessionId"], env.get("playerId"))
                 for out in outs:
                     r.xadd(ENGINE_STREAM, {"data": json.dumps(out)}, maxlen=100000, approximate=True)
                     log.info("%s %s -> %s", out["type"], out["sessionId"][:8], out["payload"]["questionId"])
