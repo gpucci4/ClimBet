@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { RULES, stakeError, stakeDelta, phaseAfterAnswer, shuffle, pick, levelLabel } from '../game/rules.js';
 import { provisionalRating } from '../game/elo.js';
 import { populationStats } from '../game/population.js';
+import { categoryStrengths } from '../game/categories.js';
 
 export class GameError extends Error {
   constructor(status, code, message) {
@@ -47,6 +48,9 @@ export function createGameService({
     balance: s.balance,
     questionsAnswered: s.questionsAnswered,
     calibrationTotal: s.calibrationTotal,
+    // La fine della calibrazione la decide l'engine tra questi due limiti (calibrationTotal se è spento).
+    calibrationMin: rules.calibrationMin,
+    calibrationMax: rules.calibrationMax,
   });
 
   const optionText = (q, optionId) =>
@@ -87,6 +91,7 @@ export function createGameService({
 
   async function toResult(s) {
     const rating = s.finalRating;
+    const categories = categoryStrengths(s.categoryResults, rating);
     return {
       sessionId: s._id,
       playerId: s.playerId,
@@ -96,6 +101,7 @@ export function createGameService({
       accuracy: s.questionsAnswered ? s.correctCount / s.questionsAnswered : 0,
       finalBalance: s.balance,
       endReason: s.endReason ?? null,
+      ...(categories.length ? { categories } : {}),
       // Confronto solo con gli altri giocatori e solo con partite che hanno finito la calibrazione.
       population: populationStats(
         await store.endedRatings({ minAnswers: rules.calibrationTotal, excludePlayerId: s.playerId }),

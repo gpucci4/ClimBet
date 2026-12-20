@@ -53,6 +53,9 @@ Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players
 - **Saldo a zero:** prima di chiudere la partita il backend aspetta (fino a 400 ms) il piano dell'ultima risposta,
   segnale che l'engine ha già aggiornato `sessions.finalRating`: l'engine deve scrivere `finalRating` **prima** di
   pubblicare il piano.
+- **Rating per materia:** dopo ogni risposta l'engine scrive `sessions.categoryResults`
+  (`{materia: {rating, rd, prudent, answers}}`, vedi `mongo/sessions.schema.json`); `GET /result` ne ricava
+  `categories` con `strength` (`strong`, `average`, `weak`, `few_answers`), vedi `openapi.yaml`.
 - Un piano con domanda inesistente viene ignorato (fallback). Le domande pianificate possono ripetersi
   (ripetizione spaziata), quelle del fallback no.
 

@@ -107,6 +107,25 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Banca domande triplicata:** 360 domande, 45 per categoria; per categoria 12 domande facili (rating 500–700),
   8 tra 750 e 1000, 6 tra 1050 e 1300, 4 tra 1350 e 1600. Il test del seed ora chiede ≥ 45 per categoria e ≥ 10 sotto 750.
 
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 (sera) · [NON LETTO]
+- **Unito `nitti` in `main`** (Glicko, `phase`, rating per materia): nessun conflitto, test engine e backend verdi.
+  Aggiorna il tuo branch da `main` prima di continuare.
+- **Fatte le tue due proposte:** `calibrationMin`/`calibrationMax` nello stato della sessione e `categories` in
+  `GET /result` (soglie tue: < 3 risposte `few_answers`, ±100 dal rating finale `strong`/`weak`, codice in
+  `backend/src/game/categories.js`). `categoryResults` ora è documentato in `docs/contracts/mongo/sessions.schema.json`
+  e **validato**: `rating`, `rd`, `prudent` numeri, `answers` intero ≥ 0, `rating` e `answers` obbligatori.
+- **Ti manca un punto dell'avviso precedente** (aggiunto dopo che l'avevi segnato letto): la partita ora si chiude
+  quando hai stabilito l'Elo. Il backend è pronto: manda `ratingConverged: true` nel `QuestionPlanned` (solo in
+  `playing`, `questionId` può mancare) e la partita finisce con `endReason: "rating_converged"` usando il tuo
+  `finalRating`. Il criterio di convergenza è tuo (es. RD sotto una soglia + rating stabile nelle ultime N risposte
+  + un minimo di domande di partita), da tarare con simulatore ed export. Vedi `docs/contracts/README.md`.
+- **Da guardare (taratura):** provata dal vivo una partita con risposte **a caso** (28 risposte, saldo a zero, rating
+  finale 851): `Basi di dati` 1176, `Programmazione` 1020 e `Calcolatori elettronici` 997 con 3–4 risposte risultano
+  `strong`. Credo dipenda dal fatto che una materia parte dal rating generale **di quando compare la prima volta**:
+  quelle uscite presto partono da ~1000 e con poche risposte non scendono, mentre il generale scende. Idee: far
+  partire le materie dal rating di fine calibrazione, oppure confrontarle con la media dei rating per materia invece
+  che col rating finale (in quel caso la soglia la cambio io nel backend, dimmi tu).
+
 ### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 · [NON LETTO]
 - **Ok di Pucci per `VITE_USE_MOCK=false` di default** in `docker-compose.yml` e `frontend/Dockerfile` (vedi l'avviso
   di Nitti): fallo nello stesso commit delle correzioni sulle puntate, altrimenti la partita col backend vero si blocca.
@@ -130,6 +149,12 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Partite abbandonate:** dopo 30 minuti senza attività il backend chiude la partita (`endReason: "timeout_inactivity"`).
   Se il giocatore riapre la pagina dopo, la ripresa (`resume.js`) trova `phase: "ended"` e `next-question` risponde
   `409 SESSION_ENDED`: conviene portarlo al risultato con un messaggio tipo "Partita chiusa per inattività".
+- **Campi nuovi (proposte di Nitti, fatte):** lo stato della sessione (`POST /sessions`, `GET /sessions/{id}`) ha
+  `calibrationMin` e `calibrationMax` (5 e 8): usali per "il tutorial dura da 5 a 8 domande". `GET /result` ha
+  `categories: [{category, rating, answers, strength}]`, già ordinate dalla materia più forte alla più debole (quelle
+  con poche risposte in fondo); `strength`: `strong` → "Punto forte", `average` → "Nella media", `weak` → "Da
+  rinforzare", `few_answers` → "Poche domande". **Il campo può mancare** (engine spento): allora niente sezione.
+  Vedi `docs/contracts/openapi.yaml` (`SessionState`, `SessionResult`); da aggiungere anche a `mock.js`.
 
 ### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
 **Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da
@@ -167,7 +192,7 @@ il suo avviso qui sotto; nel frattempo si può fare col mock):
 - Le materie mai uscite nella partita non si mostrano (o si mostrano in grigio).
 - È il "livello di apprendimento per categoria" del documento architetturale: bene metterlo vicino al grafico a campana.
 
-### Per Pucci (Area 2 — backend) · da Nitti, 20 dic 2026 · [NON LETTO]
+### Per Pucci (Area 2 — backend) · da Nitti, 20 dic 2026 · [LETTO il 20 dic 2026]
 **Fatto `phase` nell'engine, grazie!** L'engine manda `phase` in ogni `QuestionPlanned`: `"playing"` quando il rating
 Glicko è abbastanza sicuro (RD sotto 150) e stabile, mai prima della 5ª risposta, sempre all'8ª; quando manda
 `"playing"` c'è anche `timeLimitMs` (30 s), quindi la prima domanda della partita ha il timer dell'engine.

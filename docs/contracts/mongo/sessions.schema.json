@@ -135,6 +135,32 @@
         "null"
       ]
     },
+    "categoryResults": {
+      "type": "object",
+      "description": "Scritto dall'engine dopo ogni risposta: rating per materia della singola partita. answers = risposte in quella materia (con 1–2 il rating è poco affidabile); prudent = rating − 2·RD. Il backend ne ricava SessionResult.categories.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "rating",
+          "answers"
+        ],
+        "properties": {
+          "rating": {
+            "type": "number"
+          },
+          "rd": {
+            "type": "number"
+          },
+          "prudent": {
+            "type": "number"
+          },
+          "answers": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
     "askedQuestionIds": {
       "type": "array",
       "items": {

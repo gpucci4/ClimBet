@@ -418,3 +418,30 @@ test('partite abbandonate: chiuse con timeout_inactivity, quelle attive no', asy
   assert.equal(res.endReason, 'timeout_inactivity');
   assert.equal(await game.closeInactive({ idleMs }), 0); // non la richiude
 });
+
+test('stato sessione: calibrationMin e calibrationMax per il tutorial "da 5 a 8"', async () => {
+  const { call } = await setup();
+  const { body } = await call('POST', '/sessions');
+  assert.equal(body.calibrationMin, RULES.calibrationMin);
+  assert.equal(body.calibrationMax, RULES.calibrationMax);
+  const state = (await call('GET', `/sessions/${body.sessionId}`)).body;
+  assert.equal(state.calibrationMin, RULES.calibrationMin);
+  assert.equal(state.calibrationMax, RULES.calibrationMax);
+});
+
+test('risultato: categories dai rating per materia dell\'engine, assente senza dati', async () => {
+  const ctx = await setup();
+  const { call, store } = ctx;
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  await answer(ctx, sessionId, { right: true, stake: 1 });
+  store.sessions.get(sessionId).finalRating = 1000;
+  let res = (await call('POST', `/sessions/${sessionId}/end`)).body;
+  assert.equal('categories' in res, false); // engine spento: niente sezione
+
+  store.sessions.get(sessionId).categoryResults = {
+    Fisica: { rating: 850, rd: 90, prudent: 670, answers: 3 },
+    'Basi di dati': { rating: 1150, rd: 90, prudent: 970, answers: 4 },
+  };
+  res = (await call('GET', `/sessions/${sessionId}/result`)).body;
+  assert.deepEqual(res.categories.map((c) => [c.category, c.strength]), [['Basi di dati', 'strong'], ['Fisica', 'weak']]);
+});

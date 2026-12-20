@@ -45,7 +45,8 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   Puntate: **multipli di 100, minimo 100** (100, 200, 300… fino al saldo); saldo iniziale 1000 (ancora proposta).
   Timer: lo decide l'engine (`timeLimitMs` nel piano); se il piano manca il backend sceglie a caso tra 30 e 40 s.
   Calibrazione: 6 domande di default; tra la 5ª e l'8ª risposta può chiuderla (o allungarla) l'engine con
-  `phase` in `QuestionPlanned` (il backend aspetta il piano fino a 400 ms).
+  `phase` in `QuestionPlanned` (il backend aspetta il piano fino a 400 ms). Lo stato della sessione riporta
+  `calibrationMin`/`calibrationMax` (5 e 8) per il testo "il tutorial dura da 5 a 8 domande".
 - **Validatori Mongo:** all'avvio il backend applica gli schemi di `docs/contracts/mongo/` come validatori delle
   collezioni (`backend/src/db/validators.js` li converte: date-time → `Date`, integer → int/long).
   `MONGO_VALIDATION=error` (default) rifiuta i documenti non validi, `warn` li accetta segnalandoli nel log di Mongo,
@@ -64,6 +65,10 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   di 5 partite valide usa una distribuzione a priori (media 1000, dev. std 200): le partite di prova e gli smoke
   test (3 risposte) non sporcano le statistiche. La stima segnaposto del backend resta solo come riserva, se l'engine
   non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
+- **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia
+  della partita; `GET /result` lo restituisce in `categories` con un'etichetta (`backend/src/game/categories.js`):
+  `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è almeno 100 sopra / sotto il rating
+  finale, altrimenti `average`. Senza dati dell'engine il campo manca.
 
 Prova rapida:
 

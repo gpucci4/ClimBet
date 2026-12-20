@@ -158,7 +158,9 @@ components:
         phase: { $ref: "#/components/schemas/Phase" }
         balance: { type: integer, minimum: 0, description: Punti disponibili da puntare }
         questionsAnswered: { type: integer, minimum: 0 }
-        calibrationTotal: { type: integer, description: "Numero di domande di calibrazione (5–8, da tarare)" }
+        calibrationTotal: { type: integer, description: "Domande di calibrazione se l'engine è spento (6)" }
+        calibrationMin: { type: integer, description: "Minimo di domande di calibrazione (5): l'engine può chiuderla da qui" }
+        calibrationMax: { type: integer, description: "Massimo di domande di calibrazione (8): poi si passa comunque alla partita" }
 
     ServedQuestion:
       type: object
@@ -219,6 +221,25 @@ components:
         accuracy: { type: number, minimum: 0, maximum: 1 }
         finalBalance: { type: integer }
         endReason: { $ref: "#/components/schemas/EndReason" }
+        categories:
+          type: array
+          description: >-
+            Punti forti e deboli per materia, dai rating per materia dell'engine (sessions.categoryResults).
+            Ordinate dalla più forte alla più debole, con le materie con poche risposte in fondo.
+            Assente se l'engine non ha dati (es. engine spento): in quel caso il frontend non mostra la sezione.
+          items:
+            type: object
+            required: [category, rating, answers, strength]
+            properties:
+              category: { type: string }
+              rating: { type: integer, description: Rating della materia in questa partita }
+              answers: { type: integer, description: Risposte date in questa materia }
+              strength:
+                type: string
+                enum: [strong, average, weak, few_answers]
+                description: >-
+                  few_answers = meno di 3 risposte; strong = rating ≥ rating finale + 100;
+                  weak = rating ≤ rating finale − 100; altrimenti average.
         population:
           type: object
           description: Dati per il grafico a campana con il punto del giocatore. Calcolati sugli altri giocatori (ultima partita di ciascuno, solo se ha finito la calibrazione); con meno di 5 partite valide è una distribuzione a priori (media 1000, dev. std 200).
