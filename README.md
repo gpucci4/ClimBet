@@ -34,11 +34,11 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
 - **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend. Il file è
   l'elenco ufficiale: aggiunge le domande nuove (senza toccare i rating già aggiornati dall'engine) e
   **toglie dal database quelle non più presenti** (lo storico delle risposte resta).
-  Contenuto: **120 domande sulle materie dei corsi DEI del Politecnico di Bari**, livello triennale
-  (dal I anno, rating ~700, al III anno, rating ~1550), 15 per categoria:
+  Contenuto: **360 domande sulle materie dei corsi DEI del Politecnico di Bari**, livello triennale
+  (dal I anno, rating ~500, al III anno, rating ~1600), 45 per categoria (un terzo sotto 750):
   Analisi matematica (`an-`), Fisica (`fis-`), Programmazione (`prog-`), Algoritmi e strutture dati (`asd-`),
   Basi di dati (`db-`), Reti di calcolatori (`net-`), Sistemi operativi (`os-`), Calcolatori elettronici (`arch-`).
-  Per aggiungerne: nuovo `_id` (es. `net-0016`), risposta giusta con optionId `…-a`, 3 distrattori
+  Per aggiungerne: nuovo `_id` (es. `net-0046`), risposta giusta con optionId `…-a`, 3 distrattori
   `…-b/-c/-d` (con `errorType` facoltativo), `relatedCategories` per le domande incrociate.
   `backend/test/seed.test.js` controlla che il file sia valido.
 - **Regole** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.

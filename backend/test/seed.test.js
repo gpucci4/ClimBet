@@ -29,11 +29,13 @@ test('seed: ogni domanda è ben formata', () => {
   }
 });
 
-test('seed: almeno 12 domande per categoria, con difficoltà distribuite', () => {
+test('seed: almeno 45 domande per categoria, con molte domande facili', () => {
   for (const cat of categories) {
     const ratings = questions.filter((q) => q.category === cat).map((q) => q.rating);
-    assert.ok(ratings.length >= 12, `${cat}: solo ${ratings.length} domande`);
-    assert.ok(Math.min(...ratings) <= 850, `${cat}: mancano domande facili`);
+    assert.ok(ratings.length >= 45, `${cat}: solo ${ratings.length} domande`);
+    // il flow cerca domande al 60–80% di successo: per i giocatori deboli servono domande sotto 750
+    const easy = ratings.filter((r) => r < 750).length;
+    assert.ok(easy >= 10, `${cat}: solo ${easy} domande facili (rating < 750)`);
     assert.ok(Math.max(...ratings) >= 1300, `${cat}: mancano domande difficili`);
   }
 });

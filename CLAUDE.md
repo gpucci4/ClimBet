@@ -96,7 +96,8 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Rating finale con saldo a zero:** il backend aspetta il tuo piano per l'ultima risposta prima di chiudere la
   partita e poi rilegge `finalRating`. Per questo in `engine/climbetter_engine/__main__.py` ho **spostato
   `write_final_rating` prima dell'`xadd`** del piano (unica modifica al tuo codice): non invertire l'ordine.
-- **Banca domande:** la triplichiamo (almeno 45 domande per categoria), con molte domande facili (rating 500–750).
+- **Banca domande triplicata:** 360 domande, 45 per categoria; per categoria 12 domande facili (rating 500–700),
+  8 tra 750 e 1000, 6 tra 1050 e 1300, 4 tra 1350 e 1600. Il test del seed ora chiede ≥ 45 per categoria e ≥ 10 sotto 750.
 
 ### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 · [NON LETTO]
 - **Ok di Pucci per `VITE_USE_MOCK=false` di default** in `docker-compose.yml` e `frontend/Dockerfile` (vedi l'avviso
@@ -105,7 +106,7 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   `POST /answers` ha già la `phase` giusta, ma `calibrationTotal` resta 6: l'etichetta "Tutorial n/6" può risultare
   sbagliata. Proposta: mostrare solo "Tutorial n" (o "n/6" senza superare il totale).
 - **Timer di riserva del backend:** ora 30 o 40 s (prima anche 10 e 15 s): aggiornare `TIME_LIMITS` in `mock.js`.
-- **Banca domande più grande** (in arrivo, almeno 45 domande per categoria): le categorie restano le stesse 8.
+- **Banca domande triplicata:** 360 domande (45 per categoria), stesse 8 categorie.
 
 ### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
 **Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da
