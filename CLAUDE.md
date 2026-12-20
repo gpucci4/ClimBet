@@ -96,6 +96,8 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Rating finale con saldo a zero:** il backend aspetta il tuo piano per l'ultima risposta prima di chiudere la
   partita e poi rilegge `finalRating`. Per questo in `engine/climbetter_engine/__main__.py` ho **spostato
   `write_final_rating` prima dell'`xadd`** del piano (unica modifica al tuo codice): non invertire l'ordine.
+- **Export dei dati per la taratura:** `./scripts/export-data.sh [--all] [--since 2026-12-21]` crea in `exports/` i CSV
+  di partite, risposte e domande (tempi, puntate, timer, fonte engine/fallback, % giuste per domanda…). Vedi README.
 - **Banca domande triplicata:** 360 domande, 45 per categoria; per categoria 12 domande facili (rating 500–700),
   8 tra 750 e 1000, 6 tra 1050 e 1300, 4 tra 1350 e 1600. Il test del seed ora chiede ≥ 45 per categoria e ≥ 10 sotto 750.
 

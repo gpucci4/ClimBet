@@ -76,6 +76,25 @@ cd backend && npm install && npm test
 docker run --rm -v "$PWD":/app -w /app node:22-alpine sh -c "npm install && npm test"
 ```
 
+## Export dei dati (taratura e relazione)
+
+```bash
+./scripts/export-data.sh                     # partite con calibrazione completa (≥ 6 risposte)
+./scripts/export-data.sh --all               # tutte, anche quelle di prova
+./scripts/export-data.sh --since 2026-12-21  # solo le partite iniziate da quella data (es. i test con persone reali)
+```
+
+Crea `exports/<data-ora>/` (ignorata da git, contiene i nickname) con:
+- `sessions.csv`: una riga per partita (durata, risposte di calibrazione, accuratezza in partita, timeout, domande
+  scelte dall'engine, saldo finale e massimo, rating finale);
+- `answers.csv`: una riga per risposta (domanda, categoria, esito, errore, puntata e quota del saldo puntata,
+  tempo di risposta, timer, fonte engine/fallback, rating finale della partita);
+- `questions.csv`: una riga per domanda (rating del seed e attuale, volte risposta, % giuste, tempo medio, timeout,
+  errore più frequente): utile per correggere i rating delle domande troppo facili o difficili;
+- `summary.json`: filtri usati e conteggi.
+
+I CSV usano la virgola e il punto decimale (pandas: `pd.read_csv(...)`; Excel: Dati → Da testo/CSV).
+
 ## Prova dello stack completo e CI
 
 Con lo stack avviato (`docker compose up -d --build`), una partita di prova end-to-end passando da nginx:
@@ -105,7 +124,7 @@ con le stesse risposte di `docs/contracts/openapi.yaml`. Gli endpoint veri ora e
 ```
 backend/        API (area 2)
 .github/        CI (GitHub Actions)
-scripts/        smoke-test.sh: partita di prova sullo stack avviato
+scripts/        smoke-test.sh: partita di prova sullo stack avviato; export-data.sh: dati in CSV
 engine/         motore adattivo (area 3): Python, scheletro funzionante — vedi engine/README.md
 frontend/       UI (area 1): React + Vite, schermate in src/screens, stati di gioco in src/game
 docs/contracts/ contratti condivisi: OpenAPI, eventi, schema MongoDB

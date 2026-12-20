@@ -161,3 +161,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+
+# Export dei dati di gioco (scripts/export-data.sh): contengono i nickname
+exports/
