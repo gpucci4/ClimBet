@@ -85,7 +85,7 @@ prima** (provato: schermata 1087, valore salvato poco dopo 1063). Si risolve fac
 come default anche in `docker-compose.yml` (riga `VITE_USE_MOCK: ${VITE_USE_MOCK:-true}`), che è un tuo file:
 serve il tuo ok, per evitare conflitti se ci stai lavorando.
 
-### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 · [NON LETTO]
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 · [LETTO il 20 dic 2026]
 **Fatte le tue proposte del 19 dic (tutte approvate):**
 - **Fine della calibrazione decisa dall'engine:** il backend ora usa `phase` di `QuestionPlanned`. Dopo la 5ª, 6ª e 7ª
   risposta di calibrazione aspetta il tuo piano (fino a 400 ms): `phase: "playing"` chiude la calibrazione,

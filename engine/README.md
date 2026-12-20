@@ -7,18 +7,22 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
 
 1. Legge lo stream Redis `climbetter:game` con il consumer group `engine`.
 2. `QuestionServed` → si segna la domanda fatta e il suo indice (`servedId → index`).
-3. `AnswerSubmitted` → aggiorna l'Elo del giocatore (K 64 in calibrazione, 32 dopo) e la **stima del flow**,
+3. `AnswerSubmitted` → aggiorna il rating **Glicko** del giocatore (rating + incertezza RD, che parte da 350 e scende
+   a ogni risposta; in partita non sotto 70) e la **stima del flow**,
    poi pubblica su `climbetter:engine` un `QuestionPlanned` con `afterIndex` = indice della risposta e una domanda
    **non ancora fatta** scelta a caso tra le 3 con rating più vicino al **rating obiettivo**:
-   - calibrazione (`reason: "calibration"`): domanda con il 50% di successo atteso (la più informativa per l'Elo);
+   - calibrazione (`reason: "calibration"`): domanda con il 50% di successo atteso (la più informativa);
+   - **fine della calibrazione** (`phase`): l'engine manda `"playing"` quando l'RD è sotto 150 e il rating è stabile
+     (le ultime due variazioni in direzioni opposte), non prima della 5ª risposta e comunque alla 8ª; altrimenti
+     `"calibration"`. Il backend ascolta `phase` solo dopo la 5ª, 6ª e 7ª risposta (`calibrationMin`/`Max`).
    - partita (`reason: "flow"`): successo atteso tra 60% e 80%, spostato dal *flow index* (`climbetter_engine/flow.py`).
      Ogni risposta dà un segnale da −1 (troppo difficile) a +1 (troppo facile) che combina sorpresa rispetto all'Elo,
      tempo di risposta relativo al limite e puntata relativa (`stake / balanceBefore`); la media mobile dei segnali
      abbassa l'obiettivo se il giocatore si annoia (domande più difficili) e lo alza se è in difficoltà.
      I parametri sono in cima a `flow.py`, da tarare col simulatore.
    - **tempo per rispondere** (`timeLimitMs`, solo in partita): 30 s di base, fino a 20 s se il giocatore va bene
-     e veloce, fino a 40 s se è in difficoltà (segue il flow index). In calibrazione non viene mandato:
-     il backend lascia la domanda senza timer.
+     e veloce, fino a 40 s se è in difficoltà (segue il flow index). Viene mandato anche per la prima domanda della
+     partita; in calibrazione no: il backend lascia la domanda senza timer.
    - **ripetizione spaziata, la "vendetta"** (`reason: "spaced_repetition"`, `climbetter_engine/repetition.py`):
      una domanda sbagliata torna più avanti nella partita, dentro una finestra (dalla 3ª alla 6ª domanda dopo
      l'errore; se sbaglia ancora, dalla 6ª alla 10ª; massimo 2 ritorni). Dentro la finestra arriva con probabilità
@@ -38,11 +42,12 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 
 | File | Contenuto | Cosa c'è da fare (area 3) |
 |---|---|---|
-| `climbetter_engine/elo.py` | Formula Elo, K | Tarare K e start; aggiornare anche il **rating delle domande** in Mongo |
+| `climbetter_engine/rating.py` | Pattern **Adapter**: `ModelloRating` con `AdattatoreGlicko` (usato) e `AdattatoreElo`; `Valutazione` (rating, RD, rating prudente θ−2RD) | Rating per categoria; aggiornare anche il **rating delle domande** in Mongo |
+| `climbetter_engine/glicko.py`, `elo.py` | Formule Glicko e Elo (le classi "adattate") | Tarare RD iniziale, minimo e soglia di calibrazione col simulatore |
 | `climbetter_engine/flow.py` | Stima del flow e tempo per rispondere (fatti, prima versione) | Tarare i parametri col simulatore |
 | `climbetter_engine/repetition.py` | Ripetizione spaziata (fatta) | Tarare finestre e ritmo col simulatore |
 | `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Domande incrociate (`relatedCategories`) |
-| `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `timeLimitMs`/`pressureLevel` (bandit), `phase` |
+| `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `pressureLevel` (bandit); `phase` fatto |
 | `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating` dopo ogni risposta (fatto) | Rating globale del giocatore (`players.rating`, `categoryRatings`) |
 
 Lo stato delle sessioni è **in memoria**: se l'engine si riavvia, le partite in corso ripartono da rating 1000.
