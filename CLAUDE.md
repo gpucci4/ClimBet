@@ -127,6 +127,9 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   quando la partita finisce e in `GET /result`): `rating_converged` → es. "Il tuo livello è stato stabilito",
   `balance_zero` → "Hai finito i punti", `player_quit`. Aggiornare anche `mock.js` (es. chiudere dopo N domande
   di partita con `rating_converged`). Vedi `docs/contracts/openapi.yaml` (`EndReason`).
+- **Partite abbandonate:** dopo 30 minuti senza attività il backend chiude la partita (`endReason: "timeout_inactivity"`).
+  Se il giocatore riapre la pagina dopo, la ripresa (`resume.js`) trova `phase: "ended"` e `next-question` risponde
+  `409 SESSION_ENDED`: conviene portarlo al risultato con un messaggio tipo "Partita chiusa per inattività".
 
 ### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
 **Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da

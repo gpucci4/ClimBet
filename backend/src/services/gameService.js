@@ -69,11 +69,12 @@ export function createGameService({
   });
 
   // Chiude la partita: rating finale (segnaposto) + evento SessionEnded.
-  async function finish(s, reason) {
+  // expect: condizioni sulla sessione (es. nessuna risposta nel frattempo); se non valgono non chiude e restituisce null.
+  async function finish(s, reason, expect = {}) {
     const answers = await store.listAnswers(s._id);
     const finalRating = s.finalRating ?? provisionalRating(answers, rules.startRating, rules.eloK);
     const set = { phase: 'ended', pending: null, endedAt: now(), endReason: reason, finalRating };
-    await store.updateSession(s._id, set);
+    if (!(await store.updateSession(s._id, set, expect))) return null;
     const ended = { ...s, ...set };
     await events.publish('SessionEnded', { sessionId: s._id, playerId: s.playerId }, {
       reason,
@@ -367,6 +368,23 @@ export function createGameService({
         await finish({ ...after, finalRating: fresh?.finalRating ?? s.finalRating }, endReason);
       }
       return { correct, correctOptionId: correctClientId, stake, delta, balance, phase, endReason };
+    },
+
+    // Chiude le partite abbandonate (browser chiuso): nessuna attività da almeno idleMs → timeout_inactivity.
+    // Attività = inizio partita, ultima domanda servita o ultima risposta. Restituisce quante ne ha chiuse.
+    async closeInactive({ idleMs }) {
+      const limit = now().getTime() - idleMs;
+      let closed = 0;
+      for (const s of await store.listOpenSessions(new Date(limit))) {
+        const answers = await store.listAnswers(s._id);
+        const times = [s.startedAt, s.pending?.servedAt, answers.at(-1)?.answeredAt].filter(Boolean);
+        const lastActivity = Math.max(...times.map((t) => new Date(t).getTime()));
+        if (lastActivity >= limit) continue;
+        // se nel frattempo il giocatore ha risposto o chiesto una domanda, non chiudiamo
+        const expect = { phase: s.phase, questionsAnswered: s.questionsAnswered, 'pending.servedId': s.pending?.servedId ?? null };
+        if (await finish(s, 'timeout_inactivity', expect)) closed++;
+      }
+      return closed;
     },
 
     async endSession(sessionId) {

@@ -38,6 +38,9 @@ export function createMemoryStore({ questions = [] } = {}) {
       Object.assign(s, clone(set));
       return true;
     },
+    async listOpenSessions(startedBefore) {
+      return [...sessions.values()].filter((s) => s.phase !== 'ended' && s.startedAt < startedBefore).map(clone);
+    },
     async insertAnswer(doc) { answers.push(clone(doc)); },
     async listAnswers(sessionId) {
       return answers.filter((a) => a.sessionId === sessionId).sort((a, b) => a.index - b.index).map(clone);

@@ -382,3 +382,39 @@ test('QuestionPlanned senza questionId: valido solo con ratingConverged', async 
   // in calibrazione è ignorato: la prossima domanda arriva dal fallback
   assert.equal((await call('POST', `/sessions/${sessionId}/next-question`)).status, 200);
 });
+
+test('partite abbandonate: chiuse con timeout_inactivity, quelle attive no', async () => {
+  const ctx = await setup();
+  const { call, store, game, events } = ctx;
+  const idleMs = 30 * 60_000;
+  const ago = (ms) => new Date(Date.now() - ms);
+
+  // abbandonata: iniziata 2 ore fa, ultima risposta e ultima domanda servita 1 ora fa
+  const old = (await call('POST', '/sessions')).body.sessionId;
+  await answer(ctx, old, { right: true, stake: 1 });
+  await call('POST', `/sessions/${old}/next-question`);
+  store.sessions.get(old).startedAt = ago(2 * 3600_000);
+  store.sessions.get(old).pending.servedAt = ago(3600_000);
+  for (const a of store.answers) if (a.sessionId === old) a.answeredAt = ago(3600_000);
+
+  // attiva: iniziata 2 ore fa ma ha appena risposto
+  const active = (await call('POST', '/sessions')).body.sessionId;
+  await answer(ctx, active, { right: true, stake: 1 });
+  store.sessions.get(active).startedAt = ago(2 * 3600_000);
+
+  // appena iniziata, ancora nessuna risposta
+  const fresh = (await call('POST', '/sessions')).body.sessionId;
+
+  assert.equal(await game.closeInactive({ idleMs }), 1);
+  assert.equal(store.sessions.get(old).phase, 'ended');
+  assert.equal(store.sessions.get(old).endReason, 'timeout_inactivity');
+  assert.equal(store.sessions.get(active).phase, 'calibration');
+  assert.equal(store.sessions.get(fresh).phase, 'calibration');
+  assert.equal(events.published.filter((e) => e.type === 'SessionEnded').at(-1).payload.reason, 'timeout_inactivity');
+
+  // chi torna dopo la chiusura riceve 409 SESSION_ENDED e può vedere il risultato
+  assert.equal((await call('POST', `/sessions/${old}/next-question`)).body.error, 'SESSION_ENDED');
+  const res = (await call('GET', `/sessions/${old}/result`)).body;
+  assert.equal(res.endReason, 'timeout_inactivity');
+  assert.equal(await game.closeInactive({ idleMs }), 0); // non la richiude
+});

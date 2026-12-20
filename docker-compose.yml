@@ -37,6 +37,7 @@ services:
       MONGO_URL: ${MONGO_URL:-mongodb://mongo:27017/climbetter}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379}
       MONGO_VALIDATION: ${MONGO_VALIDATION:-error}
+      INACTIVITY_TIMEOUT_MIN: ${INACTIVITY_TIMEOUT_MIN:-30}
     ports:
       - "${BACKEND_PORT:-3000}:3000"
     depends_on:

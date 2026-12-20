@@ -47,6 +47,9 @@ Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players
   `endReason: "rating_converged"`: la risposta a `POST /answers` ha già `phase: "ended"` ed `endReason`, e
   `GET /result` riporta `endReason`. In calibrazione il segnale è ignorato. Con `ratingConverged` il `questionId`
   può mancare. Il criterio di convergenza è dell'engine.
+- **Partite abbandonate:** ogni minuto il backend chiude le partite senza attività (inizio, domanda servita o risposta)
+  da `INACTIVITY_TIMEOUT_MIN` minuti (default 30) con `endReason: "timeout_inactivity"` e pubblica `SessionEnded`.
+  Chi torna riceve `409 SESSION_ENDED` su next-question/answers e può leggere `GET /result`.
 - **Saldo a zero:** prima di chiudere la partita il backend aspetta (fino a 400 ms) il piano dell'ultima risposta,
   segnale che l'engine ha già aggiornato `sessions.finalRating`: l'engine deve scrivere `finalRating` **prima** di
   pubblicare il piano.

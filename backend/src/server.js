@@ -27,7 +27,20 @@ const engineConsumer = createEngineConsumer({
 });
 await engineConsumer.start();
 
+// Ogni minuto chiude le partite abbandonate (nessuna attività da config.inactivityMinutes).
+const sweep = config.inactivityMinutes > 0
+  ? setInterval(async () => {
+    try {
+      const closed = await app.game.closeInactive({ idleMs: config.inactivityMinutes * 60_000 });
+      if (closed) app.log.info({ closed }, 'partite chiuse per inattività');
+    } catch (err) {
+      app.log.warn({ err }, 'chiusura partite inattive fallita');
+    }
+  }, 60_000)
+  : null;
+
 const shutdown = async () => {
+  clearInterval(sweep);
   await engineConsumer.stop();
   await app.close();
   await client.close();

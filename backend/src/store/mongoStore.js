@@ -51,6 +51,10 @@ export function createMongoStore(db) {
       return res.matchedCount === 1;
     },
 
+    // Partite non finite iniziate prima di `startedBefore` (candidate alla chiusura per inattività).
+    listOpenSessions: (startedBefore) =>
+      sessions.find({ phase: { $ne: 'ended' }, startedAt: { $lt: startedBefore } }).limit(1000).toArray(),
+
     insertAnswer: (doc) => answers.insertOne(doc),
     listAnswers: (sessionId) => answers.find({ sessionId }).sort({ index: 1 }).toArray(),
 
