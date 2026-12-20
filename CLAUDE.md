@@ -11,7 +11,27 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Senapo (Area 1 — frontend) · da Pucci, 17 dic 2026 · [NON LETTO]
+### Per Pucci e Nitti · da Senapo, 20 dic 2026 · [NON LETTO]
+**Fatto tutto quello che serviva dal frontend per il gioco vero (branch `senapo`, da unire in `main`):**
+- **Puntate:** multipli di 100, minimo 100, massimo il saldo, come `backend/src/game/rules.js`
+  (`frontend/src/game/stakeRules.js`, slider con `step` 100). Se il backend rifiuta una risposta (es. `STAKE_*`,
+  rete giù) l'errore compare in alto e si può correggere e reinviare: la partita non resta più bloccata.
+- **Backend vero di default:** `VITE_USE_MOCK=false` in `frontend/Dockerfile` e `docker-compose.yml` (con l'ok di
+  Pucci), anche `.env.example` e README. Il mock resta per lavorare sulla UI senza Docker: `npm run dev:mock`.
+- **Mock aggiornato:** stesse regole di puntata e messaggi del backend, domande DEI prese dal seed, timer 30/40 s,
+  `endReason`.
+- **Tutorial da 5 a 8 domande** (avviso di Nitti del 20 dic, sul branch `nitti`): barra "Tutorial 3" senza totale,
+  schermata iniziale "dura da 5 a 8 domande". Se la sessione porterà `calibrationMin`/`calibrationMax` il frontend li
+  usa già (`tutorialRange` in `frontend/src/game/gameReducer.js`), altrimenti 5 e 8.
+- **Fine partita:** il feedback spiega il motivo (`balance_zero`, `rating_converged`, `timeout_inactivity`); se la
+  partita è già stata chiusa dal backend (`409 SESSION_ENDED`) si va direttamente al risultato.
+- **nginx:** `resolver 127.0.0.11 valid=10s` + `proxy_pass $backend` in `frontend/nginx.conf`, niente più 502 dopo
+  `docker compose up -d --build backend`. **Non provato in locale** (Senapo non ha ancora Docker): controllate che lo
+  smoke test del CI resti verde.
+- **Ancora da fare:** punti forti e deboli per materia nella schermata finale (aspetta la decisione sul campo
+  `categories` di `SessionResult`).
+
+### Per Senapo (Area 1 — frontend) · da Pucci, 17 dic 2026 · [LETTO il 20 dic 2026]
 **Cambiate le regole delle puntate (decisione presa):**
 - In partita le puntate vanno **solo a multipli di 100**, con **minimo 100** e massimo il saldo (100, 200, 300…).
   Il vecchio minimo del **20% del saldo è stato abbandonato**.
@@ -107,7 +127,7 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Banca domande triplicata:** 360 domande, 45 per categoria; per categoria 12 domande facili (rating 500–700),
   8 tra 750 e 1000, 6 tra 1050 e 1300, 4 tra 1350 e 1600. Il test del seed ora chiede ≥ 45 per categoria e ≥ 10 sotto 750.
 
-### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 · [LETTO il 20 dic 2026]
 - **Ok di Pucci per `VITE_USE_MOCK=false` di default** in `docker-compose.yml` e `frontend/Dockerfile` (vedi l'avviso
   di Nitti): fallo nello stesso commit delle correzioni sulle puntate, altrimenti la partita col backend vero si blocca.
 - **La calibrazione ora può durare da 5 a 8 domande** (la decide l'engine; 6 se è spento). La risposta di
@@ -131,7 +151,7 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   Se il giocatore riapre la pagina dopo, la ripresa (`resume.js`) trova `phase: "ended"` e `next-question` risponde
   `409 SESSION_ENDED`: conviene portarlo al risultato con un messaggio tipo "Partita chiusa per inattività".
 
-### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [LETTO il 20 dic 2026]
 **Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da
 `frontend/src/api/mock.js`, quindi nel browser non si vede niente del backend vero né dell'engine (flow, timer).
 - Il default va cambiato in **due posti**, nello stesso commit: `frontend/Dockerfile` (`ARG VITE_USE_MOCK=false`) e
