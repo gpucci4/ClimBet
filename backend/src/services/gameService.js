@@ -94,6 +94,7 @@ export function createGameService({
       questionsAnswered: s.questionsAnswered,
       accuracy: s.questionsAnswered ? s.correctCount / s.questionsAnswered : 0,
       finalBalance: s.balance,
+      endReason: s.endReason ?? null,
       // Confronto solo con gli altri giocatori e solo con partite che hanno finito la calibrazione.
       population: populationStats(
         await store.endedRatings({ minAnswers: rules.calibrationTotal, excludePlayerId: s.playerId }),
@@ -122,7 +123,7 @@ export function createGameService({
   // Applica il piano: domanda, distrattori su misura, posizione della risposta giusta, pressione.
   // Se il piano non è applicabile (domanda inesistente) restituisce null → fallback.
   async function fromPlan(s, plan) {
-    const q = await store.getQuestion(plan.questionId);
+    const q = typeof plan.questionId === 'string' ? await store.getQuestion(plan.questionId) : null;
     if (!q) return null;
     let distractors = q.distractors;
     if (Array.isArray(plan.distractorIds)) {
@@ -253,7 +254,9 @@ export function createGameService({
       if (envelope?.type !== 'QuestionPlanned') return 'ignored_type';
       engineSeenAt = Date.now();
       const plan = envelope.payload ?? {};
-      if (typeof plan.questionId !== 'string' || !Number.isInteger(plan.afterIndex)) return 'invalid';
+      // questionId può mancare solo se l'engine dichiara chiusa la partita (ratingConverged).
+      const hasQuestion = typeof plan.questionId === 'string';
+      if (!Number.isInteger(plan.afterIndex) || (!hasQuestion && plan.ratingConverged !== true)) return 'invalid';
       const s = await store.getSession(envelope.sessionId);
       if (!s || s.phase === 'ended') return 'no_session';
       // Il piano vale solo per la domanda subito dopo la risposta n. afterIndex.
@@ -344,20 +347,26 @@ export function createGameService({
         pressureLevel: answer.pressureLevel,
       });
 
+      // Il piano dell'engine per questa risposta (se è attivo lo aspettiamo un po') può decidere:
+      // - la fine della calibrazione (phase), tra calibrationMin e calibrationMax;
+      // - la fine della partita perché il rating è stabile (ratingConverged), solo in partita;
+      // e a fine partita il suo arrivo garantisce che sessions.finalRating comprenda quest'ultima risposta.
       const after = { ...s, pending: null, plannedNext: null, balance, questionsAnswered, correctCount };
+      const plan = engineDecidesPhase || s.phase === 'playing' ? await waitForPlan(after) : null;
       if (engineDecidesPhase) {
-        const plan = await waitForPlan(after);
         if (plan?.phase === 'playing' || plan?.phase === 'calibration') phase = plan.phase;
         if (phase !== storedPhase) await store.updateSession(s._id, { phase }, { questionsAnswered, phase: storedPhase });
       }
-      if (phase === 'ended') {
-        // L'engine scrive sessions.finalRating dopo ogni risposta: aspettiamo che abbia elaborato anche
-        // quest'ultima (il suo piano è il segnale), altrimenti il risultato mostrerebbe il rating precedente.
-        const planned = await waitForPlan(after);
-        const fresh = planned ? await store.getSession(s._id) : null;
-        await finish({ ...after, finalRating: fresh?.finalRating ?? s.finalRating }, 'balance_zero');
+      let endReason = phase === 'ended' ? 'balance_zero' : null;
+      if (!endReason && s.phase === 'playing' && plan?.ratingConverged === true) {
+        phase = 'ended';
+        endReason = 'rating_converged';
       }
-      return { correct, correctOptionId: correctClientId, stake, delta, balance, phase };
+      if (endReason) {
+        const fresh = plan ? await store.getSession(s._id) : null;
+        await finish({ ...after, finalRating: fresh?.finalRating ?? s.finalRating }, endReason);
+      }
+      return { correct, correctOptionId: correctClientId, stake, delta, balance, phase, endReason };
     },
 
     async endSession(sessionId) {

@@ -5,9 +5,9 @@
   "description": "Engine → backend. PROPOSTA: l'engine, dopo ogni AnswerSubmitted, decide la prossima domanda e come presentarla. Il backend la usa alla prossima richiesta; se non è arrivata, sceglie a caso (fallback).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["questionId", "afterIndex"],
+  "required": ["afterIndex"],
   "properties": {
-    "questionId": { "type": "string" },
+    "questionId": { "type": "string", "description": "Obbligatorio, salvo quando ratingConverged = true" },
     "afterIndex": { "type": "integer", "minimum": 0, "description": "Indice della risposta che ha generato questa scelta; il backend ignora piani vecchi" },
     "distractorIds": { "type": "array", "items": { "type": "string" }, "description": "Distrattori da mostrare (distrattori su misura); se assente, il backend li sceglie" },
     "correctPosition": { "type": ["integer", "null"], "minimum": 0, "description": "Dove mettere la risposta giusta; null = a caso" },
@@ -15,6 +15,7 @@
     "pressureLevel": { "type": ["integer", "null"] },
     "playerRating": { "type": "number", "description": "Rating stimato del giocatore dopo l'ultima risposta" },
     "phase": { "enum": ["calibration", "playing"], "description": "L'engine decide quando la calibrazione è finita" },
+    "ratingConverged": { "type": "boolean", "description": "true = il rating del giocatore è stabile: il backend chiude la partita (endReason rating_converged). Solo in fase playing." },
     "reason": { "type": "string", "description": "Tattica usata (es. flow, spaced_repetition, cross_category): utile per debug e relazione" }
   }
 }

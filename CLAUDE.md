@@ -96,6 +96,12 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Rating finale con saldo a zero:** il backend aspetta il tuo piano per l'ultima risposta prima di chiudere la
   partita e poi rilegge `finalRating`. Per questo in `engine/climbetter_engine/__main__.py` ho **spostato
   `write_final_rating` prima dell'`xadd`** del piano (unica modifica al tuo codice): non invertire l'ordine.
+- **Decisione del gruppo (20 dic): la partita si chiude quando hai stabilito l'Elo.** Contratto pronto e backend fatto:
+  aggiungi `ratingConverged: true` al `QuestionPlanned` (solo in fase `playing`; `questionId` può mancare) e il
+  backend chiude la partita con `endReason: "rating_converged"`, usando il tuo `finalRating` (scrivilo prima del
+  piano, come già fai). **Da fare nell'engine:** il criterio di convergenza, es. variazione del rating sotto una
+  soglia nelle ultime N risposte di partita e un minimo di domande; da tarare col simulatore e con l'export
+  (una partita troppo corta non convince, una troppo lunga annoia). Vedi `docs/contracts/README.md`.
 - **Export dei dati per la taratura:** `./scripts/export-data.sh [--all] [--since 2026-12-21]` crea in `exports/` i CSV
   di partite, risposte e domande (tempi, puntate, timer, fonte engine/fallback, % giuste per domanda…). Vedi README.
 - **Banca domande triplicata:** 360 domande, 45 per categoria; per categoria 12 domande facili (rating 500–700),
@@ -115,6 +121,12 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   `proxy_pass` non riscrive il percorso, quindi va passato l'URI completo così com'è). Dopo la modifica lo smoke
   test del CI deve restare verde.
 - **Banca domande triplicata:** 360 domande (45 per categoria), stesse 8 categorie.
+- **Decisione del gruppo (20 dic): la partita si chiude quando l'engine ha stabilito l'Elo** (oltre che a fiche finite
+  o uscita). La risposta di `POST /answers` ha già `phase: "ended"`, quindi il flusso verso il risultato funziona,
+  ma `FeedbackScreen.jsx` scrive sempre "Hai finito i punti". Ora c'è il campo **`endReason`** (in `POST /answers`
+  quando la partita finisce e in `GET /result`): `rating_converged` → es. "Il tuo livello è stato stabilito",
+  `balance_zero` → "Hai finito i punti", `player_quit`. Aggiornare anche `mock.js` (es. chiudere dopo N domande
+  di partita con `rating_converged`). Vedi `docs/contracts/openapi.yaml` (`EndReason`).
 
 ### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
 **Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da
@@ -145,7 +157,8 @@ L'idea nasce dalla "Proposta 1" del corso (*Event-Driven Self-Adaptive Architect
 1. **Calibrazione iniziale (5–8 domande, numero esatto da tarare con i test):** stima del livello stile **Elo degli scacchi**.
 2. **Partita vera:** quiz infinito con difficoltà dinamica.
 3. **Niente vite:** il giocatore ha un saldo di **punti da puntare su ogni domanda**. La puntata è una scommessa sulla propria sicurezza e serve anche a raccogliere informazioni sul giocatore (risposta giusta con puntata bassa = insicurezza, sbagliata con puntata alta = misconcezione).
-4. **Fine partita:** niente classifica. Il giocatore vede il proprio **livello di apprendimento** e la sua **posizione nella distribuzione statistica** degli altri giocatori (es. grafico a campana con il suo punto).
+4. **Fine partita:** la partita si chiude quando l'engine ha **stabilito il rating Elo** del giocatore (rating stabile,
+   deciso dal gruppo il 20 dic 2026), oppure quando le fiche finiscono o il giocatore esce. Niente classifica. Il giocatore vede il proprio **livello di apprendimento** e la sua **posizione nella distribuzione statistica** degli altri giocatori (es. grafico a campana con il suo punto).
 
 ### Tattiche adattive (in ordine di priorità di implementazione)
 1. **Stima della zona di flow**: combina correttezza, tempo di risposta e sicurezza (puntata). È il cuore del progetto.

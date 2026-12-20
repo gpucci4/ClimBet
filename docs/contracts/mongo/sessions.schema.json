@@ -48,6 +48,7 @@
       "enum": [
         "player_quit",
         "balance_zero",
+        "rating_converged",
         "timeout_inactivity",
         null
       ]

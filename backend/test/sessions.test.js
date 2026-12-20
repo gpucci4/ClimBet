@@ -343,3 +343,42 @@ test('popolazione: solo partite con calibrazione finita, una per giocatore, escl
   assert.equal(res.population.mean, 1200);
   assert.equal(res.population.stdDev, 0);
 });
+
+test('rating stabile (ratingConverged): la partita si chiude con rating_converged', async () => {
+  const ctx = await setup({ planWaitMs: 500 });
+  const { call, game, events } = ctx;
+  await game.applyPlan(planned('nessuna', { questionId: 'x', afterIndex: 0 }));
+  // l'engine segnala la convergenza già in calibrazione (ignorata) e dalla 2ª risposta di partita
+  fakeEngine(ctx, (s) => ({
+    finalRating: 1100 + s.questionsAnswered,
+    plan: { ratingConverged: s.questionsAnswered === 2 || s.questionsAnswered >= RULES.calibrationTotal + 2 },
+  }));
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  for (let i = 0; i < RULES.calibrationTotal; i++) {
+    const r = await answer(ctx, sessionId, { right: true, stake: 1 });
+    assert.equal(r.body.endReason, null);
+  }
+  let r = await answer(ctx, sessionId, { right: true, stake: 100 });
+  assert.equal(r.body.phase, 'playing');
+  r = await answer(ctx, sessionId, { right: false, stake: 100 });
+  assert.equal(r.body.phase, 'ended');
+  assert.equal(r.body.endReason, 'rating_converged');
+  assert.equal(r.body.balance, 1000);
+
+  const res = (await call('GET', `/sessions/${sessionId}/result`)).body;
+  assert.equal(res.endReason, 'rating_converged');
+  assert.equal(res.rating, 1100 + RULES.calibrationTotal + 2); // rating dopo l'ultima risposta
+  assert.equal(events.published.find((e) => e.type === 'SessionEnded').payload.reason, 'rating_converged');
+  assert.equal((await call('POST', `/sessions/${sessionId}/next-question`)).status, 409);
+});
+
+test('QuestionPlanned senza questionId: valido solo con ratingConverged', async () => {
+  const ctx = await setup();
+  const { call, game } = ctx;
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  await answer(ctx, sessionId, { right: true, stake: 1 });
+  assert.equal(await game.applyPlan(planned(sessionId, { afterIndex: 0 })), 'invalid');
+  assert.equal(await game.applyPlan(planned(sessionId, { afterIndex: 0, ratingConverged: true })), 'stored');
+  // in calibrazione è ignorato: la prossima domanda arriva dal fallback
+  assert.equal((await call('POST', `/sessions/${sessionId}/next-question`)).status, 200);
+});

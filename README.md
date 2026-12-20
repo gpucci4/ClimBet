@@ -55,6 +55,9 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
 - **Rating finale:** lo scrive l'engine in `sessions.finalRating` dopo ogni risposta (il suo Elo, arrotondato);
   a fine partita il backend usa quel valore. Se la partita finisce per saldo a zero, il backend aspetta (fino a
   400 ms) il piano dell'engine per quell'ultima risposta, così il rating la comprende.
+- **Fine partita:** quando l'engine ha stabilito il rating (`ratingConverged` nel piano → `endReason: rating_converged`),
+  quando le fiche finiscono (`balance_zero`) o quando il giocatore esce (`player_quit`). Senza engine si gioca
+  finché finiscono le fiche o si esce.
 - **Confronto con la popolazione** (grafico a campana del risultato): usa solo le partite che hanno finito la
   calibrazione (almeno 6 risposte), **una per giocatore** (l'ultima) ed **esclude il giocatore stesso**. Con meno
   di 5 partite valide usa una distribuzione a priori (media 1000, dev. std 200): le partite di prova e gli smoke

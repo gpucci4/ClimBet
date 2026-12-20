@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["reason", "questionsAnswered", "correctCount", "finalBalance"],
   "properties": {
-    "reason": { "enum": ["player_quit", "balance_zero", "timeout_inactivity"] },
+    "reason": { "enum": ["player_quit", "balance_zero", "rating_converged", "timeout_inactivity"] },
     "questionsAnswered": { "type": "integer", "minimum": 0 },
     "correctCount": { "type": "integer", "minimum": 0 },
     "finalBalance": { "type": "integer", "minimum": 0 }

@@ -42,6 +42,11 @@ Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players
   il backend aspetta il piano (fino a 400 ms) prima di rispondere: `phase: "playing"` chiude la calibrazione,
   `phase: "calibration"` la allunga. Senza `phase` (o senza piano) finisce dopo `calibrationTotal` = 6 risposte;
   dopo 8 si passa comunque alla partita. Il piano con `phase: "playing"` dovrebbe già contenere `timeLimitMs`.
+- **Rating stabilito (`ratingConverged`):** in partita (`phase` = playing) il backend aspetta il piano di ogni risposta
+  (fino a 400 ms, solo se l'engine è attivo). Se il piano ha `ratingConverged: true` la partita si chiude subito con
+  `endReason: "rating_converged"`: la risposta a `POST /answers` ha già `phase: "ended"` ed `endReason`, e
+  `GET /result` riporta `endReason`. In calibrazione il segnale è ignorato. Con `ratingConverged` il `questionId`
+  può mancare. Il criterio di convergenza è dell'engine.
 - **Saldo a zero:** prima di chiudere la partita il backend aspetta (fino a 400 ms) il piano dell'ultima risposta,
   segnale che l'engine ha già aggiornato `sessions.finalRating`: l'engine deve scrivere `finalRating` **prima** di
   pubblicare il piano.
@@ -79,7 +84,8 @@ con `payload` conforme allo schema del `type`. Ogni servizio legge con un **cons
    ✅ **Deciso — puntate a multipli di 100, minimo 100** (100, 200, 300… fino al saldo).
    Con saldo iniziale multiplo di 100 il saldo resta sempre multiplo di 100. In calibrazione la puntata non conta.
    Errori: `STAKE_TOO_LOW`, `STAKE_NOT_MULTIPLE`, `STAKE_TOO_HIGH`.
-3. **Saldo a zero:** fine partita (`balance_zero`) o "ricarica" minima? Il progetto dice "niente vite".
+3. **Fine partita:** ✅ **Deciso (20 dic)** — finisce quando l'engine stabilisce il rating (`rating_converged`), quando
+   le fiche finiscono (`balance_zero`, niente ricarica) o quando il giocatore esce (`player_quit`).
 4. **Timeout:** se il timer scade, conta come risposta sbagliata con perdita della puntata?
 5. **Calibrazione:** ✅ **Deciso — la decide l'engine** con `phase` in `QuestionPlanned`, tra 5 e 8 risposte
    (default 6 se l'engine non la manda o è spento).
