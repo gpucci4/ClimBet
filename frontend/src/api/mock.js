@@ -29,6 +29,7 @@ const QUESTIONS = [
 const START_BALANCE = 1000;
 const CALIBRATION_TOTAL = 6; // come il backend a engine spento (con l'engine: da 5 a 8)
 const TIME_LIMITS = [30000, 40000]; // timer di riserva del backend
+const PLAYING_UNTIL_CONVERGED = 12; // dopo 12 domande di partita il mock chiude con rating_converged
 
 const STAKE_MESSAGES = {
   INVALID_STAKE: 'Puntata non valida',
@@ -189,9 +190,13 @@ export const mockApi = {
 
     if (s.phase === 'calibration' && s.answers.length >= CALIBRATION_TOTAL) s.phase = 'playing';
     let endReason = null;
-    if (s.balance === 0) {
+    if (s.balance === 0) endReason = 'balance_zero';
+    // Come se l'engine avesse stabilito il rating dopo un po' di domande di partita
+    else if (s.phase === 'playing' && s.answers.length >= CALIBRATION_TOTAL + PLAYING_UNTIL_CONVERGED) {
+      endReason = 'rating_converged';
+    }
+    if (endReason) {
       s.phase = 'ended';
-      endReason = 'balance_zero';
       s.endReason = endReason;
     }
     persist();

@@ -1,11 +1,21 @@
 import BellCurve from '../components/BellCurve.jsx';
 
+// Perché la partita è finita (endReason in SessionResult)
+const END_REASONS = {
+  rating_converged: 'Il tuo livello è stato stabilito.',
+  balance_zero: 'Hai finito le fiche.',
+  player_quit: 'Hai terminato tu la partita.',
+  timeout_inactivity: 'La partita è stata chiusa per inattività.',
+};
+
 export default function ResultScreen({ result, onRestart }) {
   const { population } = result;
+  const reason = END_REASONS[result.endReason];
 
   return (
     <div className="card stack">
       <h1 className="title">Fine partita</h1>
+      {reason && <p className="muted">{reason}</p>}
 
       <div className="stats">
         <Stat label="Livello" value={result.level ?? Math.round(result.rating)} />
