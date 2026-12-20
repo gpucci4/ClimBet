@@ -80,6 +80,21 @@ cd backend && npm install && npm test
 docker run --rm -v "$PWD":/app -w /app node:22-alpine sh -c "npm install && npm test"
 ```
 
+## Verifica da macchina pulita (prima della consegna)
+
+Ultima prova: 20 dic 2026, superata (build senza cache ~2 min, avvio ~30 s).
+
+```bash
+git clone <repo> climbet-pulito && cd climbet-pulito    # niente .env, niente node_modules
+docker compose build --no-cache --pull && docker compose up -d
+curl localhost:3000/health                              # {"status":"ok","mongo":"up","redis":"up"}
+./scripts/smoke-test.sh                                 # partita di prova con engine
+docker compose down && docker compose up -d             # i dati restano, il seed non duplica (added: 0)
+docker compose down -v                                  # pulizia
+```
+
+Controllare anche: http://localhost:8080 si apre e si gioca una partita completa; `docker compose logs` senza errori.
+
 ## Export dei dati (taratura e relazione)
 
 ```bash
