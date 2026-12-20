@@ -85,7 +85,7 @@ prima** (provato: schermata 1087, valore salvato poco dopo 1063). Si risolve fac
 come default anche in `docker-compose.yml` (riga `VITE_USE_MOCK: ${VITE_USE_MOCK:-true}`), che è un tuo file:
 serve il tuo ok, per evitare conflitti se ci stai lavorando.
 
-### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 · [NON LETTO]
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 · [LETTO il 20 dic 2026]
 **Fatte le tue proposte del 19 dic (tutte approvate):**
 - **Fine della calibrazione decisa dall'engine:** il backend ora usa `phase` di `QuestionPlanned`. Dopo la 5ª, 6ª e 7ª
   risposta di calibrazione aspetta il tuo piano (fino a 400 ms): `phase: "playing"` chiude la calibrazione,
@@ -146,6 +146,53 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   Il backend accetta solo multipli di 100 (minimo 100) e risponde `400 STAKE_NOT_MULTIPLE`: la partita resta ferma.
   Da fare: minimo 100 fisso, `step={100}` sullo slider, arrotondamento ai multipli di 100 in `clampStake`, stesse
   regole in `mock.js`, e mostrare l'errore del backend se una puntata viene rifiutata (provato il 19 dic da Nitti).
+
+### Per Senapo (Area 1 — frontend) · da Nitti, 20 dic 2026 · [NON LETTO]
+**Il tutorial ora dura da 5 a 8 domande (lo decide l'engine), ma il frontend dice ancora 6:**
+- La fine della calibrazione la decide l'engine (rating Glicko: quando è abbastanza sicuro del livello del giocatore).
+  Il backend la applica già (vedi l'avviso di Pucci del 20 dic); `calibrationTotal` (6) vale solo a engine spento.
+- **Schermata iniziale** (`frontend/src/screens/TutorialIntroScreen.jsx`): ora dice "Le prime 6 domande sono un
+  tutorial". Proposta di testo: *"Il tutorial dura **da 5 a 8 domande**: finisce appena abbiamo capito il tuo
+  livello, così poi ti proponiamo domande alla tua altezza."*
+- **Barra in alto** (`progressLabel` in `frontend/src/game/gameReducer.js`): "Tutorial 3/6" resta su "6/6" se il
+  tutorial si allunga e non arriva mai a 6/6 se si chiude alla 5ª. Proposta: solo **"Tutorial 3"**, senza totale.
+- I numeri 5 e 8 conviene leggerli dalla sessione (`calibrationMin`/`calibrationMax`, proposti a Pucci qui sotto)
+  invece di scriverli a mano; finché non ci sono, ripiegare su "da 5 a 8". Aggiornare anche `mock.js` e i test.
+- Provato da Nitti nel browser il 20 dic con una correzione solo locale (non committata).
+
+**Proposta: punti forti e deboli per materia nella schermata finale** (serve prima il campo nuovo di Pucci, vedi
+il suo avviso qui sotto; nel frattempo si può fare col mock):
+- Una riga per materia, con un'etichetta comprensibile invece del numero: **"Punto forte"**, **"Nella media"**,
+  **"Da rinforzare"** (eventualmente una barra), e **"Poche domande"** per le materie viste meno di 3 volte.
+- Le materie mai uscite nella partita non si mostrano (o si mostrano in grigio).
+- È il "livello di apprendimento per categoria" del documento architetturale: bene metterlo vicino al grafico a campana.
+
+### Per Pucci (Area 2 — backend) · da Nitti, 20 dic 2026 · [NON LETTO]
+**Fatto `phase` nell'engine, grazie!** L'engine manda `phase` in ogni `QuestionPlanned`: `"playing"` quando il rating
+Glicko è abbastanza sicuro (RD sotto 150) e stabile, mai prima della 5ª risposta, sempre all'8ª; quando manda
+`"playing"` c'è anche `timeLimitMs` (30 s), quindi la prima domanda della partita ha il timer dell'engine.
+Provato con una partita vera: calibrazione chiusa alla 5ª, prima domanda della partita con 30 s.
+**Proposta (piccola, tocca il contratto della sessione):** aggiungere `calibrationMin` e `calibrationMax` (5 e 8, da
+`backend/src/game/rules.js`) alla risposta di avvio/stato sessione accanto a `calibrationTotal`, in
+`docs/contracts/openapi.yaml`. Serve al frontend per scrivere al giocatore "il tutorial dura da 5 a 8 domande"
+senza numeri scritti a mano (vedi l'avviso per Senapo qui sopra).
+
+**Rating per materia (fatto nell'engine, 20 dic):** l'engine ora ha un rating Glicko per ogni categoria, sceglie prima
+la categoria (tutte girano, la debole un po' più spesso, mai 3 di fila) e poi la difficoltà in base al livello in
+quella categoria. Dopo ogni risposta scrive:
+- `players.categoryRatings` (già nel contratto): `{categoria: rating}` delle categorie viste nella partita;
+- **nuovo** `sessions.categoryResults` (lo schema `sessions` lo accetta già, ma va documentato in
+  `docs/contracts/mongo/sessions.schema.json`): `{categoria: {rating, rd, prudent, answers}}` della singola partita.
+  `answers` = quante risposte in quella categoria (con 1–2 il rating è poco affidabile); `prudent` = rating − 2·RD.
+
+**Proposta (cambia il contratto `SessionResult` in `docs/contracts/openapi.yaml`, da decidere insieme):** aggiungere
+al risultato un campo opzionale `categories`, letto da `sessions.categoryResults`, per mostrare punti forti e deboli
+nella schermata finale (vedi l'avviso per Senapo qui sopra). Ad esempio:
+`categories: [{ category, rating, answers, strength }]` con `strength` calcolato dal backend:
+`"few_answers"` se `answers < 3`, altrimenti `"strong"` se `rating ≥ rating finale + 100`, `"weak"` se `≤ rating
+finale − 100`, altrimenti `"average"`. Se il campo manca (engine spento) il frontend non mostra la sezione.
+Non usare per ora `prudent` per le etichette: con poche risposte è molto basso (anche negativo); servirà più avanti
+per il livello finale del documento (media dei rating prudenti), da discutere tutti e tre.
 
 ## 1. Cos'è il progetto
 

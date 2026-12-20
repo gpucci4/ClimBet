@@ -26,7 +26,7 @@ def test_rating_finale_segue_il_rating_dell_engine_arrotondato():
     eng.handle(served("q-1000", 0))
     assert eng.final_rating("s1") == 1000  # nessuna risposta: rating di partenza
     eng.handle(answered("q-1000", 0, correct=True))
-    assert eng.final_rating("s1") == 1032  # K 64 in calibrazione, domanda alla pari
+    assert eng.final_rating("s1") == 1175  # Glicko: RD iniziale 350, domanda alla pari
     assert eng.final_rating("s1") == round(eng.sessions["s1"].rating)
 
 
@@ -34,7 +34,7 @@ def test_rating_finale_scende_se_sbaglia():
     eng = Engine(lambda: QUESTIONS, random.Random(0))
     eng.handle(served("q-1000", 0))
     eng.handle(answered("q-1000", 0, correct=False))
-    assert eng.final_rating("s1") == 968
+    assert eng.final_rating("s1") == 825
 
 
 def test_engine_avviato_a_partita_in_corso_non_scrive_il_rating():
@@ -65,5 +65,5 @@ def test_sessioni_diverse_hanno_rating_separati():
     for s, ok in (("a", True), ("b", False)):
         eng.handle(served("q-1000", 0, session=s))
         eng.handle(answered("q-1000", 0, correct=ok, session=s))
-    assert eng.final_rating("a") == 1032
-    assert eng.final_rating("b") == 968
+    assert eng.final_rating("a") == 1175
+    assert eng.final_rating("b") == 825

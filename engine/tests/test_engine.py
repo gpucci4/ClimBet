@@ -50,7 +50,7 @@ def test_answer_produce_question_planned_con_afterindex_corretto():
     p = out["payload"]
     assert p["afterIndex"] == 0
     assert p["questionId"] in QUESTIONS and p["questionId"] != "q-mid"
-    assert p["playerRating"] == 1032.0  # K di calibrazione = 64
+    assert p["playerRating"] == 1175.0  # Glicko: prima risposta con RD 350, salto ampio
 
 
 def test_rating_alto_porta_a_domande_difficili():

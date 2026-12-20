@@ -1,0 +1,131 @@
+import random
+from collections import Counter
+
+import pytest
+
+from climbetter_engine.categories import (MAX_WEIGHT, MIN_WEIGHT, CategoryState, choose_category, weight)
+from climbetter_engine.engine import Engine
+from climbetter_engine.rating import Valutazione
+
+CATS = ["Analisi", "Fisica", "Programmazione", "Reti"]
+# 30 domande per categoria, rating da 500 a 1950
+QUESTIONS = {f"{c[:3]}-{r}": float(r) for c in CATS for r in range(500, 2000, 50)}
+CATEGORY_OF = {q: c for c in CATS for q in QUESTIONS if q.startswith(c[:3])}
+
+
+def env(kind, payload):
+    return {"eventId": "e", "type": kind, "version": 1, "occurredAt": "2026-12-20T10:00:00Z",
+            "sessionId": "s1", "playerId": "p1", "payload": payload}
+
+
+def play(eng, answer, n, first="Ana-1000"):
+    """Gioca n domande; answer(categoria, rating domanda, fase) -> giusta?. Restituisce [(categoria, rating, piano)]."""
+    out, qid, phase = [], first, "calibration"
+    for i in range(n):
+        eng.handle(env("QuestionServed", {"servedId": f"sv{i}", "questionId": qid, "index": i}))
+        [plan] = eng.handle(env("AnswerSubmitted", {
+            "servedId": f"sv{i}", "questionId": qid, "optionId": "x",
+            "correct": answer(CATEGORY_OF[qid], QUESTIONS[qid], phase), "stake": 100, "balanceBefore": 1000,
+            "responseTimeMs": 8000, "timeLimitMs": 30000 if phase == "playing" else None, "timedOut": False,
+            "phase": phase}))
+        out.append((CATEGORY_OF[qid], QUESTIONS[qid], plan["payload"]))
+        qid, phase = plan["payload"]["questionId"], plan["payload"]["phase"]
+    return out
+
+
+def engine(seed=0):
+    return Engine(lambda: QUESTIONS, random.Random(seed), categories=lambda: CATEGORY_OF)
+
+
+# --- regole di scelta della categoria ---
+
+def test_peso_tra_meta_e_doppio():
+    assert weight(1000, 1000) == 1
+    assert weight(800, 1000) == pytest.approx(2)
+    assert weight(1200, 1000) == pytest.approx(0.5)
+    assert weight(0, 1000) == MAX_WEIGHT and weight(3000, 1000) == MIN_WEIGHT
+
+
+def test_mai_tre_volte_di_fila_la_stessa_categoria():
+    st = CategoryState(recent=["Fisica", "Fisica"])
+    rng = random.Random(0)
+    for phase in ("calibration", "playing"):
+        for _ in range(50):
+            assert choose_category(st, CATS, 1000, phase, rng) != "Fisica"
+    assert choose_category(st, ["Fisica"], 1000, "playing", rng) == "Fisica"  # se è l'unica rimasta, va bene
+
+
+def test_in_calibrazione_sceglie_tra_le_categorie_viste_meno():
+    st = CategoryState(served={"Analisi": 2, "Fisica": 1, "Programmazione": 1, "Reti": 2})
+    rng = random.Random(0)
+    assert {choose_category(st, CATS, 1000, "calibration", rng) for _ in range(40)} == {"Fisica", "Programmazione"}
+
+
+def test_in_partita_la_debole_esce_di_piu_ma_la_forte_non_sparisce():
+    st = CategoryState(ratings={"Fisica": Valutazione(700, 80), "Programmazione": Valutazione(1300, 80)})
+    rng = random.Random(1)
+    n = Counter(choose_category(st, CATS, 1000, "playing", rng) for _ in range(6000))
+    # pesi attesi: Fisica 2, Analisi 1, Reti 1, Programmazione 0.5
+    assert n["Fisica"] / n["Analisi"] == pytest.approx(2, rel=0.15)
+    assert n["Programmazione"] / n["Analisi"] == pytest.approx(0.5, rel=0.15)
+
+
+def test_nessuna_categoria_disponibile():
+    assert choose_category(CategoryState(), [], 1000, "playing", random.Random(0)) is None
+
+
+# --- integrazione nell'engine ---
+
+def test_tutte_le_categorie_girano_e_nessuna_tre_volte_di_fila():
+    cats = [c for c, _, _ in play(engine(), lambda c, r, ph: r < 1000, 40)]
+    assert set(cats) == set(CATS)
+    assert all(not (a == b == c) for a, b, c in zip(cats, cats[1:], cats[2:]))
+
+
+def test_calibrazione_tocca_categorie_diverse():
+    cats = [c for c, _, p in play(engine(), lambda c, r, ph: r < 1000, 5)]
+    assert len(set(cats)) == 4  # 5 domande, 4 categorie: le vede tutte
+
+
+def test_difficolta_diversa_per_categoria():
+    # forte in Programmazione (sa tutto fino a 1500), debole in Fisica (solo fino a 700), 1000 nelle altre
+    skill = {"Programmazione": 1500, "Fisica": 700, "Analisi": 1000, "Reti": 1000}
+    eng = engine(3)
+    games = play(eng, lambda c, r, ph: r <= skill[c], 60)
+    ratings = eng.sessions["s1"].categories.ratings
+    assert ratings["Programmazione"].rating > ratings["Analisi"].rating > ratings["Fisica"].rating
+    late = games[30:]
+    asked = {c: [r for cc, r, _ in late if cc == c] for c in CATS}
+    assert sum(asked["Programmazione"]) / len(asked["Programmazione"]) > sum(asked["Fisica"]) / len(asked["Fisica"])
+    count = Counter(c for c, _, _ in late)
+    assert count["Fisica"] > count["Programmazione"] > 0  # la debole esce di più, la forte non sparisce
+
+
+def test_category_ratings_da_salvare():
+    eng = engine()
+    play(eng, lambda c, r, ph: True, 6)
+    saved = eng.category_ratings("s1")
+    assert set(saved) <= set(CATS) and len(saved) == 4
+    assert all(isinstance(v, int) for v in saved.values())
+    assert eng.category_ratings("altra") is None
+
+
+def test_senza_categorie_l_engine_funziona_come_prima():
+    eng = Engine(lambda: QUESTIONS, random.Random(0))
+    eng.handle(env("QuestionServed", {"servedId": "sv0", "questionId": "Ana-1000", "index": 0}))
+    [plan] = eng.handle(env("AnswerSubmitted", {"servedId": "sv0", "questionId": "Ana-1000", "optionId": "x",
+                                                "correct": True, "stake": 100, "balanceBefore": 1000,
+                                                "responseTimeMs": 3000, "timedOut": False, "phase": "calibration"}))
+    assert plan["payload"]["questionId"] in QUESTIONS
+    assert eng.category_ratings("s1") == {}
+
+
+def test_category_results_con_numero_di_risposte_e_rating_prudente():
+    eng = engine()
+    games = play(eng, lambda c, r, ph: True, 10)
+    res = eng.category_results("s1")
+    seen = Counter(c for c, _, _ in games)
+    assert {c: r["answers"] for c, r in res.items()} == dict(seen)
+    for r in res.values():
+        assert abs(r["prudent"] - (r["rating"] - 2 * r["rd"])) <= 2  # differenza solo per arrotondamento
+    assert eng.category_results("altra") is None

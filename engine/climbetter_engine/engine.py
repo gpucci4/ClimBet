@@ -5,15 +5,26 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable
 
-from .elo import K_CALIBRATION, K_PLAYING, START_RATING, expected_score, update_rating
+from .rating import QUESTION_RD, START_RATING, START_RD, AdattatoreGlicko, ModelloRating, Valutazione
+from .categories import CategoryState, choose_category
 from .flow import FlowState, answer_signal, target_rating, time_limit_ms
 from .planner import choose_question
 from .repetition import RepetitionState, pick_repeat
+
+# Fine della calibrazione (la decide l'engine col campo phase di QuestionPlanned).
+# Il backend ascolta la decisione solo tra la 5ª e l'8ª risposta (calibrationMin/Max in backend/src/game/rules.js).
+CALIBRATION_MIN = 5
+CALIBRATION_MAX = 8
+CALIBRATION_RD = 150.0  # sotto questa incertezza il livello è stimato abbastanza bene (documento: soglia sull'RD)
 
 
 @dataclass
 class SessionState:
     rating: float = START_RATING
+    rd: float = START_RD  # incertezza del rating (Glicko): scende a ogni risposta
+    # Variazioni del rating in calibrazione: se le ultime due vanno in direzioni opposte il rating oscilla
+    # attorno al livello vero (stabile); se vanno nella stessa direzione la stima sta ancora salendo/scendendo.
+    calibration_steps: list[float] = field(default_factory=list)
     asked: set[str] = field(default_factory=set)
     served_index: dict[str, int] = field(default_factory=dict)  # servedId -> indice della domanda
     flow: FlowState = field(default_factory=FlowState)
@@ -21,14 +32,20 @@ class SessionState:
     # (se si avvia a partita in corso riparte da 1000 e il rating finale lo stima il backend).
     from_start: bool = False
     repetition: RepetitionState = field(default_factory=RepetitionState)
+    categories: CategoryState = field(default_factory=CategoryState)
 
 
 class Engine:
     """Stato delle sessioni in memoria: se l'engine si riavvia, le partite in corso ripartono da rating 1000."""
 
-    def __init__(self, questions: Callable[[], dict[str, float]], rng: random.Random | None = None):
+    def __init__(self, questions: Callable[[], dict[str, float]], rng: random.Random | None = None,
+                 modello: ModelloRating | None = None,
+                 categories: Callable[[], dict[str, str]] | None = None):
         self.questions = questions  # funzione che restituisce {id domanda: rating}
+        # funzione che restituisce {id domanda: categoria}; senza, l'engine ignora le categorie
+        self.categories = categories or (lambda: {})
         self.rng = rng or random.Random()
+        self.modello = modello or AdattatoreGlicko()
         self.sessions: dict[str, SessionState] = {}
 
     def handle(self, env: dict) -> list[dict]:
@@ -46,6 +63,9 @@ class Engine:
                 from_start=kind == "QuestionServed" and payload.get("index") == 0)
         if kind == "QuestionServed":
             state.asked.add(payload["questionId"])
+            category = self.categories().get(payload["questionId"])
+            if category:
+                state.categories.served_question(category)
             state.served_index[payload["servedId"]] = payload["index"]
             return []
         if kind == "AnswerSubmitted":
@@ -68,25 +88,36 @@ class Engine:
         phase = payload.get("phase", "playing")
         correct = bool(payload.get("correct"))
         question_id = payload["questionId"]
-        k = K_CALIBRATION if phase == "calibration" else K_PLAYING
-        q_rating = questions.get(question_id, START_RATING)
+        categories = self.categories()
+        category = categories.get(question_id)
+        player = Valutazione(state.rating, state.rd)
+        question = Valutazione(questions.get(question_id, START_RATING), QUESTION_RD)
+        # per la previsione conta il livello nella materia della domanda (se l'ha già vista)
+        in_category = state.categories.valutazione(category, state.rating) if category else player
         # Domanda ripetuta (vendetta): misura la memoria, non il livello → non tocca né rating né flow.
         is_repeat = state.repetition.is_repeat(question_id)
 
         if phase == "playing" and not is_repeat:  # in calibrazione si stima solo il livello, il flow parte dalla partita
-            expected = expected_score(state.rating, q_rating)  # prima dell'aggiornamento: è la previsione
+            expected = self.modello.probabilita(in_category, question)  # prima dell'aggiornamento: è la previsione
             state.flow.update(answer_signal(
                 expected, correct,
                 payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
                 payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
             ))
         if not is_repeat:
-            state.rating = update_rating(state.rating, q_rating, correct, k)
+            if category:  # prima del generale: una categoria nuova parte dal rating generale di prima della risposta
+                state.categories.update(self.modello, category, state.rating, question, correct,
+                                        calibration=phase == "calibration")
+            new = self.modello.aggiorna(player, question, correct, calibrazione=phase == "calibration")
+            if phase == "calibration":
+                state.calibration_steps.append(new.rating - state.rating)
+            state.rating, state.rd = new.rating, new.rd
 
         index = state.served_index.pop(payload.get("servedId"), None)
         if index is None:  # QuestionServed perso (es. engine avviato a metà partita): niente piano, il backend va in fallback
             return []
         state.repetition.record(question_id, index, correct, phase, is_repeat)
+        next_phase = next_phase_after(state, phase, answered=index + 1)
 
         repeat = None
         if phase == "playing":  # in calibrazione le domande sbagliate non tornano
@@ -95,8 +126,9 @@ class Engine:
         if repeat:
             next_id, reason = repeat, "spaced_repetition"
         else:
-            next_id = choose_question(questions, target_rating(state.rating, state.flow, phase), state.asked, self.rng)
-            reason = "calibration" if phase == "calibration" else "flow"
+            pool, level = self._pool_for_next(state, questions, categories, next_phase)
+            next_id = choose_question(pool, target_rating(level, state.flow, next_phase), state.asked, self.rng)
+            reason = "calibration" if next_phase == "calibration" else "flow"
         if next_id is None:
             return []
         plan = {
@@ -104,11 +136,59 @@ class Engine:
             "afterIndex": index,
             "playerRating": round(state.rating, 1),
             "reason": reason,
+            "phase": next_phase,
         }
-        if phase == "playing":
-            # in calibrazione niente timeLimitMs: il backend usa il suo default (nessun timer nel tutorial)
+        if next_phase == "playing":
+            # anche sulla prima domanda della partita; in calibrazione niente timeLimitMs (nessun timer nel tutorial)
             plan["timeLimitMs"] = time_limit_ms(state.flow)
         return [envelope("QuestionPlanned", env, plan)]
+
+
+    def _pool_for_next(self, state: SessionState, questions: dict[str, float], categories: dict[str, str],
+                       phase: str) -> tuple[dict[str, float], float]:
+        """Prima la categoria, poi le sue domande e il livello del giocatore in quella categoria."""
+        available = sorted({categories[q] for q in questions if q in categories and q not in state.asked})
+        category = choose_category(state.categories, available, state.rating, phase, self.rng)
+        if category is None:  # niente categorie (o tutte esaurite): come prima, su tutta la banca
+            return questions, state.rating
+        pool = {q: r for q, r in questions.items() if categories.get(q) == category}
+        return pool, state.categories.estimate(category, state.rating)
+
+    def category_ratings(self, session_id: str) -> dict[str, int] | None:
+        """Rating per categoria da salvare in players.categoryRatings (solo le categorie viste in partita)."""
+        state = self.sessions.get(session_id)
+        if state is None or not state.from_start:
+            return None
+        return {c: round(v.rating) for c, v in state.categories.ratings.items()}
+
+    def category_results(self, session_id: str) -> dict[str, dict] | None:
+        """Dettaglio per categoria di QUESTA partita, da salvare in sessions.categoryResults per la schermata finale.
+
+        answers dice quanto è affidabile il rating (con 1 risposta poco); prudent = rating − 2·RD (documento).
+        """
+        state = self.sessions.get(session_id)
+        if state is None or not state.from_start:
+            return None
+        cats = state.categories
+        return {c: {"rating": round(v.rating), "rd": round(v.rd), "prudent": round(v.prudente()),
+                    "answers": cats.answers.get(c, 0)} for c, v in cats.ratings.items()}
+
+
+def next_phase_after(state: SessionState, phase: str, answered: int) -> str:
+    """Fase della prossima domanda: la calibrazione finisce quando il livello è stimato bene.
+
+    Serve un'incertezza bassa (RD sotto CALIBRATION_RD) e un rating stabile (le ultime due variazioni in
+    direzioni opposte); comunque non prima di CALIBRATION_MIN risposte e non dopo CALIBRATION_MAX.
+    """
+    if phase != "calibration":
+        return "playing"
+    if answered >= CALIBRATION_MAX:
+        return "playing"
+    steps = state.calibration_steps
+    stable = len(steps) >= 2 and steps[-1] * steps[-2] < 0
+    if answered >= CALIBRATION_MIN and state.rd < CALIBRATION_RD and stable:
+        return "playing"
+    return "calibration"
 
 
 def envelope(kind: str, cause: dict, payload: dict) -> dict:
