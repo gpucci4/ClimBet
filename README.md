@@ -135,13 +135,14 @@ Prima di un merge su `main` controllate che il CI sia verde (tab **Actions** del
 
 ```bash
 cd frontend && npm install
-npm run dev     # http://localhost:5173, ricarica a ogni modifica
-npm test        # test della logica di gioco (Vitest)
+npm run dev       # http://localhost:5173, usa il backend vero su localhost:3000 (docker compose up)
+npm run dev:mock  # stesso, ma con il finto backend: niente Docker
+npm test          # test della logica di gioco (Vitest)
 ```
 
-Di default il frontend usa ancora il **finto backend** (`frontend/src/api/mock.js`)
-con le stesse risposte di `docs/contracts/openapi.yaml`. Gli endpoint veri ora esistono; per usarli:
-`VITE_USE_MOCK=false npm run dev` (backend su localhost:3000), oppure `VITE_USE_MOCK=false` nel `.env` per Docker.
+Di default il frontend usa il **backend vero**, anche in Docker. Il **finto backend** (`frontend/src/api/mock.js`)
+imita le regole di `backend/src/game/rules.js` e serve solo per lavorare sulla UI senza Docker
+(`npm run dev:mock`, oppure `VITE_USE_MOCK=true` nel `.env` per Docker).
 
 ## Struttura
 

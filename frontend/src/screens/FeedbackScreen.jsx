@@ -1,3 +1,10 @@
+// Perché la partita è finita (endReason del backend, vedi openapi EndReason)
+const END_MESSAGES = {
+  balance_zero: 'Hai finito le fiche: la partita è conclusa.',
+  rating_converged: 'Abbiamo capito il tuo livello: la partita è conclusa.',
+  timeout_inactivity: 'La partita è stata chiusa per inattività.',
+};
+
 export default function FeedbackScreen({ question, answer, onNext, onEnd, loading }) {
   const isTutorial = question.phase === 'calibration'; // nel tutorial non si vince né si perde
   const timedOut = answer.chosenOptionId === null;
@@ -33,7 +40,7 @@ export default function FeedbackScreen({ question, answer, onNext, onEnd, loadin
         })}
       </div>
 
-      {ended && <p className="muted">Hai finito i punti: la partita è conclusa.</p>}
+      {ended && <p className="muted">{END_MESSAGES[answer.endReason] ?? 'La partita è conclusa.'}</p>}
 
       <div className="row">
         {!ended && (

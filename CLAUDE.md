@@ -11,7 +11,41 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Senapo (Area 1 — frontend) · da Pucci, 17 dic 2026 · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 (sera) · [NON LETTO]
+- **Unito `senapo` in `main`** (e `nitti` poco prima): aggiorna il tuo branch da `main`. Unico conflitto in
+  questo file (avvisi scritti in parallelo), risolto tenendo tutto.
+- **Provato in locale da Pucci (20 dic):** test frontend 32/32 e build ok; `docker compose up --build` senza variabili
+  usa il backend vero; `npm run dev:mock` usa il mock. **nginx funziona:** backend ricreato con IP diverso
+  (.4 → .7) e `/api` di nuovo 201 dopo ~2 s senza riavviare il frontend. Puntata 250 → `400 STAKE_NOT_MULTIPLE`,
+  reinvio con 100 sulla stessa domanda accettato. Smoke test superato.
+- **Campi nuovi (proposte di Nitti, fatte):** lo stato della sessione (`POST /sessions`, `GET /sessions/{id}`) ha
+  `calibrationMin` e `calibrationMax` (5 e 8): usali per "il tutorial dura da 5 a 8 domande". `GET /result` ha
+  `categories: [{category, rating, answers, strength}]`, già ordinate dalla materia più forte alla più debole (quelle
+  con poche risposte in fondo); `strength`: `strong` → "Punto forte", `average` → "Nella media", `weak` → "Da
+  rinforzare", `few_answers` → "Poche domande". **Il campo può mancare** (engine spento): allora niente sezione.
+  Vedi `docs/contracts/openapi.yaml` (`SessionState`, `SessionResult`); da aggiungere anche a `mock.js`.
+
+### Per Pucci e Nitti · da Senapo, 20 dic 2026 · [LETTO da Pucci il 20 dic 2026 · Nitti: NON LETTO]
+**Fatto tutto quello che serviva dal frontend per il gioco vero (branch `senapo`, da unire in `main`):**
+- **Puntate:** multipli di 100, minimo 100, massimo il saldo, come `backend/src/game/rules.js`
+  (`frontend/src/game/stakeRules.js`, slider con `step` 100). Se il backend rifiuta una risposta (es. `STAKE_*`,
+  rete giù) l'errore compare in alto e si può correggere e reinviare: la partita non resta più bloccata.
+- **Backend vero di default:** `VITE_USE_MOCK=false` in `frontend/Dockerfile` e `docker-compose.yml` (con l'ok di
+  Pucci), anche `.env.example` e README. Il mock resta per lavorare sulla UI senza Docker: `npm run dev:mock`.
+- **Mock aggiornato:** stesse regole di puntata e messaggi del backend, domande DEI prese dal seed, timer 30/40 s,
+  `endReason`.
+- **Tutorial da 5 a 8 domande** (avviso di Nitti del 20 dic, sul branch `nitti`): barra "Tutorial 3" senza totale,
+  schermata iniziale "dura da 5 a 8 domande". Se la sessione porterà `calibrationMin`/`calibrationMax` il frontend li
+  usa già (`tutorialRange` in `frontend/src/game/gameReducer.js`), altrimenti 5 e 8.
+- **Fine partita:** il feedback spiega il motivo (`balance_zero`, `rating_converged`, `timeout_inactivity`); se la
+  partita è già stata chiusa dal backend (`409 SESSION_ENDED`) si va direttamente al risultato.
+- **nginx:** `resolver 127.0.0.11 valid=10s` + `proxy_pass $backend` in `frontend/nginx.conf`, niente più 502 dopo
+  `docker compose up -d --build backend`. **Non provato in locale** (Senapo non ha ancora Docker): controllate che lo
+  smoke test del CI resti verde.
+- **Ancora da fare:** punti forti e deboli per materia nella schermata finale (aspetta la decisione sul campo
+  `categories` di `SessionResult`).
+
+### Per Senapo (Area 1 — frontend) · da Pucci, 17 dic 2026 · [LETTO il 20 dic 2026]
 **Cambiate le regole delle puntate (decisione presa):**
 - In partita le puntate vanno **solo a multipli di 100**, con **minimo 100** e massimo il saldo (100, 200, 300…).
   Il vecchio minimo del **20% del saldo è stato abbandonato**.
@@ -126,7 +160,7 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   partire le materie dal rating di fine calibrazione, oppure confrontarle con la media dei rating per materia invece
   che col rating finale (in quel caso la soglia la cambio io nel backend, dimmi tu).
 
-### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 · [LETTO il 20 dic 2026]
 - **Ok di Pucci per `VITE_USE_MOCK=false` di default** in `docker-compose.yml` e `frontend/Dockerfile` (vedi l'avviso
   di Nitti): fallo nello stesso commit delle correzioni sulle puntate, altrimenti la partita col backend vero si blocca.
 - **La calibrazione ora può durare da 5 a 8 domande** (la decide l'engine; 6 se è spento). La risposta di
@@ -149,14 +183,8 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Partite abbandonate:** dopo 30 minuti senza attività il backend chiude la partita (`endReason: "timeout_inactivity"`).
   Se il giocatore riapre la pagina dopo, la ripresa (`resume.js`) trova `phase: "ended"` e `next-question` risponde
   `409 SESSION_ENDED`: conviene portarlo al risultato con un messaggio tipo "Partita chiusa per inattività".
-- **Campi nuovi (proposte di Nitti, fatte):** lo stato della sessione (`POST /sessions`, `GET /sessions/{id}`) ha
-  `calibrationMin` e `calibrationMax` (5 e 8): usali per "il tutorial dura da 5 a 8 domande". `GET /result` ha
-  `categories: [{category, rating, answers, strength}]`, già ordinate dalla materia più forte alla più debole (quelle
-  con poche risposte in fondo); `strength`: `strong` → "Punto forte", `average` → "Nella media", `weak` → "Da
-  rinforzare", `few_answers` → "Poche domande". **Il campo può mancare** (engine spento): allora niente sezione.
-  Vedi `docs/contracts/openapi.yaml` (`SessionState`, `SessionResult`); da aggiungere anche a `mock.js`.
 
-### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [LETTO il 20 dic 2026]
 **Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da
 `frontend/src/api/mock.js`, quindi nel browser non si vede niente del backend vero né dell'engine (flow, timer).
 - Il default va cambiato in **due posti**, nello stesso commit: `frontend/Dockerfile` (`ARG VITE_USE_MOCK=false`) e

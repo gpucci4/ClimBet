@@ -1,6 +1,6 @@
-import { clampStake, minStake } from '../game/stakeRules.js';
+import { clampStake, minStake, STAKE_STEP } from '../game/stakeRules.js';
 
-// Scelta della puntata: dal minimo (20% del saldo) al saldo disponibile.
+// Scelta della puntata: multipli di 100, da 100 al saldo disponibile.
 const PRESETS = [
   { label: 'Minimo', fraction: 0 },
   { label: '50%', fraction: 0.5 },
@@ -22,6 +22,7 @@ export default function StakeSlider({ value, balance, onChange, disabled }) {
         type="range"
         min={min}
         max={balance}
+        step={STAKE_STEP}
         value={value}
         disabled={disabled || min === balance}
         onChange={(e) => onChange(clampStake(e.target.value, balance))}
@@ -39,7 +40,7 @@ export default function StakeSlider({ value, balance, onChange, disabled }) {
           </button>
         ))}
       </div>
-      <p className="stake__hint">Puntata minima: {min} (20% del saldo)</p>
+      <p className="stake__hint">Si punta a multipli di {STAKE_STEP}, minimo {min}.</p>
     </div>
   );
 }

@@ -4,8 +4,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-# true = usa il finto backend (src/api/mock.js); false = API vere
-ARG VITE_USE_MOCK=true
+# false = API vere (default); true = finto backend (src/api/mock.js)
+ARG VITE_USE_MOCK=false
 ENV VITE_USE_MOCK=$VITE_USE_MOCK
 RUN npm run build
 

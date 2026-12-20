@@ -1,12 +1,18 @@
+import { tutorialRange } from '../game/gameReducer.js';
+
 // Prima della calibrazione: spiega al giocatore che sta per iniziare il tutorial.
 export default function TutorialIntroScreen({ session, onContinue, loading }) {
+  const { min, max } = tutorialRange(session);
   return (
     <div className="card stack">
       <span className="tag tag--accent">Tutorial</span>
       <h1 className="title">Prima capiamo il tuo livello</h1>
       <p className="lead">
-        Le prime <strong>{session.calibrationTotal} domande</strong> sono un tutorial: servono a stimare quanto sei
-        preparato, così poi ti proponiamo domande alla tua altezza.
+        Il tutorial dura{' '}
+        <strong>
+          da {min} a {max} domande
+        </strong>
+        : finisce appena abbiamo capito il tuo livello, così poi ti proponiamo domande alla tua altezza.
       </p>
 
       <ul className="steps">

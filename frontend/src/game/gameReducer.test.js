@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { gameReducer, initialState, progressLabel } from './gameReducer.js';
+import { gameReducer, initialState, progressLabel, tutorialRange } from './gameReducer.js';
 
 const session = {
   sessionId: 's1',
@@ -112,9 +112,19 @@ describe('gameReducer', () => {
   });
 });
 
+describe('tutorialRange', () => {
+  it('da 5 a 8 se la sessione non lo dice', () => {
+    expect(tutorialRange(session)).toEqual({ min: 5, max: 8 });
+  });
+  it('usa calibrationMin/Max se il backend li manda', () => {
+    expect(tutorialRange({ ...session, calibrationMin: 4, calibrationMax: 10 })).toEqual({ min: 4, max: 10 });
+  });
+});
+
 describe('progressLabel', () => {
-  it('in calibrazione mostra n/totale', () => {
-    expect(progressLabel(session)).toBe('Tutorial 1/6');
+  it('nel tutorial mostra solo il numero (la durata la decide l\'engine)', () => {
+    expect(progressLabel(session)).toBe('Tutorial 1');
+    expect(progressLabel({ ...session, questionsAnswered: 6 })).toBe('Tutorial 7');
   });
   it('in partita mostra il numero di domanda', () => {
     expect(progressLabel({ ...session, phase: 'playing', questionsAnswered: 9 })).toBe('Domanda 10');
