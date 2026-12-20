@@ -285,12 +285,17 @@ export function createGameService({
       const balance = s.balance + delta;
       const questionsAnswered = s.questionsAnswered + 1;
       const correctCount = s.correctCount + (correct ? 1 : 0);
-      const phase = phaseAfterAnswer({ phase: s.phase, questionsAnswered, balance }, rules);
+      let phase = phaseAfterAnswer({ phase: s.phase, questionsAnswered, balance }, rules);
+      // Tra calibrationMin e calibrationMax la fine della calibrazione la decide l'engine (QuestionPlanned.phase);
+      // se il piano non arriva vale calibrationTotal.
+      const engineDecidesPhase = s.phase === 'calibration'
+        && questionsAnswered >= rules.calibrationMin && questionsAnswered < rules.calibrationMax;
 
       // Il passaggio a 'ended' lo fa finish(), che calcola anche il rating finale.
+      const storedPhase = phase === 'ended' || engineDecidesPhase ? s.phase : phase;
       const ok = await store.updateSession(
         s._id,
-        { pending: null, balance, questionsAnswered, correctCount, phase: phase === 'ended' ? s.phase : phase },
+        { pending: null, balance, questionsAnswered, correctCount, phase: storedPhase },
         { 'pending.servedId': servedId },
       );
       if (!ok) throw new GameError(409, 'STALE_SERVED_ID', 'Domanda già risposta');
@@ -335,8 +340,18 @@ export function createGameService({
         pressureLevel: answer.pressureLevel,
       });
 
+      const after = { ...s, pending: null, plannedNext: null, balance, questionsAnswered, correctCount };
+      if (engineDecidesPhase) {
+        const plan = await waitForPlan(after);
+        if (plan?.phase === 'playing' || plan?.phase === 'calibration') phase = plan.phase;
+        if (phase !== storedPhase) await store.updateSession(s._id, { phase }, { questionsAnswered, phase: storedPhase });
+      }
       if (phase === 'ended') {
-        await finish({ ...s, pending: null, balance, questionsAnswered, correctCount }, 'balance_zero');
+        // L'engine scrive sessions.finalRating dopo ogni risposta: aspettiamo che abbia elaborato anche
+        // quest'ultima (il suo piano è il segnale), altrimenti il risultato mostrerebbe il rating precedente.
+        const planned = await waitForPlan(after);
+        const fresh = planned ? await store.getSession(s._id) : null;
+        await finish({ ...after, finalRating: fresh?.finalRating ?? s.finalRating }, 'balance_zero');
       }
       return { correct, correctOptionId: correctClientId, stake, delta, balance, phase };
     },

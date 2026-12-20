@@ -43,6 +43,9 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   `backend/test/seed.test.js` controlla che il file sia valido.
 - **Regole** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.
   Puntate: **multipli di 100, minimo 100** (100, 200, 300… fino al saldo); saldo iniziale 1000 (ancora proposta).
+  Timer: lo decide l'engine (`timeLimitMs` nel piano); se il piano manca il backend sceglie a caso tra 30 e 40 s.
+  Calibrazione: 6 domande di default; tra la 5ª e l'8ª risposta può chiuderla (o allungarla) l'engine con
+  `phase` in `QuestionPlanned` (il backend aspetta il piano fino a 400 ms).
 - **Validatori Mongo:** all'avvio il backend applica gli schemi di `docs/contracts/mongo/` come validatori delle
   collezioni (`backend/src/db/validators.js` li converte: date-time → `Date`, integer → int/long).
   `MONGO_VALIDATION=error` (default) rifiuta i documenti non validi, `warn` li accetta segnalandoli nel log di Mongo,
@@ -50,7 +53,8 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
 - **Eventi:** `QuestionServed`, `AnswerSubmitted`, `SessionEnded` sullo stream Redis `climbetter:game`.
   Per vederli: `docker compose exec redis redis-cli XRANGE climbetter:game - +`
 - **Rating finale:** lo scrive l'engine in `sessions.finalRating` dopo ogni risposta (il suo Elo, arrotondato);
-  a fine partita il backend usa quel valore. La stima segnaposto del backend resta solo come riserva, se l'engine
+  a fine partita il backend usa quel valore. Se la partita finisce per saldo a zero, il backend aspetta (fino a
+  400 ms) il piano dell'engine per quell'ultima risposta, così il rating la comprende. La stima segnaposto del backend resta solo come riserva, se l'engine
   non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
 
 Prova rapida:

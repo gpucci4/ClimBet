@@ -45,7 +45,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   domande, `finalRating`, `players.categoryRatings`…) i tipi devono rispettare i contratti, altrimenti la scrittura
   fallisce. Le date vanno scritte come `datetime` (diventano `Date`). Per provare senza blocchi: `MONGO_VALIDATION=warn`.
 
-### Per Pucci (Area 2 — backend) · da Nitti, 19 dic 2026 · [NON LETTO]
+### Per Pucci (Area 2 — backend) · da Nitti, 19 dic 2026 · [LETTO il 20 dic 2026]
 **Il tempo per rispondere ora lo decide l'engine (proposta: allungare anche i tempi di riserva del backend):**
 - In partita l'engine manda `timeLimitMs` in ogni `QuestionPlanned`: **30 s di base, 20 s** se il giocatore va bene
   e veloce, **40 s** se è in difficoltà (segue la stima del flow, `engine/climbetter_engine/flow.py`).
@@ -84,6 +84,28 @@ prima** (provato: schermata 1087, valore salvato poco dopo 1063). Si risolve fac
 **Frontend in modalità finta (vedi l'avviso per Senapo qui sotto):** proposto che Senapo metta `VITE_USE_MOCK=false`
 come default anche in `docker-compose.yml` (riga `VITE_USE_MOCK: ${VITE_USE_MOCK:-true}`), che è un tuo file:
 serve il tuo ok, per evitare conflitti se ci stai lavorando.
+
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 · [NON LETTO]
+**Fatte le tue proposte del 19 dic (tutte approvate):**
+- **Fine della calibrazione decisa dall'engine:** il backend ora usa `phase` di `QuestionPlanned`. Dopo la 5ª, 6ª e 7ª
+  risposta di calibrazione aspetta il tuo piano (fino a 400 ms): `phase: "playing"` chiude la calibrazione,
+  `"calibration"` la allunga; senza `phase` resta 6; dopo 8 si passa comunque alla partita (`calibrationMin`/`Max`
+  in `backend/src/game/rules.js`). **Da fare nell'engine:** mandare `phase` (decidi tu il criterio, es. rating
+  stabile) e, quando mandi `"playing"`, anche `timeLimitMs`: così la prima domanda della partita ha il tuo timer.
+- **Timer di riserva del backend:** ora `[30000, 40000]`.
+- **Rating finale con saldo a zero:** il backend aspetta il tuo piano per l'ultima risposta prima di chiudere la
+  partita e poi rilegge `finalRating`. Per questo in `engine/climbetter_engine/__main__.py` ho **spostato
+  `write_final_rating` prima dell'`xadd`** del piano (unica modifica al tuo codice): non invertire l'ordine.
+- **Banca domande:** la triplichiamo (almeno 45 domande per categoria), con molte domande facili (rating 500–750).
+
+### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 · [NON LETTO]
+- **Ok di Pucci per `VITE_USE_MOCK=false` di default** in `docker-compose.yml` e `frontend/Dockerfile` (vedi l'avviso
+  di Nitti): fallo nello stesso commit delle correzioni sulle puntate, altrimenti la partita col backend vero si blocca.
+- **La calibrazione ora può durare da 5 a 8 domande** (la decide l'engine; 6 se è spento). La risposta di
+  `POST /answers` ha già la `phase` giusta, ma `calibrationTotal` resta 6: l'etichetta "Tutorial n/6" può risultare
+  sbagliata. Proposta: mostrare solo "Tutorial n" (o "n/6" senza superare il totale).
+- **Timer di riserva del backend:** ora 30 o 40 s (prima anche 10 e 15 s): aggiornare `TIME_LIMITS` in `mock.js`.
+- **Banca domande più grande** (in arrivo, almeno 45 domande per categoria): le categorie restano le stesse 8.
 
 ### Per Senapo (Area 1 — frontend) · da Nitti, 19 dic 2026 · [NON LETTO]
 **Il frontend parte ancora in modalità finta:** con `docker compose up` domande, puntate e timer arrivano da

@@ -37,8 +37,14 @@ Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players
 - Alla richiesta della domanda successiva, se l'engine ha pubblicato qualcosa negli ultimi 10 minuti e il piano non è
   ancora arrivato, il backend **aspetta fino a 400 ms**; poi usa il fallback.
 - Dal piano usa: `questionId`, `distractorIds` (sottoinsieme dei distrattori della domanda), `correctPosition`,
-  `timeLimitMs`, `pressureLevel`. Il campo `phase` per ora è **ignorato**: la calibrazione finisce dopo
-  `calibrationTotal` risposte (domanda aperta n. 5).
+  `timeLimitMs`, `pressureLevel` e `phase`.
+- **Fine della calibrazione (`phase`):** dopo la 5ª, 6ª e 7ª risposta di calibrazione (`calibrationMin`…`calibrationMax − 1`)
+  il backend aspetta il piano (fino a 400 ms) prima di rispondere: `phase: "playing"` chiude la calibrazione,
+  `phase: "calibration"` la allunga. Senza `phase` (o senza piano) finisce dopo `calibrationTotal` = 6 risposte;
+  dopo 8 si passa comunque alla partita. Il piano con `phase: "playing"` dovrebbe già contenere `timeLimitMs`.
+- **Saldo a zero:** prima di chiudere la partita il backend aspetta (fino a 400 ms) il piano dell'ultima risposta,
+  segnale che l'engine ha già aggiornato `sessions.finalRating`: l'engine deve scrivere `finalRating` **prima** di
+  pubblicare il piano.
 - Un piano con domanda inesistente viene ignorato (fallback). Le domande pianificate possono ripetersi
   (ripetizione spaziata), quelle del fallback no.
 
@@ -75,5 +81,6 @@ con `payload` conforme allo schema del `type`. Ogni servizio legge con un **cons
    Errori: `STAKE_TOO_LOW`, `STAKE_NOT_MULTIPLE`, `STAKE_TOO_HIGH`.
 3. **Saldo a zero:** fine partita (`balance_zero`) o "ricarica" minima? Il progetto dice "niente vite".
 4. **Timeout:** se il timer scade, conta come risposta sbagliata con perdita della puntata?
-5. **Calibrazione:** quante domande (5–8) e chi decide quando finisce — proposta: l'engine, tramite `phase` in `QuestionPlanned`.
+5. **Calibrazione:** ✅ **Deciso — la decide l'engine** con `phase` in `QuestionPlanned`, tra 5 e 8 risposte
+   (default 6 se l'engine non la manda o è spento).
 6. **Giocatori:** solo anonimi con nickname (proposta) o login?

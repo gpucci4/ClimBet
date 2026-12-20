@@ -262,3 +262,63 @@ test('domanda in attesa tolta dalla banca: la risposta dà 409 e si può continu
   assert.equal(store.sessions.get(s.sessionId).pending, null);
   assert.equal((await call('POST', `/sessions/${s.sessionId}/next-question`)).status, 200);
 });
+
+// Engine finto: risponde a ogni AnswerSubmitted dopo `delayMs` con un QuestionPlanned (e prima, se serve,
+// scrive sessions.finalRating come fa l'engine vero). decide(session) restituisce i campi extra del piano.
+function fakeEngine({ store, events, game }, decide = () => ({}), { delayMs = 20 } = {}) {
+  const publish = events.publish.bind(events);
+  events.publish = async (type, ids, payload) => {
+    await publish(type, ids, payload);
+    if (type !== 'AnswerSubmitted') return;
+    const s = store.sessions.get(ids.sessionId);
+    const afterIndex = s.questionsAnswered - 1;
+    const questionId = [...store.qs.keys()].find((id) => !s.askedQuestionIds.includes(id));
+    const extra = decide(s);
+    setTimeout(() => {
+      if (extra.finalRating != null) store.sessions.get(ids.sessionId).finalRating = extra.finalRating;
+      game.applyPlan(planned(ids.sessionId, { questionId, afterIndex, ...extra.plan }));
+    }, delayMs);
+  };
+}
+
+test('l\'engine può chiudere la calibrazione prima (QuestionPlanned.phase = playing)', async () => {
+  const ctx = await setup({ planWaitMs: 500 });
+  const { call, game } = ctx;
+  await game.applyPlan(planned('nessuna', { questionId: 'x', afterIndex: 0 })); // engine "vivo"
+  fakeEngine(ctx, (s) => ({
+    plan: s.questionsAnswered >= RULES.calibrationMin ? { phase: 'playing', timeLimitMs: 30000 } : { phase: 'calibration' },
+  }));
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  let r;
+  for (let i = 0; i < RULES.calibrationMin; i++) r = await answer(ctx, sessionId, { right: true, stake: 1 });
+  assert.equal(r.body.phase, 'playing'); // dopo calibrationMin risposte, non calibrationTotal
+  const q = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  assert.equal(q.phase, 'playing');
+  assert.equal(q.timeLimitMs, 30000); // la prima domanda della partita ha il timer dell'engine
+});
+
+test('l\'engine può allungare la calibrazione, ma non oltre calibrationMax', async () => {
+  const ctx = await setup({ planWaitMs: 500 });
+  const { call, game } = ctx;
+  await game.applyPlan(planned('nessuna', { questionId: 'x', afterIndex: 0 }));
+  fakeEngine(ctx, () => ({ plan: { phase: 'calibration' } }));
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  const phases = [];
+  for (let i = 0; i < RULES.calibrationMax; i++) {
+    phases.push((await answer(ctx, sessionId, { right: true, stake: 1 })).body.phase);
+  }
+  assert.deepEqual(phases.slice(RULES.calibrationTotal - 1), ['calibration', 'calibration', 'playing']);
+});
+
+test('saldo a zero: il risultato aspetta il finalRating dell\'ultima risposta', async () => {
+  const ctx = await setup({ planWaitMs: 500 });
+  const { call, game } = ctx;
+  await game.applyPlan(planned('nessuna', { questionId: 'x', afterIndex: 0 }));
+  fakeEngine(ctx, (s) => ({ finalRating: 1000 + s.questionsAnswered })); // cambia a ogni risposta
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, sessionId, { right: true, stake: 1 });
+  const r = await answer(ctx, sessionId, { right: false, stake: RULES.startBalance });
+  assert.equal(r.body.phase, 'ended');
+  const res = (await call('GET', `/sessions/${sessionId}/result`)).body;
+  assert.equal(res.rating, 1000 + RULES.calibrationTotal + 1); // quello scritto dopo l'ultima risposta
+});

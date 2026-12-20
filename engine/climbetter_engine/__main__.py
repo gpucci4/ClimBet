@@ -86,11 +86,14 @@ def main() -> None:
         for msg_id, fields in messages:
             try:
                 env = json.loads(fields["data"])
-                for out in engine.handle(env):
-                    r.xadd(ENGINE_STREAM, {"data": json.dumps(out)}, maxlen=100000, approximate=True)
-                    log.info("%s %s -> %s", out["type"], out["sessionId"][:8], out["payload"]["questionId"])
+                outs = engine.handle(env)
+                # Prima finalRating, poi il piano: il backend, a fine partita (balance_zero), usa l'arrivo del
+                # piano come segnale che finalRating è aggiornato anche con l'ultima risposta.
                 if env.get("type") == "AnswerSubmitted":
                     write_final_rating(db, engine, env["sessionId"])
+                for out in outs:
+                    r.xadd(ENGINE_STREAM, {"data": json.dumps(out)}, maxlen=100000, approximate=True)
+                    log.info("%s %s -> %s", out["type"], out["sessionId"][:8], out["payload"]["questionId"])
             except Exception:  # un messaggio rotto non deve fermare l'engine
                 log.exception("errore gestendo il messaggio %s", msg_id)
             finally:

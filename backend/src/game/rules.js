@@ -3,10 +3,12 @@
 // (domande 2–5); la puntata minima e i multipli di 100 sono decisi. Quando il gruppo decide, si cambiano solo qui.
 export const RULES = Object.freeze({
   startBalance: 1000,          // saldo iniziale
-  calibrationTotal: 6,         // domande di calibrazione (tutorial: fiche infinite, il saldo non cambia)
+  calibrationTotal: 6,         // domande di calibrazione se l'engine non decide (tutorial: fiche infinite)
+  calibrationMin: 5,           // l'engine può chiudere la calibrazione da qui (QuestionPlanned.phase)…
+  calibrationMax: 8,           // …e allungarla fino a qui; oltre si passa comunque alla partita
   minStake: 100,               // puntata minima fissa (deciso)
   stakeStep: 100,              // le puntate vanno a multipli di 100 (deciso)
-  timeLimits: [null, 20000, 15000, 10000], // pressione casuale finché non c'è il bandit dell'engine
+  timeLimits: [30000, 40000],  // timer di riserva (engine spento/in ritardo); di solito lo decide l'engine
   startRating: 1000,           // rating Elo iniziale del giocatore
   eloK: 32,                    // K del rating segnaposto (il vero Elo è dell'engine)
 });
