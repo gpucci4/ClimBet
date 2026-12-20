@@ -11,6 +11,7 @@ export function createMongoStore(db) {
       await answers.createIndex({ sessionId: 1, index: 1 });
       await answers.createIndex({ playerId: 1 });
       await sessions.createIndex({ phase: 1, finalRating: 1 });
+      await sessions.createIndex({ phase: 1, endedAt: -1 });
     },
 
     // Inserisce solo le domande che mancano (non sovrascrive i rating aggiornati dall'engine).
@@ -53,10 +54,18 @@ export function createMongoStore(db) {
     insertAnswer: (doc) => answers.insertOne(doc),
     listAnswers: (sessionId) => answers.find({ sessionId }).sort({ index: 1 }).toArray(),
 
-    async endedRatings() {
+    // Rating della popolazione per il grafico finale: solo partite "vere" (almeno minAnswers risposte),
+    // una per giocatore (l'ultima finita), escluso il giocatore stesso.
+    async endedRatings({ minAnswers = 0, excludePlayerId = null } = {}) {
+      const match = { phase: 'ended', finalRating: { $ne: null }, questionsAnswered: { $gte: minAnswers } };
+      if (excludePlayerId) match.playerId = { $ne: excludePlayerId };
       const docs = await sessions
-        .find({ phase: 'ended', finalRating: { $ne: null } }, { projection: { finalRating: 1 } })
-        .limit(10000)
+        .aggregate([
+          { $match: match },
+          { $sort: { endedAt: -1 } },
+          { $group: { _id: '$playerId', finalRating: { $first: '$finalRating' } } },
+          { $limit: 10000 },
+        ])
         .toArray();
       return docs.map((d) => d.finalRating);
     },

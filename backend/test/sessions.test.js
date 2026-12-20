@@ -322,3 +322,24 @@ test('saldo a zero: il risultato aspetta il finalRating dell\'ultima risposta', 
   const res = (await call('GET', `/sessions/${sessionId}/result`)).body;
   assert.equal(res.rating, 1000 + RULES.calibrationTotal + 1); // quello scritto dopo l'ultima risposta
 });
+
+test('popolazione: solo partite con calibrazione finita, una per giocatore, esclusi i propri dati', async () => {
+  const ctx = await setup();
+  const { call, store } = ctx;
+  const ended = (playerId, finalRating, questionsAnswered, day) => {
+    const _id = `s-${playerId}-${day}`;
+    store.sessions.set(_id, { _id, playerId, phase: 'ended', finalRating, questionsAnswered, endedAt: new Date(2026, 11, day) });
+  };
+  for (let i = 0; i < 5; i++) {
+    ended(`p${i}`, 400, 20, 1);  // partita vecchia dello stesso giocatore: non conta
+    ended(`p${i}`, 1200, 20, 2); // l'ultima: conta
+  }
+  ended('veloce', 300, 2, 3);    // chiusa prima di finire la calibrazione: non conta
+
+  const { sessionId, playerId } = (await call('POST', '/sessions')).body;
+  ended(playerId, 2000, 20, 1);  // partita precedente del giocatore stesso: non conta
+  for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, sessionId, { right: true, stake: 1 });
+  const res = (await call('POST', `/sessions/${sessionId}/end`)).body;
+  assert.equal(res.population.mean, 1200);
+  assert.equal(res.population.stdDev, 0);
+});

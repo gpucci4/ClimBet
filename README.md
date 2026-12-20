@@ -54,7 +54,11 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   Per vederli: `docker compose exec redis redis-cli XRANGE climbetter:game - +`
 - **Rating finale:** lo scrive l'engine in `sessions.finalRating` dopo ogni risposta (il suo Elo, arrotondato);
   a fine partita il backend usa quel valore. Se la partita finisce per saldo a zero, il backend aspetta (fino a
-  400 ms) il piano dell'engine per quell'ultima risposta, così il rating la comprende. La stima segnaposto del backend resta solo come riserva, se l'engine
+  400 ms) il piano dell'engine per quell'ultima risposta, così il rating la comprende.
+- **Confronto con la popolazione** (grafico a campana del risultato): usa solo le partite che hanno finito la
+  calibrazione (almeno 6 risposte), **una per giocatore** (l'ultima) ed **esclude il giocatore stesso**. Con meno
+  di 5 partite valide usa una distribuzione a priori (media 1000, dev. std 200): le partite di prova e gli smoke
+  test (3 risposte) non sporcano le statistiche. La stima segnaposto del backend resta solo come riserva, se l'engine
   non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
 
 Prova rapida:

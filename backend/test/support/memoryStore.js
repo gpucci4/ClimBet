@@ -42,8 +42,15 @@ export function createMemoryStore({ questions = [] } = {}) {
     async listAnswers(sessionId) {
       return answers.filter((a) => a.sessionId === sessionId).sort((a, b) => a.index - b.index).map(clone);
     },
-    async endedRatings() {
-      return [...sessions.values()].filter((s) => s.phase === 'ended' && s.finalRating != null).map((s) => s.finalRating);
+    async endedRatings({ minAnswers = 0, excludePlayerId = null } = {}) {
+      const latest = new Map(); // playerId → ultima sessione finita
+      for (const s of sessions.values()) {
+        if (s.phase !== 'ended' || s.finalRating == null || s.questionsAnswered < minAnswers) continue;
+        if (s.playerId === excludePlayerId) continue;
+        const prev = latest.get(s.playerId);
+        if (!prev || s.endedAt > prev.endedAt) latest.set(s.playerId, s);
+      }
+      return [...latest.values()].map((s) => s.finalRating);
     },
   };
 }

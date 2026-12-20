@@ -210,7 +210,7 @@ components:
         finalBalance: { type: integer }
         population:
           type: object
-          description: Dati per il grafico a campana con il punto del giocatore.
+          description: Dati per il grafico a campana con il punto del giocatore. Calcolati sugli altri giocatori (ultima partita di ciascuno, solo se ha finito la calibrazione); con meno di 5 partite valide è una distribuzione a priori (media 1000, dev. std 200).
           required: [percentile, mean, stdDev, histogram]
           properties:
             percentile: { type: number, minimum: 0, maximum: 100 }

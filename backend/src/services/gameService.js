@@ -94,7 +94,11 @@ export function createGameService({
       questionsAnswered: s.questionsAnswered,
       accuracy: s.questionsAnswered ? s.correctCount / s.questionsAnswered : 0,
       finalBalance: s.balance,
-      population: populationStats(await store.endedRatings(), rating),
+      // Confronto solo con gli altri giocatori e solo con partite che hanno finito la calibrazione.
+      population: populationStats(
+        await store.endedRatings({ minAnswers: rules.calibrationTotal, excludePlayerId: s.playerId }),
+        rating,
+      ),
     };
   }
 
