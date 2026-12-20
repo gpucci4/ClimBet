@@ -51,8 +51,17 @@ export default function App() {
     }
   }
 
-  const loadNextQuestion = (sessionId) =>
-    api.nextQuestion(sessionId).then((q) => dispatch({ type: 'QUESTION_LOADED', question: q }));
+  const loadNextQuestion = async (sessionId) => {
+    try {
+      const q = await api.nextQuestion(sessionId);
+      dispatch({ type: 'QUESTION_LOADED', question: q });
+    } catch (e) {
+      // Il backend ha già chiuso la partita (es. per inattività): si va direttamente al risultato
+      if (e.code !== 'SESSION_ENDED') throw e;
+      const r = await api.endSession(sessionId);
+      dispatch({ type: 'RESULT_LOADED', result: r });
+    }
+  };
 
   const start = (nickname) =>
     run(async () => {

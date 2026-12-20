@@ -76,12 +76,17 @@ export function gameReducer(state, action) {
   }
 }
 
-// Testo della barra in alto, es. "Calibrazione 3/6" o "Domanda 12"
+// Durata del tutorial: la decide l'engine tra 5 e 8 domande (backend/src/game/rules.js).
+// Se un giorno la sessione porta calibrationMin/calibrationMax (proposta di Nitti, 20 dic) si usano quelli.
+export function tutorialRange(session) {
+  return { min: session?.calibrationMin ?? 5, max: session?.calibrationMax ?? 8 };
+}
+
+// Testo della barra in alto, es. "Tutorial 3" o "Domanda 12".
+// Niente totale nel tutorial: può chiudersi alla 5ª o allungarsi fino all'8ª.
 export function progressLabel(session) {
   if (!session) return '';
-  if (session.phase === 'calibration') {
-    return `Tutorial ${Math.min(session.questionsAnswered + 1, session.calibrationTotal)}/${session.calibrationTotal}`;
-  }
+  if (session.phase === 'calibration') return `Tutorial ${session.questionsAnswered + 1}`;
   if (session.phase === 'playing') return `Domanda ${session.questionsAnswered + 1}`;
   return 'Partita finita';
 }
