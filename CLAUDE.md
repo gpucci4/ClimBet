@@ -132,6 +132,29 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   Da fare: minimo 100 fisso, `step={100}` sullo slider, arrotondamento ai multipli di 100 in `clampStake`, stesse
   regole in `mock.js`, e mostrare l'errore del backend se una puntata viene rifiutata (provato il 19 dic da Nitti).
 
+### Per Senapo (Area 1 — frontend) · da Nitti, 20 dic 2026 · [NON LETTO]
+**Il tutorial ora dura da 5 a 8 domande (lo decide l'engine), ma il frontend dice ancora 6:**
+- La fine della calibrazione la decide l'engine (rating Glicko: quando è abbastanza sicuro del livello del giocatore).
+  Il backend la applica già (vedi l'avviso di Pucci del 20 dic); `calibrationTotal` (6) vale solo a engine spento.
+- **Schermata iniziale** (`frontend/src/screens/TutorialIntroScreen.jsx`): ora dice "Le prime 6 domande sono un
+  tutorial". Proposta di testo: *"Il tutorial dura **da 5 a 8 domande**: finisce appena abbiamo capito il tuo
+  livello, così poi ti proponiamo domande alla tua altezza."*
+- **Barra in alto** (`progressLabel` in `frontend/src/game/gameReducer.js`): "Tutorial 3/6" resta su "6/6" se il
+  tutorial si allunga e non arriva mai a 6/6 se si chiude alla 5ª. Proposta: solo **"Tutorial 3"**, senza totale.
+- I numeri 5 e 8 conviene leggerli dalla sessione (`calibrationMin`/`calibrationMax`, proposti a Pucci qui sotto)
+  invece di scriverli a mano; finché non ci sono, ripiegare su "da 5 a 8". Aggiornare anche `mock.js` e i test.
+- Provato da Nitti nel browser il 20 dic con una correzione solo locale (non committata).
+
+### Per Pucci (Area 2 — backend) · da Nitti, 20 dic 2026 · [NON LETTO]
+**Fatto `phase` nell'engine, grazie!** L'engine manda `phase` in ogni `QuestionPlanned`: `"playing"` quando il rating
+Glicko è abbastanza sicuro (RD sotto 150) e stabile, mai prima della 5ª risposta, sempre all'8ª; quando manda
+`"playing"` c'è anche `timeLimitMs` (30 s), quindi la prima domanda della partita ha il timer dell'engine.
+Provato con una partita vera: calibrazione chiusa alla 5ª, prima domanda della partita con 30 s.
+**Proposta (piccola, tocca il contratto della sessione):** aggiungere `calibrationMin` e `calibrationMax` (5 e 8, da
+`backend/src/game/rules.js`) alla risposta di avvio/stato sessione accanto a `calibrationTotal`, in
+`docs/contracts/openapi.yaml`. Serve al frontend per scrivere al giocatore "il tutorial dura da 5 a 8 domande"
+senza numeri scritti a mano (vedi l'avviso per Senapo qui sopra).
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
