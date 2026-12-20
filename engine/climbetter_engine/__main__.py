@@ -54,13 +54,20 @@ def write_final_rating(db, engine: Engine, session_id: str) -> None:
     log.info("finalRating %s = %d", session_id[:8], rating)
 
 
+def valid_key(name: str) -> bool:
+    return "." not in name and not name.startswith("$")  # nomi di campo accettati da Mongo
+
+
 def write_category_ratings(db, engine: Engine, session_id: str, player_id: str) -> None:
-    """Aggiorna players.categoryRatings con le categorie viste in questa partita (le altre restano com'erano)."""
+    """Aggiorna players.categoryRatings (le categorie non viste restano com'erano) e sessions.categoryResults."""
+    results = engine.category_results(session_id)
+    if results:
+        db.sessions.update_one({"_id": session_id}, {"$set": {
+            "categoryResults": {c: r for c, r in results.items() if valid_key(c)}}})
     ratings = engine.category_ratings(session_id)
     if not ratings or not player_id:
         return
-    db.players.update_one({"_id": player_id}, {"$set": {f"categoryRatings.{c}": r for c, r in ratings.items()
-                                                       if "." not in c and not c.startswith("$")}})  # nomi validi in Mongo
+    db.players.update_one({"_id": player_id}, {"$set": {f"categoryRatings.{c}": r for c, r in ratings.items() if valid_key(c)}})
 
 
 def main() -> None:

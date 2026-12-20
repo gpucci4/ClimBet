@@ -55,7 +55,7 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | `climbetter_engine/repetition.py` | Ripetizione spaziata (fatta) | Tarare finestre e ritmo col simulatore |
 | `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Domande incrociate (`relatedCategories`) |
 | `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `pressureLevel` (bandit); `phase` fatto |
-| `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating` e `players.categoryRatings` (categorie viste nella partita) dopo ogni risposta | Rating globale del giocatore (`players.rating`); usare `categoryRatings` nella partita successiva |
+| `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating`, `sessions.categoryResults` (rating, RD, prudente e risposte per categoria) e `players.categoryRatings` dopo ogni risposta | Rating globale del giocatore (`players.rating`); usare `categoryRatings` nella partita successiva |
 
 Lo stato delle sessioni è **in memoria**: se l'engine si riavvia, le partite in corso ripartono da rating 1000.
 Lo storico completo è comunque in Mongo (`answers`), se serve ricostruirlo.

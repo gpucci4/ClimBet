@@ -21,6 +21,7 @@ MAX_IN_A_ROW = 2           # la stessa categoria al massimo 2 volte di fila
 class CategoryState:
     ratings: dict[str, Valutazione] = field(default_factory=dict)  # categoria -> rating (solo quelle già viste)
     served: dict[str, int] = field(default_factory=dict)            # categoria -> domande servite
+    answers: dict[str, int] = field(default_factory=dict)           # categoria -> risposte che hanno aggiornato il rating
     recent: list[str] = field(default_factory=list)                 # categorie delle ultime domande servite
 
     def estimate(self, category: str, overall: float) -> float:
@@ -34,6 +35,7 @@ class CategoryState:
     def update(self, modello: ModelloRating, category: str, overall: float, question: Valutazione,
                correct: bool, calibration: bool) -> None:
         self.ratings[category] = modello.aggiorna(self.valutazione(category, overall), question, correct, calibration)
+        self.answers[category] = self.answers.get(category, 0) + 1
 
     def served_question(self, category: str) -> None:
         self.served[category] = self.served.get(category, 0) + 1

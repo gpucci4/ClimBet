@@ -118,3 +118,14 @@ def test_senza_categorie_l_engine_funziona_come_prima():
                                                 "responseTimeMs": 3000, "timedOut": False, "phase": "calibration"}))
     assert plan["payload"]["questionId"] in QUESTIONS
     assert eng.category_ratings("s1") == {}
+
+
+def test_category_results_con_numero_di_risposte_e_rating_prudente():
+    eng = engine()
+    games = play(eng, lambda c, r, ph: True, 10)
+    res = eng.category_results("s1")
+    seen = Counter(c for c, _, _ in games)
+    assert {c: r["answers"] for c, r in res.items()} == dict(seen)
+    for r in res.values():
+        assert abs(r["prudent"] - (r["rating"] - 2 * r["rd"])) <= 2  # differenza solo per arrotondamento
+    assert eng.category_results("altra") is None

@@ -161,6 +161,18 @@ class Engine:
             return None
         return {c: round(v.rating) for c, v in state.categories.ratings.items()}
 
+    def category_results(self, session_id: str) -> dict[str, dict] | None:
+        """Dettaglio per categoria di QUESTA partita, da salvare in sessions.categoryResults per la schermata finale.
+
+        answers dice quanto è affidabile il rating (con 1 risposta poco); prudent = rating − 2·RD (documento).
+        """
+        state = self.sessions.get(session_id)
+        if state is None or not state.from_start:
+            return None
+        cats = state.categories
+        return {c: {"rating": round(v.rating), "rd": round(v.rd), "prudent": round(v.prudente()),
+                    "answers": cats.answers.get(c, 0)} for c, v in cats.ratings.items()}
+
 
 def next_phase_after(state: SessionState, phase: str, answered: int) -> str:
     """Fase della prossima domanda: la calibrazione finisce quando il livello è stimato bene.
