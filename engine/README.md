@@ -13,7 +13,8 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
    **non ancora fatta** scelta a caso tra le 3 con rating più vicino al **rating obiettivo**.
    **Prima sceglie la categoria** (`climbetter_engine/categories.py`), poi la domanda dentro quella categoria, con il
    rating obiettivo calcolato dal **rating del giocatore in quella categoria** = rating generale + **scarto** della
-   categoria (Glicko sullo scarto, parte da 0 con incertezza 150; gli scarti hanno media 0, quindi dicono solo quale
+   categoria (stima Glicko dello scarto da 0 ± 150, ricalcolata a ogni risposta da tutte le risposte della materia
+   rispetto al rating generale attuale, quindi l'ordine non conta; gli scarti hanno media 0, quindi dicono solo quale
    materia va meglio o peggio delle altre e seguono il rating generale anche se la materia è uscita poche volte):
    - nel tutorial: una delle categorie viste meno volte (così il giocatore viene stimato su tante materie);
    - in partita: tutte le categorie girano; la più debole esce fino al doppio delle altre, la più forte almeno la
@@ -39,8 +40,8 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      partita, scaglionati. La risposta a una domanda ripetuta **non cambia rating né flow** (misura la memoria).
    - **fine della partita** (`ratingConverged: true`, `reason: "rating_converged"`, senza `questionId`,
      `climbetter_engine/convergence.py`): quando il livello è stabilito, cioè almeno 15 domande di partita, ogni
-     materia con almeno 3 risposte e rating fermo (ultime 8 stime in una fascia di 80 punti); al massimo dopo 40
-     domande di partita. Con 200 partite simulate per profilo una partita dura in mediana 31–41 domande in tutto.
+     materia con almeno 4 risposte e rating fermo (ultime 8 stime in una fascia di 80 punti); al massimo dopo 50
+     domande di partita. Con 200 partite simulate per profilo una partita dura in mediana 42–55 domande in tutto.
    - la scelta della materia in partita è una **rotazione bilanciata** con un po' di caso (le materie rimaste
      indietro recuperano); una domanda della "vendetta" aspetta se sarebbe la 3ª di fila della stessa materia.
 4. Dopo ogni `AnswerSubmitted` scrive il proprio rating (arrotondato) in **`sessions.finalRating`**: quando il backend

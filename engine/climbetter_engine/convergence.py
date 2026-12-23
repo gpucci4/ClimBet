@@ -5,8 +5,8 @@ L'engine manda ratingConverged: true nel QuestionPlanned e il backend chiude la 
 """
 
 MIN_PLAYING = 15        # almeno 15 domande dopo il tutorial: una partita troppo corta non convince
-MAX_PLAYING = 40        # al massimo 40: chi oscilla sempre viene comunque chiuso (una partita troppo lunga annoia)
-MIN_PER_CATEGORY = 3    # ogni materia almeno 3 risposte (sotto, il backend la segna "poche domande")
+MAX_PLAYING = 50        # al massimo 50: chi oscilla sempre viene comunque chiuso (una partita troppo lunga annoia)
+MIN_PER_CATEGORY = 4    # ogni materia almeno 4 risposte (deciso il 23 dic: 3 sono troppo poche per un rating affidabile)
 STABLE_WINDOW = 8       # il rating è stabile se nelle ultime 8 risposte…
 STABLE_RANGE = 80.0     # …è rimasto in una fascia di 80 punti (circa ±40)
 

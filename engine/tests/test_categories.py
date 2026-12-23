@@ -160,10 +160,9 @@ def test_le_materie_seguono_il_rating_generale():
 
 
 def test_gli_scarti_si_bilanciano_a_zero():
-    from climbetter_engine.rating import AdattatoreGlicko
     st, rng = CategoryState(), random.Random(0)
     for i in range(30):
-        st.update(AdattatoreGlicko(), CATS[i % 4], 1000, Valutazione(1000, 50), rng.random() < 0.3, False)
+        st.update(CATS[i % 4], 1000, Valutazione(1000, 50), rng.random() < 0.3)
     total = sum(st.answers[c] for c in st.offsets)
     assert sum(v.rating * st.answers[c] for c, v in st.offsets.items()) / total == pytest.approx(0, abs=1e-6)
 
@@ -175,3 +174,12 @@ def test_chi_va_male_ovunque_non_ha_tutte_le_materie_deboli():
     play(eng, lambda c, r, ph: rng.random() < 0.2, 40)
     res, final = eng.category_results("s1"), eng.final_rating("s1")
     assert all(abs(r["rating"] - final) < 150 for r in res.values())
+
+
+def test_lo_scarto_diventa_piu_preciso_con_piu_risposte_e_non_dipende_dall_ordine():
+    from climbetter_engine.categories import CATEGORY_SPREAD, estimate_offset
+    answers = [(1000.0, 50.0, 0.0), (900.0, 50.0, 0.0), (1100.0, 50.0, 1.0), (800.0, 50.0, 0.0)]
+    a, b = estimate_offset(answers, 1000), estimate_offset(list(reversed(answers)), 1000)
+    assert a.rating == pytest.approx(b.rating) and a.rating < 0  # 1 giusta su 4 al suo livello: sotto la media
+    assert estimate_offset([], 1000) == Valutazione(0, CATEGORY_SPREAD)
+    assert estimate_offset(answers * 3, 1000).rd < a.rd < CATEGORY_SPREAD

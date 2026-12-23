@@ -262,19 +262,27 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
 ### Per Pucci e Senapo · da Nitti, 23 dic 2026 · [NON LETTO]
 **Fatta nell'engine la fine partita quando il livello è stabilito (`ratingConverged`, decisione del 20 dic):**
 - L'engine manda `ratingConverged: true` (senza `questionId`, `reason: "rating_converged"`) quando: almeno **15
-  domande di partita** dopo il tutorial, **ogni materia con almeno 3 risposte** (così nel risultato non restano
-  "Poche domande") e **rating fermo** (ultime 8 stime in una fascia di 80 punti). Comunque dopo **40 domande di
-  partita**. `finalRating` è scritto prima del piano, come prima.
-- **Durata misurata** (200 partite simulate per profilo, banca vera): in tutto **31–41 domande** in mediana (tutorial
-  compreso), al massimo circa 48. Provato dal vivo: 40 domande, `endReason: "rating_converged"`, risultato con le 8
-  materie tutte con ≥ 3 risposte.
+  domande di partita** dopo il tutorial, **ogni materia con almeno 4 risposte** (deciso da Nitti: 3 sono troppo
+  poche) e **rating fermo** (ultime 8 stime in una fascia di 80 punti). Comunque dopo **50 domande di partita**.
+  `finalRating` è scritto prima del piano, come prima.
+- **Durata misurata** (200 partite simulate per profilo, banca vera): in tutto **42–55 domande** in mediana (tutorial
+  compreso), circa 12 minuti; al massimo circa 58. Provato dal vivo: 46 domande, `endReason: "rating_converged"`,
+  risultato con le 8 materie tutte con ≥ 4 risposte.
 - La scelta della materia ora è una **rotazione bilanciata** (con un po' di caso; la materia debole esce di più) e mai
   3 domande di fila della stessa materia, neanche con la "vendetta".
-- **Per Senapo:** il mock può imitarla chiudendo dopo ~35 domande con `rating_converged`. Non serve altro: il
+- **Per Senapo:** il mock può imitarla chiudendo dopo ~45 domande con `rating_converged`. Non serve altro: il
   messaggio "livello stabilito" c'è già.
-- **Per Pucci (solo da sapere):** le etichette per materia con 3–5 risposte restano un po' rumorose (in simulazione
-  ~9–15% di "strong"/"weak" sbagliati; chiedere 4–5 risposte per materia non migliora e allunga le partite fino al
-  massimo). Le taro col simulatore; se serve vi chiederò di usare anche `rd` nelle soglie di `categories.js`.
+- **Per Pucci — proposta (piccola, solo `backend/src/game/categories.js`): etichette solo quando l'engine è sicuro.**
+  Una risposta a 4 opzioni dice poco (si indovina o ci si distrae), quindi con 4–5 risposte una materia ha ancora
+  un margine d'errore di circa ±70 punti: con la soglia fissa ±100 in simulazione il **~15% delle etichette
+  "strong"/"weak" è sbagliato** (es. un giocatore uguale in tutte le materie si vede 2–3 materie forti o deboli).
+  Proposta: usare la soglia **`max(100, rd)`** con `rd` di `categoryResults` (già validato):
+  `strong` se `rating ≥ finale + max(100, rd)`, `weak` se `rating ≤ finale − max(100, rd)`, altrimenti `average`;
+  `few_answers` resta `answers < 3`. Simulato (200 partite per profilo, minimo 4 risposte per materia): etichette
+  sbagliate **dal ~15% al 2–5%**, e una materia davvero debole (−500) viene ancora segnata in metà delle partite.
+  Il contratto non cambia. L'engine scrive in `categoryResults` `rd` = incertezza totale (rating generale + materia).
+- Inoltre l'engine ricalcola lo scarto di ogni materia da tutte le sue risposte rispetto al rating generale attuale
+  (l'ordine delle risposte non conta più).
 
 ## 1. Cos'è il progetto
 

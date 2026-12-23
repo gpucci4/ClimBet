@@ -2,8 +2,13 @@
 
 Ogni categoria tiene solo lo SCARTO dal rating generale (es. Fisica −150): il rating in una categoria è
 rating generale + scarto. Così, se il rating generale scende (o sale), tutte le categorie lo seguono, anche quelle
-viste poche volte; lo scarto si muove solo con le risposte in quella categoria e parte da 0, con un'incertezza
+viste poche volte; lo scarto dipende solo dalle risposte in quella categoria e parte da 0, con un'incertezza
 CATEGORY_SPREAD (quanto può differire di solito una materia dalle altre).
+
+A ogni risposta lo scarto di ogni categoria viene RICALCOLATO da tutte le sue risposte, confrontate con il rating
+generale ATTUALE (stima Glicko con le formule di glicko.py). Così non conta l'ordine delle risposte: una risposta data
+a inizio partita, quando il rating generale era ancora sbagliato, non lascia un residuo, e ogni risposta in più
+rende lo scarto più preciso.
 
 Il rating di categoria NON decide se una materia compare, ma quanto devono essere difficili le sue domande.
 Tutte le categorie girano; quella debole esce un po' più spesso (tattica "pressione sulla categoria debole"
@@ -13,13 +18,15 @@ Parametri SEGNAPOSTO, da tarare col simulatore.
 import random
 from dataclasses import dataclass, field
 
-from .rating import ModelloRating, Valutazione
+from .glicko import Q, expected, g
+from .rating import Valutazione
 
 CATEGORY_SPREAD = 150.0    # incertezza iniziale dello scarto di una categoria dal rating generale
 MAX_WEIGHT = 2.0           # la categoria più debole esce al massimo il doppio di una "normale"…
 MIN_WEIGHT = 0.5           # …e quella più forte almeno la metà: non sparisce mai
 WEAK_SCALE = 200.0         # 200 punti sotto il rating generale = peso doppio (200 sopra = peso metà)
 MAX_IN_A_ROW = 2           # la stessa categoria al massimo 2 volte di fila
+NEWTON_STEPS = 3           # passi per la stima dello scarto (bastano: la funzione è liscia e parte vicino a 0)
 JITTER = 1.5               # casualità nella rotazione: una categoria può "passare avanti" di circa una domanda e mezza
 
 
@@ -29,6 +36,8 @@ class CategoryState:
     served: dict[str, int] = field(default_factory=dict)            # categoria -> domande servite
     answers: dict[str, int] = field(default_factory=dict)           # categoria -> risposte che hanno aggiornato il rating
     recent: list[str] = field(default_factory=list)                 # categorie delle ultime domande servite
+    # categoria -> risposte date: (rating domanda, RD domanda, 1 giusta / 0 sbagliata)
+    history: dict[str, list[tuple[float, float, float]]] = field(default_factory=dict)
 
     def estimate(self, category: str, overall: float) -> float:
         """Rating del giocatore in una categoria: rating generale + scarto (0 se non l'ha mai vista)."""
@@ -40,12 +49,11 @@ class CategoryState:
         v = self.offsets.get(category) or Valutazione(0.0, CATEGORY_SPREAD)
         return Valutazione(overall + v.rating, v.rd)
 
-    def update(self, modello: ModelloRating, category: str, overall: float, question: Valutazione,
-               correct: bool, calibration: bool) -> None:
-        """La risposta sposta lo scarto della categoria (overall = rating generale PRIMA della risposta)."""
-        new = modello.aggiorna(self.valutazione(category, overall), question, correct, calibration)
-        self.offsets[category] = Valutazione(new.rating - overall, new.rd)
+    def update(self, category: str, overall: float, question: Valutazione, correct: bool) -> None:
+        """Registra la risposta e ricalcola gli scarti di tutte le categorie rispetto al rating generale attuale."""
+        self.history.setdefault(category, []).append((question.rating, question.rd, 1.0 if correct else 0.0))
         self.answers[category] = self.answers.get(category, 0) + 1
+        self.offsets = {c: estimate_offset(h, overall) for c, h in self.history.items()}
         self._recenter()
 
     def _recenter(self) -> None:
@@ -68,6 +76,24 @@ class CategoryState:
     def served_question(self, category: str) -> None:
         self.served[category] = self.served.get(category, 0) + 1
         self.recent = (self.recent + [category])[-MAX_IN_A_ROW:]
+
+
+def estimate_offset(answers: list[tuple[float, float, float]], overall: float) -> Valutazione:
+    """Scarto più probabile dal rating generale, date le risposte della categoria (prior: 0 ± CATEGORY_SPREAD).
+
+    È la stima Glicko con tutte le risposte in un solo "periodo", calcolata con qualche passo di Newton:
+    con 0 risposte resta 0 ± CATEGORY_SPREAD; ogni risposta in più riduce l'incertezza.
+    """
+    prior = 1 / CATEGORY_SPREAD ** 2
+    offset, info = 0.0, 0.0
+    for _ in range(NEWTON_STEPS):
+        info, grad = 0.0, 0.0
+        for rating, rd, outcome in answers:
+            e = expected(overall + offset, rating, rd)
+            info += Q * Q * g(rd) ** 2 * e * (1 - e)
+            grad += Q * g(rd) * (outcome - e)
+        offset += (grad - offset * prior) / (prior + info)
+    return Valutazione(offset, (prior + info) ** -0.5)
 
 
 def weight(estimate: float, overall: float) -> float:

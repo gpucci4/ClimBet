@@ -109,9 +109,8 @@ class Engine:
                 payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
             ))
         if not is_repeat:
-            if category:  # prima del generale: una categoria nuova parte dal rating generale di prima della risposta
-                state.categories.update(self.modello, category, state.rating, question, correct,
-                                        calibration=phase == "calibration")
+            if category:
+                state.categories.update(category, state.rating, question, correct)
             new = self.modello.aggiorna(player, question, correct, calibrazione=phase == "calibration")
             if phase == "calibration":
                 state.calibration_steps.append(new.rating - state.rating)
