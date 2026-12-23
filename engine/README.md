@@ -12,7 +12,9 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
    poi pubblica su `climbetter:engine` un `QuestionPlanned` con `afterIndex` = indice della risposta e una domanda
    **non ancora fatta** scelta a caso tra le 3 con rating più vicino al **rating obiettivo**.
    **Prima sceglie la categoria** (`climbetter_engine/categories.py`), poi la domanda dentro quella categoria, con il
-   rating obiettivo calcolato dal **rating del giocatore in quella categoria** (Glicko, parte dal rating generale):
+   rating obiettivo calcolato dal **rating del giocatore in quella categoria** = rating generale + **scarto** della
+   categoria (Glicko sullo scarto, parte da 0 con incertezza 150; gli scarti hanno media 0, quindi dicono solo quale
+   materia va meglio o peggio delle altre e seguono il rating generale anche se la materia è uscita poche volte):
    - nel tutorial: una delle categorie viste meno volte (così il giocatore viene stimato su tante materie);
    - in partita: tutte le categorie girano; la più debole esce fino al doppio delle altre, la più forte almeno la
      metà (tattica "pressione sulla categoria debole"); mai la stessa categoria 3 volte di fila.

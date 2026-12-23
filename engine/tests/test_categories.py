@@ -62,7 +62,7 @@ def test_in_calibrazione_sceglie_tra_le_categorie_viste_meno():
 
 
 def test_in_partita_la_debole_esce_di_piu_ma_la_forte_non_sparisce():
-    st = CategoryState(ratings={"Fisica": Valutazione(700, 80), "Programmazione": Valutazione(1300, 80)})
+    st = CategoryState(offsets={"Fisica": Valutazione(-300, 80), "Programmazione": Valutazione(300, 80)})
     rng = random.Random(1)
     n = Counter(choose_category(st, CATS, 1000, "playing", rng) for _ in range(6000))
     # pesi attesi: Fisica 2, Analisi 1, Reti 1, Programmazione 0.5
@@ -92,8 +92,9 @@ def test_difficolta_diversa_per_categoria():
     skill = {"Programmazione": 1500, "Fisica": 700, "Analisi": 1000, "Reti": 1000}
     eng = engine(3)
     games = play(eng, lambda c, r, ph: r <= skill[c], 60)
-    ratings = eng.sessions["s1"].categories.ratings
-    assert ratings["Programmazione"].rating > ratings["Analisi"].rating > ratings["Fisica"].rating
+    cats = eng.sessions["s1"].categories
+    ratings = {c: cats.estimate(c, eng.sessions["s1"].rating) for c in cats.offsets}
+    assert ratings["Programmazione"] > ratings["Analisi"] > ratings["Fisica"]
     late = games[30:]
     asked = {c: [r for cc, r, _ in late if cc == c] for c in CATS}
     assert sum(asked["Programmazione"]) / len(asked["Programmazione"]) > sum(asked["Fisica"]) / len(asked["Fisica"])
@@ -129,3 +130,29 @@ def test_category_results_con_numero_di_risposte_e_rating_prudente():
     for r in res.values():
         assert abs(r["prudent"] - (r["rating"] - 2 * r["rd"])) <= 2  # differenza solo per arrotondamento
     assert eng.category_results("altra") is None
+
+
+def test_le_materie_seguono_il_rating_generale():
+    # una materia vista presto non resta "congelata": se il rating generale scende, scende anche lei
+    st = CategoryState(offsets={"Fisica": Valutazione(50, 100)}, answers={"Fisica": 3})
+    assert st.estimate("Fisica", 1000) == 1050
+    assert st.estimate("Fisica", 600) == 650
+    assert st.estimate("Reti", 600) == 600  # mai vista: rating generale
+
+
+def test_gli_scarti_si_bilanciano_a_zero():
+    from climbetter_engine.rating import AdattatoreGlicko
+    st, rng = CategoryState(), random.Random(0)
+    for i in range(30):
+        st.update(AdattatoreGlicko(), CATS[i % 4], 1000, Valutazione(1000, 50), rng.random() < 0.3, False)
+    total = sum(st.answers[c] for c in st.offsets)
+    assert sum(v.rating * st.answers[c] for c, v in st.offsets.items()) / total == pytest.approx(0, abs=1e-6)
+
+
+def test_chi_va_male_ovunque_non_ha_tutte_le_materie_deboli():
+    # sbaglia quasi tutto, in ogni materia allo stesso modo: il rating generale scende, gli scarti restano piccoli
+    eng = engine(5)
+    rng = random.Random(5)
+    play(eng, lambda c, r, ph: rng.random() < 0.2, 40)
+    res, final = eng.category_results("s1"), eng.final_rating("s1")
+    assert all(abs(r["rating"] - final) < 150 for r in res.values())

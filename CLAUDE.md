@@ -25,7 +25,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   rinforzare", `few_answers` → "Poche domande". **Il campo può mancare** (engine spento): allora niente sezione.
   Vedi `docs/contracts/openapi.yaml` (`SessionState`, `SessionResult`); da aggiungere anche a `mock.js`.
 
-### Per Pucci e Nitti · da Senapo, 20 dic 2026 · [LETTO da Pucci il 20 dic 2026 · Nitti: NON LETTO]
+### Per Pucci e Nitti · da Senapo, 20 dic 2026 · [LETTO da Pucci il 20 dic 2026 · da Nitti il 23 dic 2026]
 **Fatto tutto quello che serviva dal frontend per il gioco vero (branch `senapo`, da unire in `main`):**
 - **Puntate:** multipli di 100, minimo 100, massimo il saldo, come `backend/src/game/rules.js`
   (`frontend/src/game/stakeRules.js`, slider con `step` 100). Se il backend rifiuta una risposta (es. `STAKE_*`,
@@ -141,7 +141,7 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Banca domande triplicata:** 360 domande, 45 per categoria; per categoria 12 domande facili (rating 500–700),
   8 tra 750 e 1000, 6 tra 1050 e 1300, 4 tra 1350 e 1600. Il test del seed ora chiede ≥ 45 per categoria e ≥ 10 sotto 750.
 
-### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 (sera) · [NON LETTO]
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 (sera) · [LETTO il 23 dic 2026]
 - **Unito `nitti` in `main`** (Glicko, `phase`, rating per materia): nessun conflitto, test engine e backend verdi.
   Aggiorna il tuo branch da `main` prima di continuare.
 - **Fatte le tue due proposte:** `calibrationMin`/`calibrationMax` nello stato della sessione e `categories` in

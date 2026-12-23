@@ -1,4 +1,5 @@
 """Logica dell'engine senza I/O: riceve una busta (docs/contracts/events) e restituisce le buste da pubblicare."""
+import math
 import random
 import uuid
 from dataclasses import dataclass, field
@@ -159,7 +160,8 @@ class Engine:
         state = self.sessions.get(session_id)
         if state is None or not state.from_start:
             return None
-        return {c: round(v.rating) for c, v in state.categories.ratings.items()}
+        cats = state.categories
+        return {c: round(cats.estimate(c, state.rating)) for c in cats.offsets}
 
     def category_results(self, session_id: str) -> dict[str, dict] | None:
         """Dettaglio per categoria di QUESTA partita, da salvare in sessions.categoryResults per la schermata finale.
@@ -169,9 +171,13 @@ class Engine:
         state = self.sessions.get(session_id)
         if state is None or not state.from_start:
             return None
-        cats = state.categories
-        return {c: {"rating": round(v.rating), "rd": round(v.rd), "prudent": round(v.prudente()),
-                    "answers": cats.answers.get(c, 0)} for c, v in cats.ratings.items()}
+        cats, out = state.categories, {}
+        for c, offset in cats.offsets.items():
+            # incertezza = quella del rating generale + quella dello scarto
+            v = Valutazione(cats.estimate(c, state.rating), math.hypot(state.rd, offset.rd))
+            out[c] = {"rating": round(v.rating), "rd": round(v.rd), "prudent": round(v.prudente()),
+                      "answers": cats.answers.get(c, 0)}
+        return out
 
 
 def next_phase_after(state: SessionState, phase: str, answered: int) -> str:
