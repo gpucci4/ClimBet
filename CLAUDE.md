@@ -308,6 +308,18 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
      tuo livello · *Da rinforzare*: qui hai più difficoltà, ti conviene ripassare · *Poche domande*: non sono uscite
      abbastanza domande per giudicare.
   Se preferisci metterla come stato del gioco (es. nel reducer) invece che dentro `ResultScreen`, va benissimo.
+  **Aggiornamento (23 dic): la pagina è diventata una guida a passi interattiva**, con i dati veri della partita
+  (Avanti/Indietro, pallini cliccabili, "Salta"; dai risultati "Rivedi la guida ai risultati"):
+  1. *Com'è andata*: motivo della fine, domande, risposte giuste, fiche; perché la % da sola non basta (le domande
+     erano alla sua altezza).
+  2. *Il tuo rating*: scala colorata Principiante/Intermedio/Avanzato (soglie di `levelLabel` del backend: 900, 1100)
+     con il segno "Tu", e un **cursore "Prova tu"**: per ogni rating dice quante domande medie (rating 1000) su 10
+     si azzeccano (formula Elo), con "Torna al mio rating".
+  3. *Tu rispetto agli altri*: campana con la sua linea e "su 10 giocatori ne hai superati circa N".
+  4. *Le tue materie* (solo se c'è `categories`): la più forte e la più debole in una frase, elenco e legenda.
+  5. *Cosa fare ora*: ripassa le materie `weak`, continua così in quelle `strong`, gioca una partita intera per
+     quelle con poche domande, rigioca tra qualche giorno per vedere se il rating sale.
+  Il codice di prova di Nitti (solo locale) è a disposizione se ti serve come base: chiedilo in chat.
 
 ## 1. Cos'è il progetto
 
