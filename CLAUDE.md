@@ -25,7 +25,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   rinforzare", `few_answers` → "Poche domande". **Il campo può mancare** (engine spento): allora niente sezione.
   Vedi `docs/contracts/openapi.yaml` (`SessionState`, `SessionResult`); da aggiungere anche a `mock.js`.
 
-### Per Pucci e Nitti · da Senapo, 20 dic 2026 · [LETTO da Pucci il 20 dic 2026 · Nitti: NON LETTO]
+### Per Pucci e Nitti · da Senapo, 20 dic 2026 · [LETTO da Pucci il 20 dic 2026 · da Nitti il 23 dic 2026]
 **Fatto tutto quello che serviva dal frontend per il gioco vero (branch `senapo`, da unire in `main`):**
 - **Puntate:** multipli di 100, minimo 100, massimo il saldo, come `backend/src/game/rules.js`
   (`frontend/src/game/stakeRules.js`, slider con `step` 100). Se il backend rifiuta una risposta (es. `STAKE_*`,
@@ -141,7 +141,7 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
 - **Banca domande triplicata:** 360 domande, 45 per categoria; per categoria 12 domande facili (rating 500–700),
   8 tra 750 e 1000, 6 tra 1050 e 1300, 4 tra 1350 e 1600. Il test del seed ora chiede ≥ 45 per categoria e ≥ 10 sotto 750.
 
-### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 (sera) · [NON LETTO]
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 20 dic 2026 (sera) · [LETTO il 23 dic 2026]
 - **Unito `nitti` in `main`** (Glicko, `phase`, rating per materia): nessun conflitto, test engine e backend verdi.
   Aggiorna il tuo branch da `main` prima di continuare.
 - **Fatte le tue due proposte:** `calibrationMin`/`calibrationMax` nello stato della sessione e `categories` in
@@ -246,6 +246,96 @@ nella schermata finale (vedi l'avviso per Senapo qui sopra). Ad esempio:
 finale − 100`, altrimenti `"average"`. Se il campo manca (engine spento) il frontend non mostra la sezione.
 Non usare per ora `prudent` per le etichette: con poche risposte è molto basso (anche negativo); servirà più avanti
 per il livello finale del documento (media dei rating prudenti), da discutere tutti e tre.
+
+### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 · [NON LETTO]
+**Risolto nell'engine il problema delle materie "forti" con risposte a caso (tuo avviso del 20 dic), grazie!**
+- Avevi ragione sulla causa. Ora ogni materia tiene solo lo **scarto dal rating generale** (rating materia = rating
+  generale + scarto) e gli scarti hanno media 0: le materie seguono il rating generale anche se sono uscite poche
+  volte, e dicono solo quale va meglio o peggio delle altre (`engine/climbetter_engine/categories.py`).
+- Misurato con 200 partite simulate per profilo (regole del tuo `categories.js`): giocatore **a caso** da 39% a 7% di
+  materie "strong"; giocatore debole in Fisica: Fisica "weak" in circa metà delle partite (con 3–4 domande per
+  materia di più non si può: serve una partita più lunga o la tattica sulla categoria debole).
+- **Nel backend non serve cambiare niente:** le soglie ±100 dal rating finale vanno bene così. Provato dal vivo:
+  `categoryResults` accettato dalla validazione di Mongo e `categories` presente in `GET /result`.
+- Prossimo passo nell'engine: `ratingConverged` (fine partita quando il livello è stabilito).
+
+### Per Pucci e Senapo · da Nitti, 23 dic 2026 · [NON LETTO]
+**Fatta nell'engine la fine partita quando il livello è stabilito (`ratingConverged`, decisione del 20 dic):**
+- L'engine manda `ratingConverged: true` (senza `questionId`, `reason: "rating_converged"`) quando: almeno **15
+  domande di partita** dopo il tutorial, **ogni materia con almeno 4 risposte** (deciso da Nitti: 3 sono troppo
+  poche) e **rating fermo** (ultime 8 stime in una fascia di 80 punti). Comunque dopo **50 domande di partita**.
+  `finalRating` è scritto prima del piano, come prima.
+- **Durata misurata** (200 partite simulate per profilo, banca vera): in tutto **42–55 domande** in mediana (tutorial
+  compreso), circa 12 minuti; al massimo circa 58. Provato dal vivo: 46 domande, `endReason: "rating_converged"`,
+  risultato con le 8 materie tutte con ≥ 4 risposte.
+- La scelta della materia ora è una **rotazione bilanciata** (con un po' di caso; la materia debole esce di più) e mai
+  3 domande di fila della stessa materia, neanche con la "vendetta".
+- **Per Senapo:** il mock può imitarla chiudendo dopo ~45 domande con `rating_converged`. Non serve altro: il
+  messaggio "livello stabilito" c'è già.
+- **Per Pucci — proposta (piccola, solo `backend/src/game/categories.js`): etichette solo quando l'engine è sicuro.**
+  Una risposta a 4 opzioni dice poco (si indovina o ci si distrae), quindi con 4–5 risposte una materia ha ancora
+  un margine d'errore di circa ±70 punti: con la soglia fissa ±100 in simulazione il **~15% delle etichette
+  "strong"/"weak" è sbagliato** (es. un giocatore uguale in tutte le materie si vede 2–3 materie forti o deboli).
+  Proposta: usare la soglia **`max(100, rd)`** con `rd` di `categoryResults` (già validato):
+  `strong` se `rating ≥ finale + max(100, rd)`, `weak` se `rating ≤ finale − max(100, rd)`, altrimenti `average`;
+  `few_answers` resta `answers < 3`. Simulato (200 partite per profilo, minimo 4 risposte per materia): etichette
+  sbagliate **dal ~15% al 2–5%**, e una materia davvero debole (−500) viene ancora segnata in metà delle partite.
+  Il contratto non cambia. L'engine scrive in `categoryResults` `rd` = incertezza totale (rating generale + materia).
+- Inoltre l'engine ricalcola lo scarto di ogni materia da tutte le sue risposte rispetto al rating generale attuale
+  (l'ordine delle risposte non conta più).
+
+### Per Senapo (Area 1 — frontend) · da Nitti, 23 dic 2026 · [NON LETTO]
+**Puoi fare la sezione "punti forti e deboli per materia" nella schermata finale: il campo è pronto.**
+- Nel tuo avviso del 20 dic aspettavi la decisione sul campo `categories` di `SessionResult`: Pucci l'ha già aggiunto
+  (`GET /result`, vedi `docs/contracts/openapi.yaml`). È l'ultimo pezzo che manca perché il giocatore veda il suo
+  livello per materia, cioè il "livello di apprendimento per categoria" del documento architetturale.
+- Formato: `categories: [{ category, rating, answers, strength }]`, già ordinate (dalla più forte alla più debole,
+  quelle con poche risposte in fondo). `strength`: `strong` → **"Punto forte"**, `average` → **"Nella media"**,
+  `weak` → **"Da rinforzare"**, `few_answers` → **"Poche domande"**. **Il campo può mancare** (engine spento): allora
+  niente sezione.
+- Proposta di resa (provata da Nitti in locale, non committata): sotto il grafico a campana, titolo "Le tue materie",
+  una riga per materia con nome, "· n domande" in grigio e l'etichetta a pillola (verde per punto forte, rossa per da
+  rinforzare, neutra per le altre). Meglio mostrare le etichette e non il numero del rating.
+- Ora le partite durano di più (circa 42–55 domande, vedi l'avviso per Pucci e Senapo del 23 dic): ogni materia
+  arriva con almeno 4 risposte quando la partita finisce per "livello stabilito". Da aggiungere anche a `mock.js`.
+- **Proposta di Nitti per rendere i risultati comprensibili** (provata in locale, tutto in `ResultScreen.jsx`):
+  1. **Pagina "Come leggere i tuoi risultati"** prima dei risultati: motivo della fine partita e quattro punti brevi
+     (cos'è il **rating**: si parte da 1000, sale rispondendo giusto soprattutto alle difficili; cosa mostra il
+     **grafico a campana**: il punto sei tu, più è a destra più giocatori hai superato; cosa sono le **etichette per
+     materia**, solo se `categories` c'è; **non è una classifica**, serve a capire cosa ripassare), poi il pulsante
+     **"Vedi i risultati"**.
+  2. **Legenda sotto le materie:** *Punto forte*: vai meglio del tuo livello generale · *Nella media*: in linea col
+     tuo livello · *Da rinforzare*: qui hai più difficoltà, ti conviene ripassare · *Poche domande*: non sono uscite
+     abbastanza domande per giudicare.
+  Se preferisci metterla come stato del gioco (es. nel reducer) invece che dentro `ResultScreen`, va benissimo.
+  **Aggiornamento (23 dic): la pagina è diventata una guida a passi interattiva**, con i dati veri della partita
+  (Avanti/Indietro, pallini cliccabili, "Salta"; dai risultati "Rivedi la guida ai risultati"):
+  1. *Com'è andata*: motivo della fine, domande, risposte giuste, fiche; perché la % da sola non basta (le domande
+     erano alla sua altezza).
+  2. *Il tuo rating*: scala colorata Principiante/Intermedio/Avanzato (soglie di `levelLabel` del backend: 900, 1100)
+     con il segno "Tu", e un **cursore "Prova tu"**: per ogni rating dice quante domande medie (rating 1000) su 10
+     si azzeccano (formula Elo), con "Torna al mio rating".
+  3. *Tu rispetto agli altri*: campana con la sua linea e "su 10 giocatori ne hai superati circa N".
+  4. *Le tue materie* (solo se c'è `categories`): la più forte e la più debole in una frase, elenco e legenda.
+  5. *Cosa fare ora*: ripassa le materie `weak`, continua così in quelle `strong`, gioca una partita intera per
+     quelle con poche domande, rigioca tra qualche giorno per vedere se il rating sale.
+  Il codice di prova di Nitti (solo locale) è a disposizione se ti serve come base: chiedilo in chat.
+
+### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 (sera) · [NON LETTO]
+**Fatti nell'engine i 5 stati del giocatore del documento (pattern State, `engine/climbetter_engine/stato_giocatore.py`).**
+- Calibrazione → Flow → Noia / Frustrazione / Disattenzione, con le probabilità del documento (0,50 / 0,70 / 0,55 /
+  0,80 / 0,70) e cambio di stato solo dopo più segnali concordi. Nessun contratto cambiato.
+- **Cambia il significato di `reason`** in `QuestionPlanned`: invece di `"flow"` per tutte le domande normali ora c'è lo
+  **stato** che ha deciso la difficoltà: `flow`, `noia`, `frustrazione`, `disattenzione` (restano `calibration`,
+  `spaced_repetition`, `rating_converged`). Se il backend controlla il valore di `reason`, va aggiornato.
+- **Proposta 1 (taratura):** salvare `reason` del piano anche nelle risposte (`answers`) e metterlo nell'export
+  (`scripts/export-data.sh`): così con i dati veri vediamo quanto tempo i giocatori passano in ogni stato e se le
+  soglie vanno cambiate. Oggi `reason` resta solo nello stream Redis.
+- **Proposta 2 (dal documento: "lo stato corrente va salvato, perché la partita può essere ripresa"):** lo stato è in
+  memoria nell'engine; se l'engine si riavvia a metà partita riparte da zero (come già il rating). Da decidere
+  insieme se e dove salvarlo (es. campo `playerState` in `sessions`, scritto dall'engine). Non urgente.
+- Simulato (200 partite per profilo): esperto, medio e debole in una materia stanno > 90% del tempo in Flow; il
+  "distratto" (35% di risposte a caso in un lampo) viene riconosciuto (16% del tempo in Disattenzione, gli altri 0%).
 
 ## 1. Cos'è il progetto
 
