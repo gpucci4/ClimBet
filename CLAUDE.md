@@ -298,6 +298,16 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
   rinforzare, neutra per le altre). Meglio mostrare le etichette e non il numero del rating.
 - Ora le partite durano di più (circa 42–55 domande, vedi l'avviso per Pucci e Senapo del 23 dic): ogni materia
   arriva con almeno 4 risposte quando la partita finisce per "livello stabilito". Da aggiungere anche a `mock.js`.
+- **Proposta di Nitti per rendere i risultati comprensibili** (provata in locale, tutto in `ResultScreen.jsx`):
+  1. **Pagina "Come leggere i tuoi risultati"** prima dei risultati: motivo della fine partita e quattro punti brevi
+     (cos'è il **rating**: si parte da 1000, sale rispondendo giusto soprattutto alle difficili; cosa mostra il
+     **grafico a campana**: il punto sei tu, più è a destra più giocatori hai superato; cosa sono le **etichette per
+     materia**, solo se `categories` c'è; **non è una classifica**, serve a capire cosa ripassare), poi il pulsante
+     **"Vedi i risultati"**.
+  2. **Legenda sotto le materie:** *Punto forte*: vai meglio del tuo livello generale · *Nella media*: in linea col
+     tuo livello · *Da rinforzare*: qui hai più difficoltà, ti conviene ripassare · *Poche domande*: non sono uscite
+     abbastanza domande per giudicare.
+  Se preferisci metterla come stato del gioco (es. nel reducer) invece che dentro `ResultScreen`, va benissimo.
 
 ## 1. Cos'è il progetto
 
