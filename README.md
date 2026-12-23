@@ -67,8 +67,9 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia
   della partita; `GET /result` lo restituisce in `categories` con un'etichetta (`backend/src/game/categories.js`):
-  `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è almeno 100 sopra / sotto il rating
-  finale, altrimenti `average`. Senza dati dell'engine il campo manca.
+  `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è sopra / sotto il rating finale di
+  almeno `max(100, rd)` (`rd` = incertezza della materia scritta dall'engine: con poche risposte serve uno scarto
+  più grande), altrimenti `average`. Senza dati dell'engine il campo manca.
 
 Prova rapida:
 
@@ -112,7 +113,9 @@ Crea `exports/<data-ora>/` (ignorata da git, contiene i nickname) con:
 - `sessions.csv`: una riga per partita (durata, risposte di calibrazione, accuratezza in partita, timeout, domande
   scelte dall'engine, saldo finale e massimo, rating finale);
 - `answers.csv`: una riga per risposta (domanda, categoria, esito, errore, puntata e quota del saldo puntata,
-  tempo di risposta, timer, fonte engine/fallback, rating finale della partita);
+  tempo di risposta, timer, fonte engine/fallback, `planReason` = stato del giocatore secondo l'engine — `flow`,
+  `noia`, `frustrazione`, `disattenzione` — o tattica — `calibration`, `spaced_repetition` —, vuoto per il fallback,
+  rating finale della partita);
 - `questions.csv`: una riga per domanda (rating del seed e attuale, volte risposta, % giuste, tempo medio, timeout,
   errore più frequente): utile per correggere i rating delle domande troppo facili o difficili;
 - `summary.json`: filtri usati e conteggi.

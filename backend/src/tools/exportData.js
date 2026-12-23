@@ -4,7 +4,7 @@
 //
 // File prodotti:
 //   sessions.csv   una riga per partita (durata, risposte, calibrazione, rating finale, timeout…)
-//   answers.csv    una riga per risposta (domanda, esito, puntata, tempi, timer, fonte engine/fallback…)
+//   answers.csv    una riga per risposta (domanda, esito, puntata, tempi, timer, fonte engine/fallback, stato del giocatore…)
 //   questions.csv  una riga per domanda (rating del seed vs attuale, quante volte, % giuste, tempo medio…)
 //   summary.json   filtri usati e conteggi
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -41,7 +41,7 @@ export const SESSION_COLUMNS = [
 export const ANSWER_COLUMNS = [
   'sessionId', 'playerId', 'nickname', 'index', 'phase', 'questionId', 'category', 'questionRating',
   'correct', 'timedOut', 'errorType', 'stake', 'stakeRatio', 'balanceBefore', 'delta', 'responseTimeMs',
-  'timeLimitMs', 'pressureLevel', 'source', 'servedAt', 'answeredAt', 'sessionFinalRating',
+  'timeLimitMs', 'pressureLevel', 'source', 'planReason', 'servedAt', 'answeredAt', 'sessionFinalRating',
 ];
 export const QUESTION_COLUMNS = [
   'questionId', 'category', 'seedRating', 'rating', 'timesAnswered', 'correctRate', 'avgResponseMs',

@@ -14,7 +14,8 @@ function data() {
     _id: `${sessionId}-${index}`, sessionId, playerId: sessionId === 's3' ? 'p2' : 'p1', index, phase,
     questionId: index % 2 ? 'q2' : 'q1', category: 'Fisica', questionRating: 900, correct, timedOut: false,
     errorType: correct ? null : 'confonde_con_forza', stake: phase === 'playing' ? 200 : 1, balanceBefore: 1000,
-    delta: phase === 'playing' ? (correct ? 200 : -200) : 0, responseTimeMs: 4000, source: 'engine', ...extra,
+    delta: phase === 'playing' ? (correct ? 200 : -200) : 0, responseTimeMs: 4000, source: 'engine',
+    planReason: phase === 'playing' ? 'noia' : 'calibration', ...extra,
   });
   const answers = [
     ...[0, 1, 2, 3, 4, 5].map((i) => ans('s1', i, 'calibration', i % 2 === 0)),
@@ -59,6 +60,8 @@ test('export: partite, risposte e domande, escluse le partite troppo corte', () 
   assert.equal(answers[6].stakeRatio, '0.2');
   assert.equal(answers[0].stakeRatio, ''); // in calibrazione la puntata non conta
   assert.equal(answers[7].sessionFinalRating, '1040');
+  assert.equal(answers[7].planReason, 'noia');        // stato del giocatore deciso dall'engine
+  assert.equal(answers[0].planReason, 'calibration');
 
   const questions = files['questions.csv'].trim().split('\n');
   assert.equal(questions.length, 3);

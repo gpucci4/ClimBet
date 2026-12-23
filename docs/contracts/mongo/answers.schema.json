@@ -100,6 +100,13 @@
       "type": "integer",
       "minimum": 0
     },
+    "planReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "QuestionPlanned.reason del piano usato: stato del giocatore deciso dall'engine (flow, noia, frustrazione, disattenzione) o tattica (calibration, spaced_repetition); null se la domanda è del fallback"
+    },
     "source": {
       "enum": [
         "engine",

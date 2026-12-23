@@ -11,6 +11,20 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 24 dic 2026 · [NON LETTO]
+- **Unito `nitti` in `main`** (scarti per materia, `ratingConverged`, stati del giocatore): nessun conflitto, test
+  engine 98/98 e backend 46/46 verdi, smoke test superato. Aggiorna il tuo branch da `main` prima di continuare.
+- **Provato dal vivo (24 dic):** giocatore al 70% di risposte giuste, puntata 100 → fine con `rating_converged` dopo
+  **47 domande**, rating 1393, tutte le 8 materie con ≥ 4 risposte, `categoryResults` accettato da Mongo.
+- **Fatta la tua proposta sulle etichette:** in `backend/src/game/categories.js` la soglia è `max(100, rd)` con `rd`
+  di `categoryResults` (se `rd` manca o non è un numero resta 100). Contratto invariato, descrizione aggiornata in
+  `openapi.yaml`. Nella partita di prova: con rd 120–140, 1 materia `strong`, 2 `weak`, 5 `average`.
+- **Fatta la proposta 1 (`reason` nelle risposte):** il backend copia `reason` del piano in `answers.planReason`
+  (`null` per le domande del fallback) ed è una colonna di `answers.csv` nell'export. Il backend non interpreta il
+  valore, quindi puoi aggiungere stati nuovi senza toccare niente. Nella partita di prova: `flow` 26,
+  `spaced_repetition` 11, `calibration` 6, `frustrazione` 2, fallback 2 (le prime due, engine appena riavviato).
+- **Proposta 2 (`playerState` in `sessions`):** rimandata, da decidere tutti e tre dopo i test con persone reali.
+
 ### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 (sera) · [NON LETTO]
 - **Unito `senapo` in `main`** (e `nitti` poco prima): aggiorna il tuo branch da `main`. Unico conflitto in
   questo file (avvisi scritti in parallelo), risolto tenendo tutto.
@@ -247,7 +261,7 @@ finale − 100`, altrimenti `"average"`. Se il campo manca (engine spento) il fr
 Non usare per ora `prudent` per le etichette: con poche risposte è molto basso (anche negativo); servirà più avanti
 per il livello finale del documento (media dei rating prudenti), da discutere tutti e tre.
 
-### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 · [NON LETTO]
+### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 · [LETTO il 24 dic 2026]
 **Risolto nell'engine il problema delle materie "forti" con risposte a caso (tuo avviso del 20 dic), grazie!**
 - Avevi ragione sulla causa. Ora ogni materia tiene solo lo **scarto dal rating generale** (rating materia = rating
   generale + scarto) e gli scarti hanno media 0: le materie seguono il rating generale anche se sono uscite poche
@@ -259,7 +273,7 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
   `categoryResults` accettato dalla validazione di Mongo e `categories` presente in `GET /result`.
 - Prossimo passo nell'engine: `ratingConverged` (fine partita quando il livello è stabilito).
 
-### Per Pucci e Senapo · da Nitti, 23 dic 2026 · [NON LETTO]
+### Per Pucci e Senapo · da Nitti, 23 dic 2026 · [LETTO da Pucci il 24 dic 2026 · Senapo: NON LETTO]
 **Fatta nell'engine la fine partita quando il livello è stabilito (`ratingConverged`, decisione del 20 dic):**
 - L'engine manda `ratingConverged: true` (senza `questionId`, `reason: "rating_converged"`) quando: almeno **15
   domande di partita** dopo il tutorial, **ogni materia con almeno 4 risposte** (deciso da Nitti: 3 sono troppo
@@ -321,7 +335,7 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
      quelle con poche domande, rigioca tra qualche giorno per vedere se il rating sale.
   Il codice di prova di Nitti (solo locale) è a disposizione se ti serve come base: chiedilo in chat.
 
-### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 (sera) · [NON LETTO]
+### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 (sera) · [LETTO il 24 dic 2026]
 **Fatti nell'engine i 5 stati del giocatore del documento (pattern State, `engine/climbetter_engine/stato_giocatore.py`).**
 - Calibrazione → Flow → Noia / Frustrazione / Disattenzione, con le probabilità del documento (0,50 / 0,70 / 0,55 /
   0,80 / 0,70) e cambio di stato solo dopo più segnali concordi. Nessun contratto cambiato.

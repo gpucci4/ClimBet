@@ -147,6 +147,7 @@ export function createGameService({
       optionIds,
       timeLimitMs: 'timeLimitMs' in plan ? plan.timeLimitMs ?? null : defaultTimeLimit(s),
       pressureLevel: plan.pressureLevel ?? null,
+      planReason: typeof plan.reason === 'string' ? plan.reason : null,
       source: 'engine',
     };
   }
@@ -156,7 +157,7 @@ export function createGameService({
     const q = (await store.randomQuestion(s.askedQuestionIds)) ?? (await store.randomQuestion([]));
     if (!q) throw new GameError(503, 'NO_QUESTIONS', 'La banca domande è vuota');
     const optionIds = shuffle([q.correct, ...q.distractors].map((o) => o.optionId), rng);
-    return { q, optionIds, timeLimitMs: defaultTimeLimit(s), pressureLevel: null, source: 'fallback' };
+    return { q, optionIds, timeLimitMs: defaultTimeLimit(s), pressureLevel: null, planReason: null, source: 'fallback' };
   }
 
   const defaultTimeLimit = (s) => (s.phase === 'calibration' ? null : pick(rules.timeLimits, rng));
@@ -228,6 +229,7 @@ export function createGameService({
         servedAt: now(),
         timeLimitMs: choice.timeLimitMs,
         pressureLevel: choice.pressureLevel,
+        planReason: choice.planReason,
         source: choice.source,
       };
       const ok = await store.updateSession(
@@ -335,6 +337,7 @@ export function createGameService({
         phase: s.phase,
         index: s.questionsAnswered,
         source: s.pending.source ?? 'fallback',
+        planReason: s.pending.planReason ?? null,
         servedAt: s.pending.servedAt,
         answeredAt: now(),
       };

@@ -197,6 +197,11 @@ test('QuestionPlanned: domanda, distrattori, posizione e timer decisi dall\'engi
   assert.equal(served.correctPosition, 2);
   assert.equal(served.pressureLevel, 2);
   assert.equal(store.sessions.get(sessionId).plannedNext, null); // usato una volta sola
+
+  // reason del piano (stato del giocatore) salvato nella risposta, per l'export
+  await answer(ctx, sessionId, { right: true, stake: 1 });
+  assert.equal(store.answers.at(-1).planReason, 'flow');
+  assert.equal(store.answers.at(-1).source, 'engine');
 });
 
 test('QuestionPlanned vecchio o con domanda inesistente → fallback', async () => {
@@ -212,6 +217,8 @@ test('QuestionPlanned vecchio o con domanda inesistente → fallback', async () 
 
   await call('POST', `/sessions/${sessionId}/next-question`);
   assert.equal(events.published.filter((e) => e.type === 'QuestionServed').at(-1).payload.source, 'fallback');
+  await answer(ctx, sessionId, { right: true, stake: 1 });
+  assert.equal(ctx.store.answers.at(-1).planReason, null);
 });
 
 test('se l\'engine è attivo, next-question aspetta un po\' il suo piano', async () => {

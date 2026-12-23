@@ -114,6 +114,13 @@
           },
           "description": "Id opachi mostrati al client, stesso ordine di optionIds; cambiano a ogni domanda servita, così dagli id non si deduce la risposta giusta"
         },
+        "planReason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "QuestionPlanned.reason del piano usato: stato del giocatore deciso dall'engine (flow, noia, frustrazione, disattenzione) o tattica (calibration, spaced_repetition); null se la domanda è del fallback"
+        },
         "source": {
           "enum": [
             "engine",
