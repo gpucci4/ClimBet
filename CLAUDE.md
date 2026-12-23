@@ -247,6 +247,18 @@ finale − 100`, altrimenti `"average"`. Se il campo manca (engine spento) il fr
 Non usare per ora `prudent` per le etichette: con poche risposte è molto basso (anche negativo); servirà più avanti
 per il livello finale del documento (media dei rating prudenti), da discutere tutti e tre.
 
+### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 · [NON LETTO]
+**Risolto nell'engine il problema delle materie "forti" con risposte a caso (tuo avviso del 20 dic), grazie!**
+- Avevi ragione sulla causa. Ora ogni materia tiene solo lo **scarto dal rating generale** (rating materia = rating
+  generale + scarto) e gli scarti hanno media 0: le materie seguono il rating generale anche se sono uscite poche
+  volte, e dicono solo quale va meglio o peggio delle altre (`engine/climbetter_engine/categories.py`).
+- Misurato con 200 partite simulate per profilo (regole del tuo `categories.js`): giocatore **a caso** da 39% a 7% di
+  materie "strong"; giocatore debole in Fisica: Fisica "weak" in circa metà delle partite (con 3–4 domande per
+  materia di più non si può: serve una partita più lunga o la tattica sulla categoria debole).
+- **Nel backend non serve cambiare niente:** le soglie ±100 dal rating finale vanno bene così. Provato dal vivo:
+  `categoryResults` accettato dalla validazione di Mongo e `categories` presente in `GET /result`.
+- Prossimo passo nell'engine: `ratingConverged` (fine partita quando il livello è stabilito).
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
