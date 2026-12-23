@@ -284,6 +284,21 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
 - Inoltre l'engine ricalcola lo scarto di ogni materia da tutte le sue risposte rispetto al rating generale attuale
   (l'ordine delle risposte non conta più).
 
+### Per Senapo (Area 1 — frontend) · da Nitti, 23 dic 2026 · [NON LETTO]
+**Puoi fare la sezione "punti forti e deboli per materia" nella schermata finale: il campo è pronto.**
+- Nel tuo avviso del 20 dic aspettavi la decisione sul campo `categories` di `SessionResult`: Pucci l'ha già aggiunto
+  (`GET /result`, vedi `docs/contracts/openapi.yaml`). È l'ultimo pezzo che manca perché il giocatore veda il suo
+  livello per materia, cioè il "livello di apprendimento per categoria" del documento architetturale.
+- Formato: `categories: [{ category, rating, answers, strength }]`, già ordinate (dalla più forte alla più debole,
+  quelle con poche risposte in fondo). `strength`: `strong` → **"Punto forte"**, `average` → **"Nella media"**,
+  `weak` → **"Da rinforzare"**, `few_answers` → **"Poche domande"**. **Il campo può mancare** (engine spento): allora
+  niente sezione.
+- Proposta di resa (provata da Nitti in locale, non committata): sotto il grafico a campana, titolo "Le tue materie",
+  una riga per materia con nome, "· n domande" in grigio e l'etichetta a pillola (verde per punto forte, rossa per da
+  rinforzare, neutra per le altre). Meglio mostrare le etichette e non il numero del rating.
+- Ora le partite durano di più (circa 42–55 domande, vedi l'avviso per Pucci e Senapo del 23 dic): ogni materia
+  arriva con almeno 4 risposte quando la partita finisce per "livello stabilito". Da aggiungere anche a `mock.js`.
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).
