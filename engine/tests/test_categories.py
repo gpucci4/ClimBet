@@ -29,6 +29,8 @@ def play(eng, answer, n, first="Ana-1000"):
             "responseTimeMs": 8000, "timeLimitMs": 30000 if phase == "playing" else None, "timedOut": False,
             "phase": phase}))
         out.append((CATEGORY_OF[qid], QUESTIONS[qid], plan["payload"]))
+        if plan["payload"].get("ratingConverged"):  # livello stabilito: partita finita
+            break
         qid, phase = plan["payload"]["questionId"], plan["payload"]["phase"]
     return out
 
@@ -64,10 +66,27 @@ def test_in_calibrazione_sceglie_tra_le_categorie_viste_meno():
 def test_in_partita_la_debole_esce_di_piu_ma_la_forte_non_sparisce():
     st = CategoryState(offsets={"Fisica": Valutazione(-300, 80), "Programmazione": Valutazione(300, 80)})
     rng = random.Random(1)
-    n = Counter(choose_category(st, CATS, 1000, "playing", rng) for _ in range(6000))
-    # pesi attesi: Fisica 2, Analisi 1, Reti 1, Programmazione 0.5
-    assert n["Fisica"] / n["Analisi"] == pytest.approx(2, rel=0.15)
-    assert n["Programmazione"] / n["Analisi"] == pytest.approx(0.5, rel=0.15)
+    n = Counter()
+    for _ in range(900):
+        c = choose_category(st, CATS, 1000, "playing", rng)
+        st.served_question(c)
+        n[c] += 1
+    # pesi: Fisica 2, Analisi 1, Reti 1, Programmazione 0.5 -> proporzioni 4:2:2:1
+    assert n["Fisica"] / n["Analisi"] == pytest.approx(2, rel=0.1)
+    assert n["Programmazione"] / n["Analisi"] == pytest.approx(0.5, rel=0.1)
+
+
+def test_rotazione_bilanciata_ma_non_prevedibile():
+    st, rng = CategoryState(), random.Random(2)
+    seq = []
+    for _ in range(24):  # stesso livello in tutte le materie: 24 domande = 6 per categoria
+        c = choose_category(st, CATS, 1000, "playing", rng)
+        st.served_question(c)
+        seq.append(c)
+    count = Counter(seq)
+    assert max(count.values()) - min(count.values()) <= 2  # bilanciate
+    blocks = [tuple(seq[i:i + 4]) for i in range(0, 24, 4)]
+    assert len(set(blocks)) > 1  # ma non sempre nello stesso ordine
 
 
 def test_nessuna_categoria_disponibile():
@@ -95,7 +114,7 @@ def test_difficolta_diversa_per_categoria():
     cats = eng.sessions["s1"].categories
     ratings = {c: cats.estimate(c, eng.sessions["s1"].rating) for c in cats.offsets}
     assert ratings["Programmazione"] > ratings["Analisi"] > ratings["Fisica"]
-    late = games[30:]
+    late = games[len(games) // 2:]  # seconda metà della partita: le stime per materia si sono assestate
     asked = {c: [r for cc, r, _ in late if cc == c] for c in CATS}
     assert sum(asked["Programmazione"]) / len(asked["Programmazione"]) > sum(asked["Fisica"]) / len(asked["Fisica"])
     count = Counter(c for c, _, _ in late)

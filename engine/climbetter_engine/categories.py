@@ -20,6 +20,7 @@ MAX_WEIGHT = 2.0           # la categoria più debole esce al massimo il doppio 
 MIN_WEIGHT = 0.5           # …e quella più forte almeno la metà: non sparisce mai
 WEAK_SCALE = 200.0         # 200 punti sotto il rating generale = peso doppio (200 sopra = peso metà)
 MAX_IN_A_ROW = 2           # la stessa categoria al massimo 2 volte di fila
+JITTER = 1.5               # casualità nella rotazione: una categoria può "passare avanti" di circa una domanda e mezza
 
 
 @dataclass
@@ -59,6 +60,11 @@ class CategoryState:
         mean = sum(v.rating * self.answers.get(c, 0) for c, v in self.offsets.items()) / total
         self.offsets = {c: Valutazione(v.rating - mean, v.rd) for c, v in self.offsets.items()}
 
+    def would_repeat_too_much(self, category: str | None) -> bool:
+        """True se servire questa categoria la farebbe uscire più di MAX_IN_A_ROW volte di fila."""
+        return (category is not None and len(self.recent) == MAX_IN_A_ROW
+                and all(c == category for c in self.recent))
+
     def served_question(self, category: str) -> None:
         self.served[category] = self.served.get(category, 0) + 1
         self.recent = (self.recent + [category])[-MAX_IN_A_ROW:]
@@ -76,20 +82,17 @@ def choose_category(state: CategoryState, available: list[str], overall: float, 
 
     - mai più di MAX_IN_A_ROW volte di fila la stessa (se ce ne sono altre);
     - in calibrazione: una delle categorie viste meno volte (per conoscere il giocatore su tante materie);
-    - in partita: a caso, con peso maggiore per le categorie deboli (vedi weight).
+    - in partita: rotazione BILANCIATA con un po' di casualità. Ogni categoria ha un punteggio
+      (domande già servite + caso) / peso e vince la più bassa: le categorie rimaste indietro recuperano, quindi
+      alla fine tutte hanno abbastanza risposte, e quelle deboli (peso fino a 2) escono in proporzione di più.
     """
     if not available:
         return None
     candidates = sorted(available)
-    if len(state.recent) == MAX_IN_A_ROW and len(set(state.recent)) == 1:
-        candidates = [c for c in candidates if c != state.recent[-1]] or candidates
+    candidates = [c for c in candidates if not state.would_repeat_too_much(c)] or candidates
     if phase == "calibration":
         least = min(state.served.get(c, 0) for c in candidates)
         return rng.choice([c for c in candidates if state.served.get(c, 0) == least])
-    weights = [weight(state.estimate(c, overall), overall) for c in candidates]
-    x = rng.random() * sum(weights)
-    for c, w in zip(candidates, weights):
-        x -= w
-        if x < 0:
-            return c
-    return candidates[-1]
+    def score(c: str) -> float:
+        return (state.served.get(c, 0) + JITTER * rng.random()) / weight(state.estimate(c, overall), overall)
+    return min(candidates, key=score)

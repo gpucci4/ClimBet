@@ -121,7 +121,8 @@ def main() -> None:
                     write_category_ratings(db, engine, env["sessionId"], env.get("playerId"))
                 for out in outs:
                     r.xadd(ENGINE_STREAM, {"data": json.dumps(out)}, maxlen=100000, approximate=True)
-                    log.info("%s %s -> %s", out["type"], out["sessionId"][:8], out["payload"]["questionId"])
+                    log.info("%s %s -> %s", out["type"], out["sessionId"][:8],
+                             out["payload"].get("questionId", "fine partita (livello stabilito)"))
             except Exception:  # un messaggio rotto non deve fermare l'engine
                 log.exception("errore gestendo il messaggio %s", msg_id)
             finally:

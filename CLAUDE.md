@@ -259,6 +259,23 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
   `categoryResults` accettato dalla validazione di Mongo e `categories` presente in `GET /result`.
 - Prossimo passo nell'engine: `ratingConverged` (fine partita quando il livello è stabilito).
 
+### Per Pucci e Senapo · da Nitti, 23 dic 2026 · [NON LETTO]
+**Fatta nell'engine la fine partita quando il livello è stabilito (`ratingConverged`, decisione del 20 dic):**
+- L'engine manda `ratingConverged: true` (senza `questionId`, `reason: "rating_converged"`) quando: almeno **15
+  domande di partita** dopo il tutorial, **ogni materia con almeno 3 risposte** (così nel risultato non restano
+  "Poche domande") e **rating fermo** (ultime 8 stime in una fascia di 80 punti). Comunque dopo **40 domande di
+  partita**. `finalRating` è scritto prima del piano, come prima.
+- **Durata misurata** (200 partite simulate per profilo, banca vera): in tutto **31–41 domande** in mediana (tutorial
+  compreso), al massimo circa 48. Provato dal vivo: 40 domande, `endReason: "rating_converged"`, risultato con le 8
+  materie tutte con ≥ 3 risposte.
+- La scelta della materia ora è una **rotazione bilanciata** (con un po' di caso; la materia debole esce di più) e mai
+  3 domande di fila della stessa materia, neanche con la "vendetta".
+- **Per Senapo:** il mock può imitarla chiudendo dopo ~35 domande con `rating_converged`. Non serve altro: il
+  messaggio "livello stabilito" c'è già.
+- **Per Pucci (solo da sapere):** le etichette per materia con 3–5 risposte restano un po' rumorose (in simulazione
+  ~9–15% di "strong"/"weak" sbagliati; chiedere 4–5 risposte per materia non migliora e allunga le partite fino al
+  massimo). Le taro col simulatore; se serve vi chiederò di usare anche `rd` nelle soglie di `categories.js`.
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).

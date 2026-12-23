@@ -37,6 +37,12 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      crescente e non mentre il giocatore è in difficoltà; all'ultima domanda torna comunque. Tra due ripetizioni
      ci sono almeno 2 domande nuove (al massimo una su tre è già vista); gli errori della calibrazione tornano in
      partita, scaglionati. La risposta a una domanda ripetuta **non cambia rating né flow** (misura la memoria).
+   - **fine della partita** (`ratingConverged: true`, `reason: "rating_converged"`, senza `questionId`,
+     `climbetter_engine/convergence.py`): quando il livello è stabilito, cioè almeno 15 domande di partita, ogni
+     materia con almeno 3 risposte e rating fermo (ultime 8 stime in una fascia di 80 punti); al massimo dopo 40
+     domande di partita. Con 200 partite simulate per profilo una partita dura in mediana 31–41 domande in tutto.
+   - la scelta della materia in partita è una **rotazione bilanciata** con un po' di caso (le materie rimaste
+     indietro recuperano); una domanda della "vendetta" aspetta se sarebbe la 3ª di fila della stessa materia.
 4. Dopo ogni `AnswerSubmitted` scrive il proprio rating (arrotondato) in **`sessions.finalRating`**: quando il backend
    chiude la partita usa quel valore, quindi il risultato mostra il rating dell'engine. Va scritto a ogni risposta e
    non a fine partita, perché il backend calcola il risultato subito alla chiusura. Se l'engine non ha visto la
@@ -51,6 +57,7 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | File | Contenuto | Cosa c'è da fare (area 3) |
 |---|---|---|
 | `climbetter_engine/categories.py` | Rating per categoria e scelta della categoria (fatti) | Tarare pesi col simulatore; domande incrociate (`relatedCategories`) |
+| `climbetter_engine/convergence.py` | Fine partita quando il livello è stabilito (fatta) | Tarare minimo/massimo e stabilità col simulatore e con l'export |
 | `climbetter_engine/rating.py` | Pattern **Adapter**: `ModelloRating` con `AdattatoreGlicko` (usato) e `AdattatoreElo`; `Valutazione` (rating, RD, rating prudente θ−2RD) | Livello finale = media dei rating prudenti per categoria (da concordare); aggiornare il **rating delle domande** in Mongo |
 | `climbetter_engine/glicko.py`, `elo.py` | Formule Glicko e Elo (le classi "adattate") | Tarare RD iniziale, minimo e soglia di calibrazione col simulatore |
 | `climbetter_engine/flow.py` | Stima del flow e tempo per rispondere (fatti, prima versione) | Tarare i parametri col simulatore |

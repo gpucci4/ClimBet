@@ -8,6 +8,7 @@ from typing import Callable
 
 from .rating import QUESTION_RD, START_RATING, START_RD, AdattatoreGlicko, ModelloRating, Valutazione
 from .categories import CategoryState, choose_category
+from .convergence import rating_converged
 from .flow import FlowState, answer_signal, target_rating, time_limit_ms
 from .planner import choose_question
 from .repetition import RepetitionState, pick_repeat
@@ -34,6 +35,8 @@ class SessionState:
     from_start: bool = False
     repetition: RepetitionState = field(default_factory=RepetitionState)
     categories: CategoryState = field(default_factory=CategoryState)
+    playing_answers: int = 0  # risposte date in partita (dopo il tutorial), ripetizioni comprese
+    playing_history: list[float] = field(default_factory=list)  # rating dopo ogni risposta di partita (no ripetizioni)
 
 
 class Engine:
@@ -113,6 +116,10 @@ class Engine:
             if phase == "calibration":
                 state.calibration_steps.append(new.rating - state.rating)
             state.rating, state.rd = new.rating, new.rd
+            if phase == "playing":
+                state.playing_history.append(state.rating)
+        if phase == "playing":
+            state.playing_answers += 1
 
         index = state.served_index.pop(payload.get("servedId"), None)
         if index is None:  # QuestionServed perso (es. engine avviato a metà partita): niente piano, il backend va in fallback
@@ -120,9 +127,19 @@ class Engine:
         state.repetition.record(question_id, index, correct, phase, is_repeat)
         next_phase = next_phase_after(state, phase, answered=index + 1)
 
+        bank_categories = {categories[q] for q in questions if q in categories}
+        if phase == "playing" and rating_converged(state.playing_answers, state.playing_history,
+                                                   state.categories.answers, bank_categories):
+            # livello stabilito: niente prossima domanda, il backend chiude la partita con il nostro finalRating
+            return [envelope("QuestionPlanned", env, {
+                "afterIndex": index, "playerRating": round(state.rating, 1), "phase": "playing",
+                "ratingConverged": True, "reason": "rating_converged"})]
+
         repeat = None
         if phase == "playing":  # in calibrazione le domande sbagliate non tornano
             repeat = pick_repeat(state.repetition, index + 1, state.flow.index, questions, self.rng)
+            if repeat and state.categories.would_repeat_too_much(categories.get(repeat)):
+                repeat = None  # la vendetta aspetta: sarebbe la 3ª domanda di fila della stessa materia
         state.repetition.planned(repeat is not None)
         if repeat:
             next_id, reason = repeat, "spaced_repetition"
