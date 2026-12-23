@@ -9,9 +9,12 @@ from typing import Callable
 from .rating import QUESTION_RD, START_RATING, START_RD, AdattatoreGlicko, ModelloRating, Valutazione
 from .categories import CategoryState, choose_category
 from .convergence import rating_converged
-from .flow import FlowState, answer_signal, target_rating, time_limit_ms
+from .elo import rating_for_expected
+from .flow import FlowState, answer_signal, relative_time, time_limit_ms
 from .planner import choose_question
 from .repetition import RepetitionState, pick_repeat
+from .stato_giocatore import (PRESSIONE_CATEGORIA, RIPETIZIONE_SPAZIATA, TOO_FAST, ProfiloGiocatore,
+                              segnale_da_risposta)
 
 # Fine della calibrazione (la decide l'engine col campo phase di QuestionPlanned).
 # Il backend ascolta la decisione solo tra la 5ª e l'8ª risposta (calibrationMin/Max in backend/src/game/rules.js).
@@ -35,6 +38,7 @@ class SessionState:
     from_start: bool = False
     repetition: RepetitionState = field(default_factory=RepetitionState)
     categories: CategoryState = field(default_factory=CategoryState)
+    profilo: ProfiloGiocatore = field(default_factory=ProfiloGiocatore)  # stato del giocatore (pattern State)
     playing_answers: int = 0  # risposte date in partita (dopo il tutorial), ripetizioni comprese
     playing_history: list[float] = field(default_factory=list)  # rating dopo ogni risposta di partita (no ripetizioni)
 
@@ -108,7 +112,11 @@ class Engine:
                 payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
                 payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
             ))
-        if not is_repeat:
+        # Disattenzione: una risposta giusta ma velocissima è probabilmente fortuna e non fa salire il rating
+        lucky = (correct and not payload.get("timedOut")
+                 and relative_time(payload.get("responseTimeMs", 0), payload.get("timeLimitMs")) < TOO_FAST)
+        counts = not (lucky and not state.profilo.stato.premia_risposte_fortunate())
+        if not is_repeat and counts:
             if category:
                 state.categories.update(category, state.rating, question, correct)
             new = self.modello.aggiorna(player, question, correct, calibrazione=phase == "calibration")
@@ -125,6 +133,12 @@ class Engine:
             return []
         state.repetition.record(question_id, index, correct, phase, is_repeat)
         next_phase = next_phase_after(state, phase, answered=index + 1)
+        # Analyze: il segnale della risposta aggiorna lo stato del giocatore (Calibrazione → Flow → Noia…)
+        state.profilo.registra(segnale_da_risposta(
+            correct, payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
+            payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
+            calibrazione_conclusa=phase == "calibration" and next_phase == "playing"))
+        tattiche = state.profilo.tattiche_ammesse()
 
         bank_categories = {categories[q] for q in questions if q in categories}
         if phase == "playing" and rating_converged(state.playing_answers, state.playing_history,
@@ -135,7 +149,7 @@ class Engine:
                 "ratingConverged": True, "reason": "rating_converged"})]
 
         repeat = None
-        if phase == "playing":  # in calibrazione le domande sbagliate non tornano
+        if phase == "playing" and RIPETIZIONE_SPAZIATA in tattiche:  # mai in calibrazione né in frustrazione
             repeat = pick_repeat(state.repetition, index + 1, state.flow.index, questions, self.rng)
             if repeat and state.categories.would_repeat_too_much(categories.get(repeat)):
                 repeat = None  # la vendetta aspetta: sarebbe la 3ª domanda di fila della stessa materia
@@ -143,9 +157,12 @@ class Engine:
         if repeat:
             next_id, reason = repeat, "spaced_repetition"
         else:
-            pool, level = self._pool_for_next(state, questions, categories, next_phase)
-            next_id = choose_question(pool, target_rating(level, state.flow, next_phase), state.asked, self.rng)
-            reason = "calibration" if next_phase == "calibration" else "flow"
+            pool, level = self._pool_for_next(state, questions, categories, next_phase,
+                                              pressione=PRESSIONE_CATEGORIA in tattiche)
+            target = rating_for_expected(level, state.profilo.probabilita_bersaglio())
+            next_id = choose_question(pool, target, state.asked, self.rng)
+            # reason = stato del giocatore che ha deciso la difficoltà (flow, noia, frustrazione, disattenzione)
+            reason = "calibration" if next_phase == "calibration" else state.profilo.stato.nome
         if next_id is None:
             return []
         plan = {
@@ -162,10 +179,10 @@ class Engine:
 
 
     def _pool_for_next(self, state: SessionState, questions: dict[str, float], categories: dict[str, str],
-                       phase: str) -> tuple[dict[str, float], float]:
+                       phase: str, pressione: bool = True) -> tuple[dict[str, float], float]:
         """Prima la categoria, poi le sue domande e il livello del giocatore in quella categoria."""
         available = sorted({categories[q] for q in questions if q in categories and q not in state.asked})
-        category = choose_category(state.categories, available, state.rating, phase, self.rng)
+        category = choose_category(state.categories, available, state.rating, phase, self.rng, pressione)
         if category is None:  # niente categorie (o tutte esaurite): come prima, su tutta la banca
             return questions, state.rating
         pool = {q: r for q, r in questions.items() if categories.get(q) == category}

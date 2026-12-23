@@ -103,14 +103,15 @@ def weight(estimate: float, overall: float) -> float:
 
 
 def choose_category(state: CategoryState, available: list[str], overall: float, phase: str,
-                    rng: random.Random) -> str | None:
+                    rng: random.Random, pressione: bool = True) -> str | None:
     """Categoria della prossima domanda, tra quelle che hanno ancora domande da fare.
 
     - mai più di MAX_IN_A_ROW volte di fila la stessa (se ce ne sono altre);
     - in calibrazione: una delle categorie viste meno volte (per conoscere il giocatore su tante materie);
     - in partita: rotazione BILANCIATA con un po' di casualità. Ogni categoria ha un punteggio
       (domande già servite + caso) / peso e vince la più bassa: le categorie rimaste indietro recuperano, quindi
-      alla fine tutte hanno abbastanza risposte, e quelle deboli (peso fino a 2) escono in proporzione di più.
+      alla fine tutte hanno abbastanza risposte, e quelle deboli (peso fino a 2) escono in proporzione di più
+      (solo se lo stato del giocatore ammette la tattica "pressione sulla categoria debole").
     """
     if not available:
         return None
@@ -120,5 +121,7 @@ def choose_category(state: CategoryState, available: list[str], overall: float, 
         least = min(state.served.get(c, 0) for c in candidates)
         return rng.choice([c for c in candidates if state.served.get(c, 0) == least])
     def score(c: str) -> float:
-        return (state.served.get(c, 0) + JITTER * rng.random()) / weight(state.estimate(c, overall), overall)
+        # senza la tattica "pressione sulla categoria debole" (es. in frustrazione) tutte pesano uguale
+        w = weight(state.estimate(c, overall), overall) if pressione else 1.0
+        return (state.served.get(c, 0) + JITTER * rng.random()) / w
     return min(candidates, key=score)

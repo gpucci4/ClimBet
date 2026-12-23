@@ -321,6 +321,22 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
      quelle con poche domande, rigioca tra qualche giorno per vedere se il rating sale.
   Il codice di prova di Nitti (solo locale) è a disposizione se ti serve come base: chiedilo in chat.
 
+### Per Pucci (Area 2 — backend) · da Nitti, 23 dic 2026 (sera) · [NON LETTO]
+**Fatti nell'engine i 5 stati del giocatore del documento (pattern State, `engine/climbetter_engine/stato_giocatore.py`).**
+- Calibrazione → Flow → Noia / Frustrazione / Disattenzione, con le probabilità del documento (0,50 / 0,70 / 0,55 /
+  0,80 / 0,70) e cambio di stato solo dopo più segnali concordi. Nessun contratto cambiato.
+- **Cambia il significato di `reason`** in `QuestionPlanned`: invece di `"flow"` per tutte le domande normali ora c'è lo
+  **stato** che ha deciso la difficoltà: `flow`, `noia`, `frustrazione`, `disattenzione` (restano `calibration`,
+  `spaced_repetition`, `rating_converged`). Se il backend controlla il valore di `reason`, va aggiornato.
+- **Proposta 1 (taratura):** salvare `reason` del piano anche nelle risposte (`answers`) e metterlo nell'export
+  (`scripts/export-data.sh`): così con i dati veri vediamo quanto tempo i giocatori passano in ogni stato e se le
+  soglie vanno cambiate. Oggi `reason` resta solo nello stream Redis.
+- **Proposta 2 (dal documento: "lo stato corrente va salvato, perché la partita può essere ripresa"):** lo stato è in
+  memoria nell'engine; se l'engine si riavvia a metà partita riparte da zero (come già il rating). Da decidere
+  insieme se e dove salvarlo (es. campo `playerState` in `sessions`, scritto dall'engine). Non urgente.
+- Simulato (200 partite per profilo): esperto, medio e debole in una materia stanno > 90% del tempo in Flow; il
+  "distratto" (35% di risposte a caso in un lampo) viene riconosciuto (16% del tempo in Disattenzione, gli altri 0%).
+
 ## 1. Cos'è il progetto
 
 **ClimBetter** è una web app di quiz infinito con difficoltà adattiva, sviluppata come progetto d'esame universitario del corso di Architettura del Software (gruppo di 3 persone).

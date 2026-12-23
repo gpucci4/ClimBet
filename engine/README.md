@@ -44,6 +44,14 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      domande di partita. Con 200 partite simulate per profilo una partita dura in mediana 42–55 domande in tutto.
    - la scelta della materia in partita è una **rotazione bilanciata** con un po' di caso (le materie rimaste
      indietro recuperano); una domanda della "vendetta" aspetta se sarebbe la 3ª di fila della stessa materia.
+   - **stato del giocatore** (pattern State, `climbetter_engine/stato_giocatore.py`, nomi del documento):
+     `ProfiloGiocatore` delega allo stato corrente la probabilità bersaglio, le tattiche ammesse e lo stato
+     successivo (`valuta` sugli ultimi segnali). Stati e probabilità: `Calibrazione` 0,50 → `Flow` 0,70,
+     `Noia` 0,55, `Frustrazione` 0,80, `Disattenzione` 0,70. Segnali: noia = giusta, veloce e puntata ≥ 30% del
+     saldo; errore = sbagliata o tempo scaduto; distrazione = sbagliata in meno del 15% del tempo. Da Flow: 3 noie,
+     3 errori o 2 distrazioni di fila; ritorno a Flow dopo 2 segnali nella norma. In Frustrazione niente vendetta né
+     pressione sulla materia debole; in Disattenzione una risposta giusta velocissima non fa salire il rating.
+     `reason` del piano = stato che ha deciso la difficoltà (`flow`, `noia`, `frustrazione`, `disattenzione`).
 4. Dopo ogni `AnswerSubmitted` scrive il proprio rating (arrotondato) in **`sessions.finalRating`**: quando il backend
    chiude la partita usa quel valore, quindi il risultato mostra il rating dell'engine. Va scritto a ogni risposta e
    non a fine partita, perché il backend calcola il risultato subito alla chiusura. Se l'engine non ha visto la
@@ -58,6 +66,7 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | File | Contenuto | Cosa c'è da fare (area 3) |
 |---|---|---|
 | `climbetter_engine/categories.py` | Rating per categoria e scelta della categoria (fatti) | Tarare pesi col simulatore; domande incrociate (`relatedCategories`) |
+| `climbetter_engine/stato_giocatore.py` | Pattern State: 5 stati, segnali e transizioni (fatto) | Tarare soglie col simulatore; salvare lo stato per la ripresa della partita |
 | `climbetter_engine/convergence.py` | Fine partita quando il livello è stabilito (fatta) | Tarare minimo/massimo e stabilità col simulatore e con l'export |
 | `climbetter_engine/rating.py` | Pattern **Adapter**: `ModelloRating` con `AdattatoreGlicko` (usato) e `AdattatoreElo`; `Valutazione` (rating, RD, rating prudente θ−2RD) | Livello finale = media dei rating prudenti per categoria (da concordare); aggiornare il **rating delle domande** in Mongo |
 | `climbetter_engine/glicko.py`, `elo.py` | Formule Glicko e Elo (le classi "adattate") | Tarare RD iniziale, minimo e soglia di calibrazione col simulatore |
