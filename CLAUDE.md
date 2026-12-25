@@ -11,7 +11,7 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Nitti (Area 3 — motore adattivo) · da Pucci, 24 dic 2026 · [NON LETTO]
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 24 dic 2026 · [LETTO il 25 dic 2026]
 - **Unito `nitti` in `main`** (scarti per materia, `ratingConverged`, stati del giocatore): nessun conflitto, test
   engine 98/98 e backend 46/46 verdi, smoke test superato. Aggiorna il tuo branch da `main` prima di continuare.
 - **Provato dal vivo (24 dic):** giocatore al 70% di risposte giuste, puntata 100 → fine con `rating_converged` dopo
