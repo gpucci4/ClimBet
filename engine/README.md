@@ -81,6 +81,7 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | `climbetter_engine/categories.py` | Rating per categoria e scelta della categoria (fatti) | Tarare pesi col simulatore; domande incrociate (`relatedCategories`) |
 | `climbetter_engine/tattiche.py` | Pattern Strategy: `Tattica`, `PianificatoreAdattivo`, `SelettoreBandit` (fatti) con ripetizione spaziata e pressione sulla materia | Punto debole, domande incrociate (`relatedCategories`), distrattori su misura, bias di posizione |
 | `climbetter_engine/stato_giocatore.py` | Pattern State: 5 stati, segnali e transizioni (fatto) | Tarare soglie col simulatore; salvare lo stato per la ripresa della partita |
+| `climbetter_engine/simulatore.py` | Giocatori simulati con i 4 profili del documento (esperto, distratto, troppo sicuro, debole in una materia), contro l'`Engine` vero e con le regole di puntata del backend; confronto Glicko/Elo (fatto) | Usarlo per tarare i parametri; aggiungere profili se servono |
 | `climbetter_engine/convergence.py` | Fine partita quando il livello è stabilito (fatta) | Tarare minimo/massimo e stabilità col simulatore e con l'export |
 | `climbetter_engine/rating.py` | Pattern **Adapter**: `ModelloRating` con `AdattatoreGlicko` (usato) e `AdattatoreElo`; `Valutazione` (rating, RD, rating prudente θ−2RD) | Livello finale = media dei rating prudenti per categoria (da concordare); aggiornare il **rating delle domande** in Mongo |
 | `climbetter_engine/glicko.py`, `elo.py` | Formule Glicko e Elo (le classi "adattate") | Tarare RD iniziale, minimo e soglia di calibrazione col simulatore |
@@ -106,3 +107,31 @@ docker run --rm -v "$PWD":/app -w /app python:3.12-slim sh -c "pip install -q -r
 ```
 
 `climbetter_engine/engine.py` non fa I/O: si testa passando buste di eventi a `Engine.handle()` (vedi `tests/`).
+
+## Giocatori simulati
+
+```bash
+cd engine
+python -m climbetter_engine.simulatore                  # 200 partite per profilo, Glicko (circa 12 s)
+python -m climbetter_engine.simulatore --modello elo    # stessi giocatori con Elo (pattern Adapter)
+python -m climbetter_engine.simulatore --partite 50 --seed 1
+```
+
+Quattro profili, come nella "Validazione prevista" dello stato dell'arte: **esperto** (1400, risponde presto, punta il
+20%), **distratto** (1000, un terzo delle risposte a caso in un lampo), **troppo sicuro di sé** (900, risponde in
+fretta e punta il 45%), **debole in Fisica** (600 in Fisica, 1100 nel resto). La probabilità di rispondere giusto è
+quella di Elo più 1/4 di risposte indovinate a caso. Per ogni profilo stampa: durata e motivo di fine partita, risposte
+giuste in partita (bersaglio 70% in Flow), distanza del rating finale dal livello vero, tempo in ogni stato, tattiche
+scelte dal bandit, vendette, etichette per materia con riferimento rating finale (regola attuale del backend) e mediana
+delle materie (proposta del 26 dic).
+
+`tests/test_simulatore.py` gioca 40 partite per profilo in CI (sfida S7 del documento architetturale) e controlla che
+ogni partita finisca, che ogni profilo resti tra il 55% e l'85% di risposte giuste, l'ordine dei rating finali, che gli
+stati riconoscano il distratto (Disattenzione) e il troppo sicuro (Noia), e che la materia debole venga segnata.
+
+Risultati del 26 dic (200 partite per profilo, Glicko): domande per partita 44–52; risposte giuste in partita 73%
+(esperto), 59–62% (gli altri); rating finale in media a 70–155 punti dal livello vero; distratto 15% del tempo in
+Disattenzione, troppo sicuro 40% in Noia (e 43% delle sue partite finisce a saldo zero); Fisica riconosciuta debole nel
+60% delle partite (64% con la mediana). Con Elo il rating finale è un po' più vicino al livello vero (61–106 punti),
+ma senza incertezza (RD fissa) non si possono dare etichette per materia e l'esperto risponde giusto all'84%, lontano
+dal bersaglio.
