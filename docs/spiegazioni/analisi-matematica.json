@@ -223,7 +223,7 @@
       "rating": 650,
       "domanda": "Quanto vale e^(ln 5)?",
       "risposta_corretta": "5",
-      "spiegazione": "e e ln sono funzioni inverse: e^(ln a) = a, quindi e^(ln 5) = 5.",
+      "spiegazione": "Esponenziale e logaritmo naturale sono funzioni inverse: e^(ln a) = a, quindi e^(ln 5) = 5.",
       "risposte_sbagliate": [
         {
           "optionId": "an-0025-b",
@@ -300,7 +300,7 @@
         {
           "optionId": "an-0027-b",
           "testo": "x > 2",
-          "perche": "x > 2 sarebbe la condizione per una radice o un logaritmo, non per una frazione."
+          "perche": "x > 2 sarebbe la condizione per un logaritmo come ln(x − 2), non per una frazione."
         },
         {
           "optionId": "an-0027-c",
@@ -646,7 +646,7 @@
         {
           "optionId": "an-0035-d",
           "testo": "aₙ limitata",
-          "perche": "Termini limitati non bastano: Σ 1 ha termini limitati e diverge."
+          "perche": "DA CORREGGERE NELLA BANCA: anche questa condizione è necessaria (se la serie converge, aₙ → 0 e quindi è limitata). La domanda ha due risposte corrette: va cambiato questo distrattore, es. «aₙ crescente»."
         }
       ]
     },
@@ -1025,7 +1025,7 @@
         {
           "optionId": "an-0044-c",
           "testo": "y = A·eˣ",
-          "perche": "È un'equazione del secondo ordine: servono due costanti."
+          "perche": "A·eˣ non risolve l'equazione (y″ + y = 2A·eˣ ≠ 0), e al secondo ordine servono due costanti."
         },
         {
           "optionId": "an-0044-d",
