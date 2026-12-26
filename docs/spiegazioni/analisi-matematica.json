@@ -1,0 +1,1086 @@
+{
+  "categoria": "Analisi matematica",
+  "stato": "BOZZA da controllare (preparata con Claude il 26 dic 2026, vedi README.md)",
+  "domande": [
+    {
+      "id": "an-0016",
+      "rating": 500,
+      "domanda": "Quanto vale ln(1)?",
+      "risposta_corretta": "0",
+      "spiegazione": "ln(1) = 0 perché e⁰ = 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0016-b",
+          "testo": "1",
+          "perche": "ln(e) = 1, non ln(1)."
+        },
+        {
+          "optionId": "an-0016-c",
+          "testo": "e",
+          "perche": "e è la base del logaritmo, non il suo valore in 1."
+        },
+        {
+          "optionId": "an-0016-d",
+          "testo": "Non è definito",
+          "perche": "1 è nel dominio del logaritmo (x > 0)."
+        }
+      ]
+    },
+    {
+      "id": "an-0017",
+      "rating": 500,
+      "domanda": "Quanto vale la derivata di una funzione costante?",
+      "risposta_corretta": "0",
+      "spiegazione": "Una costante non varia, quindi la sua derivata è 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0017-b",
+          "testo": "La costante stessa",
+          "perche": "Derivare una costante non la lascia invariata: la annulla."
+        },
+        {
+          "optionId": "an-0017-c",
+          "testo": "1",
+          "perche": "1 è la derivata di x, non di una costante."
+        },
+        {
+          "optionId": "an-0017-d",
+          "testo": "x",
+          "perche": "x è una primitiva di 1: hai integrato invece di derivare."
+        }
+      ]
+    },
+    {
+      "id": "an-0018",
+      "rating": 550,
+      "domanda": "Quanto vale log₂(1024)?",
+      "risposta_corretta": "10",
+      "spiegazione": "2¹⁰ = 1024, quindi log₂(1024) = 10.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0018-b",
+          "testo": "512",
+          "perche": "512 = 1024/2: il logaritmo non è una divisione per la base."
+        },
+        {
+          "optionId": "an-0018-c",
+          "testo": "20",
+          "perche": "20 = 2·10: hai raddoppiato il risultato."
+        },
+        {
+          "optionId": "an-0018-d",
+          "testo": "100",
+          "perche": "Il logaritmo è in base 2, non in base 10."
+        }
+      ]
+    },
+    {
+      "id": "an-0019",
+      "rating": 550,
+      "domanda": "Quanto vale sin(π/2)?",
+      "risposta_corretta": "1",
+      "spiegazione": "π/2 corrisponde a 90°: il punto sulla circonferenza unitaria è (0, 1), quindi sin(π/2) = 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0019-b",
+          "testo": "0",
+          "perche": "0 è cos(π/2), non sin(π/2)."
+        },
+        {
+          "optionId": "an-0019-c",
+          "testo": "π/2",
+          "perche": "π/2 è l'angolo, non il valore del seno."
+        },
+        {
+          "optionId": "an-0019-d",
+          "testo": "−1",
+          "perche": "−1 è sin(3π/2) = sin(−π/2)."
+        }
+      ]
+    },
+    {
+      "id": "an-0020",
+      "rating": 600,
+      "domanda": "Qual è la derivata di 5x?",
+      "risposta_corretta": "5",
+      "spiegazione": "La derivata di k·x è k: (5x)′ = 5.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0020-b",
+          "testo": "5x",
+          "perche": "5x è la funzione di partenza: non è stata derivata."
+        },
+        {
+          "optionId": "an-0020-c",
+          "testo": "x",
+          "perche": "Il coefficiente 5 resta; è la x che sparisce."
+        },
+        {
+          "optionId": "an-0020-d",
+          "testo": "0",
+          "perche": "5x non è costante: varia con x."
+        }
+      ]
+    },
+    {
+      "id": "an-0021",
+      "rating": 600,
+      "domanda": "Qual è il dominio di f(x) = √x nei numeri reali?",
+      "risposta_corretta": "x ≥ 0",
+      "spiegazione": "La radice quadrata reale è definita per argomenti non negativi: x ≥ 0 (√0 = 0).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0021-b",
+          "testo": "x > 0",
+          "perche": "√0 = 0 esiste: lo zero è incluso."
+        },
+        {
+          "optionId": "an-0021-c",
+          "testo": "Tutti i numeri reali",
+          "perche": "La radice quadrata di un numero negativo non è reale."
+        },
+        {
+          "optionId": "an-0021-d",
+          "testo": "x ≠ 0",
+          "perche": "x ≠ 0 è la condizione per le frazioni con x al denominatore."
+        }
+      ]
+    },
+    {
+      "id": "an-0022",
+      "rating": 600,
+      "domanda": "Quanto vale cos(0)?",
+      "risposta_corretta": "1",
+      "spiegazione": "cos(0) = 1: all'angolo 0 il punto sulla circonferenza unitaria è (1, 0).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0022-b",
+          "testo": "0",
+          "perche": "0 è sin(0), non cos(0)."
+        },
+        {
+          "optionId": "an-0022-c",
+          "testo": "−1",
+          "perche": "−1 è cos(π)."
+        },
+        {
+          "optionId": "an-0022-d",
+          "testo": "π",
+          "perche": "π è un angolo, non un valore del coseno."
+        }
+      ]
+    },
+    {
+      "id": "an-0023",
+      "rating": 650,
+      "domanda": "Quanto vale il limite di 1/x per x → +∞?",
+      "risposta_corretta": "0",
+      "spiegazione": "Se x cresce senza limite, 1/x diventa piccolo a piacere: il limite è 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0023-b",
+          "testo": "+∞",
+          "perche": "+∞ è il limite di x, non di 1/x."
+        },
+        {
+          "optionId": "an-0023-c",
+          "testo": "1",
+          "perche": "1/x scende sotto qualsiasi numero positivo, non si ferma a 1."
+        },
+        {
+          "optionId": "an-0023-d",
+          "testo": "Non esiste",
+          "perche": "È per x → 0 che il limite non esiste (da destra e sinistra è diverso)."
+        }
+      ]
+    },
+    {
+      "id": "an-0024",
+      "rating": 650,
+      "domanda": "Quale di queste è una primitiva di 2x?",
+      "risposta_corretta": "x²",
+      "spiegazione": "Una primitiva di 2x è una funzione la cui derivata è 2x: x², perché (x²)′ = 2x.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0024-b",
+          "testo": "2",
+          "perche": "2 è la derivata di 2x: hai derivato invece di integrare."
+        },
+        {
+          "optionId": "an-0024-c",
+          "testo": "2x²",
+          "perche": "La derivata di 2x² è 4x: va divisa per il nuovo esponente."
+        },
+        {
+          "optionId": "an-0024-d",
+          "testo": "x²/2",
+          "perche": "La derivata di x²/2 è x, non 2x."
+        }
+      ]
+    },
+    {
+      "id": "an-0025",
+      "rating": 650,
+      "domanda": "Quanto vale e^(ln 5)?",
+      "risposta_corretta": "5",
+      "spiegazione": "e e ln sono funzioni inverse: e^(ln a) = a, quindi e^(ln 5) = 5.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0025-b",
+          "testo": "ln 5",
+          "perche": "L'esponenziale annulla il logaritmo: ln 5 non resta."
+        },
+        {
+          "optionId": "an-0025-c",
+          "testo": "e⁵",
+          "perche": "e⁵ sarebbe e elevato a 5, non a ln 5."
+        },
+        {
+          "optionId": "an-0025-d",
+          "testo": "1",
+          "perche": "Non c'è nulla che si semplifichi a 1."
+        }
+      ]
+    },
+    {
+      "id": "an-0001",
+      "rating": 700,
+      "domanda": "Qual è la derivata di x²?",
+      "risposta_corretta": "2x",
+      "spiegazione": "Per le potenze si abbassa l'esponente come coefficiente e lo si diminuisce di 1: (x²)′ = 2·x¹ = 2x.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0001-b",
+          "testo": "x",
+          "perche": "Manca il coefficiente: l'esponente 2 va portato davanti."
+        },
+        {
+          "optionId": "an-0001-c",
+          "testo": "x³/3",
+          "perche": "Questa è una primitiva di x², non la derivata."
+        },
+        {
+          "optionId": "an-0001-d",
+          "testo": "2",
+          "perche": "Hai derivato due volte: 2 è la derivata seconda."
+        }
+      ]
+    },
+    {
+      "id": "an-0026",
+      "rating": 700,
+      "domanda": "Qual è la derivata di x³?",
+      "risposta_corretta": "3x²",
+      "spiegazione": "Si abbassa l'esponente e lo si diminuisce di 1: (x³)′ = 3x².",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0026-b",
+          "testo": "x²",
+          "perche": "Manca il coefficiente 3 portato giù dall'esponente."
+        },
+        {
+          "optionId": "an-0026-c",
+          "testo": "3x³",
+          "perche": "L'esponente va diminuito di 1."
+        },
+        {
+          "optionId": "an-0026-d",
+          "testo": "x⁴/4",
+          "perche": "x⁴/4 è una primitiva di x³."
+        }
+      ]
+    },
+    {
+      "id": "an-0027",
+      "rating": 700,
+      "domanda": "Per quali x è definita f(x) = 1/(x − 2)?",
+      "risposta_corretta": "x ≠ 2",
+      "spiegazione": "Il denominatore non può essere zero: x − 2 ≠ 0, cioè x ≠ 2.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0027-b",
+          "testo": "x > 2",
+          "perche": "x > 2 sarebbe la condizione per una radice o un logaritmo, non per una frazione."
+        },
+        {
+          "optionId": "an-0027-c",
+          "testo": "x ≠ 0",
+          "perche": "Il punto da escludere è dove si annulla x − 2, cioè x = 2."
+        },
+        {
+          "optionId": "an-0027-d",
+          "testo": "Per tutti i numeri reali",
+          "perche": "Per x = 2 il denominatore vale 0."
+        }
+      ]
+    },
+    {
+      "id": "an-0002",
+      "rating": 750,
+      "domanda": "Qual è la derivata di eˣ?",
+      "risposta_corretta": "eˣ",
+      "spiegazione": "eˣ è l'unica funzione (a meno di costanti) uguale alla propria derivata: (eˣ)′ = eˣ.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0002-b",
+          "testo": "x·eˣ⁻¹",
+          "perche": "La regola delle potenze vale quando la variabile è alla base, non all'esponente."
+        },
+        {
+          "optionId": "an-0002-c",
+          "testo": "ln(x)",
+          "perche": "ln(x) è la funzione inversa di eˣ, non la sua derivata."
+        },
+        {
+          "optionId": "an-0002-d",
+          "testo": "e",
+          "perche": "e è una costante: la x all'esponente non sparisce."
+        }
+      ]
+    },
+    {
+      "id": "an-0028",
+      "rating": 750,
+      "domanda": "Quanto vale ∫ cos(x) dx?",
+      "risposta_corretta": "sin(x) + c",
+      "spiegazione": "La derivata di sin(x) è cos(x), quindi ∫cos(x) dx = sin(x) + c.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0028-b",
+          "testo": "−sin(x) + c",
+          "perche": "La derivata di −sin(x) è −cos(x): il segno è sbagliato."
+        },
+        {
+          "optionId": "an-0028-c",
+          "testo": "x·cos(x) + c",
+          "perche": "cos(x) non è una costante: non si integra come k·x."
+        },
+        {
+          "optionId": "an-0028-d",
+          "testo": "−cos(x) + c",
+          "perche": "La derivata di −cos(x) è sin(x), non cos(x)."
+        }
+      ]
+    },
+    {
+      "id": "an-0003",
+      "rating": 800,
+      "domanda": "Quanto vale il limite di sin(x)/x per x → 0?",
+      "risposta_corretta": "1",
+      "spiegazione": "È un limite notevole: vicino a 0, sin(x) ≈ x, quindi il rapporto tende a 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0003-b",
+          "testo": "0",
+          "perche": "Sostituendo x = 0 si ottiene 0/0, una forma indeterminata, non 0."
+        },
+        {
+          "optionId": "an-0003-c",
+          "testo": "∞",
+          "perche": "Anche il numeratore tende a 0: non è un numero diviso per zero."
+        },
+        {
+          "optionId": "an-0003-d",
+          "testo": "Non esiste",
+          "perche": "Il limite esiste ed è uno dei limiti notevoli fondamentali."
+        }
+      ]
+    },
+    {
+      "id": "an-0029",
+      "rating": 800,
+      "domanda": "Qual è la derivata del prodotto f(x)·g(x)?",
+      "risposta_corretta": "f′(x)·g(x) + f(x)·g′(x)",
+      "spiegazione": "Regola del prodotto (Leibniz): (f·g)′ = f′·g + f·g′.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0029-b",
+          "testo": "f′(x)·g′(x)",
+          "perche": "La derivata di un prodotto non è il prodotto delle derivate."
+        },
+        {
+          "optionId": "an-0029-c",
+          "testo": "f′(x)·g(x) − f(x)·g′(x)",
+          "perche": "Il segno meno compare nella regola del quoziente, non del prodotto."
+        },
+        {
+          "optionId": "an-0029-d",
+          "testo": "f(x)·g′(x)",
+          "perche": "Manca il termine f′(x)·g(x)."
+        }
+      ]
+    },
+    {
+      "id": "an-0004",
+      "rating": 850,
+      "domanda": "Qual è la derivata di sin(x)?",
+      "risposta_corretta": "cos(x)",
+      "spiegazione": "La derivata del seno è il coseno: (sin x)′ = cos x.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0004-b",
+          "testo": "−cos(x)",
+          "perche": "Il segno meno compare nella derivata del coseno, non in quella del seno."
+        },
+        {
+          "optionId": "an-0004-c",
+          "testo": "−sin(x)",
+          "perche": "−sin(x) è la derivata seconda di sin(x)."
+        },
+        {
+          "optionId": "an-0004-d",
+          "testo": "tan(x)",
+          "perche": "tan(x) è il rapporto sin/cos, non la derivata."
+        }
+      ]
+    },
+    {
+      "id": "an-0030",
+      "rating": 850,
+      "domanda": "Quanto vale il limite di (1 + 1/n)ⁿ per n → ∞?",
+      "risposta_corretta": "e",
+      "spiegazione": "È la definizione del numero e ≈ 2,718: un limite notevole di forma 1^∞.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0030-b",
+          "testo": "1",
+          "perche": "1^∞ è una forma indeterminata: non vale 1."
+        },
+        {
+          "optionId": "an-0030-c",
+          "testo": "+∞",
+          "perche": "La base si avvicina a 1 abbastanza in fretta da tenere il risultato finito."
+        },
+        {
+          "optionId": "an-0030-d",
+          "testo": "0",
+          "perche": "La base tende a 1, non a 0."
+        }
+      ]
+    },
+    {
+      "id": "an-0005",
+      "rating": 900,
+      "domanda": "Qual è la derivata di ln(x), per x > 0?",
+      "risposta_corretta": "1/x",
+      "spiegazione": "La derivata del logaritmo naturale è 1/x (per x > 0).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0005-b",
+          "testo": "eˣ",
+          "perche": "eˣ è l'inversa di ln(x), non la sua derivata."
+        },
+        {
+          "optionId": "an-0005-c",
+          "testo": "x·ln(x) − x",
+          "perche": "x·ln(x) − x è una primitiva di ln(x): hai integrato invece di derivare."
+        },
+        {
+          "optionId": "an-0005-d",
+          "testo": "ln(x)/x",
+          "perche": "Non c'è una regola che porti a ln(x)/x: la derivata è semplicemente 1/x."
+        }
+      ]
+    },
+    {
+      "id": "an-0031",
+      "rating": 900,
+      "domanda": "Se f′(x) > 0 in tutto un intervallo, in quell'intervallo f è:",
+      "risposta_corretta": "Strettamente crescente",
+      "spiegazione": "Derivata positiva su un intervallo significa funzione strettamente crescente.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0031-b",
+          "testo": "Strettamente decrescente",
+          "perche": "Decrescente è il caso con derivata negativa."
+        },
+        {
+          "optionId": "an-0031-c",
+          "testo": "Costante",
+          "perche": "Costante è il caso con derivata nulla."
+        },
+        {
+          "optionId": "an-0031-d",
+          "testo": "Convessa",
+          "perche": "La convessità dipende dalla derivata seconda."
+        }
+      ]
+    },
+    {
+      "id": "an-0032",
+      "rating": 900,
+      "domanda": "Qual è la derivata di tan(x)?",
+      "risposta_corretta": "1/cos²(x)",
+      "spiegazione": "Derivando sin/cos con la regola del quoziente: (cos² + sin²)/cos² = 1/cos²(x).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0032-b",
+          "testo": "−1/cos²(x)",
+          "perche": "Il segno meno compare nella derivata della cotangente."
+        },
+        {
+          "optionId": "an-0032-c",
+          "testo": "−1/sin²(x)",
+          "perche": "−1/sin²(x) è la derivata della cotangente."
+        },
+        {
+          "optionId": "an-0032-d",
+          "testo": "sin(x)/cos(x)",
+          "perche": "sin(x)/cos(x) è tan(x) stessa: non è stata derivata."
+        }
+      ]
+    },
+    {
+      "id": "an-0006",
+      "rating": 950,
+      "domanda": "Quanto vale il limite di (3x² + 1)/(x² − 5) per x → +∞?",
+      "risposta_corretta": "3",
+      "spiegazione": "Per x → +∞ contano i termini di grado massimo: 3x²/x² = 3.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0006-b",
+          "testo": "+∞",
+          "perche": "Anche il denominatore cresce come x²: i due infiniti si compensano."
+        },
+        {
+          "optionId": "an-0006-c",
+          "testo": "1",
+          "perche": "Il rapporto tra i coefficienti di grado massimo è 3/1, non 1."
+        },
+        {
+          "optionId": "an-0006-d",
+          "testo": "0",
+          "perche": "Numeratore e denominatore hanno lo stesso grado: il limite è finito e diverso da 0."
+        }
+      ]
+    },
+    {
+      "id": "an-0033",
+      "rating": 950,
+      "domanda": "In un punto di massimo interno di una funzione derivabile, la derivata:",
+      "risposta_corretta": "Vale 0",
+      "spiegazione": "Teorema di Fermat: in un massimo o minimo interno di una funzione derivabile la derivata vale 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0033-b",
+          "testo": "È positiva",
+          "perche": "Se la derivata fosse positiva la funzione salirebbe ancora: non sarebbe un massimo."
+        },
+        {
+          "optionId": "an-0033-c",
+          "testo": "Non esiste",
+          "perche": "La funzione è derivabile per ipotesi: la derivata esiste."
+        },
+        {
+          "optionId": "an-0033-d",
+          "testo": "È massima",
+          "perche": "È la funzione a essere massima, non la sua derivata."
+        }
+      ]
+    },
+    {
+      "id": "an-0007",
+      "rating": 1000,
+      "domanda": "Qual è la derivata di f(g(x))?",
+      "risposta_corretta": "f′(g(x))·g′(x)",
+      "spiegazione": "Regola della catena: si deriva la funzione esterna calcolata in g(x) e si moltiplica per la derivata dell'interna.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0007-b",
+          "testo": "f′(x)·g′(x)",
+          "perche": "La derivata esterna va calcolata in g(x), non in x."
+        },
+        {
+          "optionId": "an-0007-c",
+          "testo": "f′(g′(x))",
+          "perche": "Non si compongono le derivate: f′ va calcolata in g(x) e moltiplicata per g′(x)."
+        },
+        {
+          "optionId": "an-0007-d",
+          "testo": "f(g′(x))",
+          "perche": "Manca sia la derivata di f sia il fattore g′(x)."
+        }
+      ]
+    },
+    {
+      "id": "an-0034",
+      "rating": 1000,
+      "domanda": "Quanto vale il limite di (eˣ − 1)/x per x → 0?",
+      "risposta_corretta": "1",
+      "spiegazione": "Limite notevole: vicino a 0, eˣ − 1 ≈ x, quindi il rapporto tende a 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0034-b",
+          "testo": "0",
+          "perche": "Sostituendo si ottiene 0/0, che è indeterminato, non 0."
+        },
+        {
+          "optionId": "an-0034-c",
+          "testo": "e",
+          "perche": "e non compare nel risultato: il limite vale 1."
+        },
+        {
+          "optionId": "an-0034-d",
+          "testo": "+∞",
+          "perche": "Anche il numeratore tende a 0: è una forma 0/0."
+        }
+      ]
+    },
+    {
+      "id": "an-0035",
+      "rating": 1000,
+      "domanda": "Quale condizione è necessaria (ma non sufficiente) perché la serie Σ aₙ converga?",
+      "risposta_corretta": "aₙ → 0 per n → ∞",
+      "spiegazione": "Se Σ aₙ converge allora aₙ → 0; il contrario non vale (vedi la serie armonica).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0035-b",
+          "testo": "aₙ decrescente",
+          "perche": "La decrescenza è un'ipotesi del criterio di Leibniz, non una condizione necessaria."
+        },
+        {
+          "optionId": "an-0035-c",
+          "testo": "aₙ > 0 per ogni n",
+          "perche": "Esistono serie convergenti con termini di segno variabile."
+        },
+        {
+          "optionId": "an-0035-d",
+          "testo": "aₙ limitata",
+          "perche": "Termini limitati non bastano: Σ 1 ha termini limitati e diverge."
+        }
+      ]
+    },
+    {
+      "id": "an-0008",
+      "rating": 1050,
+      "domanda": "Quanto vale l'integrale di x tra 0 e 1?",
+      "risposta_corretta": "1/2",
+      "spiegazione": "Una primitiva di x è x²/2; tra 0 e 1 vale 1/2 − 0 = 1/2 (l'area di un triangolo di base e altezza 1).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0008-b",
+          "testo": "1",
+          "perche": "Manca il fattore 1/2 della primitiva x²/2."
+        },
+        {
+          "optionId": "an-0008-c",
+          "testo": "2",
+          "perche": "Hai moltiplicato invece di dividere per 2."
+        },
+        {
+          "optionId": "an-0008-d",
+          "testo": "0",
+          "perche": "x è positiva tra 0 e 1: l'area sotto il grafico non può essere 0."
+        }
+      ]
+    },
+    {
+      "id": "an-0036",
+      "rating": 1050,
+      "domanda": "Quanto vale ∫ sin(x) dx tra 0 e π?",
+      "risposta_corretta": "2",
+      "spiegazione": "Primitiva −cos(x): [−cos x] da 0 a π = −cos(π) + cos(0) = 1 + 1 = 2.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0036-b",
+          "testo": "0",
+          "perche": "Con il segno giusto della primitiva i due contributi si sommano invece di annullarsi."
+        },
+        {
+          "optionId": "an-0036-c",
+          "testo": "1",
+          "perche": "Bisogna calcolare la primitiva in entrambi gli estremi e fare la differenza."
+        },
+        {
+          "optionId": "an-0036-d",
+          "testo": "−2",
+          "perche": "Tra 0 e π il seno è positivo: l'area non può essere negativa."
+        }
+      ]
+    },
+    {
+      "id": "an-0009",
+      "rating": 1100,
+      "domanda": "A quanto converge la serie geometrica Σ (1/2)ⁿ per n da 0 a ∞?",
+      "risposta_corretta": "2",
+      "spiegazione": "Serie geometrica di ragione 1/2 che parte da n = 0: la somma è 1/(1 − 1/2) = 2.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0009-b",
+          "testo": "1",
+          "perche": "1 è la somma partendo da n = 1; partendo da n = 0 c'è anche il termine 1."
+        },
+        {
+          "optionId": "an-0009-c",
+          "testo": "+∞",
+          "perche": "Con ragione minore di 1 in valore assoluto la serie geometrica converge."
+        },
+        {
+          "optionId": "an-0009-d",
+          "testo": "1/2",
+          "perche": "1/2 è la ragione, non la somma."
+        }
+      ]
+    },
+    {
+      "id": "an-0037",
+      "rating": 1100,
+      "domanda": "Qual è la derivata seconda di x⁴?",
+      "risposta_corretta": "12x²",
+      "spiegazione": "(x⁴)′ = 4x³, e derivando ancora (4x³)′ = 12x².",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0037-b",
+          "testo": "4x³",
+          "perche": "4x³ è la derivata prima: ne serve un'altra."
+        },
+        {
+          "optionId": "an-0037-c",
+          "testo": "12x³",
+          "perche": "Anche alla seconda derivazione l'esponente va diminuito di 1."
+        },
+        {
+          "optionId": "an-0037-d",
+          "testo": "24x",
+          "perche": "24x è la derivata terza."
+        }
+      ]
+    },
+    {
+      "id": "an-0010",
+      "rating": 1150,
+      "domanda": "Come si comporta la serie armonica Σ 1/n?",
+      "risposta_corretta": "Diverge",
+      "spiegazione": "La serie armonica diverge, anche se i suoi termini tendono a 0: la somma cresce come ln(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0010-b",
+          "testo": "Converge, perché 1/n tende a 0",
+          "perche": "aₙ → 0 è necessario ma non sufficiente per la convergenza."
+        },
+        {
+          "optionId": "an-0010-c",
+          "testo": "Converge a ln 2",
+          "perche": "ln 2 è la somma della serie armonica a segni alterni, non di questa."
+        },
+        {
+          "optionId": "an-0010-d",
+          "testo": "Converge a π²/6",
+          "perche": "π²/6 è la somma di Σ 1/n², non di Σ 1/n."
+        }
+      ]
+    },
+    {
+      "id": "an-0038",
+      "rating": 1150,
+      "domanda": "Quali ipotesi richiede il teorema di Lagrange (del valor medio) su [a, b]?",
+      "risposta_corretta": "f continua in [a, b] e derivabile in (a, b)",
+      "spiegazione": "Lagrange richiede f continua sull'intervallo chiuso [a, b] e derivabile sull'aperto (a, b).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0038-b",
+          "testo": "f solo continua in [a, b]",
+          "perche": "Senza derivabilità la derivata f′(c) potrebbe non esistere."
+        },
+        {
+          "optionId": "an-0038-c",
+          "testo": "f derivabile e con f(a) = f(b)",
+          "perche": "f(a) = f(b) è l'ipotesi in più del teorema di Rolle."
+        },
+        {
+          "optionId": "an-0038-d",
+          "testo": "f monotona in [a, b]",
+          "perche": "La monotonia non è un'ipotesi del teorema."
+        }
+      ]
+    },
+    {
+      "id": "an-0011",
+      "rating": 1200,
+      "domanda": "Qual è il polinomio di Taylor di eˣ in 0 fino al secondo ordine?",
+      "risposta_corretta": "1 + x + x²/2",
+      "spiegazione": "Taylor di eˣ: Σ xⁿ/n!; fino al secondo ordine 1 + x + x²/2! = 1 + x + x²/2.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0011-b",
+          "testo": "1 + x + x²",
+          "perche": "Manca il fattoriale: il termine di secondo grado è x²/2!."
+        },
+        {
+          "optionId": "an-0011-c",
+          "testo": "x + x²/2",
+          "perche": "Manca il termine di grado 0: e⁰ = 1."
+        },
+        {
+          "optionId": "an-0011-d",
+          "testo": "1 + x²/2",
+          "perche": "Manca il termine di primo grado x (la derivata prima di eˣ in 0 vale 1)."
+        }
+      ]
+    },
+    {
+      "id": "an-0039",
+      "rating": 1200,
+      "domanda": "Quanto vale il limite di x·ln(x) per x → 0⁺?",
+      "risposta_corretta": "0",
+      "spiegazione": "È una forma 0·(−∞): x va a 0 più in fretta di quanto ln(x) vada a −∞, quindi il prodotto tende a 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0039-b",
+          "testo": "−∞",
+          "perche": "ln(x) → −∞, ma x lo schiaccia: conta l'ordine di infinitesimo."
+        },
+        {
+          "optionId": "an-0039-c",
+          "testo": "1",
+          "perche": "Non c'è nessun limite notevole che dia 1 qui."
+        },
+        {
+          "optionId": "an-0039-d",
+          "testo": "+∞",
+          "perche": "x > 0 e ln(x) < 0 vicino a 0: il prodotto è negativo, non può tendere a +∞."
+        }
+      ]
+    },
+    {
+      "id": "an-0040",
+      "rating": 1250,
+      "domanda": "Quanto vale ∫ 1/x dx?",
+      "risposta_corretta": "ln|x| + c",
+      "spiegazione": "La derivata di ln|x| è 1/x, quindi ∫1/x dx = ln|x| + c.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0040-b",
+          "testo": "−1/x² + c",
+          "perche": "−1/x² è la derivata di 1/x, non una primitiva."
+        },
+        {
+          "optionId": "an-0040-c",
+          "testo": "1/x² + c",
+          "perche": "1/x² non è una primitiva di 1/x: la sua derivata è −2/x³."
+        },
+        {
+          "optionId": "an-0040-d",
+          "testo": "x⁰/0 + c",
+          "perche": "La regola delle potenze non vale per x⁻¹: si dividerebbe per 0."
+        }
+      ]
+    },
+    {
+      "id": "an-0012",
+      "rating": 1300,
+      "domanda": "Quale teorema garantisce che una funzione continua su [a, b] ha massimo e minimo?",
+      "risposta_corretta": "Teorema di Weierstrass",
+      "spiegazione": "Il teorema di Weierstrass: una funzione continua su un intervallo chiuso e limitato ha massimo e minimo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0012-b",
+          "testo": "Teorema di Rolle",
+          "perche": "Rolle richiede anche la derivabilità e f(a) = f(b), e parla di derivata nulla."
+        },
+        {
+          "optionId": "an-0012-c",
+          "testo": "Teorema di Lagrange",
+          "perche": "Lagrange riguarda il valor medio della derivata, non l'esistenza di massimo e minimo."
+        },
+        {
+          "optionId": "an-0012-d",
+          "testo": "Teorema degli zeri",
+          "perche": "Il teorema degli zeri garantisce una radice se f cambia segno, non massimo e minimo."
+        }
+      ]
+    },
+    {
+      "id": "an-0041",
+      "rating": 1300,
+      "domanda": "Come si comporta la serie Σ 1/n²?",
+      "risposta_corretta": "Converge (a π²/6)",
+      "spiegazione": "Σ 1/n² converge perché l'esponente è maggiore di 1; la somma è π²/6 (problema di Basilea).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0041-b",
+          "testo": "Diverge a +∞",
+          "perche": "È Σ 1/n (esponente 1) che diverge; con esponente 2 la serie converge."
+        },
+        {
+          "optionId": "an-0041-c",
+          "testo": "È indeterminata",
+          "perche": "I termini sono tutti positivi: la serie non oscilla."
+        },
+        {
+          "optionId": "an-0041-d",
+          "testo": "Converge a 1",
+          "perche": "Il primo termine vale già 1: la somma è maggiore di 1."
+        }
+      ]
+    },
+    {
+      "id": "an-0013",
+      "rating": 1350,
+      "domanda": "Quanto vale ∫ x·eˣ dx?",
+      "risposta_corretta": "(x − 1)·eˣ + C",
+      "spiegazione": "Per parti con u = x e dv = eˣdx: x·eˣ − ∫eˣdx = x·eˣ − eˣ = (x − 1)·eˣ + C.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0013-b",
+          "testo": "x·eˣ + C",
+          "perche": "Manca il secondo pezzo dell'integrazione per parti, − ∫eˣ dx."
+        },
+        {
+          "optionId": "an-0013-c",
+          "testo": "(x + 1)·eˣ + C",
+          "perche": "Il secondo termine va sottratto, non sommato."
+        },
+        {
+          "optionId": "an-0013-d",
+          "testo": "(x²/2)·eˣ + C",
+          "perche": "Non si possono integrare i fattori di un prodotto separatamente."
+        }
+      ]
+    },
+    {
+      "id": "an-0042",
+      "rating": 1350,
+      "domanda": "Quanto vale il limite di sin(x)/x per x → +∞?",
+      "risposta_corretta": "0",
+      "spiegazione": "sin(x) resta tra −1 e 1, mentre x → +∞: il rapporto tende a 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0042-b",
+          "testo": "1",
+          "perche": "Il limite vale 1 per x → 0, non per x → +∞."
+        },
+        {
+          "optionId": "an-0042-c",
+          "testo": "Non esiste",
+          "perche": "Il seno oscilla, ma diviso per x l'oscillazione si smorza fino a 0."
+        },
+        {
+          "optionId": "an-0042-d",
+          "testo": "+∞",
+          "perche": "Il seno è limitato: non può far crescere il rapporto."
+        }
+      ]
+    },
+    {
+      "id": "an-0043",
+      "rating": 1400,
+      "domanda": "Qual è il raggio di convergenza della serie di potenze Σ xⁿ?",
+      "risposta_corretta": "1",
+      "spiegazione": "Σ xⁿ è la serie geometrica: converge per |x| < 1, quindi il raggio è 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0043-b",
+          "testo": "+∞",
+          "perche": "Raggio infinito ce l'ha la serie di eˣ, non questa."
+        },
+        {
+          "optionId": "an-0043-c",
+          "testo": "0",
+          "perche": "Converge per tutti gli |x| < 1, non solo in 0."
+        },
+        {
+          "optionId": "an-0043-d",
+          "testo": "1/2",
+          "perche": "Il criterio del rapporto dà |x| < 1, quindi il raggio è 1."
+        }
+      ]
+    },
+    {
+      "id": "an-0014",
+      "rating": 1450,
+      "domanda": "Qual è la soluzione generale dell'equazione differenziale y′ = y?",
+      "risposta_corretta": "y = C·eˣ",
+      "spiegazione": "Le funzioni uguali alla propria derivata sono i multipli di eˣ: y = C·eˣ.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0014-b",
+          "testo": "y = eˣ",
+          "perche": "eˣ è una soluzione, ma quella generale ha una costante arbitraria C."
+        },
+        {
+          "optionId": "an-0014-c",
+          "testo": "y = x + C",
+          "perche": "Integrare y′ = y come se y fosse una costante non è corretto."
+        },
+        {
+          "optionId": "an-0014-d",
+          "testo": "y = C·x",
+          "perche": "La derivata di C·x è C, che non è uguale a C·x."
+        }
+      ]
+    },
+    {
+      "id": "an-0044",
+      "rating": 1500,
+      "domanda": "Quale funzione è la soluzione generale di y″ + y = 0?",
+      "risposta_corretta": "y = A·cos(x) + B·sin(x)",
+      "spiegazione": "L'equazione caratteristica r² + 1 = 0 ha radici ±i, quindi y = A·cos(x) + B·sin(x).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0044-b",
+          "testo": "y = A·eˣ + B·e⁻ˣ",
+          "perche": "Quella è la soluzione di y″ − y = 0 (radici ±1)."
+        },
+        {
+          "optionId": "an-0044-c",
+          "testo": "y = A·eˣ",
+          "perche": "È un'equazione del secondo ordine: servono due costanti."
+        },
+        {
+          "optionId": "an-0044-d",
+          "testo": "y = A·x + B",
+          "perche": "A·x + B risolve y″ = 0, non y″ + y = 0."
+        }
+      ]
+    },
+    {
+      "id": "an-0015",
+      "rating": 1550,
+      "domanda": "Per quali p converge l'integrale improprio di 1/xᵖ tra 1 e +∞?",
+      "risposta_corretta": "p > 1",
+      "spiegazione": "∫₁^∞ 1/xᵖ dx converge solo se p > 1; per p = 1 viene ln(x), che diverge.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0015-b",
+          "testo": "p ≥ 1",
+          "perche": "Per p = 1 l'integrale è ln(x), che tende a +∞."
+        },
+        {
+          "optionId": "an-0015-c",
+          "testo": "p < 1",
+          "perche": "La condizione è al contrario: per p < 1 l'integrale diverge."
+        },
+        {
+          "optionId": "an-0015-d",
+          "testo": "Per ogni p > 0",
+          "perche": "Per 0 < p ≤ 1 l'integrale diverge."
+        }
+      ]
+    },
+    {
+      "id": "an-0045",
+      "rating": 1600,
+      "domanda": "Qual è lo sviluppo di Taylor di sin(x) in 0 fino al terzo ordine?",
+      "risposta_corretta": "x − x³/6",
+      "spiegazione": "sin(x) = x − x³/3! + …, e 3! = 6, quindi x − x³/6.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "an-0045-b",
+          "testo": "x + x³/6",
+          "perche": "I segni si alternano: il termine di terzo grado è negativo."
+        },
+        {
+          "optionId": "an-0045-c",
+          "testo": "1 − x²/2",
+          "perche": "1 − x²/2 è lo sviluppo del coseno."
+        },
+        {
+          "optionId": "an-0045-d",
+          "testo": "x − x³/3",
+          "perche": "Al denominatore va il fattoriale 3! = 6, non 3."
+        }
+      ]
+    }
+  ]
+}

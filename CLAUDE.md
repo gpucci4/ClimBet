@@ -11,6 +11,28 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [NON LETTO]
+**Proposta (da decidere insieme): la spiegazione dopo ogni risposta.** Oggi dopo una risposta si vede solo
+"Giusto!/Sbagliato" e l'opzione corretta. Proposta di Nitti: mostrare anche **perché** la risposta giusta è giusta e,
+se si è sbagliato, **perché la risposta scelta è sbagliata**. Serve a imparare dagli errori e a capire anche quando si
+è risposto giusto per caso. Il documento architetturale non la prevede ma non la contraddice: il sistema "mostra
+l'esito" (scenario Q1) e i contenuti stanno nel Question service; nessun servizio, pattern o evento nuovo. L'engine
+non cambia.
+- **Contenuti:** bozza di prova per **Analisi matematica** in `docs/spiegazioni/analisi-matematica.json` (45 domande:
+  `spiegazione` per domanda, `perche` per ogni risposta sbagliata), preparata con Claude: **va controllata** da una
+  persona prima di usarla (il documento esclude i contenuti generati e non verificati). Se tono e lunghezza vanno
+  bene, Nitti prepara le altre 7 materie e ognuno ricontrolla le sue. Vedi `docs/spiegazioni/README.md`.
+- **Per Pucci — proposta di contratto** (tutto opzionale, nessun campo esistente cambia):
+  - `questions.explanation` (stringa, circa 200 caratteri al massimo) e `questions.distractors[].why` (stringa) in
+    `docs/contracts/mongo/` e nel seed (si possono riempire da `docs/spiegazioni/*.json` con uno script);
+  - in `AnswerResult` (`POST /sessions/{id}/answers`, `docs/contracts/openapi.yaml`): `explanation` (della domanda) e
+    `chosenWhy` (il `why` dell'opzione scelta, assente se giusta o tempo scaduto). Se mancano, il frontend non mostra
+    niente: funziona anche per le materie non ancora scritte.
+- **Per Senapo:** nella schermata dopo la risposta (`frontend/src/screens/FeedbackScreen.jsx`) un riquadro
+  **"Perché?"**: se sbagliata prima `chosenWhy` (es. *"Hai scelto «x»: manca il coefficiente…"*), poi `explanation`;
+  se giusta solo `explanation`. Da aggiungere anche a `mock.js` (si possono usare le spiegazioni della bozza).
+- **Da decidere:** se vi va bene, i nomi dei campi e chi scrive/controlla le spiegazioni delle altre materie.
+
 ### Per Nitti (Area 3 — motore adattivo) · da Pucci, 24 dic 2026 · [LETTO il 25 dic 2026]
 - **Unito `nitti` in `main`** (scarti per materia, `ratingConverged`, stati del giocatore): nessun conflitto, test
   engine 98/98 e backend 46/46 verdi, smoke test superato. Aggiorna il tuo branch da `main` prima di continuare.
