@@ -12,16 +12,14 @@ from .convergence import rating_converged
 from .flow import FlowState, answer_signal, relative_time, time_limit_ms
 from .repetition import RepetitionState
 from .stato_giocatore import RIPETIZIONE_SPAZIATA, TOO_FAST, Flow, ProfiloGiocatore, segnale_da_risposta
+from .domande import creatore_per
 from .tattiche import Catalogo, Contesto, PianificatoreAdattivo, nuovo_pianificatore
 
 # Fine della calibrazione (la decide l'engine col campo phase di QuestionPlanned).
 # Il backend ascolta la decisione solo tra la 5ª e l'8ª risposta (calibrationMin/Max in backend/src/game/rules.js).
 CALIBRATION_MIN = 5
 CALIBRATION_MAX = 8
-CALIBRATION_RD = 150.0
-# Domanda incrociata: per la materia collegata la domanda conta con un'incertezza più alta (pesa meno), perché la
-# tocca solo in parte. Provati 100, 200 e 400 col simulatore: differenze piccole, 200 è il compromesso.
-CROSS_RD = 200.0  # sotto questa incertezza il livello è stimato abbastanza bene (documento: soglia sull'RD)
+CALIBRATION_RD = 150.0  # sotto questa incertezza il livello è stimato abbastanza bene (documento: soglia sull'RD)
 
 
 @dataclass
@@ -83,8 +81,25 @@ class Engine:
             state.served_index[payload["servedId"]] = payload["index"]
             return []
         if kind == "AnswerSubmitted":
-            return self._on_answer(env, state, payload)
+            contesto = self.analizza(env)
+            return self.pianifica(env, contesto) if contesto else []
         return []
+
+    def analizza(self, env: dict) -> dict | None:
+        """Monitor + Analyze di una risposta (AnswerSubmitted): aggiorna rating, materie, flow e stato del giocatore.
+
+        Restituisce quello che serve a pianifica() (indice e fasi), o None se non c'è niente da pianificare.
+        """
+        payload = env.get("payload") or {}
+        state = self.sessions.get(env.get("sessionId"))
+        if state is None:
+            state = self.sessions[env["sessionId"]] = SessionState(pianificatore=nuovo_pianificatore(self.rng))
+        return self._analizza(env, state, payload)
+
+    def pianifica(self, env: dict, contesto: dict) -> list[dict]:
+        """Plan + Execute: sceglie la prossima domanda (o la fine partita) e restituisce il QuestionPlanned."""
+        state = self.sessions.get(env.get("sessionId"))
+        return self._pianifica(env, state, **contesto) if state else []
 
     def final_rating(self, session_id: str) -> int | None:
         """Rating da scrivere in sessions.finalRating, o None se l'engine non ha visto la partita dall'inizio.
@@ -97,7 +112,7 @@ class Engine:
             return None
         return round(state.rating)
 
-    def _on_answer(self, env: dict, state: SessionState, payload: dict) -> list[dict]:
+    def _analizza(self, env: dict, state: SessionState, payload: dict) -> dict | None:
         questions = self.questions()
         phase = payload.get("phase", "playing")
         correct = bool(payload.get("correct"))
@@ -123,14 +138,11 @@ class Engine:
                  and relative_time(payload.get("responseTimeMs", 0), payload.get("timeLimitMs")) < TOO_FAST)
         counts = not (lucky and not state.profilo.stato.premia_risposte_fortunate())
         if not is_repeat and counts:
-            if category:
-                state.categories.update(category, state.rating, question, correct)
-                # domanda incrociata: aggiorna anche le materie collegate (documento, Factory Method), ma con meno
-                # peso (la domanda le tocca solo in parte) e senza contarla tra le risposte minime della materia
-                for other in self.related().get(question_id, []):
-                    if other != category:
-                        state.categories.update(other, state.rating, Valutazione(question.rating, CROSS_RD),
-                                                correct, conta=False)
+            # Factory Method: la domanda (standard o incrociata) sa quali rating per materia aggiorna
+            catalogo = Catalogo(questions, categories, self.related())
+            domanda = creatore_per(catalogo, question_id).prepara(catalogo, question_id)
+            for agg in domanda.aggiornamenti():
+                state.categories.update(agg.categoria, state.rating, agg.domanda, correct, conta=agg.conta)
             new = self.modello.aggiorna(player, question, correct, calibrazione=phase == "calibration")
             if phase == "calibration":
                 state.calibration_steps.append(new.rating - state.rating)
@@ -142,7 +154,7 @@ class Engine:
 
         index = state.served_index.pop(payload.get("servedId"), None)
         if index is None:  # QuestionServed perso (es. engine avviato a metà partita): niente piano, il backend va in fallback
-            return []
+            return None
         state.repetition.record(question_id, index, correct, phase, is_repeat)
         next_phase = next_phase_after(state, phase, answered=index + 1)
         # Analyze: il segnale della risposta aggiorna lo stato del giocatore (Calibrazione → Flow → Noia…)
@@ -152,7 +164,11 @@ class Engine:
             calibrazione_conclusa=phase == "calibration" and next_phase == "playing"))
         # il bandit premia la tattica della domanda appena risposta se il giocatore è (ancora) in Flow
         state.pianificatore.ricompensa(isinstance(state.profilo.stato, Flow))
+        return {"phase": phase, "index": index, "next_phase": next_phase}
 
+    def _pianifica(self, env: dict, state: SessionState, phase: str, index: int, next_phase: str) -> list[dict]:
+        questions = self.questions()
+        categories = self.categories()
         bank_categories = {categories[q] for q in questions if q in categories}
         if phase == "playing" and rating_converged(state.playing_answers, state.playing_history,
                                                    state.categories.answers, bank_categories):
@@ -163,7 +179,8 @@ class Engine:
 
         # Plan: il pianificatore (Strategy) fa scegliere al bandit una tattica tra quelle ammesse e applicabili
         contesto = Contesto(state, Catalogo(questions, categories, self.related()), index + 1, next_phase, self.rng)
-        tattica, next_id = state.pianificatore.pianifica(contesto)
+        tattica, domanda = state.pianificatore.pianifica(contesto)
+        next_id = domanda.id if domanda else None
         state.repetition.planned(tattica == RIPETIZIONE_SPAZIATA)
         if tattica == RIPETIZIONE_SPAZIATA:
             reason = "spaced_repetition"

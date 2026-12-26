@@ -1,6 +1,7 @@
 """Tattiche (Strategy), pianificatore e bandit (Thompson sampling)."""
 import random
 
+from climbetter_engine.domande import CreatoreStandard
 from climbetter_engine.engine import SessionState
 from climbetter_engine.stato_giocatore import (PRESSIONE_CATEGORIA, RIPETIZIONE_SPAZIATA, Flow, Frustrazione)
 from climbetter_engine.tattiche import (Catalogo, Contesto, PianificatoreAdattivo, SelettoreBandit, Tattica,
@@ -21,7 +22,7 @@ class Fissa(Tattica):
         return self._ok
 
     def scegli_domanda(self, stato, catalogo):
-        return self.domanda
+        return CreatoreStandard().prepara(catalogo, self.domanda) if self.domanda else None
 
 
 def contesto(stato_giocatore=Flow(), fase="playing", seed=0):
@@ -54,9 +55,9 @@ def test_pianificatore_usa_solo_le_tattiche_ammesse_dallo_stato():
     p.registra(Fissa(RIPETIZIONE_SPAZIATA, "Fisica-0"))
     # in Frustrazione la ripetizione non è ammessa: scelta base
     tattica, domanda = p.pianifica(contesto(Frustrazione()))
-    assert tattica is None and domanda in RATING
+    assert tattica is None and domanda.id in RATING
     tattica, domanda = p.pianifica(contesto(Flow()))
-    assert (tattica, domanda) == (RIPETIZIONE_SPAZIATA, "Fisica-0")
+    assert (tattica, domanda.id) == (RIPETIZIONE_SPAZIATA, "Fisica-0")
 
 
 def test_pianificatore_salta_le_tattiche_non_applicabili_o_senza_domanda():
@@ -64,7 +65,7 @@ def test_pianificatore_salta_le_tattiche_non_applicabili_o_senza_domanda():
     p.registra(Fissa(RIPETIZIONE_SPAZIATA, "Fisica-0", applicabile=False))
     p.registra(Fissa(PRESSIONE_CATEGORIA, None))
     tattica, domanda = p.pianifica(contesto())
-    assert tattica is None and domanda in RATING and p.ultima is None
+    assert tattica is None and domanda.id in RATING and p.ultima is None
 
 
 def test_ricompensa_va_alla_tattica_scelta_dal_bandit_una_volta_sola():
@@ -96,7 +97,8 @@ def test_tattica_obbligatoria_scelta_senza_bandit_e_senza_ricompensa():
     p.bandit.alfa[PRESSIONE_CATEGORIA] = 100  # il bandit la preferirebbe
     p.registra(Fissa(PRESSIONE_CATEGORIA, "Fisica-0"))
     p.registra(Urgente(RIPETIZIONE_SPAZIATA, "Fisica-1"))
-    assert p.pianifica(contesto()) == (RIPETIZIONE_SPAZIATA, "Fisica-1") and p.ultima is None
+    tattica, domanda = p.pianifica(contesto())
+    assert (tattica, domanda.id) == (RIPETIZIONE_SPAZIATA, "Fisica-1") and p.ultima is None
 
 
 def test_la_vendetta_e_obbligatoria_all_ultima_domanda_della_finestra():
@@ -125,7 +127,7 @@ def test_il_secondo_ritorno_non_e_obbligatorio():
 def test_in_calibrazione_nessuna_tattica():
     p = nuovo_pianificatore(random.Random(0))
     tattica, domanda = p.pianifica(contesto(fase="calibration"))
-    assert tattica is None and domanda in RATING
+    assert tattica is None and domanda.id in RATING
 
 
 def test_pressione_categoria_scelta_in_partita_quando_non_c_e_altro():
@@ -150,7 +152,9 @@ def test_incrociata_applicabile_solo_se_la_difficolta_e_giusta():
     t = DomandeIncrociate()
     # giocatore a 1000 in Flow (p 0,70): domanda ideale intorno a 850
     vicina = contesto_incrociato({"Fisica-X": ["Basi di dati"]}, {"Fisica-X": 900.0})
-    assert t.applicabile(vicina) and t.scegli_domanda(vicina, vicina.catalogo) == "Fisica-X"
+    assert t.applicabile(vicina)
+    domanda = t.scegli_domanda(vicina, vicina.catalogo)
+    assert domanda.id == "Fisica-X" and domanda.categorie == ["Fisica", "Basi di dati"]  # CreatoreIncrociato
     lontana = contesto_incrociato({"Fisica-X": ["Basi di dati"]}, {"Fisica-X": 1500.0})
     assert not t.applicabile(lontana)
     assert not t.applicabile(contesto_incrociato({}, {}))  # nessuna domanda incrociata
@@ -203,7 +207,7 @@ def test_punto_debole_va_sulla_materia_debole_al_livello_degli_errori():
     from climbetter_engine.tattiche import PuntoDebole
     t, c = PuntoDebole(), contesto_con_fisica_debole()
     assert t.applicabile(c)
-    q = t.scegli_domanda(c, c.catalogo)
+    q = t.scegli_domanda(c, c.catalogo).id
     # Fisica a 880: domanda "normale" ~730; errori a 900–950 → bersaglio spostato di 150, ~880
     assert q.startswith("Fisica") and 800 <= RATING[q] <= 950
 

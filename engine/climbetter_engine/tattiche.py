@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .categories import choose_category
+from .domande import CreatoreIncrociato, Domanda, creatore_per
 from .elo import rating_for_expected
 from .planner import choose_question
 from .repetition import pick_repeat
@@ -58,15 +59,17 @@ class Tattica(ABC):
         """Si può usare adesso? (es. la ripetizione solo se c'è una domanda sbagliata da riproporre)"""
 
     @abstractmethod
-    def scegli_domanda(self, stato: Contesto, catalogo: Catalogo) -> str | None:
-        """La domanda proposta dalla tattica (None = non ne trova: si usa la scelta base)."""
+    def scegli_domanda(self, stato: Contesto, catalogo: Catalogo) -> Domanda | None:
+        """La domanda proposta dalla tattica (None = non ne trova: si usa la scelta base).
+
+        La Domanda la costruisce un creatore (Factory Method, domande.py): standard o incrociata."""
 
     def obbligatoria(self, stato: Contesto) -> bool:
         """True se va usata adesso senza chiedere al bandit (chiamata solo se applicabile)."""
         return False
 
 
-def domanda_bilanciata(stato: Contesto, catalogo: Catalogo, pressione: bool) -> str | None:
+def domanda_bilanciata(stato: Contesto, catalogo: Catalogo, pressione: bool) -> Domanda | None:
     """Scelta base: materia a rotazione bilanciata (con o senza pressione sulle deboli), poi la domanda
     con la difficoltà decisa dallo stato del giocatore."""
     s = stato.sessione
@@ -78,7 +81,12 @@ def domanda_bilanciata(stato: Contesto, catalogo: Catalogo, pressione: bool) -> 
         pool = {q: r for q, r in catalogo.rating.items() if catalogo.categorie.get(q) == categoria}
         livello = s.categories.estimate(categoria, s.rating)
     bersaglio = rating_for_expected(livello, s.profilo.probabilita_bersaglio())
-    return choose_question(pool, bersaglio, s.asked, stato.rng)
+    return _domanda(catalogo, choose_question(pool, bersaglio, s.asked, stato.rng))
+
+
+def _domanda(catalogo: Catalogo, id_domanda: str | None) -> Domanda | None:
+    """Costruisce la Domanda col creatore adatto ai suoi dati (Factory Method)."""
+    return creatore_per(catalogo, id_domanda).prepara(catalogo, id_domanda) if id_domanda else None
 
 
 class RipetizioneSpaziata(Tattica):
@@ -96,7 +104,7 @@ class RipetizioneSpaziata(Tattica):
         return True
 
     def scegli_domanda(self, stato, catalogo):
-        return stato.proposte.get(self.nome)
+        return _domanda(catalogo, stato.proposte.get(self.nome))
 
     def obbligatoria(self, stato):
         """Il PRIMO ritorno di una domanda sbagliata è garantito: all'ultima domanda della sua finestra torna
@@ -150,7 +158,7 @@ class PuntoDebole(Tattica):
         bersaglio = sum(sbagliate) / len(sbagliate) if sbagliate else normale
         bersaglio = max(normale - self.MAX_SPOSTAMENTO, min(normale + self.MAX_SPOSTAMENTO, bersaglio))
         pool = {q: r for q, r in catalogo.rating.items() if catalogo.categorie.get(q) == materia}
-        return choose_question(pool, bersaglio, s.asked, stato.rng)
+        return _domanda(catalogo, choose_question(pool, bersaglio, s.asked, stato.rng))
 
 
 class DomandeIncrociate(Tattica):
@@ -187,7 +195,8 @@ class DomandeIncrociate(Tattica):
         return True
 
     def scegli_domanda(self, stato, catalogo):
-        return stato.proposte.get(self.nome)
+        id_domanda = stato.proposte.get(self.nome)
+        return CreatoreIncrociato().prepara(catalogo, id_domanda) if id_domanda else None  # documento: CreatoreIncrociato
 
 
 class SelettoreBandit:
@@ -225,8 +234,8 @@ class PianificatoreAdattivo:
             self.bandit.aggiorna(self.ultima, 1.0 if in_flow else 0.0)
             self.ultima = None
 
-    def pianifica(self, stato: Contesto) -> tuple[str | None, str | None]:
-        """(tattica usata o None per la scelta base, id della prossima domanda)."""
+    def pianifica(self, stato: Contesto) -> tuple[str | None, Domanda | None]:
+        """(tattica usata o None per la scelta base, prossima domanda)."""
         ammesse = stato.sessione.profilo.tattiche_ammesse()
         candidate = [n for n, t in self.tattiche.items() if n in ammesse and t.applicabile(stato)]
         self.ultima = None

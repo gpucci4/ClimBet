@@ -81,7 +81,7 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | `climbetter_engine/categories.py` | Rating per categoria e scelta della categoria (fatti) | Tarare pesi col simulatore; domande incrociate (`relatedCategories`) |
 | `climbetter_engine/tattiche.py` | Pattern Strategy: `Tattica`, `PianificatoreAdattivo`, `SelettoreBandit` (fatti) con ripetizione spaziata e pressione sulla materia | Punto debole, domande incrociate (`relatedCategories`), distrattori su misura, bias di posizione |
 | `climbetter_engine/stato_giocatore.py` | Pattern State: 5 stati, segnali e transizioni (fatto) | Tarare soglie col simulatore; salvare lo stato per la ripresa della partita |
-| `climbetter_engine/simulatore.py` | Giocatori simulati con i 4 profili del documento (esperto, distratto, troppo sicuro, debole in una materia), contro l'`Engine` vero e con le regole di puntata del backend; confronto Glicko/Elo (fatto) | Usarlo per tarare i parametri; aggiungere profili se servono |
+| `climbetter_engine/simulatore.py` | Giocatori simulati con i 4 profili del documento (esperto, distratto, troppo sicuro, debole in una materia), contro l'`Engine` vero (stesso percorso del gioco: bus, fasi, `RepositoryInMemoria`) e con le regole di puntata del backend; confronto Glicko/Elo (fatto) | Usarlo per tarare i parametri; aggiungere profili se servono |
 | `climbetter_engine/convergence.py` | Fine partita quando il livello è stabilito (fatta) | Tarare minimo/massimo e stabilità col simulatore e con l'export |
 | `climbetter_engine/rating.py` | Pattern **Adapter**: `ModelloRating` con `AdattatoreGlicko` (usato) e `AdattatoreElo`; `Valutazione` (rating, RD, rating prudente θ−2RD) | Livello finale = media dei rating prudenti per categoria (da concordare); aggiornare il **rating delle domande** in Mongo |
 | `climbetter_engine/glicko.py`, `elo.py` | Formule Glicko e Elo (le classi "adattate") | Tarare RD iniziale, minimo e soglia di calibrazione col simulatore |
@@ -89,7 +89,26 @@ o in ritardo, il backend sceglie a caso: il gioco non si blocca mai.
 | `climbetter_engine/repetition.py` | Ripetizione spaziata (fatta) | Tarare finestre e ritmo col simulatore |
 | `climbetter_engine/planner.py` | Scelta della domanda vicino al rating obiettivo | Domande incrociate (`relatedCategories`) |
 | `climbetter_engine/engine.py` | Gestione degli eventi, stato delle sessioni | Distrattori su misura (`distractorIds` da `errorType`), `correctPosition`, `pressureLevel` (bandit); `phase` fatto |
-| `climbetter_engine/__main__.py` | Ciclo Redis/Mongo; scrive `sessions.finalRating`, `sessions.categoryResults` (rating, RD, prudente e risposte per categoria) e `players.categoryRatings` dopo ogni risposta | Rating globale del giocatore (`players.rating`); usare `categoryRatings` nella partita successiva |
+| `climbetter_engine/eventi.py`, `ciclo.py`, `repository.py`, `domande.py` | Observer, Template Method (MAPE-K), Repository, Factory Method (fatti, vedi sopra) | Domanda trabocchetto (serve `correctPosition`) |
+| `climbetter_engine/__main__.py` | Legge Redis e passa gli eventi al bus; `RepositoryMongo` scrive `sessions.finalRating`, `sessions.categoryResults` (rating, RD, prudente e risposte per categoria) e `players.categoryRatings` dopo ogni risposta | Rating globale del giocatore (`players.rating`); usare `categoryRatings` nella partita successiva |
+
+### Come è organizzato il codice (pattern del documento "Design Patterns")
+
+Il percorso di ogni evento è: stream Redis → `__main__.py` → **bus** → **fasi del ciclo MAPE-K** → **repository** → piano
+pubblicato su Redis.
+
+| Pattern | File | Classi | Cosa fa |
+|---|---|---|---|
+| Observer | `eventi.py` | `Evento`, `Osservatore`, `BusEventi` (`sottoscrivi`, `rimuovi`, `notifica`) | `__main__.py` trasforma ogni messaggio in un `Evento` e lo passa al bus, che lo consegna a chi è iscritto a quel tipo. Nel documento il broker è RabbitMQ, qui Redis Streams: la struttura è la stessa |
+| Template Method | `ciclo.py` | `FaseAdattiva.gestisci` → `FaseMonitorAnalyze`, `FasePlanExecute` | Sequenza fissa per ogni evento: scarta i duplicati → `osserva` → `decidi` → salva → pubblica. Monitor/Analyze aggiorna rating, materie e stato e pubblica l'evento interno `StatoAggiornato`; Plan/Execute sceglie tattica e domanda e pubblica `QuestionPlanned`. Garantisce che `finalRating` sia salvato **prima** del piano e che un evento riconsegnato non conti due volte |
+| Repository | `repository.py` | `RepositoryEngine`, `RepositoryMongo`, `RepositoryInMemoria`, `CatalogoMongo` | Tutte le query a Mongo sono qui. Il simulatore e i test usano `RepositoryInMemoria`: il ciclo completo gira senza database |
+| Factory Method | `domande.py` | `CreatoreDomanda.prepara` → `crea`; `CreatoreStandard`/`CreatoreIncrociato`, `DomandaStandard`/`DomandaIncrociata` | La domanda sa quali materie aggiornare dopo la risposta (`aggiornamenti()`): la standard la sua, l'incrociata anche quelle collegate con peso minore. Il documento prevede anche la domanda "trabocchetto": serve `correctPosition` dal backend, non fatta |
+| State | `stato_giocatore.py` | 5 stati del giocatore | vedi sopra |
+| Strategy | `tattiche.py` | `Tattica`, `PianificatoreAdattivo`, `SelettoreBandit` | vedi sopra |
+| Adapter | `rating.py` | `ModelloRating`, `AdattatoreGlicko`, `AdattatoreElo` | Glicko (usato) o Elo dietro la stessa interfaccia |
+
+`Engine` (`engine.py`) resta senza I/O, con due metodi pubblici usati dalle fasi: `analizza` (Monitor/Analyze) e
+`pianifica` (Plan); `handle()` li chiama in sequenza ed è comodo nei test.
 
 Lo stato delle sessioni è **in memoria**: se l'engine si riavvia, le partite in corso ripartono da rating 1000.
 Lo storico completo è comunque in Mongo (`answers`), se serve ricostruirlo.

@@ -9,79 +9,33 @@ import time
 import redis
 from pymongo import MongoClient
 
+from .ciclo import costruisci_ciclo
 from .engine import Engine
+from .eventi import Evento
+from .repository import CatalogoMongo, RepositoryMongo
 
 GAME_STREAM = "climbetter:game"
 ENGINE_STREAM = "climbetter:engine"
 GROUP = "engine"
-REFRESH_S = 60
 
 log = logging.getLogger("engine")
-
-
-class QuestionCache:
-    """Rating e categorie delle domande letti da Mongo, ricaricati ogni REFRESH_S secondi (il seed lo fa il backend)."""
-
-    def __init__(self, collection):
-        self.collection = collection
-        self.data: dict[str, float] = {}
-        self.cats: dict[str, str] = {}
-        self.related: dict[str, list[str]] = {}  # domande incrociate: id -> altre categorie collegate
-        self.loaded_at = 0.0
-
-    def _refresh(self) -> None:
-        if not self.data or time.monotonic() - self.loaded_at > REFRESH_S:
-            docs = list(self.collection.find({}, {"rating": 1, "category": 1, "relatedCategories": 1}))
-            self.data = {q["_id"]: float(q["rating"]) for q in docs}
-            self.cats = {q["_id"]: q["category"] for q in docs if q.get("category")}
-            self.related = {q["_id"]: list(q["relatedCategories"]) for q in docs if q.get("relatedCategories")}
-            self.loaded_at = time.monotonic()
-            log.info("domande caricate: %d", len(self.data))
-
-    def __call__(self) -> dict[str, float]:
-        self._refresh()
-        return self.data
-
-    def categories(self) -> dict[str, str]:
-        self._refresh()
-        return self.cats
-
-    def related_categories(self) -> dict[str, list[str]]:
-        self._refresh()
-        return self.related
-
-
-def write_final_rating(db, engine: Engine, session_id: str) -> None:
-    """Aggiorna sessions.finalRating dopo ogni risposta (vedi Engine.final_rating)."""
-    rating = engine.final_rating(session_id)
-    if rating is None:
-        return
-    db.sessions.update_one({"_id": session_id}, {"$set": {"finalRating": rating}})
-    log.info("finalRating %s = %d", session_id[:8], rating)
-
-
-def valid_key(name: str) -> bool:
-    return "." not in name and not name.startswith("$")  # nomi di campo accettati da Mongo
-
-
-def write_category_ratings(db, engine: Engine, session_id: str, player_id: str) -> None:
-    """Aggiorna players.categoryRatings (le categorie non viste restano com'erano) e sessions.categoryResults."""
-    results = engine.category_results(session_id)
-    if results:
-        db.sessions.update_one({"_id": session_id}, {"$set": {
-            "categoryResults": {c: r for c, r in results.items() if valid_key(c)}}})
-    ratings = engine.category_ratings(session_id)
-    if not ratings or not player_id:
-        return
-    db.players.update_one({"_id": player_id}, {"$set": {f"categoryRatings.{c}": r for c, r in ratings.items() if valid_key(c)}})
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     r = redis.Redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)
     db = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017/climbetter")).get_default_database()
-    cache = QuestionCache(db.questions)
-    engine = Engine(cache, categories=cache.categories, related=cache.related_categories)
+    catalogo = CatalogoMongo(db.questions)
+    engine = Engine(catalogo, categories=catalogo.categories, related=catalogo.related_categories)
+
+    def pubblica_piano(busta: dict) -> None:
+        r.xadd(ENGINE_STREAM, {"data": json.dumps(busta)}, maxlen=100000, approximate=True)
+        log.info("%s %s -> %s", busta["type"], busta["sessionId"][:8],
+                 busta["payload"].get("questionId", "fine partita (livello stabilito)"))
+
+    # Observer + Template Method (ciclo.py): il bus consegna ogni evento alla fase che lo gestisce; la fase salva
+    # (Repository) e poi pubblica, quindi finalRating è scritto prima del piano, come chiede il backend.
+    bus = costruisci_ciclo(engine, RepositoryMongo(db), pubblica_piano)
     consumer = socket.gethostname()
 
     # Al primo avvio il gruppo legge lo stream dall'inizio ("0", non "$"): gli eventi pubblicati prima che
@@ -118,17 +72,8 @@ def main() -> None:
             continue
         for msg_id, fields in messages:
             try:
-                env = json.loads(fields["data"])
-                outs = engine.handle(env)
-                # Prima finalRating, poi il piano: il backend, a fine partita (balance_zero), usa l'arrivo del
-                # piano come segnale che finalRating è aggiornato anche con l'ultima risposta.
-                if env.get("type") == "AnswerSubmitted":
-                    write_final_rating(db, engine, env["sessionId"])
-                    write_category_ratings(db, engine, env["sessionId"], env.get("playerId"))
-                for out in outs:
-                    r.xadd(ENGINE_STREAM, {"data": json.dumps(out)}, maxlen=100000, approximate=True)
-                    log.info("%s %s -> %s", out["type"], out["sessionId"][:8],
-                             out["payload"].get("questionId", "fine partita (livello stabilito)"))
+                # consumatore: l'unica parte che parla col broker; trasforma il messaggio in un Evento per il bus
+                bus.notifica(Evento.da_busta(json.loads(fields["data"])))
             except Exception:  # un messaggio rotto non deve fermare l'engine
                 log.exception("errore gestendo il messaggio %s", msg_id)
             finally:

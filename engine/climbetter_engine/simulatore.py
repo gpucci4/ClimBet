@@ -23,8 +23,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from .ciclo import costruisci_ciclo
 from .engine import Engine
+from .eventi import Evento
 from .rating import AdattatoreElo, AdattatoreGlicko
+from .repository import RepositoryInMemoria
 from .stato_giocatore import TUTTE_LE_TATTICHE
 
 SEED_PATH = Path(__file__).resolve().parents[2] / "backend" / "src" / "db" / "questions.seed.json"
@@ -130,13 +133,19 @@ def gioca(profilo: Profilo, banca, rng: random.Random, modello: str = "glicko") 
     rating, categorie, collegate = banca
     eng = Engine(lambda: rating, rng, modello=AdattatoreElo() if modello == "elo" else AdattatoreGlicko(),
                  categories=lambda: categorie, related=lambda: collegate)
-    env = lambda k, p: {"eventId": "e", "type": k, "version": 1, "occurredAt": "x", "sessionId": "s",
-                        "playerId": "p", "payload": p}
+    # lo stesso percorso del gioco vero: eventi -> bus (Observer) -> fasi del ciclo (Template Method) -> repository
+    # in memoria al posto di Mongo (Repository) -> piani pubblicati in una lista al posto di Redis
+    repo, piani = RepositoryInMemoria(), []
+    bus = costruisci_ciclo(eng, repo, piani.append)
+    contatore = iter(range(10 ** 6))
+    manda = lambda k, dati: bus.notifica(Evento.da_busta({
+        "eventId": f"e{next(contatore)}", "type": k, "version": 1, "occurredAt": "x", "sessionId": "s",
+        "playerId": "p", "payload": dati}))
     p = Partita()
     qid = rng.choice([q for q in rating if rating[q] < 1100])  # prima domanda: il backend la sceglie a caso
     fase, limite, saldo = "calibration", None, START_BALANCE
     for i in range(MAX_DOMANDE):
-        eng.handle(env("QuestionServed", {"servedId": f"v{i}", "questionId": qid, "index": i}))
+        manda("QuestionServed", {"servedId": f"v{i}", "questionId": qid, "index": i})
         liv = profilo.livello(categorie[qid])
         r = profilo.rispondi(liv, rating[qid], rng)
         if fase == "playing":
@@ -144,10 +153,11 @@ def gioca(profilo: Profilo, banca, rng: random.Random, modello: str = "glicko") 
         else:
             puntata = 1  # tutorial: la puntata non conta
         tempo_ms = int((limite or 30000) * r.tempo_relativo)
-        [out] = eng.handle(env("AnswerSubmitted", {
+        manda("AnswerSubmitted", {
             "servedId": f"v{i}", "questionId": qid, "optionId": "x", "correct": r.corretta, "stake": puntata,
             "balanceBefore": saldo, "responseTimeMs": tempo_ms, "timeLimitMs": limite, "timedOut": False,
-            "phase": fase}))
+            "phase": fase})
+        out = piani.pop()
         p.domande += 1
         stato = eng.sessions["s"]
         if fase == "playing":
@@ -170,8 +180,9 @@ def gioca(profilo: Profilo, banca, rng: random.Random, modello: str = "glicko") 
         qid, fase, limite = piano["questionId"], piano["phase"], piano.get("timeLimitMs")
     else:
         p.fine = "limite_simulatore"
-    p.rating_finale = eng.final_rating("s")
-    p.risultati_materie = eng.category_results("s") or {}
+    salvato = repo.partite.get("s", {})
+    p.rating_finale = salvato.get("finalRating")
+    p.risultati_materie = salvato.get("categoryResults", {})
     return p
 
 
