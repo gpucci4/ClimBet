@@ -7,14 +7,12 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from .rating import QUESTION_RD, START_RATING, START_RD, AdattatoreGlicko, ModelloRating, Valutazione
-from .categories import CategoryState, choose_category
+from .categories import CategoryState
 from .convergence import rating_converged
-from .elo import rating_for_expected
 from .flow import FlowState, answer_signal, relative_time, time_limit_ms
-from .planner import choose_question
-from .repetition import RepetitionState, pick_repeat
-from .stato_giocatore import (PRESSIONE_CATEGORIA, RIPETIZIONE_SPAZIATA, TOO_FAST, ProfiloGiocatore,
-                              segnale_da_risposta)
+from .repetition import RepetitionState
+from .stato_giocatore import RIPETIZIONE_SPAZIATA, TOO_FAST, Flow, ProfiloGiocatore, segnale_da_risposta
+from .tattiche import Catalogo, Contesto, PianificatoreAdattivo, nuovo_pianificatore
 
 # Fine della calibrazione (la decide l'engine col campo phase di QuestionPlanned).
 # Il backend ascolta la decisione solo tra la 5ª e l'8ª risposta (calibrationMin/Max in backend/src/game/rules.js).
@@ -39,6 +37,7 @@ class SessionState:
     repetition: RepetitionState = field(default_factory=RepetitionState)
     categories: CategoryState = field(default_factory=CategoryState)
     profilo: ProfiloGiocatore = field(default_factory=ProfiloGiocatore)  # stato del giocatore (pattern State)
+    pianificatore: PianificatoreAdattivo = field(default_factory=nuovo_pianificatore)  # tattiche + bandit (pattern Strategy), uno per partita
     playing_answers: int = 0  # risposte date in partita (dopo il tutorial), ripetizioni comprese
     playing_history: list[float] = field(default_factory=list)  # rating dopo ogni risposta di partita (no ripetizioni)
 
@@ -68,7 +67,8 @@ class Engine:
         state = self.sessions.get(session_id)
         if state is None:
             state = self.sessions[session_id] = SessionState(
-                from_start=kind == "QuestionServed" and payload.get("index") == 0)
+                from_start=kind == "QuestionServed" and payload.get("index") == 0,
+                pianificatore=nuovo_pianificatore(self.rng))
         if kind == "QuestionServed":
             state.asked.add(payload["questionId"])
             category = self.categories().get(payload["questionId"])
@@ -138,7 +138,8 @@ class Engine:
             correct, payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
             payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
             calibrazione_conclusa=phase == "calibration" and next_phase == "playing"))
-        tattiche = state.profilo.tattiche_ammesse()
+        # il bandit premia la tattica della domanda appena risposta se il giocatore è (ancora) in Flow
+        state.pianificatore.ricompensa(isinstance(state.profilo.stato, Flow))
 
         bank_categories = {categories[q] for q in questions if q in categories}
         if phase == "playing" and rating_converged(state.playing_answers, state.playing_history,
@@ -148,19 +149,13 @@ class Engine:
                 "afterIndex": index, "playerRating": round(state.rating, 1), "phase": "playing",
                 "ratingConverged": True, "reason": "rating_converged"})]
 
-        repeat = None
-        if phase == "playing" and RIPETIZIONE_SPAZIATA in tattiche:  # mai in calibrazione né in frustrazione
-            repeat = pick_repeat(state.repetition, index + 1, state.flow.index, questions, self.rng)
-            if repeat and state.categories.would_repeat_too_much(categories.get(repeat)):
-                repeat = None  # la vendetta aspetta: sarebbe la 3ª domanda di fila della stessa materia
-        state.repetition.planned(repeat is not None)
-        if repeat:
-            next_id, reason = repeat, "spaced_repetition"
+        # Plan: il pianificatore (Strategy) fa scegliere al bandit una tattica tra quelle ammesse e applicabili
+        contesto = Contesto(state, Catalogo(questions, categories), index + 1, next_phase, self.rng)
+        tattica, next_id = state.pianificatore.pianifica(contesto)
+        state.repetition.planned(tattica == RIPETIZIONE_SPAZIATA)
+        if tattica == RIPETIZIONE_SPAZIATA:
+            reason = "spaced_repetition"
         else:
-            pool, level = self._pool_for_next(state, questions, categories, next_phase,
-                                              pressione=PRESSIONE_CATEGORIA in tattiche)
-            target = rating_for_expected(level, state.profilo.probabilita_bersaglio())
-            next_id = choose_question(pool, target, state.asked, self.rng)
             # reason = stato del giocatore che ha deciso la difficoltà (flow, noia, frustrazione, disattenzione)
             reason = "calibration" if next_phase == "calibration" else state.profilo.stato.nome
         if next_id is None:
@@ -176,17 +171,6 @@ class Engine:
             # anche sulla prima domanda della partita; in calibrazione niente timeLimitMs (nessun timer nel tutorial)
             plan["timeLimitMs"] = time_limit_ms(state.flow)
         return [envelope("QuestionPlanned", env, plan)]
-
-
-    def _pool_for_next(self, state: SessionState, questions: dict[str, float], categories: dict[str, str],
-                       phase: str, pressione: bool = True) -> tuple[dict[str, float], float]:
-        """Prima la categoria, poi le sue domande e il livello del giocatore in quella categoria."""
-        available = sorted({categories[q] for q in questions if q in categories and q not in state.asked})
-        category = choose_category(state.categories, available, state.rating, phase, self.rng, pressione)
-        if category is None:  # niente categorie (o tutte esaurite): come prima, su tutta la banca
-            return questions, state.rating
-        pool = {q: r for q, r in questions.items() if categories.get(q) == category}
-        return pool, state.categories.estimate(category, state.rating)
 
     def category_ratings(self, session_id: str) -> dict[str, int] | None:
         """Rating per categoria da salvare in players.categoryRatings (solo le categorie viste in partita)."""
