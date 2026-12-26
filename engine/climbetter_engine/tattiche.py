@@ -25,7 +25,7 @@ from .categories import choose_category
 from .elo import rating_for_expected
 from .planner import choose_question
 from .repetition import pick_repeat
-from .stato_giocatore import PRESSIONE_CATEGORIA, RIPETIZIONE_SPAZIATA
+from .stato_giocatore import DOMANDE_INCROCIATE, PRESSIONE_CATEGORIA, PUNTO_DEBOLE, RIPETIZIONE_SPAZIATA
 
 
 @dataclass
@@ -33,6 +33,7 @@ class Catalogo:
     """La banca delle domande vista dall'engine."""
     rating: dict[str, float]     # id domanda -> rating della domanda
     categorie: dict[str, str]    # id domanda -> categoria
+    collegate: dict[str, list[str]] = field(default_factory=dict)  # domande incrociate: id -> altre categorie
 
     def categorie_disponibili(self, gia_fatte: set[str]) -> list[str]:
         return sorted({c for q, c in self.categorie.items() if q in self.rating and q not in gia_fatte})
@@ -117,6 +118,78 @@ class PressioneCategoria(Tattica):
         return domanda_bilanciata(stato, catalogo, pressione=True)
 
 
+class PuntoDebole(Tattica):
+    """Va dritta sulla materia più debole e sceglie una domanda della difficoltà a cui il giocatore ha sbagliato.
+
+    Diversa da PressioneCategoria, che fa solo uscire un po' più spesso le materie deboli dentro la rotazione:
+    qui la domanda è mirata alla "zona" dove il giocatore inciampa. Il livello resta vicino a quello giusto per lo
+    stato del giocatore (al massimo MAX_SPOSTAMENTO punti di differenza), per non trasformarla in una punizione.
+    """
+    nome = PUNTO_DEBOLE
+    SOGLIA = -75          # scarto dal rating generale sotto cui una materia è "chiaramente debole"
+    MIN_RISPOSTE = 2      # risposte minime nella materia prima di giudicarla
+    MAX_SPOSTAMENTO = 150
+
+    def _materia_debole(self, stato) -> str | None:
+        s = stato.sessione
+        disponibili = set(stato.catalogo.categorie_disponibili(s.asked))
+        deboli = [(v.rating, c) for c, v in s.categories.offsets.items()
+                  if v.rating <= self.SOGLIA and s.categories.answers.get(c, 0) >= self.MIN_RISPOSTE
+                  and c in disponibili and not s.categories.would_repeat_too_much(c)]
+        return min(deboli)[1] if deboli else None
+
+    def applicabile(self, stato):
+        return stato.fase == "playing" and self._materia_debole(stato) is not None
+
+    def scegli_domanda(self, stato, catalogo):
+        s, materia = stato.sessione, self._materia_debole(stato)
+        if materia is None:
+            return None
+        normale = rating_for_expected(s.categories.estimate(materia, s.rating), s.profilo.probabilita_bersaglio())
+        sbagliate = [q for q, _, esito in s.categories.history.get(materia, []) if esito == 0]
+        bersaglio = sum(sbagliate) / len(sbagliate) if sbagliate else normale
+        bersaglio = max(normale - self.MAX_SPOSTAMENTO, min(normale + self.MAX_SPOSTAMENTO, bersaglio))
+        pool = {q: r for q, r in catalogo.rating.items() if catalogo.categorie.get(q) == materia}
+        return choose_question(pool, bersaglio, s.asked, stato.rng)
+
+
+class DomandeIncrociate(Tattica):
+    """Una domanda che collega due materie (relatedCategories), alla difficoltà giusta per il giocatore.
+
+    Tra quelle possibili preferisce le domande che toccano la materia più debole del giocatore: allena il
+    collegamento proprio dove serve. La risposta aggiorna il rating di entrambe le materie (engine.py).
+    """
+    nome = DOMANDE_INCROCIATE
+    MAX_DISTANZA = 200  # differenza massima tra il rating della domanda e quello ideale per il giocatore
+
+    def applicabile(self, stato):
+        if stato.fase != "playing":
+            return False
+        s, cat = stato.sessione, stato.catalogo
+        p = s.profilo.probabilita_bersaglio()
+        candidate = []
+        for q, altre in cat.collegate.items():
+            principale = cat.categorie.get(q)
+            if q in s.asked or q not in cat.rating or not principale or s.categories.would_repeat_too_much(principale):
+                continue
+            bersaglio = rating_for_expected(s.categories.estimate(principale, s.rating), p)
+            distanza = abs(cat.rating[q] - bersaglio)
+            if distanza <= self.MAX_DISTANZA:
+                # più è debole la materia più debole tra quelle della domanda, prima viene la domanda
+                debolezza = min(s.categories.estimate(c, s.rating) for c in [principale, *altre])
+                candidate.append((round(debolezza), distanza, q))
+        if not candidate:
+            return False
+        candidate.sort()
+        # un po' di varietà, ma solo tra le domande che toccano la materia più debole (scarto entro 25 punti)
+        migliori = [c for c in candidate if c[0] <= candidate[0][0] + 25][:2]
+        stato.proposte[self.nome] = stato.rng.choice(migliori)[2]
+        return True
+
+    def scegli_domanda(self, stato, catalogo):
+        return stato.proposte.get(self.nome)
+
+
 class SelettoreBandit:
     """Bandit con Thompson sampling: per ogni tattica due contatori, alfa (ha funzionato) e beta (no).
 
@@ -178,4 +251,6 @@ def nuovo_pianificatore(rng: random.Random | None = None) -> PianificatoreAdatti
     p = PianificatoreAdattivo(SelettoreBandit(rng))
     p.registra(RipetizioneSpaziata())
     p.registra(PressioneCategoria())
+    p.registra(DomandeIncrociate())
+    p.registra(PuntoDebole())
     return p

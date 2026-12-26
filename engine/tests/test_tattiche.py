@@ -133,3 +133,97 @@ def test_pressione_categoria_scelta_in_partita_quando_non_c_e_altro():
     for _ in range(5):
         tattica, _ = p.pianifica(contesto())
         assert tattica == PRESSIONE_CATEGORIA  # nessuna domanda da ripetere: unica applicabile
+
+
+# --- Domande incrociate -------------------------------------------------------------------------------------------
+
+def contesto_incrociato(collegate, rating_extra, stato_giocatore=Flow()):
+    rating = dict(RATING, **rating_extra)
+    categorie = dict(CATALOGO.categorie, **{q: q.split("-")[0] for q in rating_extra})
+    c = contesto(stato_giocatore)
+    c.catalogo = Catalogo(rating, categorie, collegate)
+    return c
+
+
+def test_incrociata_applicabile_solo_se_la_difficolta_e_giusta():
+    from climbetter_engine.tattiche import DomandeIncrociate
+    t = DomandeIncrociate()
+    # giocatore a 1000 in Flow (p 0,70): domanda ideale intorno a 850
+    vicina = contesto_incrociato({"Fisica-X": ["Basi di dati"]}, {"Fisica-X": 900.0})
+    assert t.applicabile(vicina) and t.scegli_domanda(vicina, vicina.catalogo) == "Fisica-X"
+    lontana = contesto_incrociato({"Fisica-X": ["Basi di dati"]}, {"Fisica-X": 1500.0})
+    assert not t.applicabile(lontana)
+    assert not t.applicabile(contesto_incrociato({}, {}))  # nessuna domanda incrociata
+    calibrazione = contesto_incrociato({"Fisica-X": ["Basi di dati"]}, {"Fisica-X": 900.0})
+    calibrazione.fase = "calibration"
+    assert not t.applicabile(calibrazione)
+
+
+def test_incrociata_preferisce_la_materia_piu_debole():
+    from climbetter_engine.rating import Valutazione
+    from climbetter_engine.tattiche import DomandeIncrociate
+    c = contesto_incrociato({"Fisica-X": ["Programmazione"], "Fisica-Y": ["Basi di dati"]},
+                            {"Fisica-X": 850.0, "Fisica-Y": 850.0})
+    c.sessione.categories.offsets = {"Basi di dati": Valutazione(-200, 80), "Programmazione": Valutazione(50, 80)}
+    for seed in range(10):  # tra le due migliori sceglie a caso, ma qui la debolezza è diversa: vince sempre Y
+        c.rng, c.proposte = random.Random(seed), {}
+        assert DomandeIncrociate().applicabile(c) and c.proposte["domande_incrociate"] == "Fisica-Y"
+
+
+def test_risposta_incrociata_aggiorna_entrambe_le_materie():
+    from climbetter_engine.engine import Engine
+    rating = {"q-fis": 1000.0, "q-x": 1000.0}
+    eng = Engine(lambda: rating, random.Random(0), categories=lambda: {"q-fis": "Fisica", "q-x": "Fisica"},
+                 related=lambda: {"q-x": ["Analisi matematica"]})
+    env = lambda k, p: {"eventId": "e", "type": k, "version": 1, "occurredAt": "x", "sessionId": "s",
+                        "playerId": "p", "payload": p}
+    eng.handle(env("QuestionServed", {"servedId": "v0", "questionId": "q-x", "index": 0}))
+    eng.handle(env("AnswerSubmitted", {"servedId": "v0", "questionId": "q-x", "optionId": "o", "correct": True,
+                                       "stake": 1, "balanceBefore": 1000, "responseTimeMs": 9000,
+                                       "timeLimitMs": None, "timedOut": False, "phase": "playing"}))
+    cats = eng.sessions["s"].categories
+    assert set(cats.offsets) == {"Fisica", "Analisi matematica"}  # aggiorna anche la materia collegata…
+    assert cats.answers == {"Fisica": 1}  # …ma non la conta tra le risposte minime
+    assert cats.history["Analisi matematica"][0][1] == 200.0  # e con peso minore (incertezza più alta)
+
+
+# --- Punto debole -------------------------------------------------------------------------------------------------
+
+def contesto_con_fisica_debole(stato_giocatore=Flow(), sbagliate_a=(900.0, 950.0)):
+    from climbetter_engine.rating import Valutazione
+    c = contesto(stato_giocatore)
+    cats = c.sessione.categories
+    cats.history = {"Fisica": [(r, 50.0, 0.0) for r in sbagliate_a], "Programmazione": [(800.0, 50.0, 1.0)] * 2}
+    cats.answers = {"Fisica": len(sbagliate_a), "Programmazione": 2}
+    cats.offsets = {"Fisica": Valutazione(-120, 90), "Programmazione": Valutazione(120, 90)}
+    return c
+
+
+def test_punto_debole_va_sulla_materia_debole_al_livello_degli_errori():
+    from climbetter_engine.tattiche import PuntoDebole
+    t, c = PuntoDebole(), contesto_con_fisica_debole()
+    assert t.applicabile(c)
+    q = t.scegli_domanda(c, c.catalogo)
+    # Fisica a 880: domanda "normale" ~730; errori a 900–950 → bersaglio spostato di 150, ~880
+    assert q.startswith("Fisica") and 800 <= RATING[q] <= 950
+
+
+def test_punto_debole_non_applicabile_senza_materia_chiaramente_debole():
+    from climbetter_engine.rating import Valutazione
+    from climbetter_engine.tattiche import PuntoDebole
+    c = contesto_con_fisica_debole()
+    c.sessione.categories.offsets["Fisica"] = Valutazione(-40, 90)  # poco sotto: non basta
+    assert not PuntoDebole().applicabile(c)
+    c = contesto_con_fisica_debole(sbagliate_a=(900.0,))  # una sola risposta: troppo presto per giudicare
+    assert not PuntoDebole().applicabile(c)
+    c = contesto_con_fisica_debole()
+    c.sessione.categories.recent = ["Fisica", "Fisica"]  # sarebbe la 3ª di fila
+    assert not PuntoDebole().applicabile(c)
+
+
+def test_in_frustrazione_niente_punto_debole():
+    p = nuovo_pianificatore(random.Random(0))
+    for seed in range(20):
+        c = contesto_con_fisica_debole(Frustrazione())
+        c.rng = random.Random(seed)
+        assert p.pianifica(c)[0] != "punto_debole"

@@ -18,7 +18,10 @@ from .tattiche import Catalogo, Contesto, PianificatoreAdattivo, nuovo_pianifica
 # Il backend ascolta la decisione solo tra la 5ª e l'8ª risposta (calibrationMin/Max in backend/src/game/rules.js).
 CALIBRATION_MIN = 5
 CALIBRATION_MAX = 8
-CALIBRATION_RD = 150.0  # sotto questa incertezza il livello è stimato abbastanza bene (documento: soglia sull'RD)
+CALIBRATION_RD = 150.0
+# Domanda incrociata: per la materia collegata la domanda conta con un'incertezza più alta (pesa meno), perché la
+# tocca solo in parte. Provati 100, 200 e 400 col simulatore: differenze piccole, 200 è il compromesso.
+CROSS_RD = 200.0  # sotto questa incertezza il livello è stimato abbastanza bene (documento: soglia sull'RD)
 
 
 @dataclass
@@ -47,10 +50,13 @@ class Engine:
 
     def __init__(self, questions: Callable[[], dict[str, float]], rng: random.Random | None = None,
                  modello: ModelloRating | None = None,
-                 categories: Callable[[], dict[str, str]] | None = None):
+                 categories: Callable[[], dict[str, str]] | None = None,
+                 related: Callable[[], dict[str, list[str]]] | None = None):
         self.questions = questions  # funzione che restituisce {id domanda: rating}
         # funzione che restituisce {id domanda: categoria}; senza, l'engine ignora le categorie
         self.categories = categories or (lambda: {})
+        # funzione che restituisce {id domanda: [altre categorie]} per le domande incrociate (relatedCategories)
+        self.related = related or (lambda: {})
         self.rng = rng or random.Random()
         self.modello = modello or AdattatoreGlicko()
         self.sessions: dict[str, SessionState] = {}
@@ -119,6 +125,12 @@ class Engine:
         if not is_repeat and counts:
             if category:
                 state.categories.update(category, state.rating, question, correct)
+                # domanda incrociata: aggiorna anche le materie collegate (documento, Factory Method), ma con meno
+                # peso (la domanda le tocca solo in parte) e senza contarla tra le risposte minime della materia
+                for other in self.related().get(question_id, []):
+                    if other != category:
+                        state.categories.update(other, state.rating, Valutazione(question.rating, CROSS_RD),
+                                                correct, conta=False)
             new = self.modello.aggiorna(player, question, correct, calibrazione=phase == "calibration")
             if phase == "calibration":
                 state.calibration_steps.append(new.rating - state.rating)
@@ -150,7 +162,7 @@ class Engine:
                 "ratingConverged": True, "reason": "rating_converged"})]
 
         # Plan: il pianificatore (Strategy) fa scegliere al bandit una tattica tra quelle ammesse e applicabili
-        contesto = Contesto(state, Catalogo(questions, categories), index + 1, next_phase, self.rng)
+        contesto = Contesto(state, Catalogo(questions, categories, self.related()), index + 1, next_phase, self.rng)
         tattica, next_id = state.pianificatore.pianifica(contesto)
         state.repetition.planned(tattica == RIPETIZIONE_SPAZIATA)
         if tattica == RIPETIZIONE_SPAZIATA:

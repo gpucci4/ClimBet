@@ -60,7 +60,11 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      Ricompensa: 1 se dopo la risposta il giocatore è in `Flow`, 0 altrimenti, e solo quando il bandit ha scelto tra
      almeno due tattiche. Il primo ritorno di una domanda sbagliata è garantito (tattica obbligatoria all'ultima
      domanda della finestra); il secondo lo decide il bandit. Simulato: 8–10 vendette per partita. Tattiche fatte: `RipetizioneSpaziata`,
-     `PressioneCategoria`; da fare: punto debole, domande incrociate, distrattori su misura, bias di posizione.
+     `PressioneCategoria`, `DomandeIncrociate` (domande con `relatedCategories` alla difficoltà giusta, preferendo la
+     materia più debole; la risposta aggiorna anche la materia collegata, con peso minore e senza contare tra le 4
+     risposte minime) e `PuntoDebole` (la materia con scarto ≤ −75 e almeno 2 risposte, a una difficoltà vicina a
+     quella delle domande sbagliate, al massimo ±150 dal livello normale; non in Frustrazione). Da fare: distrattori
+     su misura, bias di posizione (servono `distractorIds`/`correctPosition` nel backend).
 4. Dopo ogni `AnswerSubmitted` scrive il proprio rating (arrotondato) in **`sessions.finalRating`**: quando il backend
    chiude la partita usa quel valore, quindi il risultato mostra il rating dell'engine. Va scritto a ogni risposta e
    non a fine partita, perché il backend calcola il risultato subito alla chiusura. Se l'engine non ha visto la

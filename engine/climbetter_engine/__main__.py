@@ -26,13 +26,15 @@ class QuestionCache:
         self.collection = collection
         self.data: dict[str, float] = {}
         self.cats: dict[str, str] = {}
+        self.related: dict[str, list[str]] = {}  # domande incrociate: id -> altre categorie collegate
         self.loaded_at = 0.0
 
     def _refresh(self) -> None:
         if not self.data or time.monotonic() - self.loaded_at > REFRESH_S:
-            docs = list(self.collection.find({}, {"rating": 1, "category": 1}))
+            docs = list(self.collection.find({}, {"rating": 1, "category": 1, "relatedCategories": 1}))
             self.data = {q["_id"]: float(q["rating"]) for q in docs}
             self.cats = {q["_id"]: q["category"] for q in docs if q.get("category")}
+            self.related = {q["_id"]: list(q["relatedCategories"]) for q in docs if q.get("relatedCategories")}
             self.loaded_at = time.monotonic()
             log.info("domande caricate: %d", len(self.data))
 
@@ -43,6 +45,10 @@ class QuestionCache:
     def categories(self) -> dict[str, str]:
         self._refresh()
         return self.cats
+
+    def related_categories(self) -> dict[str, list[str]]:
+        self._refresh()
+        return self.related
 
 
 def write_final_rating(db, engine: Engine, session_id: str) -> None:
@@ -75,7 +81,7 @@ def main() -> None:
     r = redis.Redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)
     db = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017/climbetter")).get_default_database()
     cache = QuestionCache(db.questions)
-    engine = Engine(cache, categories=cache.categories)
+    engine = Engine(cache, categories=cache.categories, related=cache.related_categories)
     consumer = socket.gethostname()
 
     # Al primo avvio il gruppo legge lo stream dall'inizio ("0", non "$"): gli eventi pubblicati prima che

@@ -11,6 +11,27 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
+**Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola
+sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare con la mediana delle materie.**
+- **Punto debole:** va sulla materia chiaramente più debole (scarto ≤ −75, almeno 2 risposte) con una domanda vicina
+  alla difficoltà di quelle sbagliate lì; mai in Frustrazione. **Domande incrociate:** domande con
+  `relatedCategories` alla difficoltà giusta, preferendo la materia più debole; la risposta aggiorna anche la materia
+  collegata (con meno peso, e senza contarla tra le 4 risposte minime). L'engine ora legge `relatedCategories` dalla
+  collezione `questions`. `reason` del piano invariato. Nessun contratto cambiato.
+- **Effetto collaterale:** con il punto debole un giocatore debole in una materia riceve più domande di quella
+  materia (simulato: Fisica da 5,8 a 8,4 risposte), quindi il **rating finale scende** e le altre materie, confrontate
+  col rating finale, a volte superano per caso la soglia `strong` (giocatore 600 in Fisica e 1100 nel resto:
+  etichette sbagliate dal 4% al 9%, quasi tutte `strong` sulle materie buone).
+- **Proposta (approvata da Nitti):** in `categories.js` usare come riferimento la **mediana dei `rating` delle materie**
+  di `categoryResults` invece del rating finale: `strong` se `rating ≥ mediana + max(100, rd)`, `weak` se
+  `≤ mediana − max(100, rd)`; `few_answers` invariato. Una sola materia molto debole non sposta la mediana.
+  Simulato (200 partite per profilo): giocatore debole in Fisica etichette sbagliate **9% → 4,7%** e Fisica
+  riconosciuta debole **60% → 66%**; giocatori senza punti deboli 3,5–5,6% → 4,9–6,6% (un po' peggio, accettato).
+  Era anche la tua idea del 20 dic. Il contratto non cambia.
+- **Banca domande (dalla bozza delle spiegazioni):** `an-0035` ha due risposte corrette: anche «aₙ limitata» è una
+  condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1».
+
 ### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [NON LETTO]
 **Proposta (da decidere insieme): la spiegazione dopo ogni risposta.** Oggi dopo una risposta si vede solo
 "Giusto!/Sbagliato" e l'opzione corretta. Proposta di Nitti: mostrare anche **perché** la risposta giusta è giusta e,
