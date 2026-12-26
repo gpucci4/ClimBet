@@ -199,7 +199,7 @@
       "rating": 650,
       "domanda": "Quale di queste è una primitiva di 2x?",
       "risposta_corretta": "x²",
-      "spiegazione": "Una primitiva di 2x è una funzione la cui derivata è 2x: x², perché (x²)′ = 2x.",
+      "spiegazione": "Una primitiva di 2x è una funzione la cui derivata è 2x: x², perché (x²)′ = 2x (le altre si ottengono aggiungendo una costante c).",
       "risposte_sbagliate": [
         {
           "optionId": "an-0024-b",
@@ -319,7 +319,7 @@
       "rating": 750,
       "domanda": "Qual è la derivata di eˣ?",
       "risposta_corretta": "eˣ",
-      "spiegazione": "eˣ è l'unica funzione (a meno di costanti) uguale alla propria derivata: (eˣ)′ = eˣ.",
+      "spiegazione": "eˣ è l'unica funzione (a meno di costanti moltiplicative) uguale alla propria derivata: (eˣ)′ = eˣ.",
       "risposte_sbagliate": [
         {
           "optionId": "an-0002-b",
@@ -646,7 +646,7 @@
         {
           "optionId": "an-0035-d",
           "testo": "aₙ limitata",
-          "perche": "DA CORREGGERE NELLA BANCA: anche questa condizione è necessaria (se la serie converge, aₙ → 0 e quindi è limitata). La domanda ha due risposte corrette: va cambiato questo distrattore, es. «aₙ crescente»."
+          "perche": "DA CORREGGERE NELLA BANCA: anche questa condizione è necessaria (se la serie converge, aₙ → 0 e quindi è limitata). La domanda ha due risposte corrette: va sostituito con «aₙ crescente» (perché: non è necessaria, Σ 1/n² converge con termini decrescenti) oppure «aₙ → 1»."
         }
       ]
     },
@@ -847,7 +847,7 @@
       "rating": 1250,
       "domanda": "Quanto vale ∫ 1/x dx?",
       "risposta_corretta": "ln|x| + c",
-      "spiegazione": "La derivata di ln|x| è 1/x, quindi ∫1/x dx = ln|x| + c.",
+      "spiegazione": "La derivata di ln|x| è 1/x (per x ≠ 0), quindi ∫1/x dx = ln|x| + c.",
       "risposte_sbagliate": [
         {
           "optionId": "an-0040-b",
@@ -1039,7 +1039,7 @@
       "rating": 1550,
       "domanda": "Per quali p converge l'integrale improprio di 1/xᵖ tra 1 e +∞?",
       "risposta_corretta": "p > 1",
-      "spiegazione": "∫₁^∞ 1/xᵖ dx converge solo se p > 1; per p = 1 viene ln(x), che diverge.",
+      "spiegazione": "∫₁^∞ 1/xᵖ dx converge solo se p > 1; per p = 1 la primitiva è ln(x), che per x → +∞ diverge a +∞.",
       "risposte_sbagliate": [
         {
           "optionId": "an-0015-b",
