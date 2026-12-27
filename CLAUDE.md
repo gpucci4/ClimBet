@@ -35,7 +35,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
     banca non arrivavano nei database esistenti). Stessa cosa nel `memoryStore` dei test.
   - **Banca domande corretta:** `fis-0038` «Q interna / ε₀»; `prog-0001` «}» senza spazio; `asd-0015` «nel caso
     peggiore»; `db-0026` e `db-0035` «In SQL standard, …»; `os-0003` «dir» → «list»; `an-0035` «aₙ limitata» →
-    «aₙ crescente» (`errorType` `confonde_monotonia`).
+    «aₙ → 1» (`errorType` `sbaglia_valore_limite`, la tua proposta).
   - Test backend 49/49 (3 nuovi: spiegazioni complete e coerenti col seed, aggiornamento del seed senza toccare i
     rating, `explanation`/`chosenWhy` nella risposta e mai nella domanda servita). Provato dal vivo sul database
     esistente: 360 domande con spiegazione, rating invariati, riquadro "Perché?" nel gioco vero.
@@ -61,7 +61,7 @@ sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare 
   riconosciuta debole **60% → 66%**; giocatori senza punti deboli 3,5–5,6% → 4,9–6,6% (un po' peggio, accettato).
   Era anche la tua idea del 20 dic. Il contratto non cambia.
 - **Banca domande (dalla bozza delle spiegazioni):** `an-0035` ha due risposte corrette: anche «aₙ limitata» è una
-  condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1». **Fatto da Nitti il 27 dic: «aₙ crescente».**
+  condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1». **Fatto da Nitti il 27 dic: «aₙ → 1».**
 
 ### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [NON LETTO]
 **Proposta (da decidere insieme): la spiegazione dopo ogni risposta.** Oggi dopo una risposta si vede solo

@@ -210,7 +210,7 @@
     "distractors": [
       { "optionId": "an-0035-b", "text": "aₙ decrescente", "errorType": "confonde_criterio_leibniz" },
       { "optionId": "an-0035-c", "text": "aₙ > 0 per ogni n", "errorType": "confonde_segno_costante" },
-      { "optionId": "an-0035-d", "text": "aₙ crescente", "errorType": "confonde_monotonia" } ] },
+      { "optionId": "an-0035-d", "text": "aₙ → 1", "errorType": "sbaglia_valore_limite" } ] },
   { "_id": "an-0036", "category": "Analisi matematica", "rating": 1050, "text": "Quanto vale ∫ sin(x) dx tra 0 e π?",
     "correct": { "optionId": "an-0036-a", "text": "2" },
     "distractors": [

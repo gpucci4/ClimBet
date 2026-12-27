@@ -645,8 +645,8 @@
         },
         {
           "optionId": "an-0035-d",
-          "testo": "aₙ crescente",
-          "perche": "Non è necessaria: Σ 1/n² converge e i suoi termini sono decrescenti, non crescenti."
+          "testo": "aₙ → 1",
+          "perche": "Se aₙ → 1 la serie diverge: perché converga, i termini devono tendere a 0."
         }
       ]
     },
