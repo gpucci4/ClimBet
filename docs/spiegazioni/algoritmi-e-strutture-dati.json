@@ -151,7 +151,7 @@
       "rating": 600,
       "domanda": "Al massimo quanti nodi ha un albero binario di altezza 1 (radice a profondità 0)?",
       "risposta_corretta": "3",
-      "spiegazione": "Con altezza 1 ci sono la radice e al massimo 2 figli: 1 + 2 = 3 nodi (in generale 2^(h+1) − 1).",
+      "spiegazione": "Con altezza 1 ci sono la radice e al massimo 2 figli: 1 + 2 = 3 nodi (in generale 2ʰ⁺¹ − 1).",
       "risposte_sbagliate": [
         {
           "optionId": "asd-0022-b",
@@ -391,7 +391,7 @@
       "rating": 800,
       "domanda": "Quale di queste funzioni cresce più velocemente per n grande?",
       "risposta_corretta": "2ⁿ",
-      "spiegazione": "Una funzione esponenziale come 2ⁿ supera qualunque polinomio per n grande (già 2^20 ≈ 10⁶ contro 20³ = 8000).",
+      "spiegazione": "Una funzione esponenziale come 2ⁿ supera qualunque polinomio per n grande (già 2²⁰ ≈ 10⁶ contro 20³ = 8000).",
       "risposte_sbagliate": [
         {
           "optionId": "asd-0029-b",
