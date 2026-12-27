@@ -55,7 +55,9 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      successivo (`valuta` sugli ultimi segnali). Stati e probabilità: `Calibrazione` 0,50 → `Flow` 0,70,
      `Noia` 0,55, `Frustrazione` 0,80, `Disattenzione` 0,70. Segnali: noia = giusta, veloce e puntata ≥ 30% del
      saldo; errore = sbagliata o tempo scaduto; distrazione = sbagliata in meno del 15% del tempo. Da Flow: 3 noie,
-     3 errori o 2 distrazioni di fila; ritorno a Flow dopo 2 segnali nella norma. In Frustrazione niente vendetta né
+     3 errori o 2 distrazioni di fila, oppure (dal 27 dic) 4 risposte giuste e veloci di fila (entro il 35% del
+     tempo) con qualunque puntata; ritorno a Flow dopo 2 segnali nella norma (da Noia: 2 risposte non più giuste e
+     veloci). In Frustrazione niente vendetta né
      pressione sulla materia debole; in Disattenzione una risposta giusta velocissima non fa salire il rating.
      `reason` del piano = stato che ha deciso la difficoltà (`flow`, `noia`, `frustrazione`, `disattenzione`).
    - **tattiche** (pattern Strategy, `climbetter_engine/tattiche.py`, nomi del documento): ogni tattica è una classe

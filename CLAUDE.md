@@ -59,7 +59,13 @@ partito basso, domande sempre facili, livello che non saliva mai e noia).
 - Simulato (200 partite per profilo): giocatore da 1100 con le prime 4 risposte sbagliate, rating finale sottostimato
   in media di **198 → 156 punti**; distratto errore 144 → 126; esperto e debole in Fisica quasi uguali. **Effetto
   collaterale:** il giocatore "troppo sicuro" (punta il 45% del saldo su tutto) finisce le fiche più spesso
-  (40% → 68% delle partite), perché punta tanto anche sulle domande difficili. Test engine 136/136.
+  (40% → 68% delle partite), perché punta tanto anche sulle domande difficili.
+- **Noia riconosciuta anche con puntate basse:** prima serviva una puntata ≥ 30% del saldo, quindi chi punta sempre
+  100 non arrivava mai in Noia. Ora basta anche **4 risposte giuste e veloci di fila** (entro il 35% del tempo), con
+  qualunque puntata; si torna in Flow dopo 2 risposte non più giuste e veloci. Rigiocate le risposte vere della
+  partita di Nitti: prima mai in Noia, ora in Noia dalla 10ª alla 14ª domanda di partita. Nel simulatore cambia
+  poco (i giocatori finti di rado fanno 4 risposte veloci di fila). `reason` può valere `noia` più spesso.
+  Test engine 138/138.
 
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
 **Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola

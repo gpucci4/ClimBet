@@ -75,6 +75,34 @@ def test_da_flow_servono_piu_segnali_concordi(kind, n, target):
     assert isinstance(feed(p, [kind]), target)
 
 
+FACILE = segnale_da_risposta(True, 8000, LIMIT, False, 100, 1000, "playing")  # giusta e veloce, puntata minima
+
+
+def test_quattro_risposte_giuste_e_veloci_portano_in_noia_anche_con_la_puntata_minima():
+    assert FACILE.tipo == NORMA and FACILE.facile
+    p = profilo_in(Flow())
+    for _ in range(3):
+        p.registra(FACILE)
+    assert isinstance(p.stato, Flow)  # tre non bastano
+    p.registra(FACILE)
+    assert isinstance(p.stato, Noia)
+    p.registra(FACILE)
+    assert isinstance(p.stato, Noia)  # resta in Noia finché continua così
+    feed(p, [NORMA])
+    assert isinstance(p.stato, Noia)
+    feed(p, [ERRORE])
+    assert isinstance(p.stato, Flow)  # due risposte non "facili" di fila: si torna in Flow
+
+
+def test_giusta_ma_lenta_o_sbagliata_non_e_facile():
+    assert not sig(NORMA).facile and not sig(ERRORE).facile and not sig(DISTRAZIONE).facile
+    assert not segnale_da_risposta(True, 30000, LIMIT, True, 100, 1000, "playing").facile  # tempo scaduto
+    p = profilo_in(Flow())
+    for s in (FACILE, FACILE, sig(NORMA), FACILE, FACILE, FACILE):
+        p.registra(s)
+    assert isinstance(p.stato, Flow)
+
+
 def test_un_segnale_diverso_azzera_il_conteggio():
     p = profilo_in(Flow())
     assert isinstance(feed(p, [NOIA, NOIA, NORMA, NOIA, NOIA]), Flow)

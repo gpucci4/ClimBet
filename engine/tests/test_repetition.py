@@ -157,7 +157,7 @@ def step(eng, qid, index, correct, phase="playing"):
     eng.handle(env("QuestionServed", {"servedId": f"sv{index}", "questionId": qid, "index": index}))
     [out] = eng.handle(env("AnswerSubmitted", {
         "servedId": f"sv{index}", "questionId": qid, "optionId": "x", "correct": correct, "stake": 100,
-        "balanceBefore": 1000, "responseTimeMs": 4000, "timeLimitMs": 30000, "timedOut": False, "phase": phase}))
+        "balanceBefore": 1000, "responseTimeMs": 15000, "timeLimitMs": 30000, "timedOut": False, "phase": phase}))
     return out["payload"]
 
 
