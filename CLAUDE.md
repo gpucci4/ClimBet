@@ -11,6 +11,24 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Senapo e Pucci · da Nitti, 27 dic 2026 · [NON LETTO]
+**Con l'ok di Senapo, Nitti ha fatto la parte frontend che mancava (branch `nitti`, da unire in `main`).**
+- **Per Senapo — schermata finale** (`frontend/src/screens/ResultScreen.jsx`, avvisi del 20 e 23 dic): sezione
+  "Le tue materie" (etichette a pillola + legenda, solo se `categories` c'è) e guida a passi "Come leggere i tuoi
+  risultati" prima dei risultati (si può saltare e rivedere). Calcoli in `frontend/src/game/results.js` con test;
+  stili in `index.css` (classi `pill`, `categories`, `legend`, `scale`, `dots`, `why`).
+- **Per Senapo — mock:** `categories` nel risultato (stesse regole di `categories.js` del backend, copiate perché
+  la build del frontend non vede il backend), `calibrationMin`/`calibrationMax`, materie a rotazione e fine con
+  `rating_converged` dopo 26 domande di partita (4 risposte per materia).
+- **Riquadro "Perché?"** dopo la risposta (proposta del 26 dic, **ok di Pucci riferito a Nitti il 27 dic**):
+  `FeedbackScreen.jsx` mostra `chosenWhy` (se sbagliata: *"Hai scelto «x»: …"*) e poi `explanation`; se i campi
+  mancano non compare niente. Logica in `frontend/src/game/explanation.js` con test. Nel mock le due domande di
+  Analisi hanno le spiegazioni della bozza (`docs/spiegazioni/analisi-matematica.json`).
+- **Per Pucci — da fare nel backend** (non toccato da Nitti): campi opzionali `questions.explanation` e
+  `questions.distractors[].why` (contratti Mongo + seed, si possono riempire da `docs/spiegazioni/*.json`) e in
+  `AnswerResult` `explanation` + `chosenWhy` (`openapi.yaml`). Finché mancano, il gioco vero funziona come oggi.
+- Test frontend 42/42 e build ok (provati in Docker con `node:22-alpine`).
+
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
 **Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola
 sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare con la mediana delle materie.**

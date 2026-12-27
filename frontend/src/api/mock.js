@@ -7,8 +7,8 @@ import { stakeError } from '../game/stakeRules.js';
 
 // 2 domande per categoria (la più facile e la più difficile) da backend/src/db/questions.seed.json
 const QUESTIONS = [
-  {"questionId":"an-0016","category":"Analisi matematica","text":"Quanto vale ln(1)?","options":["0","1","e","Non è definito"]},
-  {"questionId":"an-0045","category":"Analisi matematica","text":"Qual è lo sviluppo di Taylor di sin(x) in 0 fino al terzo ordine?","options":["x − x³/6","x + x³/6","1 − x²/2","x − x³/3"]},
+  {"questionId":"an-0016","category":"Analisi matematica","text":"Quanto vale ln(1)?","options":["0","1","e","Non è definito"],"explanation":"ln(1) = 0 perché e⁰ = 1.","why":[null,"ln(e) = 1, non ln(1).","e è la base del logaritmo, non il suo valore in 1.","1 è nel dominio del logaritmo (x > 0)."]},
+  {"questionId":"an-0045","category":"Analisi matematica","text":"Qual è lo sviluppo di Taylor di sin(x) in 0 fino al terzo ordine?","options":["x − x³/6","x + x³/6","1 − x²/2","x − x³/3"],"explanation":"sin(x) = x − x³/3! + …, e 3! = 6, quindi x − x³/6.","why":[null,"I segni si alternano: il termine di terzo grado è negativo.","1 − x²/2 è lo sviluppo del coseno.","Al denominatore va il fattoriale 3! = 6, non 3."]},
   {"questionId":"fis-0016","category":"Fisica","text":"Qual è l'unità di misura dell'energia nel Sistema internazionale?","options":["Joule","Watt","Newton","Pascal"]},
   {"questionId":"fis-0045","category":"Fisica","text":"Qual è la frequenza di risonanza (in hertz) di un circuito LC?","options":["1/(2π·√(L·C))","2π·√(L·C)","1/√(L·C)","√(L/C)"]},
   {"questionId":"prog-0016","category":"Programmazione","text":"In C, quale funzione si usa per stampare a video?","options":["printf","scanf","print","System.out.println"]},
@@ -201,6 +201,8 @@ export const mockApi = {
         questionId: q.questionId,
         category: q.category,
         correctOptionId: options[0].optionId,
+        explanation: q.explanation ?? null,
+        why: Object.fromEntries(options.map((o, i) => [o.optionId, q.why?.[i] ?? null])),
         served: {
           questionId: q.questionId,
           text: q.text,
@@ -229,6 +231,9 @@ export const mockApi = {
     s.balance += delta;
     s.answers.push({ questionId: s.pending.questionId, category: s.pending.category, correct, stake });
     const correctOptionId = s.pending.correctOptionId;
+    // Spiegazioni (proposta del 26 dic, campi opzionali): solo le domande di Analisi del mock le hanno
+    const explanation = s.pending.explanation ?? undefined;
+    const chosenWhy = (!correct && s.pending.why?.[optionId]) || undefined;
     s.pending = null;
 
     if (s.phase === 'calibration' && s.answers.length >= CALIBRATION_TOTAL) s.phase = 'playing';
@@ -244,7 +249,7 @@ export const mockApi = {
     }
     persist();
 
-    return { correct, correctOptionId, stake, delta, balance: s.balance, phase: s.phase, endReason };
+    return { correct, correctOptionId, stake, delta, balance: s.balance, phase: s.phase, endReason, explanation, chosenWhy };
   },
 
   async endSession(sessionId) {

@@ -1,3 +1,5 @@
+import { explanationBox } from '../game/explanation.js';
+
 // Perché la partita è finita (endReason del backend, vedi openapi EndReason)
 const END_MESSAGES = {
   balance_zero: 'Hai finito le fiche: la partita è conclusa.',
@@ -40,6 +42,8 @@ export default function FeedbackScreen({ question, answer, onNext, onEnd, loadin
         })}
       </div>
 
+      <WhyBox box={explanationBox(answer, question.options)} />
+
       {ended && <p className="muted">{END_MESSAGES[answer.endReason] ?? 'La partita è conclusa.'}</p>}
 
       <div className="row">
@@ -58,5 +62,22 @@ export default function FeedbackScreen({ question, answer, onNext, onEnd, loadin
         </button>
       </div>
     </div>
+  );
+}
+
+// Perché la risposta giusta è giusta e, se si è sbagliato, perché la scelta è sbagliata
+function WhyBox({ box }) {
+  if (!box) return null;
+  return (
+    <section className="why">
+      <h3 className="why__title">Perché?</h3>
+      {box.chosen && (
+        <p className="why__chosen">
+          {box.chosen.text ? <>Hai scelto «{box.chosen.text}»: </> : null}
+          {box.chosen.why}
+        </p>
+      )}
+      {box.explanation && <p className="why__explanation">{box.explanation}</p>}
+    </section>
   );
 }
