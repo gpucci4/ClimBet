@@ -47,6 +47,20 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   multipli di 100, minimo 100) e "la partita non finisce mai" (ora finisce quando il livello è stabilito); "A volte c'è
   un timer" → "C'è sempre un timer" (in partita il tempo c'è sempre, circa 30 s).
 
+### Per Pucci e Senapo · da Nitti, 27 dic 2026 (notte) · [NON LETTO]
+**Nuova tattica nell'engine: la "domanda di prova"** (dopo una partita vera di Nitti: tutorial andato male, rating
+partito basso, domande sempre facili, livello che non saliva mai e noia).
+- Ogni **4–5 domande di partita** l'engine propone una domanda **più difficile** (35% di successo atteso dal modello
+  invece del 70%). Mai nel tutorial, in Frustrazione o in Disattenzione. Se è sbagliata non tocca flow e stato del
+  giocatore; il rating si aggiorna sempre (scende poco, sale molto se azzeccata).
+- **Per Pucci:** `reason` del piano ora può valere anche **`"domanda_di_prova"`** (finisce in `answers.planReason` e
+  nell'export). Il backend non interpreta `reason`, quindi non serve cambiare niente. Nessun contratto cambiato.
+- **Per Senapo:** niente da fare; la domanda arriva come le altre.
+- Simulato (200 partite per profilo): giocatore da 1100 con le prime 4 risposte sbagliate, rating finale sottostimato
+  in media di **198 → 156 punti**; distratto errore 144 → 126; esperto e debole in Fisica quasi uguali. **Effetto
+  collaterale:** il giocatore "troppo sicuro" (punta il 45% del saldo su tutto) finisce le fiche più spesso
+  (40% → 68% delle partite), perché punta tanto anche sulle domande difficili. Test engine 136/136.
+
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
 **Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola
 sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare con la mediana delle materie.**

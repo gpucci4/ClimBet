@@ -122,6 +122,8 @@ class Partita:
     giuste_in_partita: int = 0
     risposte_in_partita: int = 0
     attese_in_partita: list[float] = field(default_factory=list)  # probabilità vera di ogni domanda di partita
+    prove: int = 0              # domande di prova (tattiche.DomandaDiProva): non contano in giuste/risposte_in_partita
+    prove_giuste: int = 0
     stati: Counter = field(default_factory=Counter)
     motivi: Counter = field(default_factory=Counter)               # reason dei piani
     tattiche: Counter = field(default_factory=Counter)
@@ -143,7 +145,7 @@ def gioca(profilo: Profilo, banca, rng: random.Random, modello: str = "glicko") 
         "playerId": "p", "payload": dati}))
     p = Partita()
     qid = rng.choice([q for q in rating if rating[q] < 1100])  # prima domanda: il backend la sceglie a caso
-    fase, limite, saldo = "calibration", None, START_BALANCE
+    fase, limite, saldo, motivo = "calibration", None, START_BALANCE, None
     for i in range(MAX_DOMANDE):
         manda("QuestionServed", {"servedId": f"v{i}", "questionId": qid, "index": i})
         liv = profilo.livello(categorie[qid])
@@ -162,9 +164,13 @@ def gioca(profilo: Profilo, banca, rng: random.Random, modello: str = "glicko") 
         stato = eng.sessions["s"]
         if fase == "playing":
             saldo += puntata if r.corretta else -puntata
-            p.risposte_in_partita += 1
-            p.giuste_in_partita += r.corretta
-            p.attese_in_partita.append(probabilita_vera(liv, rating[qid]))
+            if motivo == "domanda_di_prova":  # più difficile apposta: il successo si misura sulle domande normali
+                p.prove += 1
+                p.prove_giuste += r.corretta
+            else:
+                p.risposte_in_partita += 1
+                p.giuste_in_partita += r.corretta
+                p.attese_in_partita.append(probabilita_vera(liv, rating[qid]))
             p.stati[stato.profilo.stato.nome] += 1
         piano = out["payload"]
         p.motivi[piano.get("reason")] += 1
@@ -177,7 +183,7 @@ def gioca(profilo: Profilo, banca, rng: random.Random, modello: str = "glicko") 
         if fase == "playing" and saldo <= 0:
             p.fine = "balance_zero"
             break
-        qid, fase, limite = piano["questionId"], piano["phase"], piano.get("timeLimitMs")
+        qid, fase, limite, motivo = piano["questionId"], piano["phase"], piano.get("timeLimitMs"), piano.get("reason")
     else:
         p.fine = "limite_simulatore"
     salvato = repo.partite.get("s", {})
@@ -200,6 +206,11 @@ class Rapporto:
         """Tasso di risposte giuste nella partita (dopo il tutorial), su tutte le partite."""
         tot = sum(p.risposte_in_partita for p in self.partite)
         return sum(p.giuste_in_partita for p in self.partite) / tot if tot else 0.0
+
+    def prove(self) -> tuple[float, float]:
+        """(domande di prova per partita in mediana, quota di prove azzeccate)."""
+        tot = sum(p.prove for p in self.partite)
+        return statistics.median(p.prove for p in self.partite), sum(p.prove_giuste for p in self.partite) / (tot or 1)
 
     def errore_rating(self) -> float:
         """Distanza media tra rating finale e livello vero."""
@@ -267,6 +278,8 @@ def stampa(rapporti: list[Rapporto], modello: str) -> None:
         print("  tattiche scelte dal bandit (quando c'era una scelta): " + (", ".join(f"{k} {v:.0%}" for k, v in r.uso_tattiche().items())
                                                  or "nessuna"))
         print(f"  vendette per partita (mediana): {r.vendette():.0f}")
+        n_prove, prove_ok = r.prove()
+        print(f"  domande di prova per partita (mediana): {n_prove:.0f}, azzeccate {prove_ok:.0%}")
         for rif in ("finale", "mediana"):
             sbagliate, trovata = r.etichette(rif)
             extra = f", {r.debole_in} 'da rinforzare' nel {trovata:.0%} delle partite" if trovata is not None else ""

@@ -23,8 +23,9 @@ RIPETIZIONE_SPAZIATA = "ripetizione_spaziata"
 DISTRATTORI_SU_MISURA = "distrattori_su_misura"
 DOMANDE_INCROCIATE = "domande_incrociate"
 PRESSIONE_CATEGORIA = "pressione_categoria"
+DOMANDA_DI_PROVA = "domanda_di_prova"  # ogni 4–5 domande una più difficile: il rating può salire (Nitti, 27 dic)
 TUTTE_LE_TATTICHE = frozenset({PUNTO_DEBOLE, BIAS_POSIZIONE, RIPETIZIONE_SPAZIATA, DISTRATTORI_SU_MISURA,
-                               DOMANDE_INCROCIATE, PRESSIONE_CATEGORIA})
+                               DOMANDE_INCROCIATE, PRESSIONE_CATEGORIA, DOMANDA_DI_PROVA})
 
 # Tipi di segnale
 NOIA = "noia"                # giusta, veloce e con puntata alta

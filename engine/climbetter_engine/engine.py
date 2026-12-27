@@ -11,7 +11,7 @@ from .categories import CategoryState
 from .convergence import rating_converged
 from .flow import FlowState, answer_signal, relative_time, time_limit_ms
 from .repetition import RepetitionState
-from .stato_giocatore import RIPETIZIONE_SPAZIATA, TOO_FAST, Flow, ProfiloGiocatore, segnale_da_risposta
+from .stato_giocatore import DOMANDA_DI_PROVA, RIPETIZIONE_SPAZIATA, TOO_FAST, Flow, ProfiloGiocatore, segnale_da_risposta
 from .domande import creatore_per
 from .tattiche import Catalogo, Contesto, PianificatoreAdattivo, nuovo_pianificatore
 
@@ -41,6 +41,7 @@ class SessionState:
     pianificatore: PianificatoreAdattivo = field(default_factory=nuovo_pianificatore)  # tattiche + bandit (pattern Strategy), uno per partita
     playing_answers: int = 0  # risposte date in partita (dopo il tutorial), ripetizioni comprese
     playing_history: list[float] = field(default_factory=list)  # rating dopo ogni risposta di partita (no ripetizioni)
+    prove: set[str] = field(default_factory=set)  # domande di prova pianificate (tattiche.DomandaDiProva)
 
 
 class Engine:
@@ -125,8 +126,11 @@ class Engine:
         in_category = state.categories.valutazione(category, state.rating) if category else player
         # Domanda ripetuta (vendetta): misura la memoria, non il livello → non tocca né rating né flow.
         is_repeat = state.repetition.is_repeat(question_id)
+        # Domanda di prova (più difficile) sbagliata: era prevista, quindi non dice che il giocatore è in difficoltà
+        # → non tocca flow e stato del giocatore. Il rating sì (scende poco, perché era difficile).
+        prova_sbagliata = question_id in state.prove and not correct
 
-        if phase == "playing" and not is_repeat:  # in calibrazione si stima solo il livello, il flow parte dalla partita
+        if phase == "playing" and not is_repeat and not prova_sbagliata:  # in calibrazione si stima solo il livello, il flow parte dalla partita
             expected = self.modello.probabilita(in_category, question)  # prima dell'aggiornamento: è la previsione
             state.flow.update(answer_signal(
                 expected, correct,
@@ -158,10 +162,11 @@ class Engine:
         state.repetition.record(question_id, index, correct, phase, is_repeat)
         next_phase = next_phase_after(state, phase, answered=index + 1)
         # Analyze: il segnale della risposta aggiorna lo stato del giocatore (Calibrazione → Flow → Noia…)
-        state.profilo.registra(segnale_da_risposta(
-            correct, payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
-            payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
-            calibrazione_conclusa=phase == "calibration" and next_phase == "playing"))
+        if not prova_sbagliata:
+            state.profilo.registra(segnale_da_risposta(
+                correct, payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
+                payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
+                calibrazione_conclusa=phase == "calibration" and next_phase == "playing"))
         # il bandit premia la tattica della domanda appena risposta se il giocatore è (ancora) in Flow
         state.pianificatore.ricompensa(isinstance(state.profilo.stato, Flow))
         return {"phase": phase, "index": index, "next_phase": next_phase}
@@ -184,6 +189,9 @@ class Engine:
         state.repetition.planned(tattica == RIPETIZIONE_SPAZIATA)
         if tattica == RIPETIZIONE_SPAZIATA:
             reason = "spaced_repetition"
+        elif tattica == DOMANDA_DI_PROVA and next_id:
+            reason = "domanda_di_prova"
+            state.prove.add(next_id)
         else:
             # reason = stato del giocatore che ha deciso la difficoltà (flow, noia, frustrazione, disattenzione)
             reason = "calibration" if next_phase == "calibration" else state.profilo.stato.nome

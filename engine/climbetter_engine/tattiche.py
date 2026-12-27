@@ -26,7 +26,7 @@ from .domande import CreatoreIncrociato, Domanda, creatore_per
 from .elo import rating_for_expected
 from .planner import choose_question
 from .repetition import pick_repeat
-from .stato_giocatore import DOMANDE_INCROCIATE, PRESSIONE_CATEGORIA, PUNTO_DEBOLE, RIPETIZIONE_SPAZIATA
+from .stato_giocatore import DOMANDA_DI_PROVA, DOMANDE_INCROCIATE, PRESSIONE_CATEGORIA, PUNTO_DEBOLE, RIPETIZIONE_SPAZIATA
 
 
 @dataclass
@@ -69,9 +69,10 @@ class Tattica(ABC):
         return False
 
 
-def domanda_bilanciata(stato: Contesto, catalogo: Catalogo, pressione: bool) -> Domanda | None:
+def domanda_bilanciata(stato: Contesto, catalogo: Catalogo, pressione: bool,
+                       probabilita: float | None = None) -> Domanda | None:
     """Scelta base: materia a rotazione bilanciata (con o senza pressione sulle deboli), poi la domanda
-    con la difficoltà decisa dallo stato del giocatore."""
+    con la difficoltà decisa dallo stato del giocatore (o con la probabilità di successo data)."""
     s = stato.sessione
     disponibili = catalogo.categorie_disponibili(s.asked)
     categoria = choose_category(s.categories, disponibili, s.rating, stato.fase, stato.rng, pressione)
@@ -80,7 +81,7 @@ def domanda_bilanciata(stato: Contesto, catalogo: Catalogo, pressione: bool) -> 
     else:
         pool = {q: r for q, r in catalogo.rating.items() if catalogo.categorie.get(q) == categoria}
         livello = s.categories.estimate(categoria, s.rating)
-    bersaglio = rating_for_expected(livello, s.profilo.probabilita_bersaglio())
+    bersaglio = rating_for_expected(livello, probabilita if probabilita is not None else s.profilo.probabilita_bersaglio())
     return _domanda(catalogo, choose_question(pool, bersaglio, s.asked, stato.rng))
 
 
@@ -199,6 +200,43 @@ class DomandeIncrociate(Tattica):
         return CreatoreIncrociato().prepara(catalogo, id_domanda) if id_domanda else None  # documento: CreatoreIncrociato
 
 
+class DomandaDiProva(Tattica):
+    """Ogni 4–5 domande di partita, una domanda più difficile del solito (circa 35% di successo atteso invece del 70%).
+
+    Proposta di Nitti dopo una partita vera (27 dic): con un tutorial andato male il rating partiva basso, le domande
+    restavano facili e il livello non saliva mai, anche rispondendo bene (e il giocatore si annoiava). Con le sole
+    domande facili il rating può salire poco a ogni risposta giusta e scende molto a ogni errore; una domanda
+    difficile azzeccata invece lo fa salire molto, così il livello stimato può raggiungere quello vero.
+    Una domanda di prova sbagliata è prevista: non tocca flow e stato del giocatore (engine.py), il rating scende poco.
+    Non nel tutorial, e non in Frustrazione o Disattenzione (lo decide lo stato del giocatore). Non passa dal bandit:
+    arriva a cadenza fissa; se nello stesso momento deve tornare una domanda sbagliata (vendetta), slitta di una.
+    """
+    nome = DOMANDA_DI_PROVA
+    PROBABILITA = 0.35          # successo atteso: circa 250 punti sopra le domande normali (70%)
+    OGNI = (4, 5)               # domande di partita tra una prova e la successiva (scelto a caso ogni volta)
+
+    def __init__(self):
+        self.prossima: int | None = None  # risposte di partita dopo cui arriva la prossima prova
+
+    def _dovuta(self, stato) -> bool:
+        fatte = stato.sessione.playing_answers
+        if self.prossima is None:  # la prima: contata dall'inizio della partita (dopo il tutorial)
+            self.prossima = stato.rng.randint(*self.OGNI)
+        return fatte >= self.prossima
+
+    def applicabile(self, stato):
+        return stato.fase == "playing" and stato.sessione.playing_answers > 0 and self._dovuta(stato)
+
+    def obbligatoria(self, stato):
+        return True
+
+    def scegli_domanda(self, stato, catalogo):
+        domanda = domanda_bilanciata(stato, catalogo, pressione=False, probabilita=self.PROBABILITA)
+        if domanda is not None:
+            self.prossima = stato.sessione.playing_answers + stato.rng.randint(*self.OGNI)
+        return domanda
+
+
 class SelettoreBandit:
     """Bandit con Thompson sampling: per ogni tattica due contatori, alfa (ha funzionato) e beta (no).
 
@@ -262,4 +300,5 @@ def nuovo_pianificatore(rng: random.Random | None = None) -> PianificatoreAdatti
     p.registra(PressioneCategoria())
     p.registra(DomandeIncrociate())
     p.registra(PuntoDebole())
+    p.registra(DomandaDiProva())  # dopo la ripetizione: se sono dovute insieme, la vendetta passa prima
     return p

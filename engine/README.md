@@ -38,6 +38,12 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      crescente e non mentre il giocatore è in difficoltà; all'ultima domanda torna comunque. Tra due ripetizioni
      ci sono almeno 2 domande nuove (al massimo una su tre è già vista); gli errori della calibrazione tornano in
      partita, scaglionati. La risposta a una domanda ripetuta **non cambia rating né flow** (misura la memoria).
+   - **domanda di prova** (`reason: "domanda_di_prova"`, `DomandaDiProva` in `climbetter_engine/tattiche.py`, dal
+     27 dic): ogni 4–5 domande di partita una domanda più difficile (35% di successo atteso per il modello invece
+     del 70%), così il livello può salire anche se il tutorial è andato male. Mai nel tutorial, in Frustrazione o in
+     Disattenzione; se nello stesso momento deve tornare una "vendetta", slitta di una domanda. Se è sbagliata non
+     cambia flow né stato del giocatore (era prevista); il rating si aggiorna sempre. Nel simulatore il successo in
+     partita è contato senza le prove.
    - **fine della partita** (`ratingConverged: true`, `reason: "rating_converged"`, senza `questionId`,
      `climbetter_engine/convergence.py`): quando il livello è stabilito, cioè almeno 15 domande di partita, ogni
      materia con almeno 4 risposte e rating fermo (ultime 8 stime in una fascia di 80 punti); al massimo dopo 50
