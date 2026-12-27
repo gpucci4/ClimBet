@@ -11,6 +11,7 @@ sbagliato, **perché la sua scelta è sbagliata**. Rispondere giusto per caso di
 - `basi-di-dati.json`: **bozza** (45 domande), controllata da Nitti il 27 dic.
 - `reti-di-calcolatori.json`: **bozza** (45 domande), controllata da Nitti il 27 dic.
 - `sistemi-operativi.json`: **bozza** (45 domande), controllata da Nitti il 27 dic (correzioni applicate).
+- `calcolatori-elettronici.json`: **bozza** (45 domande, 27 dic), da controllare.
 - Proposta approvata (Pucci 27 dic): le altre materie si preparano una alla volta, ognuna va controllata.
 
 ## Formato (una voce per domanda, ordinate per difficoltà)

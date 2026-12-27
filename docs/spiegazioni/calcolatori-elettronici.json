@@ -1,0 +1,1086 @@
+{
+  "categoria": "Calcolatori elettronici",
+  "stato": "BOZZA da controllare (preparata con Claude il 27 dic 2026, vedi README.md)",
+  "domande": [
+    {
+      "id": "arch-0016",
+      "rating": 500,
+      "domanda": "Quali cifre usa il sistema di numerazione binario?",
+      "risposta_corretta": "0 e 1",
+      "spiegazione": "Il sistema binario (base 2) usa solo due cifre: 0 e 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0016-b",
+          "testo": "Da 0 a 9",
+          "perche": "Le cifre da 0 a 9 sono quelle del sistema decimale (base 10)."
+        },
+        {
+          "optionId": "arch-0016-c",
+          "testo": "Da 0 a F",
+          "perche": "Le cifre da 0 a F sono quelle dell'esadecimale (base 16)."
+        },
+        {
+          "optionId": "arch-0016-d",
+          "testo": "1 e 2",
+          "perche": "In base 2 le cifre sono 0 e 1: la cifra 2 non esiste."
+        }
+      ]
+    },
+    {
+      "id": "arch-0017",
+      "rating": 500,
+      "domanda": "Quale di queste memorie conserva i dati anche a computer spento?",
+      "risposta_corretta": "SSD",
+      "spiegazione": "L'SSD è una memoria non volatile: conserva i dati anche senza corrente.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0017-b",
+          "testo": "RAM",
+          "perche": "La RAM è volatile: a computer spento perde i dati."
+        },
+        {
+          "optionId": "arch-0017-c",
+          "testo": "Cache",
+          "perche": "La cache è volatile come la RAM."
+        },
+        {
+          "optionId": "arch-0017-d",
+          "testo": "Registri",
+          "perche": "I registri sono dentro la CPU e si svuotano allo spegnimento."
+        }
+      ]
+    },
+    {
+      "id": "arch-0018",
+      "rating": 550,
+      "domanda": "Quanto vale il numero binario 111 in decimale?",
+      "risposta_corretta": "7",
+      "spiegazione": "111 in binario = 1·4 + 1·2 + 1·1 = 7.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0018-b",
+          "testo": "3",
+          "perche": "3 è 11 in binario: manca il peso 4 della terza cifra."
+        },
+        {
+          "optionId": "arch-0018-c",
+          "testo": "111",
+          "perche": "111 è la scrittura in base 2, non il valore decimale."
+        },
+        {
+          "optionId": "arch-0018-d",
+          "testo": "8",
+          "perche": "8 è 1000 in binario: 111 è uno in meno."
+        }
+      ]
+    },
+    {
+      "id": "arch-0019",
+      "rating": 550,
+      "domanda": "Quale porta logica inverte il suo ingresso?",
+      "risposta_corretta": "NOT",
+      "spiegazione": "La porta NOT inverte l'ingresso: 0 diventa 1 e 1 diventa 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0019-b",
+          "testo": "AND",
+          "perche": "AND dà 1 solo se tutti gli ingressi sono 1."
+        },
+        {
+          "optionId": "arch-0019-c",
+          "testo": "OR",
+          "perche": "OR dà 1 se almeno un ingresso è 1."
+        },
+        {
+          "optionId": "arch-0019-d",
+          "testo": "XOR",
+          "perche": "XOR dà 1 se gli ingressi sono diversi."
+        }
+      ]
+    },
+    {
+      "id": "arch-0020",
+      "rating": 600,
+      "domanda": "Come si scrive 13 in binario?",
+      "risposta_corretta": "1101",
+      "spiegazione": "13 = 8 + 4 + 1, quindi in binario è 1101.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0020-b",
+          "testo": "1011",
+          "perche": "1011 vale 8 + 2 + 1 = 11."
+        },
+        {
+          "optionId": "arch-0020-c",
+          "testo": "1110",
+          "perche": "1110 vale 8 + 4 + 2 = 14."
+        },
+        {
+          "optionId": "arch-0020-d",
+          "testo": "1100",
+          "perche": "1100 vale 8 + 4 = 12."
+        }
+      ]
+    },
+    {
+      "id": "arch-0021",
+      "rating": 600,
+      "domanda": "Cosa significa la sigla ALU?",
+      "risposta_corretta": "Arithmetic Logic Unit",
+      "spiegazione": "ALU = Arithmetic Logic Unit: la parte della CPU che fa i calcoli aritmetici e le operazioni logiche.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0021-b",
+          "testo": "Advanced Logic Unit",
+          "perche": "La A sta per Arithmetic: la ALU fa anche i calcoli, non solo la logica."
+        },
+        {
+          "optionId": "arch-0021-c",
+          "testo": "Arithmetic Load Unit",
+          "perche": "La L sta per Logic: la ALU fa operazioni logiche, non carica dati."
+        },
+        {
+          "optionId": "arch-0021-d",
+          "testo": "Automatic Logic Unit",
+          "perche": "La A sta per Arithmetic, non Automatic."
+        }
+      ]
+    },
+    {
+      "id": "arch-0022",
+      "rating": 600,
+      "domanda": "Quale porta logica dà 1 se almeno uno degli ingressi vale 1?",
+      "risposta_corretta": "OR",
+      "spiegazione": "OR dà 1 se almeno uno degli ingressi vale 1; dà 0 solo se sono tutti 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0022-b",
+          "testo": "AND",
+          "perche": "AND dà 1 solo se tutti gli ingressi valgono 1."
+        },
+        {
+          "optionId": "arch-0022-c",
+          "testo": "XOR",
+          "perche": "XOR con entrambi gli ingressi a 1 dà 0."
+        },
+        {
+          "optionId": "arch-0022-d",
+          "testo": "NOT",
+          "perche": "NOT ha un solo ingresso e lo inverte."
+        }
+      ]
+    },
+    {
+      "id": "arch-0023",
+      "rating": 650,
+      "domanda": "Quanti bit servono per rappresentare 16 valori diversi?",
+      "risposta_corretta": "4",
+      "spiegazione": "Con n bit si hanno 2ⁿ valori: 2⁴ = 16, quindi bastano 4 bit.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0023-b",
+          "testo": "16",
+          "perche": "16 bit danno 2¹⁶ = 65536 valori, molti più del necessario."
+        },
+        {
+          "optionId": "arch-0023-c",
+          "testo": "8",
+          "perche": "8 bit danno 256 valori: ne bastano 4."
+        },
+        {
+          "optionId": "arch-0023-d",
+          "testo": "3",
+          "perche": "3 bit danno solo 2³ = 8 valori."
+        }
+      ]
+    },
+    {
+      "id": "arch-0024",
+      "rating": 650,
+      "domanda": "Quanto vale la cifra esadecimale A in decimale?",
+      "risposta_corretta": "10",
+      "spiegazione": "In esadecimale A vale 10 (poi B = 11, …, F = 15).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0024-b",
+          "testo": "11",
+          "perche": "11 è la cifra B."
+        },
+        {
+          "optionId": "arch-0024-c",
+          "testo": "16",
+          "perche": "16 è la base: si scrive 10 in esadecimale."
+        },
+        {
+          "optionId": "arch-0024-d",
+          "testo": "1",
+          "perche": "1 è la cifra 1, non A."
+        }
+      ]
+    },
+    {
+      "id": "arch-0025",
+      "rating": 650,
+      "domanda": "Quale parte della CPU coordina l'esecuzione delle istruzioni?",
+      "risposta_corretta": "L'unità di controllo",
+      "spiegazione": "L'unità di controllo legge le istruzioni, le decodifica e comanda le altre parti della CPU.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0025-b",
+          "testo": "L'ALU",
+          "perche": "L'ALU esegue i calcoli, ma non decide cosa fare."
+        },
+        {
+          "optionId": "arch-0025-c",
+          "testo": "La cache",
+          "perche": "La cache conserva i dati usati di recente."
+        },
+        {
+          "optionId": "arch-0025-d",
+          "testo": "Il bus",
+          "perche": "Il bus trasporta dati e segnali tra i componenti."
+        }
+      ]
+    },
+    {
+      "id": "arch-0001",
+      "rating": 700,
+      "domanda": "Cosa significa la sigla \"CPU\"?",
+      "risposta_corretta": "Central Processing Unit",
+      "spiegazione": "CPU = Central Processing Unit: l'unità centrale che esegue le istruzioni dei programmi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0001-b",
+          "testo": "Computer Personal Unit",
+          "perche": "Non c'entra il personal computer: Central Processing Unit."
+        },
+        {
+          "optionId": "arch-0001-c",
+          "testo": "Central Program Utility",
+          "perche": "La sigla è Central Processing Unit: Processing, non Program."
+        },
+        {
+          "optionId": "arch-0001-d",
+          "testo": "Control Power Unit",
+          "perche": "La sigla è Central Processing Unit: non riguarda l'alimentazione."
+        }
+      ]
+    },
+    {
+      "id": "arch-0026",
+      "rating": 700,
+      "domanda": "Quale porta logica dà 1 solo se i due ingressi sono diversi?",
+      "risposta_corretta": "XOR",
+      "spiegazione": "XOR (OR esclusivo) dà 1 solo se i due ingressi sono diversi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0026-b",
+          "testo": "OR",
+          "perche": "OR dà 1 anche se gli ingressi sono entrambi 1."
+        },
+        {
+          "optionId": "arch-0026-c",
+          "testo": "AND",
+          "perche": "AND dà 1 solo se sono entrambi 1."
+        },
+        {
+          "optionId": "arch-0026-d",
+          "testo": "NAND",
+          "perche": "NAND dà 1 anche con entrambi gli ingressi a 0."
+        }
+      ]
+    },
+    {
+      "id": "arch-0027",
+      "rating": 700,
+      "domanda": "Cosa trasporta il bus degli indirizzi?",
+      "risposta_corretta": "L'indirizzo della cella di memoria o del dispositivo da usare",
+      "spiegazione": "Il bus degli indirizzi porta l'indirizzo della cella di memoria o del dispositivo da leggere o scrivere.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0027-b",
+          "testo": "I dati letti o scritti",
+          "perche": "I dati viaggiano sul bus dati."
+        },
+        {
+          "optionId": "arch-0027-c",
+          "testo": "I segnali di lettura e scrittura",
+          "perche": "I segnali di lettura e scrittura viaggiano sul bus di controllo."
+        },
+        {
+          "optionId": "arch-0027-d",
+          "testo": "L'alimentazione dei componenti",
+          "perche": "L'alimentazione non passa dai bus."
+        }
+      ]
+    },
+    {
+      "id": "arch-0002",
+      "rating": 750,
+      "domanda": "Quanti bit ci sono in un byte?",
+      "risposta_corretta": "8",
+      "spiegazione": "Un byte è formato da 8 bit.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0002-b",
+          "testo": "4",
+          "perche": "4 bit sono un nibble, mezzo byte."
+        },
+        {
+          "optionId": "arch-0002-c",
+          "testo": "16",
+          "perche": "16 bit sono 2 byte."
+        },
+        {
+          "optionId": "arch-0002-d",
+          "testo": "1024",
+          "perche": "1024 è il numero di byte in un kibibyte (KiB)."
+        }
+      ]
+    },
+    {
+      "id": "arch-0028",
+      "rating": 750,
+      "domanda": "Quanto vale 2¹⁰?",
+      "risposta_corretta": "1024",
+      "spiegazione": "2¹⁰ = 1024: per questo un kilobyte binario (KiB) vale 1024 byte.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0028-b",
+          "testo": "1000",
+          "perche": "1000 è 10³: la potenza di 2 più vicina è 1024."
+        },
+        {
+          "optionId": "arch-0028-c",
+          "testo": "2048",
+          "perche": "2048 è 2¹¹."
+        },
+        {
+          "optionId": "arch-0028-d",
+          "testo": "512",
+          "perche": "512 è 2⁹."
+        }
+      ]
+    },
+    {
+      "id": "arch-0003",
+      "rating": 800,
+      "domanda": "Quanto vale il numero binario 1010 in decimale?",
+      "risposta_corretta": "10",
+      "spiegazione": "1010 in binario = 8 + 2 = 10.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0003-b",
+          "testo": "1010",
+          "perche": "1010 è la scrittura in base 2, non il valore decimale."
+        },
+        {
+          "optionId": "arch-0003-c",
+          "testo": "5",
+          "perche": "5 è 101: 1010 è il doppio."
+        },
+        {
+          "optionId": "arch-0003-d",
+          "testo": "12",
+          "perche": "12 è 1100 in binario."
+        }
+      ]
+    },
+    {
+      "id": "arch-0029",
+      "rating": 800,
+      "domanda": "Quanto fa la somma binaria 1011 + 0001?",
+      "risposta_corretta": "1100",
+      "spiegazione": "1011 + 0001: 1 + 1 = 0 con riporto, il riporto si propaga e si ottiene 1100 (11 + 1 = 12).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0029-b",
+          "testo": "1012",
+          "perche": "In binario la cifra 2 non esiste: 1 + 1 dà 0 con riporto."
+        },
+        {
+          "optionId": "arch-0029-c",
+          "testo": "1010",
+          "perche": "1010 è 10: hai sottratto invece di sommare."
+        },
+        {
+          "optionId": "arch-0029-d",
+          "testo": "1111",
+          "perche": "1111 vale 15, ma 11 + 1 fa 12."
+        }
+      ]
+    },
+    {
+      "id": "arch-0004",
+      "rating": 850,
+      "domanda": "Quanti valori diversi si possono rappresentare con un byte?",
+      "risposta_corretta": "256",
+      "spiegazione": "Un byte ha 8 bit: 2⁸ = 256 valori diversi (da 0 a 255).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0004-b",
+          "testo": "255",
+          "perche": "255 è il valore più grande; i valori sono 256 contando lo 0."
+        },
+        {
+          "optionId": "arch-0004-c",
+          "testo": "128",
+          "perche": "128 valori sono 7 bit."
+        },
+        {
+          "optionId": "arch-0004-d",
+          "testo": "8",
+          "perche": "8 sono i bit, non i valori."
+        }
+      ]
+    },
+    {
+      "id": "arch-0030",
+      "rating": 850,
+      "domanda": "Cosa misura la frequenza di clock di una CPU?",
+      "risposta_corretta": "Il numero di cicli al secondo",
+      "spiegazione": "La frequenza di clock dice quanti cicli al secondo fa la CPU (es. 3 GHz = 3 miliardi di cicli al secondo).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0030-b",
+          "testo": "Il numero di core",
+          "perche": "Il numero di core è un'altra caratteristica."
+        },
+        {
+          "optionId": "arch-0030-c",
+          "testo": "La dimensione della cache",
+          "perche": "La cache si misura in byte, non in hertz."
+        },
+        {
+          "optionId": "arch-0030-d",
+          "testo": "Il numero di istruzioni completate per ciclo",
+          "perche": "Le istruzioni per ciclo sono l'IPC, che non dipende dal clock."
+        }
+      ]
+    },
+    {
+      "id": "arch-0005",
+      "rating": 900,
+      "domanda": "Quanto vale il numero esadecimale FF in decimale?",
+      "risposta_corretta": "255",
+      "spiegazione": "FF = 15·16 + 15 = 255, il valore più grande di un byte.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0005-b",
+          "testo": "256",
+          "perche": "256 è 100 in esadecimale: FF è uno in meno."
+        },
+        {
+          "optionId": "arch-0005-c",
+          "testo": "15",
+          "perche": "15 è una sola cifra F."
+        },
+        {
+          "optionId": "arch-0005-d",
+          "testo": "1515",
+          "perche": "FF non si legge come \"15 e 15\" affiancati: va fatto 15·16 + 15."
+        }
+      ]
+    },
+    {
+      "id": "arch-0031",
+      "rating": 900,
+      "domanda": "Quale di queste porte logiche è universale (basta da sola a realizzare qualunque funzione)?",
+      "risposta_corretta": "NAND",
+      "spiegazione": "Con sole porte NAND si costruisce qualunque funzione logica: è una porta universale (come NOR).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0031-b",
+          "testo": "AND",
+          "perche": "Con le sole AND non si ottiene la negazione."
+        },
+        {
+          "optionId": "arch-0031-c",
+          "testo": "OR",
+          "perche": "Con le sole OR non si ottiene la negazione."
+        },
+        {
+          "optionId": "arch-0031-d",
+          "testo": "XOR",
+          "perche": "Con le sole XOR non si ottengono tutte le funzioni."
+        }
+      ]
+    },
+    {
+      "id": "arch-0032",
+      "rating": 900,
+      "domanda": "Quali numeri si rappresentano in complemento a due su 8 bit?",
+      "risposta_corretta": "Da −128 a 127",
+      "spiegazione": "Con n bit il complemento a due va da −2ⁿ⁻¹ a 2ⁿ⁻¹ − 1: su 8 bit da −128 a 127.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0032-b",
+          "testo": "Da −127 a 127",
+          "perche": "Da −127 a 127 è modulo e segno (o complemento a uno), con due zeri."
+        },
+        {
+          "optionId": "arch-0032-c",
+          "testo": "Da 0 a 255",
+          "perche": "Da 0 a 255 sono i numeri senza segno."
+        },
+        {
+          "optionId": "arch-0032-d",
+          "testo": "Da −256 a 255",
+          "perche": "Con 8 bit ci sono solo 256 valori: da −256 a 255 ne servirebbero 512."
+        }
+      ]
+    },
+    {
+      "id": "arch-0006",
+      "rating": 950,
+      "domanda": "Qual è la memoria più veloce in un calcolatore?",
+      "risposta_corretta": "I registri della CPU",
+      "spiegazione": "I registri sono dentro la CPU e si leggono in un ciclo: sono la memoria più veloce (e più piccola).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0006-b",
+          "testo": "La cache L1",
+          "perche": "La cache L1 è velocissima, ma i registri lo sono di più."
+        },
+        {
+          "optionId": "arch-0006-c",
+          "testo": "La RAM",
+          "perche": "La RAM è molto più lenta dei registri e della cache."
+        },
+        {
+          "optionId": "arch-0006-d",
+          "testo": "L'SSD",
+          "perche": "L'SSD è la più lenta di queste."
+        }
+      ]
+    },
+    {
+      "id": "arch-0033",
+      "rating": 950,
+      "domanda": "Cosa succede quando c'è un cache miss?",
+      "risposta_corretta": "Il dato viene letto dal livello di memoria inferiore e copiato in cache",
+      "spiegazione": "Con un cache miss il dato non è in cache: si prende dal livello inferiore (es. RAM) e si copia in cache.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0033-b",
+          "testo": "Il programma termina con errore",
+          "perche": "Un miss è normale: rallenta, ma il programma continua."
+        },
+        {
+          "optionId": "arch-0033-c",
+          "testo": "Il dato viene perso",
+          "perche": "Il dato non si perde: è nel livello di memoria inferiore."
+        },
+        {
+          "optionId": "arch-0033-d",
+          "testo": "La CPU si spegne",
+          "perche": "La CPU aspetta il dato, non si spegne."
+        }
+      ]
+    },
+    {
+      "id": "arch-0007",
+      "rating": 1000,
+      "domanda": "Cosa significa la sigla \"RAM\"?",
+      "risposta_corretta": "Random Access Memory",
+      "spiegazione": "RAM = Random Access Memory: si accede a qualunque cella nello stesso tempo, in qualunque ordine.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0007-b",
+          "testo": "Read Access Memory",
+          "perche": "Random, non Read: la RAM si legge e si scrive."
+        },
+        {
+          "optionId": "arch-0007-c",
+          "testo": "Rapid Application Memory",
+          "perche": "Non c'entrano le applicazioni: Random Access Memory."
+        },
+        {
+          "optionId": "arch-0007-d",
+          "testo": "Remote Access Module",
+          "perche": "La sigla è Random Access Memory: è locale, non remota."
+        }
+      ]
+    },
+    {
+      "id": "arch-0034",
+      "rating": 1000,
+      "domanda": "Quanto vale l'esadecimale 0x1F in decimale?",
+      "risposta_corretta": "31",
+      "spiegazione": "0x1F = 1·16 + 15 = 31.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0034-b",
+          "testo": "15",
+          "perche": "15 è solo la cifra F: manca 1·16."
+        },
+        {
+          "optionId": "arch-0034-c",
+          "testo": "115",
+          "perche": "1F non si legge come \"1 e 15\" affiancati: va fatto 1·16 + 15."
+        },
+        {
+          "optionId": "arch-0034-d",
+          "testo": "32",
+          "perche": "32 è 0x20: 0x1F è uno in meno."
+        }
+      ]
+    },
+    {
+      "id": "arch-0035",
+      "rating": 1000,
+      "domanda": "Come sono di solito le istruzioni di un'architettura RISC?",
+      "risposta_corretta": "Poche, semplici e di lunghezza fissa",
+      "spiegazione": "RISC (Reduced Instruction Set Computer): poche istruzioni semplici, di lunghezza fissa, facili da mettere in pipeline.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0035-b",
+          "testo": "Molte, complesse e di lunghezza variabile",
+          "perche": "Molte istruzioni complesse e di lunghezza variabile è CISC."
+        },
+        {
+          "optionId": "arch-0035-c",
+          "testo": "Operano solo sulla memoria, senza registri",
+          "perche": "RISC usa molto i registri: in memoria si va solo con load e store."
+        },
+        {
+          "optionId": "arch-0035-d",
+          "testo": "Vengono eseguite senza pipeline",
+          "perche": "Le istruzioni RISC sono pensate proprio per la pipeline."
+        }
+      ]
+    },
+    {
+      "id": "arch-0008",
+      "rating": 1050,
+      "domanda": "Quale porta logica dà 1 solo se entrambi gli ingressi valgono 1?",
+      "risposta_corretta": "AND",
+      "spiegazione": "AND dà 1 solo se entrambi gli ingressi valgono 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0008-b",
+          "testo": "OR",
+          "perche": "OR dà 1 anche se un solo ingresso vale 1."
+        },
+        {
+          "optionId": "arch-0008-c",
+          "testo": "XOR",
+          "perche": "XOR con entrambi a 1 dà 0."
+        },
+        {
+          "optionId": "arch-0008-d",
+          "testo": "NAND",
+          "perche": "NAND con entrambi a 1 dà 0: è l'opposto di AND."
+        }
+      ]
+    },
+    {
+      "id": "arch-0036",
+      "rating": 1050,
+      "domanda": "Cosa fa un'istruzione di salto condizionato (branch)?",
+      "risposta_corretta": "Cambia il program counter solo se la condizione è vera",
+      "spiegazione": "Un salto condizionato cambia il program counter solo se la condizione è vera; altrimenti si prosegue.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0036-b",
+          "testo": "Salta sempre",
+          "perche": "Il salto che avviene sempre è incondizionato (jump)."
+        },
+        {
+          "optionId": "arch-0036-c",
+          "testo": "Chiama una funzione salvando l'indirizzo di ritorno",
+          "perche": "Salvare l'indirizzo di ritorno è la chiamata di funzione (call)."
+        },
+        {
+          "optionId": "arch-0036-d",
+          "testo": "Ripete l'istruzione precedente",
+          "perche": "Ripetere un'istruzione non è un salto condizionato."
+        }
+      ]
+    },
+    {
+      "id": "arch-0009",
+      "rating": 1100,
+      "domanda": "Come si rappresenta −1 in complemento a due su 8 bit?",
+      "risposta_corretta": "11111111",
+      "spiegazione": "−1: si prende 00000001, si invertono i bit (11111110) e si aggiunge 1: 11111111.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0009-b",
+          "testo": "10000001",
+          "perche": "10000001 è −1 in modulo e segno."
+        },
+        {
+          "optionId": "arch-0009-c",
+          "testo": "11111110",
+          "perche": "11111110 è −1 in complemento a uno: manca il +1."
+        },
+        {
+          "optionId": "arch-0009-d",
+          "testo": "00000001",
+          "perche": "00000001 è +1."
+        }
+      ]
+    },
+    {
+      "id": "arch-0037",
+      "rating": 1100,
+      "domanda": "Quando si ha overflow nella somma di due numeri in complemento a due?",
+      "risposta_corretta": "Quando il risultato esce dall'intervallo rappresentabile",
+      "spiegazione": "Overflow: il risultato esce dall'intervallo (es. 127 + 1 su 8 bit). Succede sommando due numeri dello stesso segno.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0037-b",
+          "testo": "Ogni volta che c'è un riporto finale",
+          "perche": "In complemento a due il riporto finale si scarta e spesso il risultato è giusto."
+        },
+        {
+          "optionId": "arch-0037-c",
+          "testo": "Quando il risultato è negativo",
+          "perche": "Un risultato negativo può essere corretto."
+        },
+        {
+          "optionId": "arch-0037-d",
+          "testo": "Quando si divide per zero",
+          "perche": "La divisione per zero è un altro errore, non un overflow della somma."
+        }
+      ]
+    },
+    {
+      "id": "arch-0010",
+      "rating": 1150,
+      "domanda": "Quale architettura usa un'unica memoria per dati e istruzioni?",
+      "risposta_corretta": "Von Neumann",
+      "spiegazione": "L'architettura di Von Neumann tiene dati e istruzioni nella stessa memoria.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0010-b",
+          "testo": "Harvard",
+          "perche": "Harvard ha due memorie separate, una per le istruzioni e una per i dati."
+        },
+        {
+          "optionId": "arch-0010-c",
+          "testo": "RISC",
+          "perche": "RISC riguarda il tipo di istruzioni, non la memoria."
+        },
+        {
+          "optionId": "arch-0010-d",
+          "testo": "Superscalare",
+          "perche": "Superscalare vuol dire eseguire più istruzioni per ciclo."
+        }
+      ]
+    },
+    {
+      "id": "arch-0038",
+      "rating": 1150,
+      "domanda": "Quanta informazione memorizza un flip-flop D?",
+      "risposta_corretta": "1 bit",
+      "spiegazione": "Un flip-flop D memorizza 1 bit: copia l'ingresso D sull'uscita al fronte del clock e lo tiene.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0038-b",
+          "testo": "1 byte",
+          "perche": "Per 1 byte servono 8 flip-flop."
+        },
+        {
+          "optionId": "arch-0038-c",
+          "testo": "Nessuna: è un circuito combinatorio",
+          "perche": "Il flip-flop è sequenziale: ha memoria."
+        },
+        {
+          "optionId": "arch-0038-d",
+          "testo": "Un numero intero",
+          "perche": "Un intero richiede molti flip-flop (un registro)."
+        }
+      ]
+    },
+    {
+      "id": "arch-0011",
+      "rating": 1200,
+      "domanda": "Quale registro contiene l'indirizzo della prossima istruzione da eseguire?",
+      "risposta_corretta": "Program Counter",
+      "spiegazione": "Il Program Counter (PC) contiene l'indirizzo della prossima istruzione da eseguire.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0011-b",
+          "testo": "Instruction Register",
+          "perche": "L'Instruction Register contiene l'istruzione in esecuzione, non l'indirizzo della prossima."
+        },
+        {
+          "optionId": "arch-0011-c",
+          "testo": "Stack Pointer",
+          "perche": "Lo Stack Pointer punta alla cima dello stack."
+        },
+        {
+          "optionId": "arch-0011-d",
+          "testo": "Accumulatore",
+          "perche": "L'accumulatore contiene i risultati dei calcoli."
+        }
+      ]
+    },
+    {
+      "id": "arch-0039",
+      "rating": 1200,
+      "domanda": "Che differenza c'è tra un circuito combinatorio e uno sequenziale?",
+      "risposta_corretta": "L'uscita del sequenziale dipende anche dallo stato memorizzato",
+      "spiegazione": "L'uscita di un circuito sequenziale dipende dagli ingressi e dallo stato memorizzato; quella di un combinatorio solo dagli ingressi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0039-b",
+          "testo": "Solo il combinatorio usa il clock",
+          "perche": "È il contrario: il clock serve ai circuiti sequenziali."
+        },
+        {
+          "optionId": "arch-0039-c",
+          "testo": "Il sequenziale usa solo porte NAND",
+          "perche": "Qualunque circuito si può fare con le NAND: non è questa la differenza."
+        },
+        {
+          "optionId": "arch-0039-d",
+          "testo": "Nessuna",
+          "perche": "La differenza c'è: il sequenziale ha memoria."
+        }
+      ]
+    },
+    {
+      "id": "arch-0012",
+      "rating": 1250,
+      "domanda": "Quale località sfrutta la cache quando si scorre un array in sequenza?",
+      "risposta_corretta": "Località spaziale",
+      "spiegazione": "Scorrendo un array si usano celle vicine: la cache, che carica blocchi interi, sfrutta la località spaziale.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0012-b",
+          "testo": "Località temporale",
+          "perche": "La località temporale è riusare lo stesso dato poco dopo."
+        },
+        {
+          "optionId": "arch-0012-c",
+          "testo": "Località logica",
+          "perche": "\"Località logica\" non è un tipo di località della cache."
+        },
+        {
+          "optionId": "arch-0012-d",
+          "testo": "Nessuna località",
+          "perche": "Scorrere un array è il caso tipico di località spaziale."
+        }
+      ]
+    },
+    {
+      "id": "arch-0040",
+      "rating": 1250,
+      "domanda": "Cos'è il DMA?",
+      "risposta_corretta": "Il trasferimento di dati tra periferica e memoria senza passare dalla CPU",
+      "spiegazione": "Con il DMA (Direct Memory Access) un controllore sposta i dati tra periferica e memoria senza far lavorare la CPU.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0040-b",
+          "testo": "Un tipo di memoria RAM",
+          "perche": "Il DMA è un meccanismo di trasferimento, non una memoria."
+        },
+        {
+          "optionId": "arch-0040-c",
+          "testo": "Una modalità di indirizzamento",
+          "perche": "Le modalità di indirizzamento riguardano le istruzioni."
+        },
+        {
+          "optionId": "arch-0040-d",
+          "testo": "Un livello di cache",
+          "perche": "Il DMA non è una cache."
+        }
+      ]
+    },
+    {
+      "id": "arch-0041",
+      "rating": 1300,
+      "domanda": "A cosa serve la predizione dei salti (branch prediction)?",
+      "risposta_corretta": "A indovinare l'esito di un salto per non svuotare la pipeline",
+      "spiegazione": "La predizione dei salti indovina se il salto verrà preso, così la pipeline continua senza aspettare.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0041-b",
+          "testo": "A riordinare le istruzioni durante la compilazione",
+          "perche": "Riordinare le istruzioni in compilazione è lo scheduling del compilatore."
+        },
+        {
+          "optionId": "arch-0041-c",
+          "testo": "A memorizzare le istruzioni in cache",
+          "perche": "Le istruzioni in cache le gestisce la cache istruzioni."
+        },
+        {
+          "optionId": "arch-0041-d",
+          "testo": "A eseguire sempre il salto",
+          "perche": "Eseguire sempre il salto sarebbe una predizione fissa e spesso sbagliata."
+        }
+      ]
+    },
+    {
+      "id": "arch-0013",
+      "rating": 1350,
+      "domanda": "Con una pipeline a 5 stadi e senza stalli, quanti cicli servono per n istruzioni?",
+      "risposta_corretta": "n + 4",
+      "spiegazione": "La prima istruzione esce dopo 5 cicli, poi ne esce una a ciclo: 5 + (n − 1) = n + 4.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0013-b",
+          "testo": "5n",
+          "perche": "5n è senza pipeline: ogni istruzione aspetta la fine della precedente."
+        },
+        {
+          "optionId": "arch-0013-c",
+          "testo": "n/5",
+          "perche": "La pipeline non divide il tempo per 5: ogni istruzione passa comunque per 5 stadi."
+        },
+        {
+          "optionId": "arch-0013-d",
+          "testo": "n + 5",
+          "perche": "Il primo risultato arriva dopo 5 cicli, poi uno a ciclo: n + 4, non n + 5."
+        }
+      ]
+    },
+    {
+      "id": "arch-0042",
+      "rating": 1350,
+      "domanda": "Come si chiama la tecnica che passa il risultato di uno stadio della pipeline a un'istruzione successiva senza aspettare il write-back?",
+      "risposta_corretta": "Forwarding (bypassing)",
+      "spiegazione": "Il forwarding (bypassing) passa il risultato direttamente allo stadio che lo serve, prima del write-back.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0042-b",
+          "testo": "Stallo",
+          "perche": "Lo stallo ferma la pipeline: è proprio quello che il forwarding evita."
+        },
+        {
+          "optionId": "arch-0042-c",
+          "testo": "Flush",
+          "perche": "Il flush svuota la pipeline dopo un salto sbagliato."
+        },
+        {
+          "optionId": "arch-0042-d",
+          "testo": "Prefetch",
+          "perche": "Il prefetch carica in anticipo istruzioni o dati dalla memoria."
+        }
+      ]
+    },
+    {
+      "id": "arch-0043",
+      "rating": 1400,
+      "domanda": "In una cache a indirizzamento diretto con 64 linee, quanti bit dell'indirizzo servono per l'indice?",
+      "risposta_corretta": "6",
+      "spiegazione": "Con 64 linee l'indice deve scegliere tra 64 = 2⁶ posizioni: servono 6 bit.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0043-b",
+          "testo": "64",
+          "perche": "64 è il numero di linee: i bit sono log₂ 64 = 6."
+        },
+        {
+          "optionId": "arch-0043-c",
+          "testo": "8",
+          "perche": "8 bit indicherebbero 256 linee."
+        },
+        {
+          "optionId": "arch-0043-d",
+          "testo": "32",
+          "perche": "32 bit è un indirizzo intero."
+        }
+      ]
+    },
+    {
+      "id": "arch-0014",
+      "rating": 1450,
+      "domanda": "Come si chiama il conflitto che nasce quando un'istruzione legge un registro non ancora scritto dalla precedente?",
+      "risposta_corretta": "Hazard sui dati (RAW)",
+      "spiegazione": "RAW (Read After Write): un'istruzione legge un registro che la precedente non ha ancora scritto. È un hazard sui dati.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0014-b",
+          "testo": "Hazard strutturale",
+          "perche": "L'hazard strutturale nasce quando due istruzioni vogliono la stessa risorsa hardware."
+        },
+        {
+          "optionId": "arch-0014-c",
+          "testo": "Hazard di controllo",
+          "perche": "L'hazard di controllo nasce dai salti."
+        },
+        {
+          "optionId": "arch-0014-d",
+          "testo": "Cache miss",
+          "perche": "Un cache miss riguarda la memoria, non i registri."
+        }
+      ]
+    },
+    {
+      "id": "arch-0044",
+      "rating": 1500,
+      "domanda": "In una cache write-back, quando si aggiorna la memoria principale?",
+      "risposta_corretta": "Quando il blocco modificato viene rimpiazzato",
+      "spiegazione": "Write-back: si scrive solo in cache e il blocco modificato (dirty) va in memoria quando viene rimpiazzato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0044-b",
+          "testo": "A ogni scrittura",
+          "perche": "Scrivere in memoria a ogni scrittura è il write-through."
+        },
+        {
+          "optionId": "arch-0044-c",
+          "testo": "Mai",
+          "perche": "Se non si scrivesse mai, le modifiche andrebbero perse."
+        },
+        {
+          "optionId": "arch-0044-d",
+          "testo": "A ogni lettura",
+          "perche": "Le letture non modificano i dati."
+        }
+      ]
+    },
+    {
+      "id": "arch-0015",
+      "rating": 1550,
+      "domanda": "Quanti bit di esponente ha un numero in virgola mobile IEEE 754 a precisione singola?",
+      "risposta_corretta": "8",
+      "spiegazione": "IEEE 754 singola precisione (32 bit): 1 bit di segno, 8 di esponente, 23 di mantissa.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0015-b",
+          "testo": "23",
+          "perche": "23 sono i bit della mantissa."
+        },
+        {
+          "optionId": "arch-0015-c",
+          "testo": "11",
+          "perche": "11 bit di esponente sono della doppia precisione."
+        },
+        {
+          "optionId": "arch-0015-d",
+          "testo": "1",
+          "perche": "1 è il bit del segno."
+        }
+      ]
+    },
+    {
+      "id": "arch-0045",
+      "rating": 1600,
+      "domanda": "Per la legge di Amdahl, se il 50% di un programma è parallelizzabile, qual è lo speedup massimo con infiniti processori?",
+      "risposta_corretta": "2",
+      "spiegazione": "Amdahl: speedup = 1 / ((1 − p) + p/N). Con p = 0,5 e N infinito: 1 / 0,5 = 2.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "arch-0045-b",
+          "testo": "Infinito",
+          "perche": "La parte sequenziale (50%) resta: lo speedup non può crescere all'infinito."
+        },
+        {
+          "optionId": "arch-0045-c",
+          "testo": "50",
+          "perche": "50 è la percentuale parallelizzabile, non lo speedup."
+        },
+        {
+          "optionId": "arch-0045-d",
+          "testo": "1,5",
+          "perche": "1,5 sarebbe con pochi processori (es. 3 processori danno 1,5)."
+        }
+      ]
+    }
+  ]
+}
