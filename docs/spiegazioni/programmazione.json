@@ -1,6 +1,6 @@
 {
   "categoria": "Programmazione",
-  "stato": "BOZZA da controllare (preparata con Claude il 27 dic 2026, vedi README.md)",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "prog-0016",
@@ -233,7 +233,7 @@
         {
           "optionId": "prog-0025-c",
           "testo": "24",
-          "perche": "2 · 3 · 4 = 24: il + non è una moltiplicazione."
+          "perche": "2 × 3 × 4 = 24: il + non è una moltiplicazione."
         },
         {
           "optionId": "prog-0025-d",
