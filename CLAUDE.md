@@ -35,7 +35,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   `END` vuol dire COMMIT). In `os-0003` sostituire l'opzione «dir» (in Linux esiste, è in GNU coreutils) con un
   comando inesistente, es. «list».
   Spiegazioni pronte e controllate: Analisi matematica, Fisica, Programmazione, Algoritmi e strutture dati, Basi di dati,
-  Reti di calcolatori, Sistemi operativi.
+  Reti di calcolatori, Sistemi operativi, Calcolatori elettronici (tutte e 8, `docs/spiegazioni/`).
 - Test frontend 42/42 e build ok (provati in Docker con `node:22-alpine`).
 
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
