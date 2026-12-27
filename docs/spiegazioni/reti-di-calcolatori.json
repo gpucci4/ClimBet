@@ -1,0 +1,1086 @@
+{
+  "categoria": "Reti di calcolatori",
+  "stato": "BOZZA da controllare (preparata con Claude il 27 dic 2026, vedi README.md)",
+  "domande": [
+    {
+      "id": "net-0016",
+      "rating": 500,
+      "domanda": "Cosa significa la sigla LAN?",
+      "risposta_corretta": "Local Area Network",
+      "spiegazione": "LAN = Local Area Network: una rete locale, che copre una casa, un ufficio o un edificio.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0016-b",
+          "testo": "Long Area Network",
+          "perche": "Long non c'entra: \"Local\" indica che la rete è locale."
+        },
+        {
+          "optionId": "net-0016-c",
+          "testo": "Large Access Network",
+          "perche": "La sigla è Local Area Network, non Large Access Network."
+        },
+        {
+          "optionId": "net-0016-d",
+          "testo": "Linked Area Node",
+          "perche": "La sigla è Local Area Network: la N sta per Network, non Node."
+        }
+      ]
+    },
+    {
+      "id": "net-0017",
+      "rating": 500,
+      "domanda": "Quale dispositivo collega reti diverse instradando i pacchetti?",
+      "risposta_corretta": "Router",
+      "spiegazione": "Il router collega reti diverse e sceglie la strada di ogni pacchetto in base all'indirizzo IP (livello 3).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0017-b",
+          "testo": "Switch",
+          "perche": "Lo switch collega i dispositivi della stessa rete locale (livello 2), non reti diverse."
+        },
+        {
+          "optionId": "net-0017-c",
+          "testo": "Hub",
+          "perche": "L'hub ripete i segnali a tutte le porte, senza instradare niente."
+        },
+        {
+          "optionId": "net-0017-d",
+          "testo": "Ripetitore",
+          "perche": "Il ripetitore amplifica il segnale per allungare il cavo, non instrada."
+        }
+      ]
+    },
+    {
+      "id": "net-0018",
+      "rating": 550,
+      "domanda": "Cosa significa la sigla WWW?",
+      "risposta_corretta": "World Wide Web",
+      "spiegazione": "WWW = World Wide Web: l'insieme delle pagine collegate tra loro e raggiungibili su Internet.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0018-b",
+          "testo": "World Wide Wireless",
+          "perche": "La seconda W è Wide e l'ultima è Web: World Wide Web."
+        },
+        {
+          "optionId": "net-0018-c",
+          "testo": "Wide World Web",
+          "perche": "World e Wide sono scambiate: World Wide Web."
+        },
+        {
+          "optionId": "net-0018-d",
+          "testo": "Web World Wide",
+          "perche": "Le parole sono giuste ma in ordine sbagliato: World Wide Web."
+        }
+      ]
+    },
+    {
+      "id": "net-0019",
+      "rating": 550,
+      "domanda": "Quale protocollo si usa per inviare la posta elettronica?",
+      "risposta_corretta": "SMTP",
+      "spiegazione": "SMTP (Simple Mail Transfer Protocol) invia la posta, dal client al server e tra server.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0019-b",
+          "testo": "POP3",
+          "perche": "POP3 serve a scaricare la posta dal server, non a inviarla."
+        },
+        {
+          "optionId": "net-0019-c",
+          "testo": "FTP",
+          "perche": "FTP trasferisce file, non posta."
+        },
+        {
+          "optionId": "net-0019-d",
+          "testo": "DNS",
+          "perche": "DNS traduce i nomi in indirizzi IP."
+        }
+      ]
+    },
+    {
+      "id": "net-0020",
+      "rating": 600,
+      "domanda": "Qual è la porta TCP predefinita di HTTP?",
+      "risposta_corretta": "80",
+      "spiegazione": "La porta predefinita di HTTP è la 80.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0020-b",
+          "testo": "443",
+          "perche": "443 è la porta di HTTPS."
+        },
+        {
+          "optionId": "net-0020-c",
+          "testo": "21",
+          "perche": "21 è la porta di FTP (comandi)."
+        },
+        {
+          "optionId": "net-0020-d",
+          "testo": "25",
+          "perche": "25 è la porta di SMTP."
+        }
+      ]
+    },
+    {
+      "id": "net-0021",
+      "rating": 600,
+      "domanda": "Che cos'è un indirizzo IP?",
+      "risposta_corretta": "Un identificativo numerico di un'interfaccia in una rete IP",
+      "spiegazione": "Un indirizzo IP (es. 192.168.0.1) identifica un'interfaccia di rete, perché i pacchetti possano raggiungerla.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0021-b",
+          "testo": "Il nome di un sito web",
+          "perche": "Il nome di un sito (es. www.poliba.it) è un nome di dominio: il DNS lo traduce in indirizzo IP."
+        },
+        {
+          "optionId": "net-0021-c",
+          "testo": "L'indirizzo fisico della scheda di rete",
+          "perche": "L'indirizzo fisico della scheda di rete è il MAC."
+        },
+        {
+          "optionId": "net-0021-d",
+          "testo": "La password del router",
+          "perche": "Un indirizzo IP non è una password."
+        }
+      ]
+    },
+    {
+      "id": "net-0022",
+      "rating": 600,
+      "domanda": "In quale unità si misura la velocità di trasmissione di un collegamento?",
+      "risposta_corretta": "Bit al secondo",
+      "spiegazione": "La velocità di un collegamento si misura in bit al secondo (bit/s, es. Mbit/s).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0022-b",
+          "testo": "Hertz",
+          "perche": "Gli hertz misurano una frequenza (o la banda di un segnale), non i bit trasmessi."
+        },
+        {
+          "optionId": "net-0022-c",
+          "testo": "Byte",
+          "perche": "Il byte è una quantità di dati, non una velocità: manca \"al secondo\"."
+        },
+        {
+          "optionId": "net-0022-d",
+          "testo": "Metri al secondo",
+          "perche": "I metri al secondo misurano la velocità di propagazione del segnale, non quanti dati passano."
+        }
+      ]
+    },
+    {
+      "id": "net-0023",
+      "rating": 650,
+      "domanda": "Quale protocollo è pensato per trasferire file tra client e server?",
+      "risposta_corretta": "FTP",
+      "spiegazione": "FTP (File Transfer Protocol) trasferisce file tra client e server.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0023-b",
+          "testo": "SMTP",
+          "perche": "SMTP invia la posta elettronica."
+        },
+        {
+          "optionId": "net-0023-c",
+          "testo": "DNS",
+          "perche": "DNS traduce i nomi di dominio in indirizzi IP."
+        },
+        {
+          "optionId": "net-0023-d",
+          "testo": "ARP",
+          "perche": "ARP trova l'indirizzo MAC dato l'indirizzo IP."
+        }
+      ]
+    },
+    {
+      "id": "net-0024",
+      "rating": 650,
+      "domanda": "Che ruolo ha un browser web?",
+      "risposta_corretta": "È un client HTTP che richiede e mostra le pagine",
+      "spiegazione": "Il browser è un client: chiede le pagine al server con HTTP e le mostra all'utente.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0024-b",
+          "testo": "È un server web",
+          "perche": "Il server web è il programma che risponde al browser, non il browser."
+        },
+        {
+          "optionId": "net-0024-c",
+          "testo": "È un protocollo di rete",
+          "perche": "Il browser usa un protocollo (HTTP), ma è un programma, non un protocollo."
+        },
+        {
+          "optionId": "net-0024-d",
+          "testo": "Assegna gli indirizzi IP",
+          "perche": "Gli indirizzi IP li assegna il DHCP."
+        }
+      ]
+    },
+    {
+      "id": "net-0025",
+      "rating": 650,
+      "domanda": "Cosa significa la sigla URL?",
+      "risposta_corretta": "Uniform Resource Locator",
+      "spiegazione": "URL = Uniform Resource Locator: l'indirizzo di una risorsa sul web (es. https://www.poliba.it).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0025-b",
+          "testo": "Universal Routing Link",
+          "perche": "Un URL non indica un percorso di routing: Uniform Resource Locator."
+        },
+        {
+          "optionId": "net-0025-c",
+          "testo": "Unique Resource Label",
+          "perche": "Non è un'etichetta: Locator vuol dire che dice dove si trova la risorsa."
+        },
+        {
+          "optionId": "net-0025-d",
+          "testo": "User Remote Login",
+          "perche": "Non riguarda il login: Uniform Resource Locator."
+        }
+      ]
+    },
+    {
+      "id": "net-0001",
+      "rating": 700,
+      "domanda": "Cosa significa la sigla \"HTTP\"?",
+      "risposta_corretta": "HyperText Transfer Protocol",
+      "spiegazione": "HTTP = HyperText Transfer Protocol: il protocollo per trasferire le pagine web (ipertesti).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0001-b",
+          "testo": "High Transfer Text Protocol",
+          "perche": "Le parole sono mescolate: HyperText Transfer Protocol."
+        },
+        {
+          "optionId": "net-0001-c",
+          "testo": "Hyperlink Text Transport Program",
+          "perche": "HTTP è un protocollo, non un programma: HyperText Transfer Protocol."
+        },
+        {
+          "optionId": "net-0001-d",
+          "testo": "Host Transfer Type Protocol",
+          "perche": "Host non c'entra: HyperText Transfer Protocol."
+        }
+      ]
+    },
+    {
+      "id": "net-0026",
+      "rating": 700,
+      "domanda": "Quale protocollo permette a un client di scaricare la posta dal server?",
+      "risposta_corretta": "POP3",
+      "spiegazione": "POP3 (Post Office Protocol 3) scarica la posta dal server al client.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0026-b",
+          "testo": "SMTP",
+          "perche": "SMTP serve a inviare la posta, non a scaricarla."
+        },
+        {
+          "optionId": "net-0026-c",
+          "testo": "SNMP",
+          "perche": "SNMP serve a gestire e controllare i dispositivi di rete."
+        },
+        {
+          "optionId": "net-0026-d",
+          "testo": "DHCP",
+          "perche": "DHCP assegna gli indirizzi IP."
+        }
+      ]
+    },
+    {
+      "id": "net-0027",
+      "rating": 700,
+      "domanda": "Quale di questi è un indirizzo IPv4 valido?",
+      "risposta_corretta": "192.168.0.1",
+      "spiegazione": "Un indirizzo IPv4 ha 4 numeri da 0 a 255 separati da punti: 192.168.0.1 va bene.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0027-b",
+          "testo": "256.1.1.1",
+          "perche": "256 supera 255, il valore massimo di ogni numero (8 bit)."
+        },
+        {
+          "optionId": "net-0027-c",
+          "testo": "192.168.0",
+          "perche": "Ci sono solo 3 numeri: ne servono 4."
+        },
+        {
+          "optionId": "net-0027-d",
+          "testo": "10.0.0.0.1",
+          "perche": "Ci sono 5 numeri: ne servono 4."
+        }
+      ]
+    },
+    {
+      "id": "net-0002",
+      "rating": 750,
+      "domanda": "Quanti bit compongono un indirizzo IPv4?",
+      "risposta_corretta": "32",
+      "spiegazione": "Un indirizzo IPv4 ha 32 bit: 4 numeri da 8 bit.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0002-b",
+          "testo": "128",
+          "perche": "128 bit sono gli indirizzi IPv6."
+        },
+        {
+          "optionId": "net-0002-c",
+          "testo": "48",
+          "perche": "48 bit sono gli indirizzi MAC."
+        },
+        {
+          "optionId": "net-0002-d",
+          "testo": "64",
+          "perche": "64 bit non è la lunghezza di un indirizzo IPv4."
+        }
+      ]
+    },
+    {
+      "id": "net-0028",
+      "rating": 750,
+      "domanda": "Quanti bit compongono un indirizzo IPv6?",
+      "risposta_corretta": "128",
+      "spiegazione": "Un indirizzo IPv6 ha 128 bit, scritti come 8 gruppi da 16 bit in esadecimale.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0028-b",
+          "testo": "32",
+          "perche": "32 bit sono gli indirizzi IPv4."
+        },
+        {
+          "optionId": "net-0028-c",
+          "testo": "48",
+          "perche": "48 bit sono gli indirizzi MAC."
+        },
+        {
+          "optionId": "net-0028-d",
+          "testo": "64",
+          "perche": "64 bit sono solo la seconda metà dell'indirizzo IPv6, quella che identifica l'interfaccia."
+        }
+      ]
+    },
+    {
+      "id": "net-0003",
+      "rating": 800,
+      "domanda": "Quale protocollo traduce i nomi di dominio in indirizzi IP?",
+      "risposta_corretta": "DNS",
+      "spiegazione": "Il DNS (Domain Name System) traduce nomi come www.poliba.it in indirizzi IP.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0003-b",
+          "testo": "DHCP",
+          "perche": "DHCP assegna gli indirizzi IP, non traduce i nomi."
+        },
+        {
+          "optionId": "net-0003-c",
+          "testo": "ARP",
+          "perche": "ARP trova l'indirizzo MAC dato l'indirizzo IP."
+        },
+        {
+          "optionId": "net-0003-d",
+          "testo": "HTTP",
+          "perche": "HTTP trasferisce le pagine web."
+        }
+      ]
+    },
+    {
+      "id": "net-0029",
+      "rating": 800,
+      "domanda": "Quale livello del modello ISO/OSI si occupa dell'instradamento dei pacchetti?",
+      "risposta_corretta": "Rete (livello 3)",
+      "spiegazione": "Il livello di rete (livello 3, quello di IP) instrada i pacchetti da una rete all'altra.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0029-b",
+          "testo": "Trasporto (livello 4)",
+          "perche": "Il trasporto (livello 4, TCP e UDP) collega i processi, non instrada."
+        },
+        {
+          "optionId": "net-0029-c",
+          "testo": "Collegamento (livello 2)",
+          "perche": "Il collegamento (livello 2) porta i frame tra nodi vicini, nella stessa rete."
+        },
+        {
+          "optionId": "net-0029-d",
+          "testo": "Applicazione (livello 7)",
+          "perche": "L'applicazione (livello 7) è quella dei programmi, come HTTP."
+        }
+      ]
+    },
+    {
+      "id": "net-0004",
+      "rating": 850,
+      "domanda": "Quale porta TCP usa HTTPS per impostazione predefinita?",
+      "risposta_corretta": "443",
+      "spiegazione": "HTTPS usa la porta 443.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0004-b",
+          "testo": "80",
+          "perche": "80 è la porta di HTTP, senza cifratura."
+        },
+        {
+          "optionId": "net-0004-c",
+          "testo": "22",
+          "perche": "22 è la porta di SSH."
+        },
+        {
+          "optionId": "net-0004-d",
+          "testo": "8080",
+          "perche": "8080 è una porta usata spesso per i server di prova, non quella standard di HTTPS."
+        }
+      ]
+    },
+    {
+      "id": "net-0030",
+      "rating": 850,
+      "domanda": "Qual è l'indirizzo di loopback in IPv4?",
+      "risposta_corretta": "127.0.0.1",
+      "spiegazione": "127.0.0.1 è il loopback: indica il computer stesso (localhost).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0030-b",
+          "testo": "192.168.1.1",
+          "perche": "192.168.1.1 è un indirizzo privato, spesso usato dai router di casa."
+        },
+        {
+          "optionId": "net-0030-c",
+          "testo": "255.255.255.255",
+          "perche": "255.255.255.255 è l'indirizzo di broadcast limitato."
+        },
+        {
+          "optionId": "net-0030-d",
+          "testo": "0.0.0.0",
+          "perche": "0.0.0.0 vuol dire \"nessun indirizzo\" o \"tutti gli indirizzi\", non il loopback."
+        }
+      ]
+    },
+    {
+      "id": "net-0005",
+      "rating": 900,
+      "domanda": "Quanti livelli ha il modello ISO/OSI?",
+      "risposta_corretta": "7",
+      "spiegazione": "Il modello ISO/OSI ha 7 livelli: fisico, collegamento, rete, trasporto, sessione, presentazione, applicazione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0005-b",
+          "testo": "4",
+          "perche": "4 livelli è il modello TCP/IP."
+        },
+        {
+          "optionId": "net-0005-c",
+          "testo": "5",
+          "perche": "5 livelli è il modello ibrido dei libri di testo (TCP/IP col livello fisico separato)."
+        },
+        {
+          "optionId": "net-0005-d",
+          "testo": "6",
+          "perche": "I livelli dell'OSI sono 7."
+        }
+      ]
+    },
+    {
+      "id": "net-0031",
+      "rating": 900,
+      "domanda": "Quale protocollo di trasporto usa tipicamente il DNS per le interrogazioni?",
+      "risposta_corretta": "UDP",
+      "spiegazione": "Il DNS usa di solito UDP (porta 53): domande e risposte brevi, senza aprire una connessione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0031-b",
+          "testo": "ICMP",
+          "perche": "ICMP serve a messaggi di errore e controllo (es. ping), non a trasportare le interrogazioni."
+        },
+        {
+          "optionId": "net-0031-c",
+          "testo": "ARP",
+          "perche": "ARP trova l'indirizzo MAC, non trasporta dati."
+        },
+        {
+          "optionId": "net-0031-d",
+          "testo": "HTTP",
+          "perche": "HTTP è un protocollo di applicazione, non di trasporto."
+        }
+      ]
+    },
+    {
+      "id": "net-0032",
+      "rating": 900,
+      "domanda": "Quale maschera di sottorete corrisponde al prefisso /24?",
+      "risposta_corretta": "255.255.255.0",
+      "spiegazione": "/24 vuol dire 24 bit a 1 nella maschera: 255.255.255.0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0032-b",
+          "testo": "255.255.0.0",
+          "perche": "255.255.0.0 ha 16 bit a 1: è /16."
+        },
+        {
+          "optionId": "net-0032-c",
+          "testo": "255.0.0.0",
+          "perche": "255.0.0.0 ha 8 bit a 1: è /8."
+        },
+        {
+          "optionId": "net-0032-d",
+          "testo": "255.255.255.255",
+          "perche": "255.255.255.255 ha 32 bit a 1: è /32."
+        }
+      ]
+    },
+    {
+      "id": "net-0006",
+      "rating": 950,
+      "domanda": "Cosa distingue TCP da UDP?",
+      "risposta_corretta": "TCP è orientato alla connessione e affidabile",
+      "spiegazione": "TCP apre una connessione e garantisce che i dati arrivino tutti, in ordine e senza errori; UDP no.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0006-b",
+          "testo": "TCP è più veloce perché non apre una connessione",
+          "perche": "È il contrario: UDP non apre connessioni ed è più leggero."
+        },
+        {
+          "optionId": "net-0006-c",
+          "testo": "TCP non garantisce l'ordine dei segmenti",
+          "perche": "TCP garantisce l'ordine grazie ai numeri di sequenza."
+        },
+        {
+          "optionId": "net-0006-d",
+          "testo": "TCP lavora a livello di rete",
+          "perche": "TCP lavora a livello di trasporto, come UDP."
+        }
+      ]
+    },
+    {
+      "id": "net-0033",
+      "rating": 950,
+      "domanda": "Quale dispositivo lavora al livello di collegamento (livello 2)?",
+      "risposta_corretta": "Switch",
+      "spiegazione": "Lo switch lavora al livello 2: inoltra i frame in base all'indirizzo MAC.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0033-b",
+          "testo": "Router",
+          "perche": "Il router lavora al livello 3 (rete)."
+        },
+        {
+          "optionId": "net-0033-c",
+          "testo": "Hub",
+          "perche": "L'hub lavora al livello 1 (fisico): ripete i segnali senza leggere gli indirizzi."
+        },
+        {
+          "optionId": "net-0033-d",
+          "testo": "Server web",
+          "perche": "Un server web lavora al livello di applicazione."
+        }
+      ]
+    },
+    {
+      "id": "net-0007",
+      "rating": 1000,
+      "domanda": "A quale livello dello stack TCP/IP appartiene il protocollo IP?",
+      "risposta_corretta": "Rete",
+      "spiegazione": "IP sta nel livello di rete (detto anche livello Internet) dello stack TCP/IP.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0007-b",
+          "testo": "Trasporto",
+          "perche": "Al trasporto ci sono TCP e UDP."
+        },
+        {
+          "optionId": "net-0007-c",
+          "testo": "Collegamento",
+          "perche": "Al collegamento ci sono Ethernet e Wi-Fi."
+        },
+        {
+          "optionId": "net-0007-d",
+          "testo": "Applicazione",
+          "perche": "All'applicazione ci sono HTTP, DNS, SMTP."
+        }
+      ]
+    },
+    {
+      "id": "net-0034",
+      "rating": 1000,
+      "domanda": "A cosa serve il NAT?",
+      "risposta_corretta": "A tradurre indirizzi privati in indirizzi pubblici",
+      "spiegazione": "Il NAT traduce gli indirizzi privati della rete locale in un indirizzo pubblico per uscire su Internet.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0034-b",
+          "testo": "A tradurre nomi di dominio in indirizzi IP",
+          "perche": "Tradurre i nomi in indirizzi IP è il compito del DNS."
+        },
+        {
+          "optionId": "net-0034-c",
+          "testo": "Ad assegnare gli indirizzi IP agli host",
+          "perche": "Assegnare gli indirizzi è il compito del DHCP."
+        },
+        {
+          "optionId": "net-0034-d",
+          "testo": "A cifrare il traffico",
+          "perche": "Il NAT cambia gli indirizzi, non cifra il traffico."
+        }
+      ]
+    },
+    {
+      "id": "net-0035",
+      "rating": 1000,
+      "domanda": "Cosa indica il campo TTL di un pacchetto IP?",
+      "risposta_corretta": "Quanti router può ancora attraversare prima di essere scartato",
+      "spiegazione": "Il TTL scende di 1 a ogni router: a 0 il pacchetto viene scartato. Così un pacchetto non gira per sempre.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0035-b",
+          "testo": "Il tempo di vita della connessione TCP",
+          "perche": "Il TTL è nell'intestazione IP e riguarda il pacchetto, non la connessione TCP."
+        },
+        {
+          "optionId": "net-0035-c",
+          "testo": "La porta di destinazione",
+          "perche": "La porta di destinazione è nell'intestazione TCP o UDP."
+        },
+        {
+          "optionId": "net-0035-d",
+          "testo": "Il controllo degli errori",
+          "perche": "Il controllo degli errori è il campo checksum."
+        }
+      ]
+    },
+    {
+      "id": "net-0008",
+      "rating": 1050,
+      "domanda": "Quale protocollo assegna automaticamente un indirizzo IP agli host?",
+      "risposta_corretta": "DHCP",
+      "spiegazione": "Il DHCP assegna automaticamente agli host indirizzo IP, maschera, gateway e DNS.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0008-b",
+          "testo": "DNS",
+          "perche": "Il DNS traduce i nomi in indirizzi, non li assegna."
+        },
+        {
+          "optionId": "net-0008-c",
+          "testo": "ARP",
+          "perche": "ARP trova l'indirizzo MAC dato l'IP."
+        },
+        {
+          "optionId": "net-0008-d",
+          "testo": "ICMP",
+          "perche": "ICMP manda messaggi di errore e controllo."
+        }
+      ]
+    },
+    {
+      "id": "net-0036",
+      "rating": 1050,
+      "domanda": "Quale codice di stato HTTP indica che la risorsa non è stata trovata?",
+      "risposta_corretta": "404",
+      "spiegazione": "404 Not Found: la risorsa richiesta non esiste sul server.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0036-b",
+          "testo": "500",
+          "perche": "500 è un errore interno del server."
+        },
+        {
+          "optionId": "net-0036-c",
+          "testo": "200",
+          "perche": "200 vuol dire OK, risorsa trovata."
+        },
+        {
+          "optionId": "net-0036-d",
+          "testo": "301",
+          "perche": "301 vuol dire che la risorsa è stata spostata in modo permanente."
+        }
+      ]
+    },
+    {
+      "id": "net-0009",
+      "rating": 1100,
+      "domanda": "A cosa serve il protocollo ARP?",
+      "risposta_corretta": "A trovare l'indirizzo MAC dato l'indirizzo IP",
+      "spiegazione": "ARP chiede nella rete locale \"chi ha questo IP?\" e ottiene l'indirizzo MAC per spedire il frame.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0009-b",
+          "testo": "A trovare l'indirizzo IP dato il nome",
+          "perche": "Trovare l'IP dato il nome è il compito del DNS."
+        },
+        {
+          "optionId": "net-0009-c",
+          "testo": "Ad assegnare gli indirizzi IP",
+          "perche": "Assegnare gli indirizzi IP è il compito del DHCP."
+        },
+        {
+          "optionId": "net-0009-d",
+          "testo": "A instradare i pacchetti",
+          "perche": "Instradare i pacchetti è il compito dei router e di IP."
+        }
+      ]
+    },
+    {
+      "id": "net-0037",
+      "rating": 1100,
+      "domanda": "Quanti indirizzi utilizzabili dagli host ha una sottorete /30?",
+      "risposta_corretta": "2",
+      "spiegazione": "/30 lascia 2 bit agli host: 2² = 4 indirizzi, meno rete e broadcast = 2 utilizzabili.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0037-b",
+          "testo": "4",
+          "perche": "4 sono tutti gli indirizzi: vanno tolti quello di rete e quello di broadcast."
+        },
+        {
+          "optionId": "net-0037-c",
+          "testo": "30",
+          "perche": "30 sono i bit della parte di rete, non gli indirizzi."
+        },
+        {
+          "optionId": "net-0037-d",
+          "testo": "6",
+          "perche": "6 utilizzabili li ha una /29 (8 − 2)."
+        }
+      ]
+    },
+    {
+      "id": "net-0010",
+      "rating": 1150,
+      "domanda": "Quanti bit compongono un indirizzo MAC?",
+      "risposta_corretta": "48",
+      "spiegazione": "Un indirizzo MAC ha 48 bit, scritti come 6 byte in esadecimale (es. 00:1A:2B:3C:4D:5E).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0010-b",
+          "testo": "32",
+          "perche": "32 bit sono gli indirizzi IPv4."
+        },
+        {
+          "optionId": "net-0010-c",
+          "testo": "128",
+          "perche": "128 bit sono gli indirizzi IPv6."
+        },
+        {
+          "optionId": "net-0010-d",
+          "testo": "64",
+          "perche": "Il MAC classico ha 48 bit (esiste un formato da 64, ma non è quello delle schede Ethernet)."
+        }
+      ]
+    },
+    {
+      "id": "net-0038",
+      "rating": 1150,
+      "domanda": "Quale protocollo di routing è di tipo link-state (usa Dijkstra)?",
+      "risposta_corretta": "OSPF",
+      "spiegazione": "OSPF è link-state: ogni router conosce tutta la mappa della rete e calcola i percorsi con Dijkstra.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0038-b",
+          "testo": "RIP",
+          "perche": "RIP è distance vector (Bellman-Ford)."
+        },
+        {
+          "optionId": "net-0038-c",
+          "testo": "BGP",
+          "perche": "BGP è path vector e collega reti di organizzazioni diverse."
+        },
+        {
+          "optionId": "net-0038-d",
+          "testo": "ARP",
+          "perche": "ARP non è un protocollo di routing."
+        }
+      ]
+    },
+    {
+      "id": "net-0011",
+      "rating": 1200,
+      "domanda": "Quanti indirizzi utilizzabili dagli host ha una sottorete /24?",
+      "risposta_corretta": "254",
+      "spiegazione": "/24 lascia 8 bit agli host: 2⁸ = 256 indirizzi, meno rete e broadcast = 254.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0011-b",
+          "testo": "256",
+          "perche": "256 sono tutti gli indirizzi: vanno tolti quello di rete e quello di broadcast."
+        },
+        {
+          "optionId": "net-0011-c",
+          "testo": "255",
+          "perche": "Va tolto anche l'indirizzo di rete, non solo il broadcast."
+        },
+        {
+          "optionId": "net-0011-d",
+          "testo": "24",
+          "perche": "24 sono i bit della parte di rete."
+        }
+      ]
+    },
+    {
+      "id": "net-0039",
+      "rating": 1200,
+      "domanda": "Qual è l'indirizzo di broadcast della rete 192.168.1.0/24?",
+      "risposta_corretta": "192.168.1.255",
+      "spiegazione": "Il broadcast ha tutti i bit degli host a 1: in 192.168.1.0/24 è 192.168.1.255.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0039-b",
+          "testo": "192.168.1.0",
+          "perche": "192.168.1.0 è l'indirizzo della rete (bit degli host a 0)."
+        },
+        {
+          "optionId": "net-0039-c",
+          "testo": "255.255.255.0",
+          "perche": "255.255.255.0 è la maschera /24, non un indirizzo."
+        },
+        {
+          "optionId": "net-0039-d",
+          "testo": "192.168.1.1",
+          "perche": "192.168.1.1 è il primo indirizzo utilizzabile, spesso il router."
+        }
+      ]
+    },
+    {
+      "id": "net-0012",
+      "rating": 1250,
+      "domanda": "Quali segmenti compongono il three-way handshake di TCP?",
+      "risposta_corretta": "SYN, SYN-ACK, ACK",
+      "spiegazione": "Il client manda SYN, il server risponde SYN-ACK, il client conferma con ACK: la connessione è aperta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0012-b",
+          "testo": "SYN, ACK",
+          "perche": "Con due soli segmenti il server non sa se il client ha ricevuto la sua risposta."
+        },
+        {
+          "optionId": "net-0012-c",
+          "testo": "SYN, SYN-ACK, ACK, FIN",
+          "perche": "FIN serve a chiudere la connessione, non ad aprirla."
+        },
+        {
+          "optionId": "net-0012-d",
+          "testo": "HELLO, ACK, DATA",
+          "perche": "HELLO e DATA non sono segmenti TCP."
+        }
+      ]
+    },
+    {
+      "id": "net-0040",
+      "rating": 1250,
+      "domanda": "Cosa fa il controllo di congestione di TCP?",
+      "risposta_corretta": "Riduce la velocità di invio quando la rete è congestionata",
+      "spiegazione": "Il controllo di congestione rallenta l'invio quando la rete è congestionata (perdite, ritardi).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0040-b",
+          "testo": "Evita di saturare il buffer del ricevitore",
+          "perche": "Non saturare il buffer del ricevitore è il controllo di flusso."
+        },
+        {
+          "optionId": "net-0040-c",
+          "testo": "Corregge i bit errati",
+          "perche": "TCP rileva i segmenti errati col checksum e li fa ritrasmettere, ma non li corregge."
+        },
+        {
+          "optionId": "net-0040-d",
+          "testo": "Cifra i segmenti",
+          "perche": "TCP non cifra: per cifrare si usa TLS."
+        }
+      ]
+    },
+    {
+      "id": "net-0013",
+      "rating": 1300,
+      "domanda": "Quale protocollo usa il comando ping?",
+      "risposta_corretta": "ICMP",
+      "spiegazione": "ping manda messaggi ICMP Echo Request e aspetta gli Echo Reply.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0013-b",
+          "testo": "TCP",
+          "perche": "ping non usa TCP: non apre connessioni."
+        },
+        {
+          "optionId": "net-0013-c",
+          "testo": "UDP",
+          "perche": "ping non usa UDP: usa ICMP direttamente sopra IP."
+        },
+        {
+          "optionId": "net-0013-d",
+          "testo": "ARP",
+          "perche": "ARP trova gli indirizzi MAC."
+        }
+      ]
+    },
+    {
+      "id": "net-0041",
+      "rating": 1300,
+      "domanda": "Quale metodo HTTP serve a leggere una risorsa senza modificarla?",
+      "risposta_corretta": "GET",
+      "spiegazione": "GET legge una risorsa senza modificarla (è un metodo sicuro).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0041-b",
+          "testo": "POST",
+          "perche": "POST manda dati al server, di solito per creare qualcosa."
+        },
+        {
+          "optionId": "net-0041-c",
+          "testo": "PATCH",
+          "perche": "PATCH modifica una parte della risorsa."
+        },
+        {
+          "optionId": "net-0041-d",
+          "testo": "DELETE",
+          "perche": "DELETE elimina la risorsa."
+        }
+      ]
+    },
+    {
+      "id": "net-0042",
+      "rating": 1350,
+      "domanda": "Cosa fa Ethernet (CSMA/CD) dopo una collisione?",
+      "risposta_corretta": "Attende un tempo casuale (backoff esponenziale) prima di ritrasmettere",
+      "spiegazione": "Dopo una collisione Ethernet aspetta un tempo casuale, che cresce a ogni nuova collisione (backoff esponenziale).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0042-b",
+          "testo": "Ritrasmette subito",
+          "perche": "Se tutti ritrasmettessero subito si scontrerebbero di nuovo."
+        },
+        {
+          "optionId": "net-0042-c",
+          "testo": "Aspetta di ricevere il token",
+          "perche": "Il token si usa nelle reti token ring, non in Ethernet."
+        },
+        {
+          "optionId": "net-0042-d",
+          "testo": "Scarta definitivamente il frame",
+          "perche": "Il frame si scarta solo dopo troppi tentativi (16), non alla prima collisione."
+        }
+      ]
+    },
+    {
+      "id": "net-0014",
+      "rating": 1400,
+      "domanda": "Che tipo di indirizzo è 192.168.1.10?",
+      "risposta_corretta": "Privato",
+      "spiegazione": "192.168.0.0/16 è uno dei blocchi privati (con 10.0.0.0/8 e 172.16.0.0/12): non va su Internet senza NAT.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0014-b",
+          "testo": "Pubblico",
+          "perche": "Gli indirizzi 192.168.x.x sono riservati alle reti private, quindi non sono pubblici."
+        },
+        {
+          "optionId": "net-0014-c",
+          "testo": "Di loopback",
+          "perche": "Il loopback è 127.0.0.0/8."
+        },
+        {
+          "optionId": "net-0014-d",
+          "testo": "Multicast",
+          "perche": "Il multicast è 224.0.0.0–239.255.255.255."
+        }
+      ]
+    },
+    {
+      "id": "net-0043",
+      "rating": 1400,
+      "domanda": "Quale campo dell'intestazione TCP permette di riordinare i segmenti ricevuti?",
+      "risposta_corretta": "Numero di sequenza",
+      "spiegazione": "Il numero di sequenza dice la posizione dei byte nel flusso: così il ricevitore rimette i segmenti in ordine.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0043-b",
+          "testo": "Porta di destinazione",
+          "perche": "La porta di destinazione indica l'applicazione, non l'ordine."
+        },
+        {
+          "optionId": "net-0043-c",
+          "testo": "Checksum",
+          "perche": "Il checksum controlla gli errori."
+        },
+        {
+          "optionId": "net-0043-d",
+          "testo": "Finestra di ricezione",
+          "perche": "La finestra di ricezione serve al controllo di flusso."
+        }
+      ]
+    },
+    {
+      "id": "net-0015",
+      "rating": 1500,
+      "domanda": "Quale meccanismo di TCP evita di inviare più dati di quanti il ricevitore ne possa gestire?",
+      "risposta_corretta": "Controllo di flusso",
+      "spiegazione": "Il controllo di flusso: il ricevitore dice quanto spazio ha (finestra di ricezione) e il mittente non lo supera.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0015-b",
+          "testo": "Controllo di congestione",
+          "perche": "Il controllo di congestione protegge la rete, non il ricevitore."
+        },
+        {
+          "optionId": "net-0015-c",
+          "testo": "Checksum",
+          "perche": "Il checksum controlla gli errori."
+        },
+        {
+          "optionId": "net-0015-d",
+          "testo": "Frammentazione IP",
+          "perche": "La frammentazione IP divide i pacchetti troppo grandi per un collegamento."
+        }
+      ]
+    },
+    {
+      "id": "net-0044",
+      "rating": 1500,
+      "domanda": "Come cresce la finestra di congestione durante lo slow start di TCP?",
+      "risposta_corretta": "Esponenzialmente (raddoppia a ogni RTT) fino alla soglia",
+      "spiegazione": "Nello slow start la finestra raddoppia a ogni RTT (crescita esponenziale) fino alla soglia ssthresh.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0044-b",
+          "testo": "Linearmente, di un segmento per RTT",
+          "perche": "Un segmento per RTT è la crescita lineare dopo la soglia (congestion avoidance)."
+        },
+        {
+          "optionId": "net-0044-c",
+          "testo": "Resta costante",
+          "perche": "Nello slow start la finestra cresce."
+        },
+        {
+          "optionId": "net-0044-d",
+          "testo": "Si dimezza a ogni RTT",
+          "perche": "La finestra si dimezza dopo una perdita, non durante lo slow start."
+        }
+      ]
+    },
+    {
+      "id": "net-0045",
+      "rating": 1600,
+      "domanda": "Quale algoritmo usa un protocollo distance vector come RIP?",
+      "risposta_corretta": "Bellman-Ford",
+      "spiegazione": "I protocolli distance vector come RIP usano Bellman-Ford: ogni router impara le distanze dai vicini.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "net-0045-b",
+          "testo": "Dijkstra",
+          "perche": "Dijkstra lo usano i protocolli link-state come OSPF."
+        },
+        {
+          "optionId": "net-0045-c",
+          "testo": "Kruskal",
+          "perche": "Kruskal costruisce un albero di copertura minimo, non è un algoritmo di routing."
+        },
+        {
+          "optionId": "net-0045-d",
+          "testo": "Prim",
+          "perche": "Prim costruisce un albero di copertura minimo, non è un algoritmo di routing."
+        }
+      ]
+    }
+  ]
+}
