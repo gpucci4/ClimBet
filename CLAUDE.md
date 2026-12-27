@@ -28,6 +28,8 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
 - **Per Pucci — da fare nel backend** (non toccato da Nitti): campi opzionali `questions.explanation` e
   `questions.distractors[].why` (contratti Mongo + seed, si possono riempire da `docs/spiegazioni/*.json`) e in
   `AnswerResult` `explanation` + `chosenWhy` (`openapi.yaml`). Finché mancano, il gioco vero funziona come oggi.
+- **Per Pucci — banca domande (piccolo):** in `fis-0038` la risposta corretta contiene «Q_interna/ε₀» con il trattino
+  basso; meglio «Q interna / ε₀» (o «Q_int»). Spiegazioni pronte e controllate: Analisi matematica e Fisica.
 - Test frontend 42/42 e build ok (provati in Docker con `node:22-alpine`).
 
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]

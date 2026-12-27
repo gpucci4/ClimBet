@@ -1,6 +1,6 @@
 {
   "categoria": "Fisica",
-  "stato": "BOZZA da controllare (preparata con Claude il 27 dic 2026, vedi README.md)",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "fis-0016",
@@ -94,7 +94,7 @@
         {
           "optionId": "fis-0019-d",
           "testo": "30 km/h",
-          "perche": "Hai diviso per 4 invece che per 2."
+          "perche": "Hai diviso per 2 due volte (120 / 2 / 2)."
         }
       ]
     },
@@ -166,7 +166,7 @@
         {
           "optionId": "fis-0022-d",
           "testo": "P = m",
-          "perche": "Massa e peso sono grandezze diverse: il peso è una forza (in newton)."
+          "perche": "Massa e peso sono grandezze diverse: la massa si misura in kg, il peso è una forza e si misura in newton."
         }
       ]
     },
@@ -209,7 +209,7 @@
         {
           "optionId": "fis-0024-c",
           "testo": "P = I/V",
-          "perche": "I/V è l'inverso della resistenza (conduttanza)."
+          "perche": "I/V è l'inverso della resistenza, non la potenza."
         },
         {
           "optionId": "fis-0024-d",
@@ -238,7 +238,7 @@
         {
           "optionId": "fis-0025-d",
           "testo": "Quadruplica",
-          "perche": "a è inversamente proporzionale a m, non al suo quadrato (e diminuisce)."
+          "perche": "L'accelerazione diminuisce, non aumenta: con massa doppia si dimezza."
         }
       ]
     },
@@ -511,7 +511,7 @@
       "rating": 900,
       "domanda": "In un urto perfettamente anelastico, quale grandezza totale si conserva?",
       "risposta_corretta": "La quantità di moto",
-      "spiegazione": "In ogni urto, se non ci sono forze esterne, si conserva la quantità di moto totale; nell'urto anelastico no l'energia cinetica.",
+      "spiegazione": "In ogni urto, se non ci sono forze esterne, si conserva la quantità di moto totale; nell'urto anelastico non si conserva l'energia cinetica.",
       "risposte_sbagliate": [
         {
           "optionId": "fis-0032-b",
@@ -646,7 +646,7 @@
         {
           "optionId": "fis-0035-d",
           "testo": "4,9 m/s",
-          "perche": "4,9 è ½·g: ½·g·t² dà lo spazio percorso, non la velocità."
+          "perche": "4,9 è il valore di ½·g, che compare nella formula dello spazio (½·g·t²); la velocità è g·t."
         }
       ]
     },
