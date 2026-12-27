@@ -7,13 +7,14 @@ export default function TutorialDoneScreen({ session, onContinue, loading }) {
       <span className="tag tag--accent">Tutorial finito</span>
       <h1 className="title">Ora si fa sul serio</h1>
       <p className="lead">
-        Abbiamo una prima stima del tuo livello. Da qui in poi la partita non finisce mai: si adatta a te mentre giochi.
+        Abbiamo una prima stima del tuo livello. Da qui in poi la partita si adatta a te mentre giochi e finisce quando
+        il tuo livello è stabilito.
       </p>
 
       <ul className="steps">
         <li>
           <strong>Ora si punta:</strong> su ogni domanda scommetti parte del saldo. Se indovini vinci la puntata, se
-          sbagli la perdi. La puntata minima è il 20% del saldo ({minStake(session.balance)} punti adesso).
+          sbagli la perdi. Si punta a multipli di 100, minimo {minStake(session.balance)} punti.
         </li>
         <li>
           <strong>Punta tanto solo se sei sicuro.</strong> Quanto punti ci dice anche quanto sei sicuro della risposta.
@@ -22,7 +23,8 @@ export default function TutorialDoneScreen({ session, onContinue, loading }) {
           <strong>La difficoltà cambia</strong> in base a come rispondi, quanto punti e quanto ci metti.
         </li>
         <li>
-          <strong>A volte c'è un timer:</strong> rispondi prima che scada.
+          <strong>C'è sempre un timer:</strong> rispondi prima che scada. Il tempo cambia un po' da una domanda
+          all'altra (circa mezzo minuto).
         </li>
         <li>
           <strong>Puoi fermarti quando vuoi</strong> con "Termina partita" e vedere dove ti posizioni rispetto agli

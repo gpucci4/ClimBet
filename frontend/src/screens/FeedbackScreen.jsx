@@ -66,15 +66,15 @@ export default function FeedbackScreen({ question, answer, onNext, onEnd, loadin
 }
 
 // Sempre, se c'è una spiegazione:
-//   giusta       → "Corretto! <spiegazione>"
-//   sbagliata    → "Sbagliato! Hai scelto «x»: <perché è sbagliata>" + "La risposta giusta è «y»: <spiegazione>"
-//   tempo scaduto → "Tempo scaduto!" + "La risposta giusta è «y»: <spiegazione>"
+//   giusta        → "Corretto! <spiegazione>" (senza titolo)
+//   sbagliata     → "Sbagliato! Hai scelto «x»: <perché è sbagliata>", titolo "Perché?",
+//                   "La risposta giusta è «y»: <spiegazione>"
+//   tempo scaduto → "Tempo scaduto!", titolo "Perché?", "La risposta giusta è «y»: <spiegazione>"
 function WhyBox({ box }) {
   if (!box) return null;
   const rightAnswer = box.correctText && <strong>La risposta giusta è «{box.correctText}»: </strong>;
   return (
     <section className={`why ${box.correct ? 'why--ok' : 'why--ko'}`}>
-      <h3 className="why__title">Perché?</h3>
       {box.correct ? (
         <p>
           <strong className="why__ok">Corretto! </strong>
@@ -88,10 +88,13 @@ function WhyBox({ box }) {
             {box.chosen?.why}
           </p>
           {box.explanation ? (
-            <p>
-              {rightAnswer}
-              {box.explanation}
-            </p>
+            <>
+              <h3 className="why__title">Perché?</h3>
+              <p>
+                {rightAnswer}
+                {box.explanation}
+              </p>
+            </>
           ) : (
             box.correctText && <p>La risposta giusta è «{box.correctText}».</p>
           )}

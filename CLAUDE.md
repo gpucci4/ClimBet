@@ -41,6 +41,11 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
     esistente: 360 domande con spiegazione, rating invariati, riquadro "Perché?" nel gioco vero.
   Spiegazioni pronte e controllate: tutte e 8 le materie (`docs/spiegazioni/`).
 - Test frontend 43/43 e build ok (provati in Docker con `node:22-alpine`).
+- **Per Senapo — ritocchi dopo una prova di Nitti (27 dic, sera):** nel riquadro il titolo "Perché?" ora compare solo
+  se la risposta è sbagliata, tra *"Sbagliato! Hai scelto…"* e *"La risposta giusta è…"*; se è giusta resta solo
+  *"Corretto! …"*. In `TutorialDoneScreen.jsx` tolti due testi vecchi: "la puntata minima è il 20% del saldo" (ora
+  multipli di 100, minimo 100) e "la partita non finisce mai" (ora finisce quando il livello è stabilito); "A volte c'è
+  un timer" → "C'è sempre un timer" (in partita il tempo c'è sempre, circa 30 s).
 
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
 **Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola
