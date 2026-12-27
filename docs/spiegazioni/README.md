@@ -4,8 +4,9 @@ Dopo ogni risposta, giusta o sbagliata, il giocatore vede **perché** la rispost
 sbagliato, **perché la sua scelta è sbagliata**. Rispondere giusto per caso diventa così un'occasione per imparare.
 
 ## Stato
-- `analisi-matematica.json`: **bozza** di prova (45 domande), da controllare prima di usarla.
-- Le altre 7 materie si fanno dopo che il gruppo ha approvato tono e lunghezza.
+- `analisi-matematica.json`: **bozza** (45 domande), controllata da Nitti il 26 dic (correzioni applicate).
+- `fisica.json`: **bozza** (45 domande, 27 dic), da controllare.
+- Proposta approvata (Pucci 27 dic): le altre materie si preparano una alla volta, ognuna va controllata.
 
 ## Formato (una voce per domanda, ordinate per difficoltà)
 ```json
