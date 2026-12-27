@@ -28,8 +28,12 @@ const QUESTIONS = [
 
 const START_BALANCE = 1000;
 const CALIBRATION_TOTAL = 6; // come il backend a engine spento (con l'engine: da 5 a 8)
+const CALIBRATION_MIN = 5;
+const CALIBRATION_MAX = 8;
 const TIME_LIMITS = [30000, 40000]; // timer di riserva del backend
-const PLAYING_UNTIL_CONVERGED = 12; // dopo 12 domande di partita il mock chiude con rating_converged
+// Dopo 26 domande di partita il mock chiude con rating_converged: con le materie a rotazione sono 4 risposte per
+// materia, come il minimo dell'engine, così la schermata finale mostra le etichette per materia.
+const PLAYING_UNTIL_CONVERGED = 26;
 
 const STAKE_MESSAGES = {
   INVALID_STAKE: 'Puntata non valida',
@@ -94,6 +98,8 @@ function state(s) {
     balance: s.balance,
     questionsAnswered: s.answers.length,
     calibrationTotal: CALIBRATION_TOTAL,
+    calibrationMin: CALIBRATION_MIN,
+    calibrationMax: CALIBRATION_MAX,
   };
 }
 
@@ -123,7 +129,43 @@ function result(s) {
     finalBalance: s.balance,
     endReason: s.endReason ?? null,
     population: { percentile, mean, stdDev, histogram },
+    categories: mockCategories(s.answers, rating),
   };
+}
+
+// Etichette con le stesse regole di backend/src/game/categories.js (copiate: la build del frontend non vede il backend)
+function strengthOf({ rating, rd, answers }, finalRating) {
+  if (answers < 3) return 'few_answers';
+  const margin = Math.max(100, rd);
+  if (rating >= finalRating + margin) return 'strong';
+  if (rating <= finalRating - margin) return 'weak';
+  return 'average';
+}
+
+// Rating per materia finto (rating generale spostato dalla % di giuste nella materia), già ordinato come fa il
+// backend: dalla più forte alla più debole, quelle con poche risposte in fondo.
+function mockCategories(answers, rating) {
+  const accuracy = answers.length ? answers.filter((a) => a.correct).length / answers.length : 0;
+  const byCategory = {};
+  for (const a of answers) {
+    const c = (byCategory[a.category] ??= { right: 0, answers: 0 });
+    c.answers += 1;
+    if (a.correct) c.right += 1;
+  }
+  const results = {};
+  for (const [category, c] of Object.entries(byCategory)) {
+    const item = { category, rating: Math.round(rating + (c.right / c.answers - accuracy) * 600), answers: c.answers };
+    results[category] = { ...item, strength: strengthOf({ ...item, rd: 80 }, rating) };
+  }
+  const few = (c) => (c.strength === 'few_answers' ? 1 : 0);
+  return Object.values(results).sort((x, y) => few(x) - few(y) || y.rating - x.rating);
+}
+
+// Materia a rotazione (quella uscita meno volte), domanda a caso dentro la materia
+function nextMockQuestion(answers) {
+  const count = (cat) => answers.filter((a) => a.category === cat).length;
+  const min = Math.min(...QUESTIONS.map((q) => count(q.category)));
+  return pick(QUESTIONS.filter((q) => count(q.category) === min));
 }
 
 export const mockApi = {
@@ -152,11 +194,12 @@ export const mockApi = {
     const s = getOrFail(sessionId);
     if (s.phase === 'ended') fail('SESSION_ENDED', 'La partita è finita');
     if (!s.pending) {
-      const q = pick(QUESTIONS);
+      const q = nextMockQuestion(s.answers);
       const options = q.options.map((text, i) => ({ optionId: `${q.questionId}-o${i}`, text }));
       s.pending = {
         servedId: id('served'),
         questionId: q.questionId,
+        category: q.category,
         correctOptionId: options[0].optionId,
         served: {
           questionId: q.questionId,
@@ -184,7 +227,7 @@ export const mockApi = {
     const correct = optionId === s.pending.correctOptionId;
     const delta = isTutorial ? 0 : correct ? stake : -stake;
     s.balance += delta;
-    s.answers.push({ questionId: s.pending.questionId, correct, stake });
+    s.answers.push({ questionId: s.pending.questionId, category: s.pending.category, correct, stake });
     const correctOptionId = s.pending.correctOptionId;
     s.pending = null;
 
