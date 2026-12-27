@@ -1,6 +1,6 @@
 {
   "categoria": "Sistemi operativi",
-  "stato": "BOZZA da controllare (preparata con Claude il 27 dic 2026, vedi README.md)",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "os-0016",
@@ -396,7 +396,7 @@
         {
           "optionId": "os-0029-b",
           "testo": "Lettura, scrittura, eliminazione",
-          "perche": "w è scrittura; l'eliminazione dipende dal permesso w sulla cartella."
+          "perche": "x è esecuzione: non esiste un permesso di eliminazione (cancellare dipende da w sulla cartella)."
         },
         {
           "optionId": "os-0029-c",
@@ -1030,7 +1030,7 @@
         {
           "optionId": "os-0044-d",
           "testo": "Un deadlock tra processi con priorità diverse",
-          "perche": "Non è un deadlock: prima o poi si sblocca, ma in ritardo."
+          "perche": "Non è un deadlock: la risorsa prima o poi si libera, ma senza rimedi (es. ereditarietà della priorità) il ritardo può essere molto lungo."
         }
       ]
     },

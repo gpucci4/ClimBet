@@ -32,9 +32,10 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   basso; meglio «Q interna / ε₀» (o «Q_int»). In `prog-0001` l'opzione «}» ha uno spazio davanti (« }»).
   In `asd-0015` aggiungere «nel caso peggiore» alla domanda (in media l'inserimento in uno heap è O(1)).
   In `db-0026` e `db-0035` aggiungere «in SQL standard» alla domanda (Oracle accetta `SELECT UNIQUE`, in PostgreSQL
-  `END` vuol dire COMMIT).
+  `END` vuol dire COMMIT). In `os-0003` sostituire l'opzione «dir» (in Linux esiste, è in GNU coreutils) con un
+  comando inesistente, es. «list».
   Spiegazioni pronte e controllate: Analisi matematica, Fisica, Programmazione, Algoritmi e strutture dati, Basi di dati,
-  Reti di calcolatori.
+  Reti di calcolatori, Sistemi operativi.
 - Test frontend 42/42 e build ok (provati in Docker con `node:22-alpine`).
 
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
