@@ -1068,7 +1068,7 @@
         {
           "optionId": "fis-0045-b",
           "testo": "2π·√(L·C)",
-          "perche": "È l'inverso del risultato giusto."
+          "perche": "2π·√(L·C) è il periodo di oscillazione, cioè l'inverso della frequenza."
         },
         {
           "optionId": "fis-0045-c",
