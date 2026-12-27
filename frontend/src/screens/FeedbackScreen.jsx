@@ -65,27 +65,37 @@ export default function FeedbackScreen({ question, answer, onNext, onEnd, loadin
   );
 }
 
-// Sempre, se c'è una spiegazione: "Corretto!" + spiegazione, oppure perché la scelta è sbagliata + la risposta giusta
+// Sempre, se c'è una spiegazione:
+//   giusta       → "Corretto! <spiegazione>"
+//   sbagliata    → "Sbagliato! Hai scelto «x»: <perché è sbagliata>" + "La risposta giusta è «y»: <spiegazione>"
+//   tempo scaduto → "Tempo scaduto!" + "La risposta giusta è «y»: <spiegazione>"
 function WhyBox({ box }) {
   if (!box) return null;
+  const rightAnswer = box.correctText && <strong>La risposta giusta è «{box.correctText}»: </strong>;
   return (
     <section className={`why ${box.correct ? 'why--ok' : 'why--ko'}`}>
       <h3 className="why__title">Perché?</h3>
-      {box.chosen && (
-        <p className="why__chosen">
-          {box.chosen.text ? <>Hai scelto «{box.chosen.text}»: </> : null}
-          {box.chosen.why}
-        </p>
-      )}
-      {box.explanation && (
-        <p className="why__explanation">
-          {box.correct ? (
-            <strong className="why__ok">Corretto! </strong>
-          ) : (
-            box.correctText && <strong>La risposta giusta è «{box.correctText}»: </strong>
-          )}
+      {box.correct ? (
+        <p>
+          <strong className="why__ok">Corretto! </strong>
           {box.explanation}
         </p>
+      ) : (
+        <>
+          <p className="why__chosen">
+            <strong>{box.timedOut ? 'Tempo scaduto!' : 'Sbagliato!'}</strong>
+            {box.chosen?.text && <> Hai scelto «{box.chosen.text}»{box.chosen.why ? ': ' : '.'}</>}
+            {box.chosen?.why}
+          </p>
+          {box.explanation ? (
+            <p>
+              {rightAnswer}
+              {box.explanation}
+            </p>
+          ) : (
+            box.correctText && <p>La risposta giusta è «{box.correctText}».</p>
+          )}
+        </>
       )}
     </section>
   );
