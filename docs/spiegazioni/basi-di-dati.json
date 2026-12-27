@@ -1,0 +1,1086 @@
+{
+  "categoria": "Basi di dati",
+  "stato": "BOZZA da controllare (preparata con Claude il 27 dic 2026, vedi README.md)",
+  "domande": [
+    {
+      "id": "db-0016",
+      "rating": 500,
+      "domanda": "Come si chiama una riga di una tabella relazionale?",
+      "risposta_corretta": "Tupla",
+      "spiegazione": "Nel modello relazionale una riga si chiama tupla: un elenco di valori, uno per ogni attributo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0016-b",
+          "testo": "Attributo",
+          "perche": "L'attributo è una colonna, non una riga."
+        },
+        {
+          "optionId": "db-0016-c",
+          "testo": "Dominio",
+          "perche": "Il dominio è l'insieme dei valori ammessi per un attributo."
+        },
+        {
+          "optionId": "db-0016-d",
+          "testo": "Schema",
+          "perche": "Lo schema descrive la struttura (nome e attributi), non una riga."
+        }
+      ]
+    },
+    {
+      "id": "db-0017",
+      "rating": 500,
+      "domanda": "Come si chiama una colonna di una tabella relazionale?",
+      "risposta_corretta": "Attributo",
+      "spiegazione": "Una colonna si chiama attributo: ha un nome e un dominio di valori ammessi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0017-b",
+          "testo": "Tupla",
+          "perche": "La tupla è una riga, non una colonna."
+        },
+        {
+          "optionId": "db-0017-c",
+          "testo": "Chiave",
+          "perche": "Una chiave è un insieme di attributi che identifica le righe, non una colonna qualunque."
+        },
+        {
+          "optionId": "db-0017-d",
+          "testo": "Istanza",
+          "perche": "L'istanza è il contenuto della tabella in un certo momento."
+        }
+      ]
+    },
+    {
+      "id": "db-0018",
+      "rating": 550,
+      "domanda": "Quale comando SQL elimina righe da una tabella?",
+      "risposta_corretta": "DELETE",
+      "spiegazione": "DELETE FROM tabella WHERE … elimina le righe che rispettano la condizione; la tabella resta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0018-b",
+          "testo": "DROP",
+          "perche": "DROP elimina l'intera tabella, struttura compresa."
+        },
+        {
+          "optionId": "db-0018-c",
+          "testo": "REMOVE",
+          "perche": "REMOVE non è un comando SQL."
+        },
+        {
+          "optionId": "db-0018-d",
+          "testo": "ERASE",
+          "perche": "ERASE non è un comando SQL."
+        }
+      ]
+    },
+    {
+      "id": "db-0019",
+      "rating": 550,
+      "domanda": "Quale comando SQL modifica righe già presenti in una tabella?",
+      "risposta_corretta": "UPDATE",
+      "spiegazione": "UPDATE tabella SET colonna = valore WHERE … cambia i valori delle righe esistenti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0019-b",
+          "testo": "ALTER",
+          "perche": "ALTER modifica la struttura della tabella (colonne, vincoli), non i dati."
+        },
+        {
+          "optionId": "db-0019-c",
+          "testo": "MODIFY",
+          "perche": "MODIFY si usa dentro ALTER TABLE in alcuni DBMS, non per cambiare righe."
+        },
+        {
+          "optionId": "db-0019-d",
+          "testo": "CHANGE",
+          "perche": "CHANGE non è un comando SQL per modificare righe."
+        }
+      ]
+    },
+    {
+      "id": "db-0020",
+      "rating": 600,
+      "domanda": "Quale clausola SQL ordina il risultato di una query?",
+      "risposta_corretta": "ORDER BY",
+      "spiegazione": "ORDER BY colonna ordina il risultato (ASC crescente, il default, o DESC decrescente).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0020-b",
+          "testo": "GROUP BY",
+          "perche": "GROUP BY raggruppa le righe, non le ordina."
+        },
+        {
+          "optionId": "db-0020-c",
+          "testo": "SORT BY",
+          "perche": "SORT BY non fa parte dello standard SQL."
+        },
+        {
+          "optionId": "db-0020-d",
+          "testo": "ARRANGE",
+          "perche": "ARRANGE non è una clausola SQL."
+        }
+      ]
+    },
+    {
+      "id": "db-0021",
+      "rating": 600,
+      "domanda": "Cosa significa la sigla SQL?",
+      "risposta_corretta": "Structured Query Language",
+      "spiegazione": "SQL sta per Structured Query Language, il linguaggio standard delle basi di dati relazionali.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0021-b",
+          "testo": "Simple Query Language",
+          "perche": "La S sta per Structured, non Simple."
+        },
+        {
+          "optionId": "db-0021-c",
+          "testo": "Sequential Query Logic",
+          "perche": "Le parole giuste sono Structured Query Language."
+        },
+        {
+          "optionId": "db-0021-d",
+          "testo": "Standard Question Language",
+          "perche": "La S sta per Structured e la Q per Query, non Question."
+        }
+      ]
+    },
+    {
+      "id": "db-0022",
+      "rating": 600,
+      "domanda": "Che cos'è un DBMS?",
+      "risposta_corretta": "Il software che gestisce una base di dati",
+      "spiegazione": "Un DBMS (Database Management System) è il software che memorizza i dati e ne gestisce accesso, sicurezza e transazioni.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0022-b",
+          "testo": "Un linguaggio di interrogazione",
+          "perche": "Il linguaggio di interrogazione è SQL, che il DBMS esegue."
+        },
+        {
+          "optionId": "db-0022-c",
+          "testo": "Un file che contiene dati",
+          "perche": "I file contengono i dati, ma è il DBMS a gestirli."
+        },
+        {
+          "optionId": "db-0022-d",
+          "testo": "Un tipo di tabella",
+          "perche": "Le tabelle sono gestite dal DBMS, non lo sono."
+        }
+      ]
+    },
+    {
+      "id": "db-0023",
+      "rating": 650,
+      "domanda": "Quale comando SQL crea una nuova tabella?",
+      "risposta_corretta": "CREATE TABLE",
+      "spiegazione": "CREATE TABLE nome (colonna tipo, …) crea una nuova tabella.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0023-b",
+          "testo": "INSERT TABLE",
+          "perche": "INSERT aggiunge righe a una tabella che esiste già."
+        },
+        {
+          "optionId": "db-0023-c",
+          "testo": "NEW TABLE",
+          "perche": "NEW non è una parola chiave SQL."
+        },
+        {
+          "optionId": "db-0023-d",
+          "testo": "MAKE TABLE",
+          "perche": "MAKE non è una parola chiave SQL."
+        }
+      ]
+    },
+    {
+      "id": "db-0024",
+      "rating": 650,
+      "domanda": "Quale funzione SQL calcola la media dei valori di una colonna?",
+      "risposta_corretta": "AVG",
+      "spiegazione": "AVG(colonna) calcola la media (average) dei valori.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0024-b",
+          "testo": "SUM",
+          "perche": "SUM calcola la somma, non la media."
+        },
+        {
+          "optionId": "db-0024-c",
+          "testo": "MEAN",
+          "perche": "MEAN non è una funzione SQL standard."
+        },
+        {
+          "optionId": "db-0024-d",
+          "testo": "COUNT",
+          "perche": "COUNT conta le righe."
+        }
+      ]
+    },
+    {
+      "id": "db-0025",
+      "rating": 650,
+      "domanda": "Cosa restituisce SELECT * FROM studenti?",
+      "risposta_corretta": "Tutte le colonne di tutte le righe di studenti",
+      "spiegazione": "SELECT * prende tutte le colonne; senza WHERE prende tutte le righe della tabella.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0025-b",
+          "testo": "Il numero di righe di studenti",
+          "perche": "Il numero di righe si ottiene con SELECT COUNT(*)."
+        },
+        {
+          "optionId": "db-0025-c",
+          "testo": "Solo la prima riga",
+          "perche": "Senza WHERE o LIMIT non c'è niente che limiti le righe."
+        },
+        {
+          "optionId": "db-0025-d",
+          "testo": "Solo i nomi delle colonne",
+          "perche": "SELECT restituisce i dati, non solo i nomi delle colonne."
+        }
+      ]
+    },
+    {
+      "id": "db-0001",
+      "rating": 700,
+      "domanda": "Quale comando SQL si usa per leggere dati da una tabella?",
+      "risposta_corretta": "SELECT",
+      "spiegazione": "SELECT legge i dati: SELECT colonne FROM tabella.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0001-b",
+          "testo": "GET",
+          "perche": "GET non è un comando SQL."
+        },
+        {
+          "optionId": "db-0001-c",
+          "testo": "READ",
+          "perche": "READ non è un comando SQL."
+        },
+        {
+          "optionId": "db-0001-d",
+          "testo": "FETCH",
+          "perche": "FETCH si usa con i cursori o per limitare le righe, non per leggere da una tabella."
+        }
+      ]
+    },
+    {
+      "id": "db-0026",
+      "rating": 700,
+      "domanda": "Quale parola chiave SQL elimina le righe duplicate dal risultato?",
+      "risposta_corretta": "DISTINCT",
+      "spiegazione": "SELECT DISTINCT colonna restituisce ogni valore una volta sola.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0026-b",
+          "testo": "UNIQUE",
+          "perche": "UNIQUE è un vincolo sulla tabella, non una parola chiave della SELECT standard."
+        },
+        {
+          "optionId": "db-0026-c",
+          "testo": "GROUP",
+          "perche": "GROUP BY raggruppa per calcolare aggregati, non è la parola chiave per i duplicati."
+        },
+        {
+          "optionId": "db-0026-d",
+          "testo": "DIFFERENT",
+          "perche": "DIFFERENT non è una parola chiave SQL."
+        }
+      ]
+    },
+    {
+      "id": "db-0027",
+      "rating": 700,
+      "domanda": "Che tipo di base di dati è MongoDB?",
+      "risposta_corretta": "NoSQL orientata ai documenti",
+      "spiegazione": "MongoDB è un database NoSQL che salva documenti in formato simile a JSON (BSON), senza tabelle fisse.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0027-b",
+          "testo": "Relazionale",
+          "perche": "I database relazionali usano tabelle e SQL; MongoDB no."
+        },
+        {
+          "optionId": "db-0027-c",
+          "testo": "A grafo",
+          "perche": "I database a grafo (come Neo4j) salvano nodi e archi."
+        },
+        {
+          "optionId": "db-0027-d",
+          "testo": "Un foglio di calcolo",
+          "perche": "Un foglio di calcolo non è un database."
+        }
+      ]
+    },
+    {
+      "id": "db-0002",
+      "rating": 750,
+      "domanda": "Quale comando SQL aggiunge nuove righe a una tabella?",
+      "risposta_corretta": "INSERT",
+      "spiegazione": "INSERT INTO tabella VALUES (…) aggiunge nuove righe.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0002-b",
+          "testo": "UPDATE",
+          "perche": "UPDATE modifica righe esistenti, non ne aggiunge."
+        },
+        {
+          "optionId": "db-0002-c",
+          "testo": "CREATE",
+          "perche": "CREATE crea oggetti come le tabelle, non righe."
+        },
+        {
+          "optionId": "db-0002-d",
+          "testo": "ADD",
+          "perche": "ADD si usa in ALTER TABLE per aggiungere colonne, non righe."
+        }
+      ]
+    },
+    {
+      "id": "db-0028",
+      "rating": 750,
+      "domanda": "Quale operatore SQL confronta una stringa con un modello come 'Ma%'?",
+      "risposta_corretta": "LIKE",
+      "spiegazione": "LIKE confronta con un modello: % sta per qualunque sequenza di caratteri, _ per un carattere. 'Ma%' = inizia con Ma.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0028-b",
+          "testo": "IN",
+          "perche": "IN confronta con un elenco di valori, non con un modello."
+        },
+        {
+          "optionId": "db-0028-c",
+          "testo": "BETWEEN",
+          "perche": "BETWEEN controlla un intervallo di valori."
+        },
+        {
+          "optionId": "db-0028-d",
+          "testo": "MATCH",
+          "perche": "MATCH non è l'operatore standard per questi modelli."
+        }
+      ]
+    },
+    {
+      "id": "db-0003",
+      "rating": 800,
+      "domanda": "Quale clausola SQL filtra le righe di una query?",
+      "risposta_corretta": "WHERE",
+      "spiegazione": "WHERE filtra le righe prima di raggruppare o restituire il risultato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0003-b",
+          "testo": "HAVING",
+          "perche": "HAVING filtra i gruppi dopo GROUP BY, non le singole righe."
+        },
+        {
+          "optionId": "db-0003-c",
+          "testo": "ORDER BY",
+          "perche": "ORDER BY ordina, non filtra."
+        },
+        {
+          "optionId": "db-0003-d",
+          "testo": "GROUP BY",
+          "perche": "GROUP BY raggruppa, non filtra."
+        }
+      ]
+    },
+    {
+      "id": "db-0029",
+      "rating": 800,
+      "domanda": "Cosa fa il comando SQL DROP TABLE?",
+      "risposta_corretta": "Elimina la tabella con tutti i suoi dati",
+      "spiegazione": "DROP TABLE elimina la tabella: struttura e dati.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0029-b",
+          "testo": "Svuota la tabella lasciandone la struttura",
+          "perche": "Svuotare la tabella lasciando la struttura si fa con DELETE o TRUNCATE."
+        },
+        {
+          "optionId": "db-0029-c",
+          "testo": "Elimina una colonna",
+          "perche": "Una colonna si elimina con ALTER TABLE … DROP COLUMN."
+        },
+        {
+          "optionId": "db-0029-d",
+          "testo": "Rinomina la tabella",
+          "perche": "Si rinomina con ALTER TABLE … RENAME."
+        }
+      ]
+    },
+    {
+      "id": "db-0004",
+      "rating": 850,
+      "domanda": "Cos'è una chiave primaria?",
+      "risposta_corretta": "Uno o più attributi che identificano ogni riga in modo univoco",
+      "spiegazione": "La chiave primaria è un insieme minimo di attributi che identifica ogni riga: niente duplicati e niente NULL.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0004-b",
+          "testo": "Un attributo che fa riferimento a un'altra tabella",
+          "perche": "L'attributo che fa riferimento a un'altra tabella è la chiave esterna."
+        },
+        {
+          "optionId": "db-0004-c",
+          "testo": "Il primo attributo della tabella",
+          "perche": "La chiave primaria non deve per forza essere il primo attributo."
+        },
+        {
+          "optionId": "db-0004-d",
+          "testo": "Un indice usato solo per ordinare",
+          "perche": "Serve a identificare le righe, non solo a ordinarle."
+        }
+      ]
+    },
+    {
+      "id": "db-0030",
+      "rating": 850,
+      "domanda": "Nel modello Entità-Relazione, cosa rappresenta un rombo?",
+      "risposta_corretta": "Un'associazione (relazione)",
+      "spiegazione": "Nel diagramma ER il rombo è un'associazione (relazione) tra entità.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0030-b",
+          "testo": "Un'entità",
+          "perche": "Le entità si disegnano con i rettangoli."
+        },
+        {
+          "optionId": "db-0030-c",
+          "testo": "Un attributo",
+          "perche": "Gli attributi si disegnano con piccoli cerchi o ovali."
+        },
+        {
+          "optionId": "db-0030-d",
+          "testo": "Una chiave",
+          "perche": "La chiave si indica con un cerchio pieno o sottolineando l'attributo."
+        }
+      ]
+    },
+    {
+      "id": "db-0005",
+      "rating": 900,
+      "domanda": "Cos'è una chiave esterna?",
+      "risposta_corretta": "Un attributo che fa riferimento alla chiave primaria di un'altra tabella",
+      "spiegazione": "Una chiave esterna contiene valori della chiave primaria di un'altra tabella: collega le tabelle (integrità referenziale).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0005-b",
+          "testo": "Un attributo che identifica ogni riga in modo univoco",
+          "perche": "Identificare ogni riga in modo univoco è il compito della chiave primaria."
+        },
+        {
+          "optionId": "db-0005-c",
+          "testo": "Una chiave cifrata",
+          "perche": "\"Esterna\" vuol dire che rimanda a un'altra tabella, non che è cifrata."
+        },
+        {
+          "optionId": "db-0005-d",
+          "testo": "Un attributo che non può mai essere NULL",
+          "perche": "Una chiave esterna può essere NULL, se non si collega a nessuna riga."
+        }
+      ]
+    },
+    {
+      "id": "db-0031",
+      "rating": 900,
+      "domanda": "Quale vincolo SQL impedisce che un attributo abbia valore nullo?",
+      "risposta_corretta": "NOT NULL",
+      "spiegazione": "NOT NULL obbliga ad avere sempre un valore in quella colonna.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0031-b",
+          "testo": "UNIQUE",
+          "perche": "UNIQUE impedisce i duplicati, ma ammette i NULL."
+        },
+        {
+          "optionId": "db-0031-c",
+          "testo": "DEFAULT",
+          "perche": "DEFAULT dà un valore quando non se ne specifica uno, ma non vieta NULL."
+        },
+        {
+          "optionId": "db-0031-d",
+          "testo": "FOREIGN KEY",
+          "perche": "FOREIGN KEY collega a un'altra tabella."
+        }
+      ]
+    },
+    {
+      "id": "db-0032",
+      "rating": 900,
+      "domanda": "Cosa restituisce SELECT COUNT(*) su una tabella vuota?",
+      "risposta_corretta": "0",
+      "spiegazione": "COUNT(*) conta le righe: in una tabella vuota sono 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0032-b",
+          "testo": "NULL",
+          "perche": "COUNT non restituisce mai NULL: altre funzioni come SUM o AVG su zero righe sì."
+        },
+        {
+          "optionId": "db-0032-c",
+          "testo": "Un errore",
+          "perche": "Contare zero righe è un'operazione valida."
+        },
+        {
+          "optionId": "db-0032-d",
+          "testo": "1",
+          "perche": "Non c'è nessuna riga da contare."
+        }
+      ]
+    },
+    {
+      "id": "db-0006",
+      "rating": 950,
+      "domanda": "Quale funzione di aggregazione SQL conta le righe?",
+      "risposta_corretta": "COUNT",
+      "spiegazione": "COUNT conta le righe (COUNT(*)) o i valori non NULL di una colonna.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0006-b",
+          "testo": "SUM",
+          "perche": "SUM somma i valori, non li conta."
+        },
+        {
+          "optionId": "db-0006-c",
+          "testo": "NUM",
+          "perche": "NUM non è una funzione SQL."
+        },
+        {
+          "optionId": "db-0006-d",
+          "testo": "LENGTH",
+          "perche": "LENGTH misura la lunghezza di una stringa."
+        }
+      ]
+    },
+    {
+      "id": "db-0033",
+      "rating": 950,
+      "domanda": "Cosa restituisce A LEFT JOIN B?",
+      "risposta_corretta": "Tutte le righe di A, unite a quelle corrispondenti di B (NULL se mancano)",
+      "spiegazione": "LEFT JOIN tiene tutte le righe di A; dove B non ha corrispondenza, le colonne di B valgono NULL.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0033-b",
+          "testo": "Solo le righe con corrispondenza in entrambe",
+          "perche": "Solo le righe con corrispondenza è l'INNER JOIN."
+        },
+        {
+          "optionId": "db-0033-c",
+          "testo": "Tutte le righe di B",
+          "perche": "Tutte le righe di B le dà il RIGHT JOIN."
+        },
+        {
+          "optionId": "db-0033-d",
+          "testo": "Il prodotto cartesiano di A e B",
+          "perche": "Il prodotto cartesiano è il CROSS JOIN."
+        }
+      ]
+    },
+    {
+      "id": "db-0007",
+      "rating": 1000,
+      "domanda": "Quale clausola SQL filtra i gruppi creati da GROUP BY?",
+      "risposta_corretta": "HAVING",
+      "spiegazione": "HAVING filtra i gruppi dopo GROUP BY, es. HAVING COUNT(*) > 3.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0007-b",
+          "testo": "WHERE",
+          "perche": "WHERE filtra le righe prima di raggruppare e non può usare gli aggregati."
+        },
+        {
+          "optionId": "db-0007-c",
+          "testo": "FILTER",
+          "perche": "FILTER non è la clausola standard per filtrare i gruppi."
+        },
+        {
+          "optionId": "db-0007-d",
+          "testo": "LIMIT",
+          "perche": "LIMIT limita il numero di righe del risultato."
+        }
+      ]
+    },
+    {
+      "id": "db-0034",
+      "rating": 1000,
+      "domanda": "In un diagramma ER, cosa indica la cardinalità (1,N) di un'entità in un'associazione?",
+      "risposta_corretta": "Partecipa almeno una volta e al massimo molte volte",
+      "spiegazione": "(1,N): ogni istanza dell'entità partecipa almeno una volta (minimo 1) e al massimo molte volte (N).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0034-b",
+          "testo": "Partecipa esattamente una volta",
+          "perche": "Esattamente una volta è (1,1)."
+        },
+        {
+          "optionId": "db-0034-c",
+          "testo": "Partecipa al massimo una volta",
+          "perche": "Al massimo una volta è (0,1)."
+        },
+        {
+          "optionId": "db-0034-d",
+          "testo": "Può non partecipare mai",
+          "perche": "Può non partecipare se il minimo è 0, come in (0,N)."
+        }
+      ]
+    },
+    {
+      "id": "db-0035",
+      "rating": 1000,
+      "domanda": "Quale comando SQL rende definitive le modifiche di una transazione?",
+      "risposta_corretta": "COMMIT",
+      "spiegazione": "COMMIT conferma la transazione: le modifiche diventano permanenti e visibili agli altri.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0035-b",
+          "testo": "ROLLBACK",
+          "perche": "ROLLBACK annulla le modifiche, il contrario."
+        },
+        {
+          "optionId": "db-0035-c",
+          "testo": "SAVE",
+          "perche": "SAVE non è il comando standard (esiste SAVEPOINT, che crea un punto intermedio)."
+        },
+        {
+          "optionId": "db-0035-d",
+          "testo": "END",
+          "perche": "END non è il comando dello standard SQL per confermare."
+        }
+      ]
+    },
+    {
+      "id": "db-0008",
+      "rating": 1050,
+      "domanda": "Come si traduce nel modello relazionale un'associazione molti a molti (N:M)?",
+      "risposta_corretta": "Con una tabella ponte che ha due chiavi esterne",
+      "spiegazione": "Un'associazione N:M diventa una nuova tabella con le chiavi esterne verso le due tabelle (spesso insieme sono la sua chiave).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0008-b",
+          "testo": "Con una chiave esterna in una delle due tabelle",
+          "perche": "Una sola chiave esterna basta per le associazioni 1:N, non per N:M."
+        },
+        {
+          "optionId": "db-0008-c",
+          "testo": "Unendo le due tabelle in una",
+          "perche": "Unire le tabelle crea ripetizioni e anomalie."
+        },
+        {
+          "optionId": "db-0008-d",
+          "testo": "Con un attributo multivalore",
+          "perche": "Gli attributi multivalore non esistono nel modello relazionale."
+        }
+      ]
+    },
+    {
+      "id": "db-0036",
+      "rating": 1050,
+      "domanda": "Cosa indica la \"I\" dell'acronimo ACID?",
+      "risposta_corretta": "Isolamento",
+      "spiegazione": "ACID = Atomicità, Consistenza, Isolamento, Durabilità. Isolamento: le transazioni concorrenti non si disturbano.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0036-b",
+          "testo": "Integrità",
+          "perche": "L'integrità è legata alla C (consistenza), ma la I è l'isolamento."
+        },
+        {
+          "optionId": "db-0036-c",
+          "testo": "Indipendenza",
+          "perche": "L'indipendenza dei dati è un altro concetto, non fa parte di ACID."
+        },
+        {
+          "optionId": "db-0036-d",
+          "testo": "Indicizzazione",
+          "perche": "Gli indici non c'entrano con le proprietà delle transazioni."
+        }
+      ]
+    },
+    {
+      "id": "db-0009",
+      "rating": 1100,
+      "domanda": "Cosa indica la \"A\" dell'acronimo ACID?",
+      "risposta_corretta": "Atomicità",
+      "spiegazione": "Atomicità: una transazione si esegue tutta o per niente; se fallisce si annulla tutto.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0009-b",
+          "testo": "Accessibilità",
+          "perche": "L'accessibilità non è una proprietà ACID."
+        },
+        {
+          "optionId": "db-0009-c",
+          "testo": "Autenticazione",
+          "perche": "L'autenticazione riguarda la sicurezza, non le transazioni."
+        },
+        {
+          "optionId": "db-0009-d",
+          "testo": "Aggregazione",
+          "perche": "L'aggregazione riguarda le query (SUM, COUNT…), non le transazioni."
+        }
+      ]
+    },
+    {
+      "id": "db-0037",
+      "rating": 1100,
+      "domanda": "A cosa serve un indice su una colonna?",
+      "risposta_corretta": "A velocizzare le ricerche su quella colonna",
+      "spiegazione": "Un indice è una struttura (spesso un B-albero) che permette di trovare i valori senza scorrere tutta la tabella.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0037-b",
+          "testo": "A impedire i valori duplicati",
+          "perche": "Impedire i duplicati lo fa un vincolo UNIQUE (che usa un indice, ma non è il suo scopo generale)."
+        },
+        {
+          "optionId": "db-0037-c",
+          "testo": "A comprimere i dati",
+          "perche": "L'indice occupa spazio in più, non comprime i dati."
+        },
+        {
+          "optionId": "db-0037-d",
+          "testo": "A impedire i valori NULL",
+          "perche": "Impedire i NULL lo fa il vincolo NOT NULL."
+        }
+      ]
+    },
+    {
+      "id": "db-0010",
+      "rating": 1150,
+      "domanda": "Cosa restituisce un INNER JOIN tra due tabelle?",
+      "risposta_corretta": "Solo le righe con una corrispondenza in entrambe le tabelle",
+      "spiegazione": "L'INNER JOIN restituisce solo le coppie di righe che soddisfano la condizione di join.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0010-b",
+          "testo": "Tutte le righe della tabella di sinistra",
+          "perche": "Tutte le righe della tabella di sinistra le dà il LEFT JOIN."
+        },
+        {
+          "optionId": "db-0010-c",
+          "testo": "Il prodotto cartesiano",
+          "perche": "Il prodotto cartesiano non ha condizione: è il CROSS JOIN."
+        },
+        {
+          "optionId": "db-0010-d",
+          "testo": "Tutte le righe di entrambe le tabelle",
+          "perche": "Tutte le righe di entrambe le dà il FULL OUTER JOIN."
+        }
+      ]
+    },
+    {
+      "id": "db-0038",
+      "rating": 1150,
+      "domanda": "Cosa fa il join naturale tra due relazioni?",
+      "risposta_corretta": "Unisce le tuple con valori uguali sugli attributi con lo stesso nome",
+      "spiegazione": "Il join naturale unisce le tuple che hanno valori uguali su tutti gli attributi con lo stesso nome, tenendoli una volta sola.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0038-b",
+          "testo": "Calcola il prodotto cartesiano",
+          "perche": "Il prodotto cartesiano combina tutte le coppie, senza condizioni."
+        },
+        {
+          "optionId": "db-0038-c",
+          "testo": "Calcola l'unione delle tuple",
+          "perche": "L'unione mette insieme tuple di relazioni con lo stesso schema."
+        },
+        {
+          "optionId": "db-0038-d",
+          "testo": "Calcola la differenza tra le tuple",
+          "perche": "La differenza tiene le tuple della prima che non sono nella seconda."
+        }
+      ]
+    },
+    {
+      "id": "db-0039",
+      "rating": 1200,
+      "domanda": "Cosa restituisce SELECT AVG(voto) se alcuni voti sono NULL?",
+      "risposta_corretta": "La media dei soli valori non NULL",
+      "spiegazione": "Le funzioni di aggregazione ignorano i NULL: AVG fa la media dei soli valori presenti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0039-b",
+          "testo": "NULL",
+          "perche": "AVG dà NULL solo se tutti i valori sono NULL."
+        },
+        {
+          "optionId": "db-0039-c",
+          "testo": "La media contando i NULL come 0",
+          "perche": "I NULL non valgono 0: vengono saltati."
+        },
+        {
+          "optionId": "db-0039-d",
+          "testo": "Un errore",
+          "perche": "La query è valida: i NULL sono gestiti."
+        }
+      ]
+    },
+    {
+      "id": "db-0011",
+      "rating": 1250,
+      "domanda": "In SQL, quale valore di verità ha il confronto NULL = NULL?",
+      "risposta_corretta": "UNKNOWN",
+      "spiegazione": "In SQL NULL vuol dire valore sconosciuto: confrontarlo con qualcosa dà UNKNOWN. Per controllarlo si usa IS NULL.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0011-b",
+          "testo": "TRUE",
+          "perche": "Due valori sconosciuti non si possono dire uguali."
+        },
+        {
+          "optionId": "db-0011-c",
+          "testo": "FALSE",
+          "perche": "Non si possono nemmeno dire diversi: il risultato è sconosciuto."
+        },
+        {
+          "optionId": "db-0011-d",
+          "testo": "Dà errore",
+          "perche": "Il confronto è valido: dà UNKNOWN, non un errore."
+        }
+      ]
+    },
+    {
+      "id": "db-0040",
+      "rating": 1250,
+      "domanda": "Cosa significa la dipendenza funzionale X → Y?",
+      "risposta_corretta": "Tuple uguali su X sono uguali anche su Y",
+      "spiegazione": "X → Y: se due tuple hanno gli stessi valori su X, hanno gli stessi valori anche su Y.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0040-b",
+          "testo": "X è una chiave esterna verso Y",
+          "perche": "La chiave esterna è un vincolo tra tabelle, non una dipendenza funzionale."
+        },
+        {
+          "optionId": "db-0040-c",
+          "testo": "Y si calcola con una formula a partire da X",
+          "perche": "Non serve una formula: basta che X determini Y nei dati."
+        },
+        {
+          "optionId": "db-0040-d",
+          "testo": "Gli attributi di X sono contenuti in Y",
+          "perche": "Non riguarda l'inclusione tra insiemi di attributi."
+        }
+      ]
+    },
+    {
+      "id": "db-0012",
+      "rating": 1300,
+      "domanda": "Quale operatore dell'algebra relazionale sceglie le colonne di una relazione?",
+      "risposta_corretta": "Proiezione (π)",
+      "spiegazione": "La proiezione π sceglie le colonne (attributi) di una relazione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0012-b",
+          "testo": "Selezione (σ)",
+          "perche": "La selezione σ sceglie le righe, non le colonne."
+        },
+        {
+          "optionId": "db-0012-c",
+          "testo": "Join",
+          "perche": "Il join combina due relazioni."
+        },
+        {
+          "optionId": "db-0012-d",
+          "testo": "Ridenominazione (ρ)",
+          "perche": "La ridenominazione ρ cambia i nomi degli attributi."
+        }
+      ]
+    },
+    {
+      "id": "db-0041",
+      "rating": 1300,
+      "domanda": "Quando una relazione è in forma normale di Boyce-Codd (BCNF)?",
+      "risposta_corretta": "Se per ogni dipendenza non banale X → Y, X è una superchiave",
+      "spiegazione": "BCNF: in ogni dipendenza non banale X → Y, X deve essere una superchiave.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0041-b",
+          "testo": "Se ogni attributo è atomico",
+          "perche": "Valori atomici è la prima forma normale."
+        },
+        {
+          "optionId": "db-0041-c",
+          "testo": "Se Y è sempre un attributo primo",
+          "perche": "\"Y attributo primo\" è l'eccezione ammessa dalla 3NF, non dalla BCNF."
+        },
+        {
+          "optionId": "db-0041-d",
+          "testo": "Se non ci sono valori NULL",
+          "perche": "Le forme normali non riguardano i NULL."
+        }
+      ]
+    },
+    {
+      "id": "db-0013",
+      "rating": 1350,
+      "domanda": "Quando una relazione è in prima forma normale (1NF)?",
+      "risposta_corretta": "Quando tutti gli attributi hanno valori atomici",
+      "spiegazione": "1NF: ogni attributo contiene un solo valore atomico, niente liste o gruppi ripetuti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0013-b",
+          "testo": "Quando non ci sono dipendenze parziali",
+          "perche": "Niente dipendenze parziali è la seconda forma normale."
+        },
+        {
+          "optionId": "db-0013-c",
+          "testo": "Quando non ci sono dipendenze transitive",
+          "perche": "Niente dipendenze transitive è la terza forma normale."
+        },
+        {
+          "optionId": "db-0013-d",
+          "testo": "Quando ha una chiave primaria numerica",
+          "perche": "Il tipo della chiave non c'entra con le forme normali."
+        }
+      ]
+    },
+    {
+      "id": "db-0042",
+      "rating": 1350,
+      "domanda": "Che cos'è l'anomalia di aggiornamento perso (lost update)?",
+      "risposta_corretta": "La scrittura di una transazione sovrascrive quella di un'altra che aveva letto lo stesso dato",
+      "spiegazione": "Lost update: due transazioni leggono lo stesso dato e lo aggiornano; la seconda scrittura cancella la prima.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0042-b",
+          "testo": "Si legge un dato scritto da una transazione non confermata",
+          "perche": "Leggere un dato non confermato è la lettura sporca."
+        },
+        {
+          "optionId": "db-0042-c",
+          "testo": "Due letture dello stesso dato danno valori diversi",
+          "perche": "Due letture diverse dello stesso dato sono la lettura non ripetibile."
+        },
+        {
+          "optionId": "db-0042-d",
+          "testo": "Compaiono nuove righe tra due interrogazioni",
+          "perche": "Nuove righe tra due interrogazioni sono i fantasmi."
+        }
+      ]
+    },
+    {
+      "id": "db-0043",
+      "rating": 1400,
+      "domanda": "Cosa garantisce il protocollo di locking a due fasi (2PL)?",
+      "risposta_corretta": "La serializzabilità delle transazioni",
+      "spiegazione": "Con il 2PL una transazione prima acquisisce tutti i lock e poi li rilascia: le esecuzioni sono serializzabili.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0043-b",
+          "testo": "L'assenza di deadlock",
+          "perche": "Il 2PL non evita i deadlock: due transazioni possono aspettarsi a vicenda."
+        },
+        {
+          "optionId": "db-0043-c",
+          "testo": "Che non servano lock in lettura",
+          "perche": "Il 2PL usa lock anche in lettura (condivisi)."
+        },
+        {
+          "optionId": "db-0043-d",
+          "testo": "Che ogni transazione termini con COMMIT",
+          "perche": "Una transazione può comunque fallire e fare ROLLBACK."
+        }
+      ]
+    },
+    {
+      "id": "db-0014",
+      "rating": 1450,
+      "domanda": "Cosa elimina la terza forma normale (3NF)?",
+      "risposta_corretta": "Le dipendenze transitive dalla chiave",
+      "spiegazione": "La 3NF elimina le dipendenze transitive: un attributo non chiave non deve dipendere da un altro attributo non chiave.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0014-b",
+          "testo": "Le dipendenze parziali",
+          "perche": "Le dipendenze parziali le elimina la 2NF, che viene prima."
+        },
+        {
+          "optionId": "db-0014-c",
+          "testo": "Gli attributi non atomici",
+          "perche": "Gli attributi non atomici li elimina la 1NF."
+        },
+        {
+          "optionId": "db-0014-d",
+          "testo": "Le dipendenze multivalore",
+          "perche": "Le dipendenze multivalore le elimina la 4NF."
+        }
+      ]
+    },
+    {
+      "id": "db-0044",
+      "rating": 1500,
+      "domanda": "In MongoDB, quale fase della pipeline di aggregazione raggruppa i documenti?",
+      "risposta_corretta": "$group",
+      "spiegazione": "$group raggruppa i documenti per una chiave (_id) e calcola aggregati come $sum o $avg.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0044-b",
+          "testo": "$match",
+          "perche": "$match filtra i documenti, come WHERE."
+        },
+        {
+          "optionId": "db-0044-c",
+          "testo": "$project",
+          "perche": "$project sceglie e trasforma i campi, come la proiezione."
+        },
+        {
+          "optionId": "db-0044-d",
+          "testo": "$sort",
+          "perche": "$sort ordina i documenti."
+        }
+      ]
+    },
+    {
+      "id": "db-0015",
+      "rating": 1550,
+      "domanda": "Quale livello di isolamento evita le letture sporche ma non le letture non ripetibili?",
+      "risposta_corretta": "READ COMMITTED",
+      "spiegazione": "READ COMMITTED legge solo dati confermati (niente letture sporche), ma rileggendo un dato può trovarlo cambiato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0015-b",
+          "testo": "READ UNCOMMITTED",
+          "perche": "READ UNCOMMITTED ammette anche le letture sporche."
+        },
+        {
+          "optionId": "db-0015-c",
+          "testo": "REPEATABLE READ",
+          "perche": "REPEATABLE READ evita anche le letture non ripetibili."
+        },
+        {
+          "optionId": "db-0015-d",
+          "testo": "SERIALIZABLE",
+          "perche": "SERIALIZABLE evita tutte le anomalie."
+        }
+      ]
+    },
+    {
+      "id": "db-0045",
+      "rating": 1600,
+      "domanda": "Cosa garantisce una decomposizione senza perdita (lossless join)?",
+      "risposta_corretta": "Il join naturale delle relazioni ottenute ricostruisce esattamente quella originale",
+      "spiegazione": "Senza perdita: facendo il join naturale delle relazioni decomposte si riottiene esattamente la relazione di partenza, senza tuple in più.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0045-b",
+          "testo": "Che tutte le dipendenze funzionali siano conservate",
+          "perche": "Conservare le dipendenze è un'altra proprietà, indipendente da questa."
+        },
+        {
+          "optionId": "db-0045-c",
+          "testo": "Che ogni relazione ottenuta sia in BCNF",
+          "perche": "Una decomposizione senza perdita non è per forza in BCNF."
+        },
+        {
+          "optionId": "db-0045-d",
+          "testo": "Che nessun attributo compaia in più relazioni",
+          "perche": "Gli attributi comuni servono proprio a ricostruire il join."
+        }
+      ]
+    }
+  ]
+}
