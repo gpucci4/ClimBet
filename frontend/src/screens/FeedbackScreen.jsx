@@ -65,11 +65,11 @@ export default function FeedbackScreen({ question, answer, onNext, onEnd, loadin
   );
 }
 
-// Perché la risposta giusta è giusta e, se si è sbagliato, perché la scelta è sbagliata
+// Sempre, se c'è una spiegazione: "Corretto!" + spiegazione, oppure perché la scelta è sbagliata + la risposta giusta
 function WhyBox({ box }) {
   if (!box) return null;
   return (
-    <section className="why">
+    <section className={`why ${box.correct ? 'why--ok' : 'why--ko'}`}>
       <h3 className="why__title">Perché?</h3>
       {box.chosen && (
         <p className="why__chosen">
@@ -77,7 +77,16 @@ function WhyBox({ box }) {
           {box.chosen.why}
         </p>
       )}
-      {box.explanation && <p className="why__explanation">{box.explanation}</p>}
+      {box.explanation && (
+        <p className="why__explanation">
+          {box.correct ? (
+            <strong className="why__ok">Corretto! </strong>
+          ) : (
+            box.correctText && <strong>La risposta giusta è «{box.correctText}»: </strong>
+          )}
+          {box.explanation}
+        </p>
+      )}
     </section>
   );
 }

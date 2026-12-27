@@ -21,8 +21,9 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   la build del frontend non vede il backend), `calibrationMin`/`calibrationMax`, materie a rotazione e fine con
   `rating_converged` dopo 26 domande di partita (4 risposte per materia).
 - **Riquadro "Perché?"** dopo la risposta (proposta del 26 dic, **ok di Pucci riferito a Nitti il 27 dic**):
-  `FeedbackScreen.jsx` mostra `chosenWhy` (se sbagliata: *"Hai scelto «x»: …"*) e poi `explanation`; se i campi
-  mancano non compare niente. Logica in `frontend/src/game/explanation.js` con test. Nel mock le due domande di
+  `FeedbackScreen.jsx` lo mostra **sempre** quando c'è una spiegazione (scelta di Nitti): se giusta
+  *"Corretto! <explanation>"*; se sbagliata *"Hai scelto «x»: <chosenWhy>"* e poi *"La risposta giusta è «y»:
+  <explanation>"*; se i campi mancano non compare niente. Logica in `frontend/src/game/explanation.js` con test. Nel mock le due domande di
   Analisi hanno le spiegazioni della bozza (`docs/spiegazioni/analisi-matematica.json`).
 - **Per Pucci — da fare nel backend** (non toccato da Nitti): campi opzionali `questions.explanation` e
   `questions.distractors[].why` (contratti Mongo + seed, si possono riempire da `docs/spiegazioni/*.json`) e in
