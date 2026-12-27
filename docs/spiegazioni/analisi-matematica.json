@@ -645,8 +645,8 @@
         },
         {
           "optionId": "an-0035-d",
-          "testo": "aₙ limitata",
-          "perche": "DA CORREGGERE NELLA BANCA: anche questa condizione è necessaria (se la serie converge, aₙ → 0 e quindi è limitata). La domanda ha due risposte corrette: va sostituito con «aₙ crescente» (perché: non è necessaria, Σ 1/n² converge con termini decrescenti) oppure «aₙ → 1»."
+          "testo": "aₙ crescente",
+          "perche": "Non è necessaria: Σ 1/n² converge e i suoi termini sono decrescenti, non crescenti."
         }
       ]
     },

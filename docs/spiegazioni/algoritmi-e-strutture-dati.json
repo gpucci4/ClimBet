@@ -1037,7 +1037,7 @@
     {
       "id": "asd-0015",
       "rating": 1550,
-      "domanda": "Qual è il costo dell'inserimento di un elemento in un heap binario di n elementi?",
+      "domanda": "Qual è il costo dell'inserimento di un elemento in un heap binario di n elementi, nel caso peggiore?",
       "risposta_corretta": "O(log n)",
       "spiegazione": "Il nuovo elemento si mette in fondo e risale verso la radice: al massimo l'altezza dello heap, O(log n).",
       "risposte_sbagliate": [

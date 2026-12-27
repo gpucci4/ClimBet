@@ -201,6 +201,16 @@ components:
         endReason:
           $ref: "#/components/schemas/EndReason"
           description: Solo se phase = ended, perché la partita è finita (altrimenti null).
+        explanation:
+          type: string
+          description: >-
+            Perché la risposta giusta è giusta (circa 200 caratteri al massimo), da questions.explanation.
+            Assente se la domanda non ha una spiegazione: allora il client non mostra il riquadro "Perché?".
+        chosenWhy:
+          type: string
+          description: >-
+            Perché l'opzione scelta è sbagliata, da questions.distractors[].why. Presente solo se la risposta è
+            sbagliata (non a tempo scaduto) e quell'opzione ha una spiegazione.
 
     EndReason:
       type: [string, "null"]

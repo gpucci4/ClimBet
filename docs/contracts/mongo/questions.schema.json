@@ -13,6 +13,7 @@
     "relatedCategories": { "type": "array", "items": { "type": "string" }, "description": "Per domande incrociate tra categorie" },
     "rating": { "type": "number", "description": "Rating Elo della domanda; valore iniziale dal seed (es. 1000–1800)" },
     "timesServed": { "type": "integer", "minimum": 0 },
+    "explanation": { "type": "string", "description": "Perché la risposta giusta è giusta (circa 200 caratteri al massimo). Dal seed, che la prende da docs/spiegazioni/" },
     "correct": {
       "type": "object",
       "required": ["optionId", "text"],
@@ -27,7 +28,8 @@
         "properties": {
           "optionId": { "type": "string" },
           "text": { "type": "string" },
-          "errorType": { "type": "string", "description": "Errore tipico che rappresenta (es. 'confonde_secoli')" }
+          "errorType": { "type": "string", "description": "Errore tipico che rappresenta (es. 'confonde_secoli')" },
+          "why": { "type": "string", "description": "Perché questa opzione è sbagliata, mostrato a chi la sceglie. Dal seed, che lo prende da docs/spiegazioni/" }
         }
       }
     }

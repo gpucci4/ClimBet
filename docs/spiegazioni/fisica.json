@@ -774,7 +774,7 @@
       "id": "fis-0038",
       "rating": 1150,
       "domanda": "Cosa afferma la legge di Gauss per il campo elettrico?",
-      "risposta_corretta": "Il flusso di E attraverso una superficie chiusa vale Q_interna/ε₀",
+      "risposta_corretta": "Il flusso di E attraverso una superficie chiusa vale Q interna / ε₀",
       "spiegazione": "La legge di Gauss: il flusso di E attraverso una superficie chiusa è la carica interna divisa per ε₀.",
       "risposte_sbagliate": [
         {

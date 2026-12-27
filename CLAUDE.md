@@ -12,7 +12,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
 ### Per Senapo e Pucci · da Nitti, 27 dic 2026 · [NON LETTO]
-**Con l'ok di Senapo, Nitti ha fatto la parte frontend che mancava (branch `nitti`, da unire in `main`).**
+**Con l'ok di Senapo, Nitti ha fatto la parte frontend che mancava (branch `nitti`, unito in `main` il 27 dic con il permesso di Pucci).**
 - **Per Senapo — schermata finale** (`frontend/src/screens/ResultScreen.jsx`, avvisi del 20 e 23 dic): sezione
   "Le tue materie" (etichette a pillola + legenda, solo se `categories` c'è) e guida a passi "Come leggere i tuoi
   risultati" prima dei risultati (si può saltare e rivedere). Calcoli in `frontend/src/game/results.js` con test;
@@ -25,18 +25,22 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   *"Corretto! <explanation>"*; se sbagliata *"Sbagliato! Hai scelto «x»: <chosenWhy>"* e poi *"La risposta giusta è
   «y»: <explanation>"*; a tempo scaduto *"Tempo scaduto!"* e la risposta giusta; se i campi mancano non compare niente. Logica in `frontend/src/game/explanation.js` con test. Nel mock le due domande di
   Analisi hanno le spiegazioni della bozza (`docs/spiegazioni/analisi-matematica.json`).
-- **Per Pucci — da fare nel backend** (non toccato da Nitti): campi opzionali `questions.explanation` e
-  `questions.distractors[].why` (contratti Mongo + seed, si possono riempire da `docs/spiegazioni/*.json`) e in
-  `AnswerResult` `explanation` + `chosenWhy` (`openapi.yaml`). Finché mancano, il gioco vero funziona come oggi.
-- **Per Pucci — banca domande (piccolo):** in `fis-0038` la risposta corretta contiene «Q_interna/ε₀» con il trattino
-  basso; meglio «Q interna / ε₀» (o «Q_int»). In `prog-0001` l'opzione «}» ha uno spazio davanti (« }»).
-  In `asd-0015` aggiungere «nel caso peggiore» alla domanda (in media l'inserimento in uno heap è O(1)).
-  In `db-0026` e `db-0035` aggiungere «in SQL standard» alla domanda (Oracle accetta `SELECT UNIQUE`, in PostgreSQL
-  `END` vuol dire COMMIT). In `os-0003` sostituire l'opzione «dir» (in Linux esiste, è in GNU coreutils) con un
-  comando inesistente, es. «list».
-  Spiegazioni pronte e controllate: Analisi matematica, Fisica, Programmazione, Algoritmi e strutture dati, Basi di dati,
-  Reti di calcolatori, Sistemi operativi, Calcolatori elettronici (tutte e 8, `docs/spiegazioni/`).
-- Test frontend 42/42 e build ok (provati in Docker con `node:22-alpine`).
+- **Per Pucci — fatto da Nitti al posto tuo, con il tuo permesso (27 dic, sera):**
+  - `questions.explanation` e `questions.distractors[].why` (schema in `docs/contracts/mongo/questions.schema.json`) e
+    in `AnswerResult` `explanation` + `chosenWhy` (`openapi.yaml`, `gameService.js`). Le spiegazioni restano in
+    `docs/spiegazioni/*.json` (una sola fonte): `backend/src/db/seed.js` le unisce alle domande quando le carica;
+    nell'immagine arrivano con il build context aggiuntivo `spiegazioni` (`backend/Dockerfile`, `docker-compose.yml`).
+  - **Cambiato il seed:** `upsertQuestions` ora aggiorna anche le domande già presenti (testo, opzioni, spiegazioni)
+    e lascia `rating` e `timesServed` solo al primo inserimento (prima `$setOnInsert` su tutto: le correzioni alla
+    banca non arrivavano nei database esistenti). Stessa cosa nel `memoryStore` dei test.
+  - **Banca domande corretta:** `fis-0038` «Q interna / ε₀»; `prog-0001` «}» senza spazio; `asd-0015` «nel caso
+    peggiore»; `db-0026` e `db-0035` «In SQL standard, …»; `os-0003` «dir» → «list»; `an-0035` «aₙ limitata» →
+    «aₙ crescente» (`errorType` `confonde_monotonia`).
+  - Test backend 49/49 (3 nuovi: spiegazioni complete e coerenti col seed, aggiornamento del seed senza toccare i
+    rating, `explanation`/`chosenWhy` nella risposta e mai nella domanda servita). Provato dal vivo sul database
+    esistente: 360 domande con spiegazione, rating invariati, riquadro "Perché?" nel gioco vero.
+  Spiegazioni pronte e controllate: tutte e 8 le materie (`docs/spiegazioni/`).
+- Test frontend 43/43 e build ok (provati in Docker con `node:22-alpine`).
 
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
 **Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola
@@ -57,7 +61,7 @@ sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare 
   riconosciuta debole **60% → 66%**; giocatori senza punti deboli 3,5–5,6% → 4,9–6,6% (un po' peggio, accettato).
   Era anche la tua idea del 20 dic. Il contratto non cambia.
 - **Banca domande (dalla bozza delle spiegazioni):** `an-0035` ha due risposte corrette: anche «aₙ limitata» è una
-  condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1».
+  condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1». **Fatto da Nitti il 27 dic: «aₙ crescente».**
 
 ### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [NON LETTO]
 **Proposta (da decidere insieme): la spiegazione dopo ogni risposta.** Oggi dopo una risposta si vede solo

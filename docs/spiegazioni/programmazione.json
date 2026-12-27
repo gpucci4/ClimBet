@@ -261,7 +261,7 @@
         },
         {
           "optionId": "prog-0001-d",
-          "testo": " }",
+          "testo": "}",
           "perche": "La graffa chiude un blocco di istruzioni, non una singola istruzione."
         }
       ]

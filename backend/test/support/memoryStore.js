@@ -13,7 +13,12 @@ export function createMemoryStore({ questions = [] } = {}) {
     async init() {},
     async upsertQuestions(docs) {
       let n = 0;
-      for (const d of docs) if (!qs.has(d._id)) { qs.set(d._id, clone(d)); n++; }
+      for (const d of docs) {
+        const old = qs.get(d._id);
+        if (!old) { qs.set(d._id, clone(d)); n++; continue; }
+        // come Mongo: rating e timesServed restano quelli aggiornati dal gioco, il resto segue il seed
+        qs.set(d._id, { ...clone(d), rating: old.rating, timesServed: old.timesServed });
+      }
       return n;
     },
     async removeQuestionsNotIn(ids) {

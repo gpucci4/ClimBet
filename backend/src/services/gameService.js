@@ -376,7 +376,14 @@ export function createGameService({
         const fresh = plan ? await store.getSession(s._id) : null;
         await finish({ ...after, finalRating: fresh?.finalRating ?? s.finalRating }, endReason);
       }
-      return { correct, correctOptionId: correctClientId, stake, delta, balance, phase, endReason };
+      // Spiegazioni (opzionali, da docs/spiegazioni/): perché la risposta giusta è giusta e, se il giocatore ha
+      // scelto un'opzione sbagliata, perché quella è sbagliata. Se mancano il frontend non mostra il riquadro.
+      const chosenWhy = correct || timedOut ? null : q.distractors.find((d) => d.optionId === chosenId)?.why ?? null;
+      return {
+        correct, correctOptionId: correctClientId, stake, delta, balance, phase, endReason,
+        ...(q.explanation ? { explanation: q.explanation } : {}),
+        ...(chosenWhy ? { chosenWhy } : {}),
+      };
     },
 
     // Chiude le partite abbandonate (browser chiuso): nessuna attività da almeno idleMs → timeout_inactivity.

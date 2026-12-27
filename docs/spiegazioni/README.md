@@ -27,9 +27,18 @@ sbagliato, **perché la sua scelta è sbagliata**. Rispondere giusto per caso di
 }
 ```
 `domanda`, `risposta_corretta` e `testo` sono copiati dalla banca (`backend/src/db/questions.seed.json`) solo per
-comodità di lettura. Contano `spiegazione` (al massimo circa 200 caratteri) e `perche` (una riga), che andranno in
-`questions.explanation` e `questions.distractors[].why` se la proposta del contratto viene approvata (vedi l'avviso in
-CLAUDE.md).
+comodità di lettura. Contano `id`, `optionId`, `spiegazione` (al massimo 200 caratteri) e `perche` (una riga).
+
+## Come arrivano nel gioco (dal 27 dic)
+Il backend legge questi file a ogni avvio (`backend/src/db/seed.js`) e li unisce alle domande del seed: `spiegazione` →
+`questions.explanation`, `perche` → `questions.distractors[].why`. Dopo una risposta `POST /answers` restituisce
+`explanation` e, se la risposta è sbagliata, `chosenWhy` (vedi `docs/contracts/openapi.yaml`). Nell'immagine Docker la
+cartella arriva con il build context aggiuntivo `spiegazioni` (`docker-compose.yml`).
+- Per correggere una spiegazione basta modificare il file e riavviare il backend (`docker compose up -d --build backend`):
+  il seed aggiorna anche le domande già nel database, senza toccare i rating.
+- Se si cambia il testo di una domanda o di un'opzione nel seed, aggiornare anche qui `domanda`/`testo`.
+- Il test `backend/test/seed.test.js` controlla che ogni domanda abbia la spiegazione (≤ 200 caratteri), ogni risposta
+  sbagliata il suo `perche` e che gli id corrispondano al seed.
 
 ## Come controllare
 I testi sono stati preparati con l'aiuto di Claude e **vanno verificati da una persona** prima di entrare nel gioco: il

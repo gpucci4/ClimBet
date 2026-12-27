@@ -269,7 +269,7 @@
     {
       "id": "db-0026",
       "rating": 700,
-      "domanda": "Quale parola chiave SQL elimina le righe duplicate dal risultato?",
+      "domanda": "In SQL standard, quale parola chiave elimina le righe duplicate dal risultato?",
       "risposta_corretta": "DISTINCT",
       "spiegazione": "SELECT DISTINCT colonna restituisce ogni valore una volta sola.",
       "risposte_sbagliate": [
@@ -629,7 +629,7 @@
     {
       "id": "db-0035",
       "rating": 1000,
-      "domanda": "Quale comando SQL rende definitive le modifiche di una transazione?",
+      "domanda": "In SQL standard, quale comando rende definitive le modifiche di una transazione?",
       "risposta_corretta": "COMMIT",
       "spiegazione": "COMMIT conferma la transazione: le modifiche diventano permanenti e visibili agli altri.",
       "risposte_sbagliate": [

@@ -210,7 +210,7 @@
     "distractors": [
       { "optionId": "an-0035-b", "text": "aₙ decrescente", "errorType": "confonde_criterio_leibniz" },
       { "optionId": "an-0035-c", "text": "aₙ > 0 per ogni n", "errorType": "confonde_segno_costante" },
-      { "optionId": "an-0035-d", "text": "aₙ limitata", "errorType": "confonde_limitatezza" } ] },
+      { "optionId": "an-0035-d", "text": "aₙ crescente", "errorType": "confonde_monotonia" } ] },
   { "_id": "an-0036", "category": "Analisi matematica", "rating": 1050, "text": "Quanto vale ∫ sin(x) dx tra 0 e π?",
     "correct": { "optionId": "an-0036-a", "text": "2" },
     "distractors": [
@@ -495,7 +495,7 @@
       { "optionId": "fis-0037-c", "text": "Una quantità costante non nulla", "errorType": "confonde_con_isobara" },
       { "optionId": "fis-0037-d", "text": "Dipende solo dalla temperatura finale", "errorType": "risposta_vaga" } ] },
   { "_id": "fis-0038", "category": "Fisica", "rating": 1150, "text": "Cosa afferma la legge di Gauss per il campo elettrico?",
-    "correct": { "optionId": "fis-0038-a", "text": "Il flusso di E attraverso una superficie chiusa vale Q_interna/ε₀" },
+    "correct": { "optionId": "fis-0038-a", "text": "Il flusso di E attraverso una superficie chiusa vale Q interna / ε₀" },
     "distractors": [
       { "optionId": "fis-0038-b", "text": "Il flusso di E attraverso una superficie chiusa è sempre nullo", "errorType": "confonde_con_gauss_magnetico" },
       { "optionId": "fis-0038-c", "text": "La circuitazione di E è sempre nulla", "errorType": "confonde_con_campo_conservativo" },
@@ -548,7 +548,7 @@
     "distractors": [
       { "optionId": "prog-0001-b", "text": ":" },
       { "optionId": "prog-0001-c", "text": "." },
-      { "optionId": "prog-0001-d", "text": " }" } ] },
+      { "optionId": "prog-0001-d", "text": "}" } ] },
   { "_id": "prog-0002", "category": "Programmazione", "rating": 750, "text": "In C, quanto vale 7 / 2 se entrambi gli operandi sono int?",
     "correct": { "optionId": "prog-0002-a", "text": "3" },
     "distractors": [
@@ -904,7 +904,7 @@
       { "optionId": "asd-0014-b", "text": "Con grafi che contengono cicli", "errorType": "crede_servano_grafi_aciclici" },
       { "optionId": "asd-0014-c", "text": "Con grafi non orientati" },
       { "optionId": "asd-0014-d", "text": "Con archi di peso zero" } ] },
-  { "_id": "asd-0015", "category": "Algoritmi e strutture dati", "rating": 1550, "text": "Qual è il costo dell'inserimento di un elemento in un heap binario di n elementi?",
+  { "_id": "asd-0015", "category": "Algoritmi e strutture dati", "rating": 1550, "text": "Qual è il costo dell'inserimento di un elemento in un heap binario di n elementi, nel caso peggiore?",
     "correct": { "optionId": "asd-0015-a", "text": "O(log n)" },
     "distractors": [
       { "optionId": "asd-0015-b", "text": "O(1)", "errorType": "confonde_accesso_al_minimo" },
@@ -1244,7 +1244,7 @@
       { "optionId": "db-0025-b", "text": "Il numero di righe di studenti", "errorType": "confonde_con_count" },
       { "optionId": "db-0025-c", "text": "Solo la prima riga", "errorType": "confonde_con_limit" },
       { "optionId": "db-0025-d", "text": "Solo i nomi delle colonne", "errorType": "confonde_con_schema" } ] },
-  { "_id": "db-0026", "category": "Basi di dati", "rating": 700, "text": "Quale parola chiave SQL elimina le righe duplicate dal risultato?",
+  { "_id": "db-0026", "category": "Basi di dati", "rating": 700, "text": "In SQL standard, quale parola chiave elimina le righe duplicate dal risultato?",
     "correct": { "optionId": "db-0026-a", "text": "DISTINCT" },
     "distractors": [
       { "optionId": "db-0026-b", "text": "UNIQUE", "errorType": "confonde_vincolo_unique" },
@@ -1298,7 +1298,7 @@
       { "optionId": "db-0034-b", "text": "Partecipa esattamente una volta", "errorType": "confonde_uno_uno" },
       { "optionId": "db-0034-c", "text": "Partecipa al massimo una volta", "errorType": "confonde_zero_uno" },
       { "optionId": "db-0034-d", "text": "Può non partecipare mai", "errorType": "confonde_zero_n" } ] },
-  { "_id": "db-0035", "category": "Basi di dati", "rating": 1000, "text": "Quale comando SQL rende definitive le modifiche di una transazione?",
+  { "_id": "db-0035", "category": "Basi di dati", "rating": 1000, "text": "In SQL standard, quale comando rende definitive le modifiche di una transazione?",
     "correct": { "optionId": "db-0035-a", "text": "COMMIT" },
     "distractors": [
       { "optionId": "db-0035-b", "text": "ROLLBACK", "errorType": "confonde_commit_rollback" },
@@ -1653,7 +1653,7 @@
   { "_id": "os-0003", "category": "Sistemi operativi", "rating": 800, "text": "Quale comando Linux elenca i file di una cartella?",
     "correct": { "optionId": "os-0003-a", "text": "ls" },
     "distractors": [
-      { "optionId": "os-0003-b", "text": "dir", "errorType": "confonde_windows" },
+      { "optionId": "os-0003-b", "text": "list", "errorType": "comando_inesistente" },
       { "optionId": "os-0003-c", "text": "cd" },
       { "optionId": "os-0003-d", "text": "cat" } ] },
   { "_id": "os-0004", "category": "Sistemi operativi", "rating": 850, "text": "Cosa distingue i thread di uno stesso processo?",

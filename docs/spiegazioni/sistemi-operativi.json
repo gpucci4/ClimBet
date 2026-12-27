@@ -371,8 +371,8 @@
       "risposte_sbagliate": [
         {
           "optionId": "os-0003-b",
-          "testo": "dir",
-          "perche": "dir è il comando di Windows: in Linux il comando standard è ls."
+          "testo": "list",
+          "perche": "list non è un comando Linux: per elencare i file si usa ls."
         },
         {
           "optionId": "os-0003-c",

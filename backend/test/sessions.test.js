@@ -245,6 +245,57 @@ test('seed: aggiunge le domande nuove e toglie quelle non più nel file', async 
   assert.deepEqual(await seedQuestions(store), { added: 0, removed: 0 });
 });
 
+test('seed: aggiorna testo e spiegazioni delle domande già presenti ma non il rating', async () => {
+  const { seedQuestions } = await import('../src/db/seed.js');
+  const [seeded] = await loadSeedQuestions();
+  const stale = { ...structuredClone(seeded), text: 'testo vecchio', rating: 1234, timesServed: 7 };
+  delete stale.explanation;
+  const store = createMemoryStore({ questions: [stale] });
+  await seedQuestions(store);
+  const q = store.qs.get(seeded._id);
+  assert.equal(q.text, seeded.text);
+  assert.equal(q.explanation, seeded.explanation);
+  assert.equal(q.rating, 1234);
+  assert.equal(q.timesServed, 7);
+});
+
+test('risposta: spiegazione sempre, perché dell\'opzione scelta solo se sbagliata', async () => {
+  const ctx = await setup();
+  const { call, store } = ctx;
+  const { sessionId } = (await call('POST', '/sessions')).body;
+
+  const served = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  assert.ok(!JSON.stringify(served).includes('explanation'), 'la domanda servita non deve contenere la spiegazione');
+  assert.ok(!JSON.stringify(served).includes('why'));
+  const q = store.qs.get(served.questionId);
+  const right = await call('POST', `/sessions/${sessionId}/answers`, {
+    servedId: served.servedId, optionId: correctClientId(store, sessionId), stake: 1, responseTimeMs: 1500,
+  });
+  assert.equal(right.body.correct, true);
+  assert.equal(right.body.explanation, q.explanation);
+  assert.equal('chosenWhy' in right.body, false);
+
+  const next = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  const { pending } = store.sessions.get(sessionId);
+  const wrongClientId = next.options.find((o) => o.optionId !== correctClientId(store, sessionId)).optionId;
+  const wrongRealId = pending.optionIds[pending.clientOptionIds.indexOf(wrongClientId)];
+  const q2 = store.qs.get(next.questionId);
+  const wrong = await call('POST', `/sessions/${sessionId}/answers`, {
+    servedId: next.servedId, optionId: wrongClientId, stake: 1, responseTimeMs: 1500,
+  });
+  assert.equal(wrong.body.correct, false);
+  assert.equal(wrong.body.explanation, q2.explanation);
+  assert.equal(wrong.body.chosenWhy, q2.distractors.find((d) => d.optionId === wrongRealId).why);
+
+  const third = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  const timeout = await call('POST', `/sessions/${sessionId}/answers`, {
+    servedId: third.servedId, optionId: null, stake: 1, responseTimeMs: 30000,
+  });
+  assert.equal(timeout.body.correct, false);
+  assert.ok(timeout.body.explanation);
+  assert.equal('chosenWhy' in timeout.body, false);
+});
+
 test('domanda in attesa tolta dalla banca: next-question ne serve un\'altra', async () => {
   const { call, store } = await setup();
   const { body: s } = await call('POST', '/sessions', { nickname: 'pucci' });
