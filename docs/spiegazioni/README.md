@@ -7,7 +7,7 @@ sbagliato, **perché la sua scelta è sbagliata**. Rispondere giusto per caso di
 - `analisi-matematica.json`: **bozza** (45 domande), controllata da Nitti il 26 dic (correzioni applicate).
 - `fisica.json`: **bozza** (45 domande), controllata da Nitti il 27 dic (correzioni applicate).
 - `programmazione.json`: **bozza** (45 domande), controllata da Nitti il 27 dic.
-- `algoritmi-e-strutture-dati.json`: **bozza** (45 domande, 27 dic), da controllare.
+- `algoritmi-e-strutture-dati.json`: **bozza** (45 domande), controllata da Nitti il 27 dic.
 - Proposta approvata (Pucci 27 dic): le altre materie si preparano una alla volta, ognuna va controllata.
 
 ## Formato (una voce per domanda, ordinate per difficoltà)

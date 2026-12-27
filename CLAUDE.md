@@ -30,7 +30,8 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   `AnswerResult` `explanation` + `chosenWhy` (`openapi.yaml`). Finché mancano, il gioco vero funziona come oggi.
 - **Per Pucci — banca domande (piccolo):** in `fis-0038` la risposta corretta contiene «Q_interna/ε₀» con il trattino
   basso; meglio «Q interna / ε₀» (o «Q_int»). In `prog-0001` l'opzione «}» ha uno spazio davanti (« }»).
-  Spiegazioni pronte e controllate: Analisi matematica, Fisica, Programmazione.
+  In `asd-0015` aggiungere «nel caso peggiore» alla domanda (in media l'inserimento in uno heap è O(1)).
+  Spiegazioni pronte e controllate: Analisi matematica, Fisica, Programmazione, Algoritmi e strutture dati.
 - Test frontend 42/42 e build ok (provati in Docker con `node:22-alpine`).
 
 ### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
