@@ -166,7 +166,7 @@
         {
           "optionId": "db-0022-d",
           "testo": "Un tipo di tabella",
-          "perche": "Le tabelle sono gestite dal DBMS, non lo sono."
+          "perche": "Le tabelle sono gestite dal DBMS: il DBMS non è una tabella."
         }
       ]
     },
