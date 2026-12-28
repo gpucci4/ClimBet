@@ -123,7 +123,32 @@ function result(s) {
     finalBalance: s.balance,
     endReason: s.endReason ?? null,
     population: { percentile, mean, stdDev, histogram },
+    categories: categories(s.answers, rating),
   };
+}
+
+// Punti forti e deboli per materia (semplificato, stessa forma di backend/src/game/categories.js):
+// rating della materia = rating finale spostato in base a quanto si è risposto meglio o peggio della media.
+function categories(answers, rating) {
+  const giuste = answers.filter((a) => a.correct).length / (answers.length || 1);
+  const perMateria = new Map();
+  for (const a of answers) {
+    if (!a.category) continue;
+    const m = perMateria.get(a.category) ?? { n: 0, ok: 0 };
+    m.n += 1;
+    m.ok += a.correct ? 1 : 0;
+    perMateria.set(a.category, m);
+  }
+  const list = [...perMateria].map(([category, m]) => {
+    const r = Math.round(rating + (m.ok / m.n - giuste) * 400);
+    let strength = 'average';
+    if (m.n < 3) strength = 'few_answers';
+    else if (r >= rating + 100) strength = 'strong';
+    else if (r <= rating - 100) strength = 'weak';
+    return { category, rating: r, answers: m.n, strength };
+  });
+  const few = (c) => (c.strength === 'few_answers' ? 1 : 0);
+  return list.sort((a, b) => few(a) - few(b) || b.rating - a.rating);
 }
 
 export const mockApi = {
@@ -184,7 +209,8 @@ export const mockApi = {
     const correct = optionId === s.pending.correctOptionId;
     const delta = isTutorial ? 0 : correct ? stake : -stake;
     s.balance += delta;
-    s.answers.push({ questionId: s.pending.questionId, correct, stake });
+    const category = QUESTIONS.find((q) => q.questionId === s.pending.questionId)?.category;
+    s.answers.push({ questionId: s.pending.questionId, category, correct, stake, phase: s.phase });
     const correctOptionId = s.pending.correctOptionId;
     s.pending = null;
 

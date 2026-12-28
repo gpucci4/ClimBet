@@ -1,42 +1,50 @@
+import posizioni from '../assets/posizioni.json';
+import Scena, { BottoneSprite, NanoAnimato, box, sfondo } from '../scena/Scena.jsx';
 import { minStake } from '../game/stakeRules.js';
 
-// Tra l'ultima domanda di calibrazione e la prima della partita vera.
-export default function TutorialDoneScreen({ session, onContinue, loading }) {
+const P = posizioni['03_tutorial_finito'];
+const BOTTONE = posizioni.sprite['03_bottone_inizia_partita_normale'];
+
+// Tra l'ultima domanda di calibrazione e la prima della partita vera (schermata grafica 03).
+export default function TutorialDoneScreen({ session, onContinue, loading, error }) {
   return (
-    <div className="card stack">
-      <span className="tag tag--accent">Tutorial finito</span>
-      <h1 className="title">Ora si fa sul serio</h1>
-      <p className="lead">
-        Abbiamo una prima stima del tuo livello. Da qui in poi la partita non finisce mai: si adatta a te mentre giochi.
-      </p>
+    <Scena sfondo={sfondo('03_tutorial_finito')} error={error}>
+      <NanoAnimato schermata="03_tutorial_finito" />
 
-      <ul className="steps">
-        <li>
-          <strong>Ora si punta:</strong> su ogni domanda scommetti parte del saldo. Se indovini vinci la puntata, se
-          sbagli la perdi. La puntata minima è il 20% del saldo ({minStake(session.balance)} punti adesso).
-        </li>
-        <li>
-          <strong>Punta tanto solo se sei sicuro.</strong> Quanto punti ci dice anche quanto sei sicuro della risposta.
-        </li>
-        <li>
-          <strong>La difficoltà cambia</strong> in base a come rispondi, quanto punti e quanto ci metti.
-        </li>
-        <li>
-          <strong>A volte c'è un timer:</strong> rispondi prima che scada.
-        </li>
-        <li>
-          <strong>Puoi fermarti quando vuoi</strong> con "Termina partita" e vedere dove ti posizioni rispetto agli
-          altri giocatori.
-        </li>
-      </ul>
+      <div className="pergamena" style={box(P.testo_pergamena)}>
+        <h1>Ora si fa sul serio</h1>
+        <p className="lead">
+          Abbiamo una prima stima del tuo livello. Da qui in poi la partita si adatta a te mentre giochi, finché il tuo
+          livello non è stabilito.
+        </p>
+        <ul>
+          <li>
+            <strong>Ora si punta:</strong> su ogni domanda scommetti parte del saldo ({session.balance} punti, minimo{' '}
+            {minStake(session.balance)}).
+          </li>
+          <li>
+            <strong>Punta tanto solo se sei sicuro.</strong>
+          </li>
+          <li>
+            <strong>La difficoltà cambia</strong> in base a come rispondi.
+          </li>
+          <li>
+            <strong>A volte c'è un timer.</strong>
+          </li>
+          <li>
+            <strong>Puoi fermarti quando vuoi.</strong>
+          </li>
+        </ul>
+      </div>
 
-      <p className="muted">
-        Saldo attuale: <strong>{session.balance} punti</strong>
-      </p>
-
-      <button className="btn btn--primary" type="button" onClick={onContinue} disabled={loading} autoFocus>
-        {loading ? 'Carico…' : 'Inizia la partita'}
-      </button>
-    </div>
+      <BottoneSprite
+        nome="03_bottone_inizia_partita"
+        pos={BOTTONE}
+        label={loading ? 'Carico…' : 'Inizia la partita'}
+        onClick={onContinue}
+        disabled={loading}
+        autoFocus
+      />
+    </Scena>
   );
 }

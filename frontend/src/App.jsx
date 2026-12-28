@@ -1,10 +1,9 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { api, useMock } from './api/client.js';
-import { gameReducer, initialState, progressLabel } from './game/gameReducer.js';
+import { gameReducer, initialState } from './game/gameReducer.js';
 import { resumeSession, savedSession } from './game/resume.js';
 import StartScreen from './screens/StartScreen.jsx';
 import QuestionScreen from './screens/QuestionScreen.jsx';
-import FeedbackScreen from './screens/FeedbackScreen.jsx';
 import ResultScreen from './screens/ResultScreen.jsx';
 import TutorialIntroScreen from './screens/TutorialIntroScreen.jsx';
 import TutorialDoneScreen from './screens/TutorialDoneScreen.jsx';
@@ -105,51 +104,34 @@ export default function App() {
   // La schermata titolo occupa tutto lo schermo, senza barra in alto
   if (screen === 'start') return <StartScreen onStart={start} loading={loading} error={error} />;
 
+  // Tutte le altre schermate sono grafiche a tutto schermo (sfondi 4K in public/assets/)
+  let schermata;
+  if (screen === 'result') {
+    schermata = <ResultScreen result={result} onRestart={restart} />;
+  } else if (screen === 'intro' || screen === 'tutorialDone') {
+    const Schermata = screen === 'intro' ? TutorialIntroScreen : TutorialDoneScreen;
+    schermata = <Schermata session={session} onContinue={loadQuestion} loading={loading} error={error} />;
+  } else {
+    // Domanda ed esito sono la stessa schermata (02 nel tutorial, 04 in partita): la key la tiene in vita
+    // tra la risposta e "Avanti", così restano la scelta e la puntata
+    schermata = (
+      <QuestionScreen
+        key={question.servedId}
+        question={question}
+        answer={screen === 'feedback' ? lastAnswer : null}
+        balance={session.balance}
+        onSubmit={answer}
+        onNext={next}
+        onEnd={end}
+        loading={loading}
+        error={error}
+      />
+    );
+  }
   return (
-    <div className="app">
-      <header className="topbar">
-        <span className="brand">ClimBetter</span>
-        {session && screen !== 'result' && (
-          <>
-            <span className={`phase phase--${session.phase}`}>{progressLabel(session)}</span>
-            <span className="balance" aria-label="Saldo">
-              {session.phase === 'calibration' ? '∞ fiche' : `${session.balance} pt`}
-            </span>
-          </>
-        )}
-      </header>
-
-      <main className="main">
-        {error && (
-          <div className="error" role="alert">
-            {error}
-          </div>
-        )}
-
-        {screen === 'intro' && <TutorialIntroScreen session={session} onContinue={loadQuestion} loading={loading} />}
-
-        {screen === 'tutorialDone' && (
-          <TutorialDoneScreen session={session} onContinue={loadQuestion} loading={loading} />
-        )}
-
-        {screen === 'question' && (
-          <QuestionScreen
-            key={question.servedId}
-            question={question}
-            balance={session.balance}
-            onSubmit={answer}
-            loading={loading}
-          />
-        )}
-
-        {screen === 'feedback' && (
-          <FeedbackScreen question={question} answer={lastAnswer} onNext={next} onEnd={end} loading={loading} />
-        )}
-
-        {screen === 'result' && <ResultScreen result={result} onRestart={restart} />}
-      </main>
-
+    <>
+      {schermata}
       {useMock && <footer className="mock-badge">Dati finti (mock)</footer>}
-    </div>
+    </>
   );
 }

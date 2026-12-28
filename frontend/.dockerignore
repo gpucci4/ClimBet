@@ -1,2 +1,4 @@
 node_modules
 dist
+*.zip
+0*_*.html

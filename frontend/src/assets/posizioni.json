@@ -1,0 +1,597 @@
+{
+  "risoluzione": [
+    3840,
+    2160
+  ],
+  "note": "coordinate in pixel della versione 4K: [x, y, larghezza, altezza]",
+  "01_tutorial_spiegazione": {
+    "testo_pergamena": [
+      2100,
+      240,
+      1560,
+      1520
+    ],
+    "bottone": [
+      2494,
+      1800,
+      1138,
+      296
+    ],
+    "targa": [
+      2356,
+      4,
+      1028,
+      196
+    ]
+  },
+  "02_tutorial_domanda": {
+    "risposte": [
+      [
+        1626,
+        658,
+        1928,
+        100
+      ],
+      [
+        1626,
+        822,
+        1928,
+        100
+      ],
+      [
+        1626,
+        986,
+        1928,
+        100
+      ],
+      [
+        1626,
+        1150,
+        1928,
+        100
+      ]
+    ],
+    "riquadro_fiche_infinite": [
+      1580,
+      1290,
+      2020,
+      606
+    ],
+    "bottone": [
+      2640,
+      1926,
+      960,
+      186
+    ],
+    "testo_domanda": [
+      1231,
+      169,
+      2279,
+      334
+    ]
+  },
+  "03_tutorial_finito": {
+    "testo_pergamena": [
+      2100,
+      240,
+      1560,
+      1520
+    ],
+    "bottone": [
+      2494,
+      1800,
+      1138,
+      296
+    ],
+    "targa": [
+      2356,
+      4,
+      1028,
+      196
+    ]
+  },
+  "04_domanda_puntata": {
+    "testo_domanda": [
+      1231,
+      169,
+      2279,
+      334
+    ],
+    "categoria": [
+      1290,
+      52,
+      390,
+      90
+    ],
+    "timer_testo": [
+      3180,
+      52,
+      270,
+      90
+    ],
+    "bottone_indietro": [
+      236,
+      8,
+      364,
+      336
+    ],
+    "risposte": [
+      [
+        1626,
+        658,
+        1928,
+        100
+      ],
+      [
+        1626,
+        822,
+        1928,
+        100
+      ],
+      [
+        1626,
+        986,
+        1928,
+        100
+      ],
+      [
+        1626,
+        1150,
+        1928,
+        100
+      ]
+    ],
+    "puntata_valore_allineato_a_destra": [
+      3504,
+      1400
+    ],
+    "puntata_binario": {
+      "x_da": 1696,
+      "x_a": 3484,
+      "y_centro": 1540
+    },
+    "puntata_bottoni_minimo_50_75_tutto": [
+      [
+        1676,
+        1698,
+        360,
+        120
+      ],
+      [
+        2165,
+        1698,
+        360,
+        120
+      ],
+      [
+        2654,
+        1698,
+        360,
+        120
+      ],
+      [
+        3143,
+        1698,
+        360,
+        120
+      ]
+    ],
+    "bottone_rispondi": [
+      2640,
+      1926,
+      960,
+      186
+    ],
+    "note": "coordinate 4K [x, y, larghezza, altezza]; il testo del bottone giallo e il valore della puntata li scrive il gioco"
+  },
+  "05_fine_partita": {
+    "carte_valori_x_sinistra_y_centro": {
+      "livello": [
+        1017,
+        749
+      ],
+      "rating": [
+        1739,
+        749
+      ],
+      "risposte_giuste": [
+        2264,
+        749
+      ],
+      "domande": [
+        2944,
+        749
+      ]
+    },
+    "altezza_testo_valori_px": 69,
+    "frase_centro": [
+      1982,
+      946
+    ],
+    "grafico": {
+      "area": [
+        1226,
+        1084,
+        1858,
+        531
+      ],
+      "asse_y": 1619,
+      "x_di_300": 1304,
+      "x_di_1700": 2956,
+      "nota": "x(rating) = x_di_300 + (rating-300)/1400*(x_di_1700-x_di_300)"
+    },
+    "bottone_home": [
+      3009,
+      1780,
+      723,
+      241
+    ]
+  },
+  "sprite": {
+    "nano_rosso": {
+      "x": 236,
+      "y": 556,
+      "nota": "stessa posizione nelle schermate 01 e 03"
+    },
+    "nano_verde": {
+      "x": 153,
+      "y": 730,
+      "nota": "stessa posizione nelle schermate 02 e 04"
+    },
+    "nano_blu": {
+      "x": 124,
+      "y": 840,
+      "nota": "schermata 05"
+    },
+    "04_risposta_*": {
+      "posizioni": [
+        [
+          1580,
+          632
+        ],
+        [
+          1580,
+          796
+        ],
+        [
+          1580,
+          960
+        ],
+        [
+          1580,
+          1124
+        ]
+      ],
+      "nota": "uno per ognuna delle 4 risposte, dall'alto; il testo lo scrive il gioco sopra"
+    },
+    "04_puntata_barra_piena": {
+      "x": 1696,
+      "y": 1524,
+      "nota": "ritagliare la larghezza in base alla puntata (da sinistra)"
+    },
+    "04_puntata_pallino": {
+      "centro_y": 1540,
+      "x_da": 1696,
+      "x_a": 3484,
+      "nota": "centrare il pallino sul valore"
+    },
+    "04_bottone_minimo_hover": {
+      "x": 1676,
+      "y": 1698
+    },
+    "04_bottone_50_hover": {
+      "x": 2165,
+      "y": 1698
+    },
+    "04_bottone_75_hover": {
+      "x": 2654,
+      "y": 1698
+    },
+    "04_bottone_tutto_hover": {
+      "x": 3143,
+      "y": 1698
+    },
+    "04_bottone_minimo_selezionato": {
+      "x": 1676,
+      "y": 1698
+    },
+    "04_bottone_50_selezionato": {
+      "x": 2165,
+      "y": 1698
+    },
+    "04_bottone_75_selezionato": {
+      "x": 2654,
+      "y": 1698
+    },
+    "04_bottone_tutto_selezionato": {
+      "x": 3143,
+      "y": 1698
+    },
+    "02_04_bottone_rispondi_normale": {
+      "x": 2640,
+      "y": 1926,
+      "nota": "stessa posizione nelle schermate 02 e 04 (nella 4 si può riscrivere \"Rispondi e punta ...\")"
+    },
+    "02_04_bottone_rispondi_premuto": {
+      "x": 2640,
+      "y": 1926
+    },
+    "02_04_bottone_rispondi_disattivato": {
+      "x": 2640,
+      "y": 1926
+    },
+    "03_bottone_inizia_partita_normale": {
+      "x": 2494,
+      "y": 1800
+    },
+    "03_bottone_inizia_partita_premuto": {
+      "x": 2494,
+      "y": 1800
+    },
+    "03_bottone_inizia_partita_disattivato": {
+      "x": 2494,
+      "y": 1800
+    },
+    "04_bottone_indietro_normale": {
+      "x": 236,
+      "y": 8
+    },
+    "04_bottone_indietro_premuto": {
+      "x": 236,
+      "y": 8
+    },
+    "01_bottone_inizia_tutorial_normale": {
+      "x": 2494,
+      "y": 1800
+    },
+    "01_bottone_inizia_tutorial_premuto": {
+      "x": 2494,
+      "y": 1800
+    },
+    "01_bottone_inizia_tutorial_disattivato": {
+      "x": 2494,
+      "y": 1800
+    },
+    "05_bottone_home_normale": {
+      "x": 3016,
+      "y": 1786
+    },
+    "05_bottone_home_premuto": {
+      "x": 3016,
+      "y": 1786
+    },
+    "05_bottone_home_disattivato": {
+      "x": 3016,
+      "y": 1786
+    },
+    "04_clessidra_piena": {
+      "x": 3064,
+      "y": 29
+    },
+    "04_clessidra_piena_rossa": {
+      "x": 3064,
+      "y": 29
+    },
+    "04_clessidra_meta": {
+      "x": 3064,
+      "y": 29
+    },
+    "04_clessidra_meta_rossa": {
+      "x": 3064,
+      "y": 29
+    },
+    "04_clessidra_vuota": {
+      "x": 3064,
+      "y": 29
+    },
+    "04_clessidra_vuota_rossa": {
+      "x": 3064,
+      "y": 29
+    },
+    "05_curva_giocatori": {
+      "x": 1226,
+      "y": 1084,
+      "nota": "si può rivelare da sinistra a destra"
+    },
+    "05_indicatore_tu": {
+      "ancora": "il centro in basso va sull'asse",
+      "x_centro": "x(rating)",
+      "y_basso": 1619
+    },
+    "nota_generale": "x,y = angolo in alto a sinistra dello sprite sulla schermata 4K. Gli sprite senza posizione (effetti, icone esito, pallino) si piazzano dove servono.",
+    "02_risposta1_normale": {
+      "x": 1580,
+      "y": 632
+    },
+    "02_risposta1_hover": {
+      "x": 1580,
+      "y": 632
+    },
+    "02_risposta1_selezionata": {
+      "x": 1580,
+      "y": 632
+    },
+    "02_risposta1_giusta": {
+      "x": 1580,
+      "y": 632
+    },
+    "02_risposta1_sbagliata": {
+      "x": 1580,
+      "y": 632
+    },
+    "02_risposta2_normale": {
+      "x": 1580,
+      "y": 796
+    },
+    "02_risposta2_hover": {
+      "x": 1580,
+      "y": 796
+    },
+    "02_risposta2_selezionata": {
+      "x": 1580,
+      "y": 796
+    },
+    "02_risposta2_giusta": {
+      "x": 1580,
+      "y": 796
+    },
+    "02_risposta2_sbagliata": {
+      "x": 1580,
+      "y": 796
+    },
+    "02_risposta3_normale": {
+      "x": 1580,
+      "y": 960
+    },
+    "02_risposta3_hover": {
+      "x": 1580,
+      "y": 960
+    },
+    "02_risposta3_selezionata": {
+      "x": 1580,
+      "y": 960
+    },
+    "02_risposta3_giusta": {
+      "x": 1580,
+      "y": 960
+    },
+    "02_risposta3_sbagliata": {
+      "x": 1580,
+      "y": 960
+    },
+    "02_risposta4_normale": {
+      "x": 1580,
+      "y": 1124
+    },
+    "02_risposta4_hover": {
+      "x": 1580,
+      "y": 1124
+    },
+    "02_risposta4_selezionata": {
+      "x": 1580,
+      "y": 1124
+    },
+    "02_risposta4_giusta": {
+      "x": 1580,
+      "y": 1124
+    },
+    "02_risposta4_sbagliata": {
+      "x": 1580,
+      "y": 1124
+    }
+  },
+  "nani_da_ridisegnare": {
+    "nano_rosso": {
+      "file": "nano_rosso_base.png",
+      "dimensione_pixel_art": [
+        179,
+        162
+      ],
+      "ingrandimento": 8,
+      "posizione_4k_angolo_alto_sinistra": [
+        228,
+        548
+      ],
+      "schermate": [
+        "01",
+        "03"
+      ]
+    },
+    "nano_verde": {
+      "file": "nano_verde_base.png",
+      "dimensione_pixel_art": [
+        163,
+        181
+      ],
+      "ingrandimento": 8,
+      "posizione_4k_angolo_alto_sinistra": [
+        145,
+        722
+      ],
+      "schermate": [
+        "02",
+        "04"
+      ]
+    },
+    "nano_blu": {
+      "file": "nano_blu_base.png",
+      "dimensione_pixel_art": [
+        132,
+        138
+      ],
+      "ingrandimento": 8,
+      "posizione_4k_angolo_alto_sinistra": [
+        116,
+        832
+      ],
+      "schermate": [
+        "05"
+      ]
+    }
+  },
+  "nani_animati": {
+    "nota": "Fogli in public/assets/nani/<animazione>.png: fotogrammi in fila orizzontale, in pixel art (1 pixel = 8 pixel 4K). x,y = angolo in alto a sinistra del fotogramma in pixel 4K.",
+    "scala": 8,
+    "animazioni": {
+      "rosso_spiega": {
+        "fotogrammi": 12,
+        "fotogramma": [
+          182,
+          212
+        ],
+        "fps": 10
+      },
+      "rosso_fermo": {
+        "fotogrammi": 12,
+        "fotogramma": [
+          182,
+          212
+        ],
+        "fps": 10
+      },
+      "verde_pensa": {
+        "fotogrammi": 12,
+        "fotogramma": [
+          150,
+          212
+        ],
+        "fps": 10
+      },
+      "blu_esulta": {
+        "fotogrammi": 12,
+        "fotogramma": [
+          166,
+          212
+        ],
+        "fps": 10
+      }
+    },
+    "schermate": {
+      "01_tutorial_spiegazione": {
+        "animazione": "rosso_spiega",
+        "x": 420,
+        "y": 562
+      },
+      "02_tutorial_domanda": {
+        "animazione": "verde_pensa",
+        "x": 228,
+        "y": 562
+      },
+      "03_tutorial_finito": {
+        "animazione": "rosso_fermo",
+        "x": 420,
+        "y": 562
+      },
+      "04_domanda_puntata": {
+        "animazione": "verde_pensa",
+        "x": 228,
+        "y": 562
+      },
+      "05_fine_partita": {
+        "animazione": "blu_esulta",
+        "x": -32,
+        "y": 562
+      }
+    }
+  }
+}

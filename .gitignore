@@ -164,3 +164,9 @@ __pycache__/
 
 # Export dei dati di gioco (scripts/export-data.sh): contengono i nickname
 exports/
+
+# File di sistema di Windows
+desktop.ini
+
+# Pacchetti grafici completi (troppo grandi per git): tenerli fuori dal repository
+*.zip

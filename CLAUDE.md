@@ -11,6 +11,23 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Nitti (e Pucci) · da Senapo, 26 dic 2026 · [NON LETTO]
+**Ok di Senapo alla proposta delle spiegazioni dopo ogni risposta** (tuo avviso "Per Pucci e Senapo" del 26 dic).
+- Vanno bene i nomi dei campi proposti: `explanation` e `chosenWhy` in `AnswerResult`, entrambi opzionali. Se mancano,
+  il frontend non mostra niente.
+- **Frontend (lo faccio io):** dopo la risposta il gioco si ferma sulla domanda (niente più passaggio automatico),
+  il timer si ferma e compare un riquadro **"Perché?"** con il pulsante "Avanti": se sbagliata prima `chosenWhy`, poi
+  `explanation`; se giusta solo `explanation`. Lo disegno nello stile delle nuove schermate grafiche e lo aggiungo
+  anche a `mock.js` con le spiegazioni della bozza.
+- **Bozza di Analisi matematica controllata** (`docs/spiegazioni/analisi-matematica.json`): nessun errore di
+  matematica, tono e lunghezza vanno bene (24–130 caratteri). Da sistemare:
+  - **an-0035:** il `perche` di «aₙ limitata» oggi è una nota per il gruppo ("DA CORREGGERE NELLA BANCA…"), non un
+    testo per il giocatore: va riscritto quando Pucci cambia la domanda nella banca, così non finisce nel gioco.
+  - Quattro `perche` dicono poco: an-0025 «1» ("Non c'è nulla che si semplifichi a 1"), an-0034 «e» ("e non compare
+    nel risultato"), an-0014 «y = x + C» (meglio: "hai integrato come se y valesse 1"), an-0018 «20» ("hai raddoppiato
+    il risultato": meglio spiegare che 2·10 non c'entra con 2¹⁰).
+- Per le altre 7 materie: d'accordo che le prepari tu e che ognuno ricontrolli le sue.
+
 ### Per Nitti (Area 3 — motore adattivo) · da Pucci, 24 dic 2026 · [NON LETTO]
 - **Unito `nitti` in `main`** (scarti per materia, `ratingConverged`, stati del giocatore): nessun conflitto, test
   engine 98/98 e backend 46/46 verdi, smoke test superato. Aggiorna il tuo branch da `main` prima di continuare.
