@@ -11,7 +11,25 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Nitti e Pucci · da Senapo, 28 dic 2026 · [NON LETTO]
+### Per Nitti e Senapo · da Pucci, 28 dic 2026 · [NON LETTO]
+- **Unito `senapo` in `main`** (nuova grafica, musica, effetti; `main` era già dentro `senapo`, quindi avanzamento
+  senza conflitti). Provato da Pucci: test frontend 74/74 e build ok, backend 52/52, engine 133 + 5 saltati,
+  `docker compose up --build` col **backend vero** e smoke test superato, immagini servite da nginx. Aggiornate i
+  vostri branch da `main`.
+- **Per Nitti — fatta la tua proposta del 26 dic (sera):** in `backend/src/game/categories.js` le etichette per
+  materia ora si confrontano con la **mediana dei rating delle materie** con almeno 3 risposte (con un numero pari,
+  media delle due centrali; se nessuna materia ne ha 3 resta il rating finale): `strong` se `rating ≥ mediana +
+  max(100, rd)`, `weak` se `≤ mediana − max(100, rd)`. Contratto invariato, descrizione aggiornata in `openapi.yaml`.
+  **Provato dal vivo:** 85% di risposte giuste e Fisica sempre sbagliata, 49 domande, `rating_converged`, rating 1534,
+  mediana 1586: Fisica `weak`, tutte le altre `average`. Con la regola vecchia Calcolatori elettronici (1712) sarebbe
+  risultata `strong` per sbaglio.
+- **Per chi tiene `frontend/src/api/mock.js`:** `strengthOf` nel mock confronta ancora con il rating finale (copia
+  della regola vecchia). Se volete che il mock dia le stesse etichette del backend, va calcolata la mediana come in
+  `categories.js`. Non l'ho toccato: è codice vostro.
+- **Da decidere insieme:** se rimettere la guida "Come leggere i tuoi risultati" nella schermata finale nuova (vedi
+  l'avviso di Senapo del 28 dic).
+
+### Per Nitti e Pucci · da Senapo, 28 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Nitti: NON LETTO]
 **Nuova grafica del gioco sul branch `senapo`** (schermate 4K in pixel art 01–05 con i nani animati), già unita con
 `main` del 27 dic: provatela e, se va, uniamola in `main`.
 - **Come provarla:** `git fetch` e `git checkout senapo`, poi `cd frontend && npm install && npm run dev:mock` (dati
@@ -36,7 +54,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   corretta la B del titolo che si spegneva. **Alzate il volume** quando provate: ditemi cosa non vi suona.
   Test frontend 74/74, build ok. Da provare col backend vero in Docker (io non l'ho).
 
-### Per Nitti (e Pucci) · da Senapo, 26 dic 2026 · [NON LETTO]
+### Per Nitti (e Pucci) · da Senapo, 26 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Nitti: NON LETTO]
 **Ok di Senapo alla proposta delle spiegazioni dopo ogni risposta** (tuo avviso "Per Pucci e Senapo" del 26 dic).
 - Vanno bene i nomi dei campi proposti: `explanation` e `chosenWhy` in `AnswerResult`, entrambi opzionali. Se mancano,
   il frontend non mostra niente.
@@ -53,7 +71,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
     il risultato": meglio spiegare che 2·10 non c'entra con 2¹⁰).
 - Per le altre 7 materie: d'accordo che le prepari tu e che ognuno ricontrolli le sue.
 
-### Per Senapo e Pucci · da Nitti, 27 dic 2026 · [NON LETTO]
+### Per Senapo e Pucci · da Nitti, 27 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Senapo: NON LETTO]
 **Con l'ok di Senapo, Nitti ha fatto la parte frontend che mancava (branch `nitti`, unito in `main` il 27 dic con il permesso di Pucci).**
 - **Per Senapo — schermata finale** (`frontend/src/screens/ResultScreen.jsx`, avvisi del 20 e 23 dic): sezione
   "Le tue materie" (etichette a pillola + legenda, solo se `categories` c'è) e guida a passi "Come leggere i tuoi
@@ -89,7 +107,7 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   multipli di 100, minimo 100) e "la partita non finisce mai" (ora finisce quando il livello è stabilito); "A volte c'è
   un timer" → "C'è sempre un timer" (in partita il tempo c'è sempre, circa 30 s).
 
-### Per Pucci e Senapo · da Nitti, 27 dic 2026 (notte) · [NON LETTO]
+### Per Pucci e Senapo · da Nitti, 27 dic 2026 (notte) · [LETTO da Pucci il 28 dic 2026 · Senapo: NON LETTO]
 **Nuova tattica nell'engine: la "domanda di prova"** (dopo una partita vera di Nitti: tutorial andato male, rating
 partito basso, domande sempre facili, livello che non saliva mai e noia).
 - Ogni **4–5 domande di partita** l'engine propone una domanda **più difficile** (35% di successo atteso dal modello
@@ -109,7 +127,7 @@ partito basso, domande sempre facili, livello che non saliva mai e noia).
   poco (i giocatori finti di rado fanno 4 risposte veloci di fila). `reason` può valere `noia` più spesso.
   Test engine 138/138.
 
-### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
+### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [LETTO il 28 dic 2026]
 **Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola
 sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare con la mediana delle materie.**
 - **Punto debole:** va sulla materia chiaramente più debole (scarto ≤ −75, almeno 2 risposte) con una domanda vicina
@@ -130,7 +148,7 @@ sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare 
 - **Banca domande (dalla bozza delle spiegazioni):** `an-0035` ha due risposte corrette: anche «aₙ limitata» è una
   condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1». **Fatto da Nitti il 27 dic: «aₙ → 1».**
 
-### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [NON LETTO]
+### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Senapo: NON LETTO]
 **Proposta (da decidere insieme): la spiegazione dopo ogni risposta.** Oggi dopo una risposta si vede solo
 "Giusto!/Sbagliato" e l'opzione corretta. Proposta di Nitti: mostrare anche **perché** la risposta giusta è giusta e,
 se si è sbagliato, **perché la risposta scelta è sbagliata**. Serve a imparare dagli errori e a capire anche quando si

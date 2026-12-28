@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { categoryStrength, categoryStrengths, MIN_CATEGORY_ANSWERS } from '../src/game/categories.js';
+import { categoryStrength, categoryStrengths, median, MIN_CATEGORY_ANSWERS } from '../src/game/categories.js';
 
-test('categoryStrength: soglie ±100 dal rating finale, poche risposte prima di tutto', () => {
+test('categoryStrength: soglie ±100 dal riferimento, poche risposte prima di tutto', () => {
   assert.equal(categoryStrength({ rating: 1100, answers: 3 }, 1000), 'strong');
   assert.equal(categoryStrength({ rating: 1099, answers: 3 }, 1000), 'average');
   assert.equal(categoryStrength({ rating: 901, answers: 3 }, 1000), 'average');
@@ -39,4 +39,37 @@ test('categoryStrengths: ordinate dalla più forte, poche risposte in fondo, voc
   ]);
   assert.deepEqual(categoryStrengths(undefined, 1000), []);
   assert.deepEqual(categoryStrengths(null, 1000), []);
+});
+
+test('median: dispari, pari (media dei centrali), vuota', () => {
+  assert.equal(median([1200, 900, 1000]), 1000);
+  assert.equal(median([1000, 1200, 900, 1100]), 1050);
+  assert.equal(median([]), null);
+});
+
+test('categoryStrengths: riferimento = mediana delle materie, non il rating finale (punto debole)', () => {
+  // Giocatore da 1100 con Fisica molto debole: il punto debole abbassa il rating finale a 1000.
+  // Col rating finale le materie da 1100 sarebbero "strong"; con la mediana (1100) restano "average".
+  const results = {
+    Fisica: { rating: 600, rd: 80, answers: 9 },
+    'Basi di dati': { rating: 1110, rd: 80, answers: 5 },
+    Programmazione: { rating: 1100, rd: 80, answers: 5 },
+    'Reti di calcolatori': { rating: 1090, rd: 80, answers: 5 },
+    'Sistemi operativi': { rating: 1250, rd: 90, answers: 5 },
+    'Analisi matematica': { rating: 400, rd: 200, answers: 2 }, // poche risposte: non conta per la mediana
+  };
+  const byName = Object.fromEntries(categoryStrengths(results, 1000).map((c) => [c.category, c.strength]));
+  assert.deepEqual(byName, {
+    'Sistemi operativi': 'strong',
+    'Basi di dati': 'average',
+    Programmazione: 'average',
+    'Reti di calcolatori': 'average',
+    Fisica: 'weak',
+    'Analisi matematica': 'few_answers',
+  });
+});
+
+test('categoryStrengths: senza materie affidabili il riferimento torna il rating finale', () => {
+  const out = categoryStrengths({ Fisica: { rating: 1300, answers: 2 } }, 1000);
+  assert.deepEqual(out, [{ category: 'Fisica', rating: 1300, answers: 2, strength: 'few_answers' }]);
 });

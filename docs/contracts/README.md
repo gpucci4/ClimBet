@@ -55,7 +55,8 @@ Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players
   pubblicare il piano.
 - **Rating per materia:** dopo ogni risposta l'engine scrive `sessions.categoryResults`
   (`{materia: {rating, rd, prudent, answers}}`, vedi `mongo/sessions.schema.json`); `GET /result` ne ricava
-  `categories` con `strength` (`strong`, `average`, `weak`, `few_answers`; soglia `max(100, rd)` dal rating finale),
+  `categories` con `strength` (`strong`, `average`, `weak`, `few_answers`; soglia `max(100, rd)` dalla mediana
+  dei rating delle materie con almeno 3 risposte),
   vedi `openapi.yaml`.
 - **`reason` del piano:** il backend lo copia in `pending.planReason` e poi in `answers.planReason` (per l'export
   e la taratura degli stati del giocatore); non lo interpreta, quindi l'engine può aggiungere valori nuovi.

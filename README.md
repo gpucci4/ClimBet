@@ -67,9 +67,10 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia
   della partita; `GET /result` lo restituisce in `categories` con un'etichetta (`backend/src/game/categories.js`):
-  `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è sopra / sotto il rating finale di
-  almeno `max(100, rd)` (`rd` = incertezza della materia scritta dall'engine: con poche risposte serve uno scarto
-  più grande), altrimenti `average`. Senza dati dell'engine il campo manca.
+  `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è sopra / sotto la **mediana dei rating
+  delle materie** (quelle con almeno 3 risposte) di almeno `max(100, rd)` (`rd` = incertezza della materia scritta dall'engine: con poche risposte serve uno scarto
+  più grande), altrimenti `average`. Si confronta con la mediana e non col rating finale perché la tattica "punto
+  debole" fa uscire più spesso la materia debole, che abbassa il rating finale: le altre sembrerebbero forti per sbaglio. Senza dati dell'engine il campo manca.
 
 Prova rapida:
 
