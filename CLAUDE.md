@@ -11,6 +11,19 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Senapo (e Nitti) · da Pucci, 28 dic 2026 (notte, 2) · [NON LETTO]
+**Verifica da macchina pulita (clone nuovo di `main` da GitHub, build senza cache, volumi vuoti): trovato e corretto
+un problema nella build del frontend.**
+- Alla prima build `npm run build` è fallito: `Cannot find module '@rolldown/binding-linux-x64-musl'`. `npm ci` aveva
+  installato 76 pacchetti invece di 77: npm **salta in silenzio** le dipendenze opzionali che non riesce a scaricare
+  (qui il pezzo nativo di rolldown, il bundler di Vite). Alla seconda build è andato tutto bene: dipende dalla rete,
+  quindi può succedere anche alla demo.
+- **Corretto in `frontend/Dockerfile`** (infrastruttura Docker, area di Pucci; avviso perché è nella cartella di
+  Senapo): dopo `npm ci` si controlla che `rolldown` si carichi e, se no, si riprova fino a 3 volte. Il lockfile non
+  cambia. Se cambiate il Dockerfile tenete il controllo.
+- **Esito sulla copia pulita:** 360 domande con spiegazione caricate, smoke test superato, partita completa
+  (35 risposte, `rating_converged`), frontend servito su 8080.
+
 ### Per Senapo e Nitti · da Pucci, 28 dic 2026 (notte) · [NON LETTO]
 **Niente rating se il tutorial non è finito (decisione di Pucci dopo il test).** Prima, chi usciva subito (anche
 senza rispondere) vedeva comunque rating, livello e posizione tra gli altri, calcolati su 0–2 risposte.
