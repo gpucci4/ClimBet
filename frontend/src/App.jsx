@@ -7,6 +7,9 @@ import QuestionScreen from './screens/QuestionScreen.jsx';
 import ResultScreen from './screens/ResultScreen.jsx';
 import TutorialIntroScreen from './screens/TutorialIntroScreen.jsx';
 import TutorialDoneScreen from './screens/TutorialDoneScreen.jsx';
+import Transizione from './scena/Transizione.jsx';
+import { isMuted, playTrack, setMuted, startMusic } from './title/music.js';
+import { levelOf } from './game/results.js';
 
 export default function App() {
   const [state, dispatch] = useReducer(gameReducer, initialState);
@@ -93,6 +96,23 @@ export default function App() {
     dispatch({ type: 'RESET' });
   };
 
+  // La musica parte al primo click o tasto (i browser non fanno partire l'audio da soli) e continua in tutte le
+  // schermate: serve anche quando si riprende una partita senza passare dal titolo
+  useEffect(() => {
+    const avvia = () => startMusic();
+    window.addEventListener('pointerdown', avvia, { once: true });
+    window.addEventListener('keydown', avvia, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', avvia);
+      window.removeEventListener('keydown', avvia);
+    };
+  }, []);
+
+  // Canzone della schermata (spartiti in title/canzoni.js): tutorial tranquillo, partita movimentata, fine partita
+  // più o meno trionfale secondo il livello
+  const traccia = canzonePer(screen, question, result);
+  useEffect(() => playTrack(traccia), [traccia]);
+
   if (restoring) {
     return (
       <div className="restoring" role="status">
@@ -101,12 +121,11 @@ export default function App() {
     );
   }
 
-  // La schermata titolo occupa tutto lo schermo, senza barra in alto
-  if (screen === 'start') return <StartScreen onStart={start} loading={loading} error={error} />;
-
-  // Tutte le altre schermate sono grafiche a tutto schermo (sfondi 4K in public/assets/)
+  // Tutte le schermate sono grafiche a tutto schermo (il titolo animato, le altre con gli sfondi 4K in public/assets/)
   let schermata;
-  if (screen === 'result') {
+  if (screen === 'start') {
+    schermata = <StartScreen onStart={start} loading={loading} error={error} />;
+  } else if (screen === 'result') {
     schermata = <ResultScreen result={result} onRestart={restart} />;
   } else if (screen === 'intro' || screen === 'tutorialDone') {
     const Schermata = screen === 'intro' ? TutorialIntroScreen : TutorialDoneScreen;
@@ -128,10 +147,47 @@ export default function App() {
       />
     );
   }
+  // Domanda ed esito, e una domanda dopo l'altra, sono la stessa schermata: lì niente tenda nera
+  const chiave = screen === 'question' || screen === 'feedback' ? 'domande' : screen;
   return (
     <>
-      {schermata}
+      <Transizione chiave={chiave}>{schermata}</Transizione>
+      {screen !== 'start' && <TastoMusica />}
       {useMock && <footer className="mock-badge">Dati finti (mock)</footer>}
     </>
+  );
+}
+
+const FINE_PER_LIVELLO = { Principiante: 'fine_basso', Intermedio: 'fine_medio', Avanzato: 'fine_alto' };
+
+function canzonePer(screen, question, result) {
+  if (screen === 'start') return 'titolo';
+  if (screen === 'intro') return 'preparazione'; // 01
+  if (screen === 'tutorialDone') return 'partita'; // 03
+  if (screen === 'result') {
+    const livello = FINE_PER_LIVELLO[result?.level] ? result.level : levelOf(result?.rating ?? 0);
+    return FINE_PER_LIVELLO[livello]; // 05
+  }
+  return question?.phase === 'calibration' ? 'preparazione' : 'partita'; // 02 o 04
+}
+
+// Musica on/off nelle schermate di gioco (il titolo ha il suo pulsante); la scelta resta salvata nel browser
+function TastoMusica() {
+  const [muta, setMuta] = useState(isMuted());
+  const cambia = () => {
+    startMusic(); // se non era ancora partita (es. partita ripresa), parte ora
+    setMuted(!muta);
+    setMuta(!muta);
+  };
+  return (
+    <button
+      type="button"
+      className="tasto-musica"
+      onClick={cambia}
+      aria-label={muta ? 'Attiva musica ed effetti' : 'Disattiva musica ed effetti'}
+      title="Audio on/off"
+    >
+      {muta ? '×' : '♪'}
+    </button>
   );
 }

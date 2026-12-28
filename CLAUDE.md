@@ -28,6 +28,13 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
 - **Da decidere insieme:** la guida a passi "Come leggere i tuoi risultati" per ora **non c'è** nella schermata 05
   nuova (`results.js` e i suoi test restano). Se la vogliamo, va ridisegnata nello stile della grafica nuova.
 - Contratti, backend ed engine non toccati. `recharts` non è più usato: lo tolgo dalle dipendenze in un prossimo commit.
+- **Aggiornamento (28 dic, sera) — tutto spiegato con le schermate in `docs/grafica/aggiornamenti-frontend.pdf`:**
+  musica in tutte le schermate (6 canzoni chiptune generate dal browser: titolo, tutorial, partita e tre finali secondo
+  il livello, in `frontend/src/title/canzoni.js`), effetti sonori (risposta scelta, pulsanti, giusta/sbagliata, fiche
+  puntate più rumorose se si punta di più), transizioni tra le schermate, conferma "Terminare la partita?" nello stile
+  del gioco al posto di `window.confirm`, pioggia di fiche quando si vince puntando tutto il saldo (o ≥ 10.000 fiche),
+  corretta la B del titolo che si spegneva. **Alzate il volume** quando provate: ditemi cosa non vi suona.
+  Test frontend 74/74, build ok. Da provare col backend vero in Docker (io non l'ho).
 
 ### Per Nitti (e Pucci) · da Senapo, 26 dic 2026 · [NON LETTO]
 **Ok di Senapo alla proposta delle spiegazioni dopo ogni risposta** (tuo avviso "Per Pucci e Senapo" del 26 dic).

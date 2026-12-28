@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { buildTitleScene } from '../title/titleScene.js';
-import { isMuted, setMuted, startMusic, stopMusic } from '../title/music.js';
+import { isMuted, setMuted, startMusic } from '../title/music.js';
+import { suona } from '../title/sfx.js';
 import '../title/title.css';
 
 // Schermata titolo animata (da ClimBetter_schermata_animata.html).
@@ -16,10 +17,7 @@ export default function StartScreen({ onStart, loading, error }) {
   useEffect(() => {
     const scene = buildTitleScene(worldRef.current);
     sceneRef.current = scene;
-    return () => {
-      scene.destroy();
-      stopMusic(); // la musica resta solo sulla schermata titolo
-    };
+    return () => scene.destroy(); // la musica invece continua nelle altre schermate
   }, []);
 
   const startedRef = useRef(false);
@@ -52,8 +50,8 @@ export default function StartScreen({ onStart, loading, error }) {
               id="mute"
               type="button"
               onClick={toggleMute}
-              aria-label={muted ? 'Attiva la musica' : 'Disattiva la musica'}
-              title="Musica on/off"
+              aria-label={muted ? 'Attiva musica ed effetti' : 'Disattiva musica ed effetti'}
+              title="Audio on/off"
             >
               {muted ? '×' : '♪'}
             </button>
@@ -71,6 +69,7 @@ export default function StartScreen({ onStart, loading, error }) {
             className="title-panel"
             onSubmit={(e) => {
               e.preventDefault();
+              suona('avanti');
               onStart(nickname.trim());
             }}
           >

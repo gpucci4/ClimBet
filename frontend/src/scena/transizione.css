@@ -1,0 +1,63 @@
+/* Tenda nera tra le schermate (Transizione.jsx) */
+.tenda {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #07050d;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+/* mentre è chiusa blocca i click, così non si preme due volte lo stesso pulsante durante il cambio */
+.tenda--chiusa { opacity: 1; pointer-events: auto; }
+
+/* Pulsante musica nelle schermate di gioco (nel titolo c'è già il suo) */
+.tasto-musica {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 40;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #1a1033;
+  border-radius: 8px;
+  background: #f6b932;
+  color: #1a1033;
+  font: 20px/1 system-ui, sans-serif;
+  box-shadow: 0 4px 0 #7a3b05;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.tasto-musica:hover { opacity: 1; }
+.tasto-musica:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a3b05; }
+
+/* Da una domanda all'altra (stessa schermata) niente tenda: entrano solo domanda e risposte */
+.domanda-testo, .risposta { animation: domanda-entra 0.35s ease-out both; }
+.risposta:nth-of-type(2) { animation-delay: 60ms; }
+.risposta:nth-of-type(3) { animation-delay: 120ms; }
+.risposta:nth-of-type(4) { animation-delay: 180ms; }
+@keyframes domanda-entra { from { opacity: 0; translate: calc(40 * var(--u)) 0; } }
+
+/* Pioggia di fiche per le vincite grandi (QuestionScreen) */
+.pioggia { position: absolute; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+.pioggia img {
+  position: absolute;
+  top: calc(-260 * var(--u));
+  image-rendering: pixelated;
+  opacity: 0;
+  animation-name: fiche-cade;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6);
+  animation-fill-mode: forwards;
+}
+@keyframes fiche-cade {
+  0% { opacity: 1; transform: translateY(0) rotate(0) rotateX(0); }
+  100% { opacity: 1; transform: translateY(calc(2500 * var(--u))) rotate(var(--giri)) rotateX(var(--capriole)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pioggia { display: none; }
+  .tenda { transition-duration: 1ms; }
+  .domanda-testo, .risposta { animation: none; }
+}

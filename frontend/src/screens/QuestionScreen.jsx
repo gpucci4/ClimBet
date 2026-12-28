@@ -1,11 +1,14 @@
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import posizioni from '../assets/posizioni.json';
-import Scena, { BottoneTesto, NanoAnimato, box, sfondo, sprite, spriteBox } from '../scena/Scena.jsx';
+import Scena, { BottoneTesto, DialogoScena, NanoAnimato, box, sfondo, sprite, spriteBox } from '../scena/Scena.jsx';
 import TestoAdattato from '../scena/TestoAdattato.jsx';
 import Clessidra from '../scena/Clessidra.jsx';
 import Puntata from '../scena/Puntata.jsx';
 import { minStake } from '../game/stakeRules.js';
 import { explanationBox } from '../game/explanation.js';
+import dimensioni from '../assets/sprite-dimensioni.json';
+import { livelloPuntata, puntata, suona } from '../title/sfx.js';
+import { vintoMolto } from '../game/vincita.js';
 
 // Nel tutorial (fase calibration) non si punta: fiche infinite.
 // Il contratto vuole comunque stake >= 1: si invia 1 e il backend non tocca il saldo (deciso).
@@ -40,6 +43,23 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
   const shownAt = useRef(performance.now());
   const sent = useRef(false);
 
+  // Puntata spostata (barra, tasti, scelte rapide): una fiche che fa "clac" a ogni passo da 100
+  const cambiaPuntata = (v) => {
+    if (v !== chosenStake) suona('fiche_tick');
+    setStake(v);
+  };
+
+  // Vincita grande: pioggia di fiche e cascata al posto del suono della risposta giusta
+  const vincitaGrande = Boolean(answer) && vintoMolto(answer, stake, isTutorial);
+
+  // Suono dell'esito appena arriva la risposta (una volta sola, anche con StrictMode)
+  const suonato = useRef(false);
+  useEffect(() => {
+    if (!answer || suonato.current) return;
+    suonato.current = true;
+    suona(vincitaGrande ? 'jackpot' : answer.correct ? 'giusta' : 'sbagliata');
+  }, [answer, vincitaGrande]);
+
   const submit = async (chosen) => {
     if (sent.current) return;
     sent.current = true;
@@ -53,11 +73,11 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
     if (!ok) sent.current = false;
   };
 
+  // "Termina partita" chiede conferma con un riquadro nello stile del gioco (prima era window.confirm)
+  const [chiedi, setChiedi] = useState(false);
   const termina = () => {
-    const domanda = isTutorial
-      ? 'Vuoi uscire dal tutorial e terminare la partita?'
-      : 'Vuoi terminare la partita e vedere il tuo risultato?';
-    if (window.confirm(domanda)) onEnd();
+    suona('avanti');
+    setChiedi(true);
   };
 
   const stato = (o) => {
@@ -132,7 +152,10 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
                 backgroundImage: `url(${sprite(nomeRisposta(i, s))})`,
                 '--hover': `url(${sprite(nomeRisposta(i, 'hover'))})`,
               }}
-              onClick={() => setOptionId(o.optionId)}
+              onClick={() => {
+                if (o.optionId !== optionId) suona('seleziona');
+                setOptionId(o.optionId);
+              }}
               disabled={loading || risposto}
             >
               <TestoAdattato max={60} min={34} className="risposta__testo">
@@ -151,19 +174,50 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
       </div>
 
       {!isTutorial && !risposto && (
-        <Puntata value={stake} balance={balance} onChange={setStake} disabled={loading || sent.current} />
+        <Puntata value={stake} balance={balance} onChange={cambiaPuntata} disabled={loading || sent.current} />
       )}
 
-      {risposto && <Esito answer={answer} options={question.options} isTutorial={isTutorial} ended={ended} />}
+      {risposto && (
+        <Esito answer={answer} options={question.options} isTutorial={isTutorial} ended={ended} grande={vincitaGrande} />
+      )}
+      {vincitaGrande && <PioggiaFiche />}
 
       <BottoneTesto
         pos={BOTTONE}
-        onClick={risposto ? (ended ? onEnd : onNext) : () => submit(optionId)}
+        onClick={
+          risposto
+            ? ended
+              ? onEnd
+              : onNext
+            : () => {
+                // in partita, invece del clic: le fiche puntate sul tavolo (più fiche e più rumore se punti di più)
+                if (!isTutorial) puntata(livelloPuntata(stake, balance));
+                submit(optionId);
+              }
+        }
+        suono={risposto || isTutorial ? 'avanti' : null}
         disabled={loading || (!risposto && !optionId)}
         autoFocus={risposto}
       >
         {testoBottone}
       </BottoneTesto>
+
+      {chiedi && (
+        <DialogoScena
+          titolo={isTutorial ? 'Uscire dal tutorial?' : 'Terminare la partita?'}
+          si="Sì, termina"
+          no="Continua a giocare"
+          onSi={() => {
+            setChiedi(false);
+            onEnd();
+          }}
+          onNo={() => setChiedi(false)}
+        >
+          {isTutorial
+            ? 'Il tutorial non è finito: se esci adesso la partita si chiude e vedi subito il risultato.'
+            : 'La partita si chiude qui e vedi il tuo risultato. Il tempo intanto continua a scorrere.'}
+        </DialogoScena>
+      )}
     </Scena>
   );
 }
@@ -171,9 +225,9 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
 // Esito della risposta, nel pannello scuro in basso (al posto di puntata / fiche infinite).
 // Se il backend manda le spiegazioni (explanation, chosenWhy: logica di Nitti in game/explanation.js) il pannello
 // diventa il riquadro "Perché?": esito su una riga e sotto il testo, che rimpicciolisce finché ci sta.
-function Esito({ answer, options, isTutorial, ended }) {
+function Esito({ answer, options, isTutorial, ended, grande }) {
   const timedOut = answer.chosenOptionId === null;
-  let titolo = answer.correct ? 'Giusto!' : 'Sbagliato';
+  let titolo = grande ? 'Colpo grosso!' : answer.correct ? 'Giusto!' : 'Sbagliato';
   if (timedOut) titolo = 'Tempo scaduto!';
   const tono = answer.correct ? 'ok' : timedOut ? 'tempo' : 'ko';
   const perche = explanationBox(answer, options);
@@ -226,6 +280,49 @@ function Esito({ answer, options, isTutorial, ended }) {
       {riga}
       {!answer.correct && <p className="esito__nota">La risposta giusta è quella in verde.</p>}
       {fine}
+    </div>
+  );
+}
+
+// Pioggia di fiche (sprite effetto_fiche_*) sopra tutta la scena; parte una volta e non blocca i click
+const COLORI_FICHE = ['rossa', 'blu', 'verde', 'nera'];
+function PioggiaFiche() {
+  const fiche = useMemo(
+    () =>
+      Array.from({ length: 90 }, (_, i) => {
+        const nome = `effetto_fiche_${COLORI_FICHE[i % COLORI_FICHE.length]}`;
+        const scala = 0.9 + Math.random() * 0.8;
+        return {
+          nome,
+          x: Math.random() * 3840 - 80,
+          lato: dimensioni[nome][0] * scala,
+          ritardo: Math.random() * 1300,
+          durata: 1300 + Math.random() * 1200,
+          giri: `${Math.round(Math.random() * 720 - 360)}deg`,
+          capriole: `${Math.round(360 + Math.random() * 1080)}deg`,
+        };
+      }),
+    [],
+  );
+  return (
+    <div className="pioggia" aria-hidden="true">
+      {fiche.map((f, i) => (
+        <img
+          key={i}
+          src={sprite(f.nome)}
+          alt=""
+          draggable={false}
+          style={{
+            left: `calc(${f.x} * var(--u))`,
+            width: `calc(${f.lato} * var(--u))`,
+            height: `calc(${f.lato} * var(--u))`,
+            animationDelay: `${f.ritardo}ms`,
+            animationDuration: `${f.durata}ms`,
+            '--giri': f.giri,
+            '--capriole': f.capriole,
+          }}
+        />
+      ))}
     </div>
   );
 }

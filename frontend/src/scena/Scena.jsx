@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { suona } from '../title/sfx.js';
 import posizioni from '../assets/posizioni.json';
 import dimensioni from '../assets/sprite-dimensioni.json';
 import './scena.css';
@@ -60,13 +62,17 @@ export function Nano({ nome, dx = 0, dy = 0 }) {
 }
 
 // Pulsante disegnato: tre immagini (normale, premuto, disattivato) nella stessa posizione.
-export function BottoneSprite({ nome, pos, label, onClick, disabled, autoFocus }) {
+// suono: effetto al click (sfx.js), null per nessuno
+export function BottoneSprite({ nome, pos, label, onClick, disabled, autoFocus, suono = 'avanti' }) {
   return (
     <button
       type="button"
       className="scena-bottone"
       style={spriteBox(`${nome}_normale`, pos.x, pos.y)}
-      onClick={onClick}
+      onClick={(e) => {
+        if (suono) suona(suono);
+        onClick?.(e);
+      }}
       disabled={disabled}
       autoFocus={autoFocus}
       aria-label={label}
@@ -102,13 +108,16 @@ export function NanoAnimato({ schermata, animazione, dx = 0, dy = 0 }) {
 }
 
 // Pulsante giallo senza scritta (02_04_bottone_vuoto_*): il testo lo scrive il gioco, es. "Rispondi e punta 300".
-export function BottoneTesto({ pos, children, onClick, disabled, autoFocus, label }) {
+export function BottoneTesto({ pos, children, onClick, disabled, autoFocus, label, suono = 'avanti' }) {
   return (
     <button
       type="button"
       className="scena-bottone scena-bottone--testo"
       style={spriteBox('02_04_bottone_vuoto_normale', pos.x, pos.y)}
-      onClick={onClick}
+      onClick={(e) => {
+        if (suono) suona(suono);
+        onClick?.(e);
+      }}
       disabled={disabled}
       autoFocus={autoFocus}
       aria-label={label}
@@ -118,5 +127,32 @@ export function BottoneTesto({ pos, children, onClick, disabled, autoFocus, labe
       <img className="b-disattivato" src={sprite('02_04_bottone_vuoto_disattivato')} alt="" draggable={false} />
       <span className="scena-bottone__testo">{children}</span>
     </button>
+  );
+}
+
+// Riquadro di conferma dentro la scena (al posto di window.confirm): velo scuro, pannello con bordo oro e due
+// pulsanti gialli. Il pulsante "no" ha il fuoco, così Invio per sbaglio non chiude la partita; Esc = no.
+const DIALOGO = [820, 620, 2200, 880];
+export function DialogoScena({ titolo, children, si, no, onSi, onNo }) {
+  useEffect(() => {
+    const esc = (e) => e.key === 'Escape' && onNo();
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [onNo]);
+  const [x, y, w, h] = DIALOGO;
+  const yBottoni = y + h - 192 - 80;
+  return (
+    <div className="dialogo-velo" role="alertdialog" aria-modal="true" aria-labelledby="dialogo-titolo" aria-describedby="dialogo-testo">
+      <div className="dialogo" style={box(DIALOGO)}>
+        <h2 id="dialogo-titolo">{titolo}</h2>
+        <p id="dialogo-testo">{children}</p>
+      </div>
+      <BottoneTesto pos={{ x: x + 80, y: yBottoni }} onClick={onSi}>
+        {si}
+      </BottoneTesto>
+      <BottoneTesto pos={{ x: x + w - 80 - 960, y: yBottoni }} onClick={onNo} autoFocus>
+        {no}
+      </BottoneTesto>
+    </div>
   );
 }
