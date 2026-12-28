@@ -60,6 +60,9 @@ export function createMongoStore(db) {
 
     insertAnswer: (doc) => answers.insertOne(doc),
     listAnswers: (sessionId) => answers.find({ sessionId }).sort({ index: 1 }).toArray(),
+    // Il giocatore ha già risposto a questa domanda in un'altra partita?
+    answeredInOtherSession: async (playerId, questionId, sessionId) =>
+      (await answers.findOne({ playerId, questionId, sessionId: { $ne: sessionId } }, { projection: { _id: 1 } })) !== null,
 
     // Rating della popolazione per il grafico finale: solo partite "vere" (almeno minAnswers risposte),
     // una per giocatore (l'ultima finita), escluso il giocatore stesso.

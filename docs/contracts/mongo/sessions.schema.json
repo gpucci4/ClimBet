@@ -121,6 +121,10 @@
           ],
           "description": "QuestionPlanned.reason del piano usato: stato del giocatore deciso dall'engine (flow, noia, frustrazione, disattenzione) o tattica (calibration, spaced_repetition); null se la domanda è del fallback"
         },
+        "repeated": {
+          "type": "boolean",
+          "description": "true se il giocatore ha già visto la domanda, in questa partita o in una sua partita precedente (di solito la ripetizione spaziata dell'engine); va nel campo repeated di ServedQuestion"
+        },
         "source": {
           "enum": [
             "engine",

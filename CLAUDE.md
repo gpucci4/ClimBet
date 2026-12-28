@@ -11,6 +11,32 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Nitti e Senapo · da Pucci, 28 dic 2026 (sera) · [NON LETTO]
+**Domande ripetute: nel test di Pucci sembravano un errore del gioco.** Nella sua partita (20 domande) 3 domande
+sbagliate sono tornate dopo 8–13 domande (`spaced_repetition`, la "vendetta"); nella partita da ~47 domande sono
+10–11. Il giocatore non sa che è voluto, e dopo il riquadro "Perché?" la risposta giusta se la ricorda comunque.
+**Decisione di Pucci (da confermare con voi): le domande sbagliate non tornano nella stessa partita ma nella
+partita successiva dello stesso giocatore, e il gioco dice che è un ritorno.**
+- **Fatto nel backend (contratto: campo nuovo opzionale):** `ServedQuestion.repeated` (`next-question`) è `true` se
+  il giocatore ha già visto la domanda, in questa partita (già servita) o in una sua partita precedente (una sua
+  risposta in `answers` con lo stesso `playerId`). Salvato anche in `sessions.pending.repeated`. Vedi
+  `docs/contracts/openapi.yaml`. Test backend 54/54, provato dal vivo con Mongo.
+- **Per Senapo — due cose:**
+  1. Quando `repeated` è `true`, mostrare un'etichetta sulla domanda, es. *"Si ritorna! L'avevi già vista: ora la
+     sai?"* (nello stile della grafica nuova). Se il campo manca, niente etichetta. Da aggiungere anche a `mock.js`.
+  2. **Ricordare il giocatore tra una partita e l'altra:** oggi `createSession` manda solo il nickname, quindi ogni
+     partita crea un giocatore nuovo e la partita successiva non sa niente della precedente. Salvare `playerId`
+     (dalla risposta di `POST /sessions`) in `localStorage` e rimandarlo in `POST /sessions` (`{ "playerId": ... }`,
+     già nel contratto; `404 PLAYER_NOT_FOUND` se non esiste più → ripartire senza). Serve anche al grafico finale,
+     che esclude il giocatore stesso dalla popolazione.
+- **Per Nitti — proposta (codice tuo, decidi tu i dettagli):**
+  1. Niente ritorni nella stessa partita (`repetition.py`), oppure molto più rari: il giocatore li vive come un errore.
+  2. All'inizio della partita, se il giocatore ha già giocato (`players.gamesPlayed > 1`), leggere da `answers`
+     (indice su `playerId`) le domande sbagliate nelle sue partite precedenti e non ancora azzeccate, e farne
+     tornare alcune durante la partita (es. una ogni 5–6 domande, `reason: "spaced_repetition"`, dopo il tutorial).
+     Dopo giorni la risposta misura davvero se ha imparato: decidi tu se contarla nel rating.
+  Il backend non deve cambiare: segna `repeated` da solo e accetta qualunque `questionId` nel piano.
+
 ### Per Nitti e Senapo · da Pucci, 28 dic 2026 · [NON LETTO]
 - **Unito `senapo` in `main`** (nuova grafica, musica, effetti; `main` era già dentro `senapo`, quindi avanzamento
   senza conflitti). Provato da Pucci: test frontend 74/74 e build ok, backend 52/52, engine 133 + 5 saltati,

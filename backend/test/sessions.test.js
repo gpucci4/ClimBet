@@ -503,3 +503,47 @@ test('risultato: categories dai rating per materia dell\'engine, assente senza d
   res = (await call('GET', `/sessions/${sessionId}/result`)).body;
   assert.deepEqual(res.categories.map((c) => [c.category, c.strength]), [['Basi di dati', 'strong'], ['Fisica', 'weak']]);
 });
+
+test('domanda ripetuta (vendetta dell\'engine): repeated true solo al ritorno, anche se richiesta due volte', async () => {
+  const ctx = await setup({ planWaitMs: 500 });
+  const { call, game, store } = ctx;
+  await game.applyPlan(planned('nessuna', { questionId: 'x', afterIndex: 0 }));
+  // Dopo la 3ª risposta l'engine fa tornare la prima domanda della partita.
+  fakeEngine(ctx, (s) => (s.questionsAnswered === 3
+    ? { plan: { questionId: s.askedQuestionIds[0], reason: 'spaced_repetition' } } : {}));
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  const first = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  assert.equal(first.repeated, false);
+  await call('POST', `/sessions/${sessionId}/answers`, {
+    servedId: first.servedId, optionId: first.options[0].optionId, stake: 1, responseTimeMs: 1000,
+  });
+  for (let i = 0; i < 2; i++) await answer(ctx, sessionId, { right: true, stake: 1 });
+  const again = (await call('POST', `/sessions/${sessionId}/next-question`)).body;
+  assert.equal(again.questionId, first.questionId);
+  assert.equal(again.repeated, true);
+  assert.equal((await call('POST', `/sessions/${sessionId}/next-question`)).body.repeated, true); // idempotente
+  assert.equal(store.sessions.get(sessionId).pending.repeated, true);
+});
+
+test('repeated vale anche per le domande viste dallo stesso giocatore in una partita precedente', async () => {
+  const ctx = await setup({ planWaitMs: 500 });
+  const { call, game } = ctx;
+  await game.applyPlan(planned('nessuna', { questionId: 'x', afterIndex: 0 }));
+  const one = (await call('POST', '/sessions', { nickname: 'pucci' })).body;
+  const old = (await call('POST', `/sessions/${one.sessionId}/next-question`)).body;
+  await call('POST', `/sessions/${one.sessionId}/answers`, {
+    servedId: old.servedId, optionId: old.options[0].optionId, stake: 1, responseTimeMs: 1000,
+  });
+  await call('POST', `/sessions/${one.sessionId}/end`);
+  // Nuova partita dello stesso giocatore: l'engine fa tornare la domanda della partita prima.
+  fakeEngine(ctx, () => ({}));
+  const two = (await call('POST', '/sessions', { playerId: one.playerId })).body;
+  await game.applyPlan(planned(two.sessionId, { questionId: old.questionId, afterIndex: -1 }));
+  const q = (await call('POST', `/sessions/${two.sessionId}/next-question`)).body;
+  assert.equal(q.questionId, old.questionId);
+  assert.equal(q.repeated, true);
+  // Un altro giocatore che vede la stessa domanda: non è un ritorno.
+  const other = (await call('POST', '/sessions', { nickname: 'altro' })).body;
+  await game.applyPlan(planned(other.sessionId, { questionId: old.questionId, afterIndex: -1 }));
+  assert.equal((await call('POST', `/sessions/${other.sessionId}/next-question`)).body.repeated, false);
+});

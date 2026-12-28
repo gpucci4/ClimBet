@@ -185,6 +185,12 @@ components:
         timeLimitMs:
           type: [integer, "null"]
           description: Timer deciso dalla tattica di pressione; null = nessun timer.
+        repeated:
+          type: boolean
+          description: >-
+            true se il giocatore ha già visto questa domanda: servita prima in questa partita, oppure con una
+            risposta in una sua partita precedente (stesso playerId). Di solito è la "vendetta" dell'engine, una
+            domanda sbagliata che torna: il frontend lo dice al giocatore. Opzionale: se manca vale false.
 
     AnswerResult:
       type: object

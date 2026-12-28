@@ -70,6 +70,8 @@ export function createGameService({
     phase: s.phase,
     balance: s.balance,
     timeLimitMs: pending.timeLimitMs,
+    // Già vista dal giocatore, in questa partita o in una precedente (la "vendetta"): il frontend lo dice al giocatore.
+    repeated: pending.repeated === true,
   });
 
   // Chiude la partita: rating finale (segnaposto) + evento SessionEnded.
@@ -231,6 +233,7 @@ export function createGameService({
         pressureLevel: choice.pressureLevel,
         planReason: choice.planReason,
         source: choice.source,
+        repeated: s.askedQuestionIds.includes(q._id) || (await store.answeredInOtherSession(s.playerId, q._id, s._id)),
       };
       const ok = await store.updateSession(
         s._id,

@@ -47,6 +47,9 @@ export function createMemoryStore({ questions = [] } = {}) {
       return [...sessions.values()].filter((s) => s.phase !== 'ended' && s.startedAt < startedBefore).map(clone);
     },
     async insertAnswer(doc) { answers.push(clone(doc)); },
+    async answeredInOtherSession(playerId, questionId, sessionId) {
+      return answers.some((a) => a.playerId === playerId && a.questionId === questionId && a.sessionId !== sessionId);
+    },
     async listAnswers(sessionId) {
       return answers.filter((a) => a.sessionId === sessionId).sort((a, b) => a.index - b.index).map(clone);
     },

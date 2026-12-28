@@ -65,6 +65,9 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   di 5 partite valide usa una distribuzione a priori (media 1000, dev. std 200): le partite di prova e gli smoke
   test (3 risposte) non sporcano le statistiche. La stima segnaposto del backend resta solo come riserva, se l'engine
   non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
+- **Domande che tornano:** la domanda servita ha `repeated: true` se il giocatore l'ha già vista, in questa partita
+  o in una sua partita precedente (stesso `playerId`, da rimandare in `POST /sessions`), così il frontend può dire
+  che è un ritorno e non sembra un errore. Quali domande far tornare lo decide l'engine.
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia
   della partita; `GET /result` lo restituisce in `categories` con un'etichetta (`backend/src/game/categories.js`):
   `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è sopra / sotto la **mediana dei rating
