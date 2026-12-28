@@ -157,13 +157,14 @@ def step(eng, qid, index, correct, phase="playing"):
     eng.handle(env("QuestionServed", {"servedId": f"sv{index}", "questionId": qid, "index": index}))
     [out] = eng.handle(env("AnswerSubmitted", {
         "servedId": f"sv{index}", "questionId": qid, "optionId": "x", "correct": correct, "stake": 100,
-        "balanceBefore": 1000, "responseTimeMs": 4000, "timeLimitMs": 30000, "timedOut": False, "phase": phase}))
+        "balanceBefore": 1000, "responseTimeMs": 15000, "timeLimitMs": 30000, "timedOut": False, "phase": phase}))
     return out["payload"]
 
 
 def test_partita_la_domanda_sbagliata_torna_con_reason_spaced_repetition_e_non_cambia_il_rating():
     eng = Engine(lambda: QUESTIONS, FixedRng(0.999))  # il ritorno arriva solo alla garanzia (6ª domanda dopo)
     plan = step(eng, "q-1000", 0, correct=False)
+    eng.sessions["s1"].pianificatore.tattiche["domanda_di_prova"].prossima = 10 ** 6  # qui niente domande di prova
     nxt, plans = plan["questionId"], [plan]
     for i in range(1, 6):
         plans.append(step(eng, nxt, i, correct=True))

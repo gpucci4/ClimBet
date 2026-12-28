@@ -5,6 +5,7 @@ import TestoAdattato from '../scena/TestoAdattato.jsx';
 import Clessidra from '../scena/Clessidra.jsx';
 import Puntata from '../scena/Puntata.jsx';
 import { minStake } from '../game/stakeRules.js';
+import { explanationBox } from '../game/explanation.js';
 
 // Nel tutorial (fase calibration) non si punta: fiche infinite.
 // Il contratto vuole comunque stake >= 1: si invia 1 e il backend non tocca il saldo (deciso).
@@ -153,7 +154,7 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
         <Puntata value={stake} balance={balance} onChange={setStake} disabled={loading || sent.current} />
       )}
 
-      {risposto && <Esito answer={answer} isTutorial={isTutorial} ended={ended} />}
+      {risposto && <Esito answer={answer} options={question.options} isTutorial={isTutorial} ended={ended} />}
 
       <BottoneTesto
         pos={BOTTONE}
@@ -167,29 +168,64 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
   );
 }
 
-// Esito della risposta, nel pannello scuro in basso (al posto di puntata / fiche infinite)
-function Esito({ answer, isTutorial, ended }) {
+// Esito della risposta, nel pannello scuro in basso (al posto di puntata / fiche infinite).
+// Se il backend manda le spiegazioni (explanation, chosenWhy: logica di Nitti in game/explanation.js) il pannello
+// diventa il riquadro "Perché?": esito su una riga e sotto il testo, che rimpicciolisce finché ci sta.
+function Esito({ answer, options, isTutorial, ended }) {
   const timedOut = answer.chosenOptionId === null;
   let titolo = answer.correct ? 'Giusto!' : 'Sbagliato';
   if (timedOut) titolo = 'Tempo scaduto!';
   const tono = answer.correct ? 'ok' : timedOut ? 'tempo' : 'ko';
+  const perche = explanationBox(answer, options);
+  const fine = ended && <p className="esito__nota">{END_MESSAGES[answer.endReason] ?? 'La partita è conclusa.'}</p>;
+
+  const riga = isTutorial ? (
+    <p className="esito__riga">Nel tutorial non si perde niente.</p>
+  ) : (
+    <p className="esito__riga">
+      <strong className={answer.delta >= 0 ? 'piu' : 'meno'}>
+        {answer.delta > 0 ? '+' : answer.delta < 0 ? '−' : ''}
+        {Math.abs(answer.delta)} fiche
+      </strong>{' '}
+      · saldo {answer.balance}
+    </p>
+  );
+
+  if (perche) {
+    return (
+      <div className={`esito esito--${tono} esito--perche`} style={box(PANNELLO_ESITO)} role="status">
+        <div className="esito__testa">
+          <p className="esito__titolo">{titolo}</p>
+          {riga}
+        </div>
+        <TestoAdattato max={50} min={30} className="esito__spiegazione">
+          <div>
+            {perche.chosen?.why && (
+              <p>
+                <strong className="esito__etichetta">Hai scelto «{perche.chosen.text}»:</strong> {perche.chosen.why}
+              </p>
+            )}
+            {perche.explanation && (
+              <p>
+                <strong className="esito__etichetta">
+                  {perche.correct ? 'Perché?' : `Perché è giusta «${perche.correctText ?? 'quella in verde'}»?`}
+                </strong>{' '}
+                {perche.explanation}
+              </p>
+            )}
+          </div>
+        </TestoAdattato>
+        {fine}
+      </div>
+    );
+  }
 
   return (
     <div className={`esito esito--${tono}`} style={box(PANNELLO_ESITO)} role="status">
       <p className="esito__titolo">{titolo}</p>
-      {isTutorial ? (
-        <p className="esito__riga">Nel tutorial non si perde niente.</p>
-      ) : (
-        <p className="esito__riga">
-          <strong className={answer.delta >= 0 ? 'piu' : 'meno'}>
-            {answer.delta > 0 ? '+' : answer.delta < 0 ? '−' : ''}
-            {Math.abs(answer.delta)} fiche
-          </strong>{' '}
-          · saldo {answer.balance}
-        </p>
-      )}
+      {riga}
       {!answer.correct && <p className="esito__nota">La risposta giusta è quella in verde.</p>}
-      {ended && <p className="esito__nota">{END_MESSAGES[answer.endReason] ?? 'La partita è conclusa.'}</p>}
+      {fine}
     </div>
   );
 }

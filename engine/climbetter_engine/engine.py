@@ -7,14 +7,13 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from .rating import QUESTION_RD, START_RATING, START_RD, AdattatoreGlicko, ModelloRating, Valutazione
-from .categories import CategoryState, choose_category
+from .categories import CategoryState
 from .convergence import rating_converged
-from .elo import rating_for_expected
 from .flow import FlowState, answer_signal, relative_time, time_limit_ms
-from .planner import choose_question
-from .repetition import RepetitionState, pick_repeat
-from .stato_giocatore import (PRESSIONE_CATEGORIA, RIPETIZIONE_SPAZIATA, TOO_FAST, ProfiloGiocatore,
-                              segnale_da_risposta)
+from .repetition import RepetitionState
+from .stato_giocatore import DOMANDA_DI_PROVA, RIPETIZIONE_SPAZIATA, TOO_FAST, Flow, ProfiloGiocatore, segnale_da_risposta
+from .domande import creatore_per
+from .tattiche import Catalogo, Contesto, PianificatoreAdattivo, nuovo_pianificatore
 
 # Fine della calibrazione (la decide l'engine col campo phase di QuestionPlanned).
 # Il backend ascolta la decisione solo tra la 5ª e l'8ª risposta (calibrationMin/Max in backend/src/game/rules.js).
@@ -39,8 +38,10 @@ class SessionState:
     repetition: RepetitionState = field(default_factory=RepetitionState)
     categories: CategoryState = field(default_factory=CategoryState)
     profilo: ProfiloGiocatore = field(default_factory=ProfiloGiocatore)  # stato del giocatore (pattern State)
+    pianificatore: PianificatoreAdattivo = field(default_factory=nuovo_pianificatore)  # tattiche + bandit (pattern Strategy), uno per partita
     playing_answers: int = 0  # risposte date in partita (dopo il tutorial), ripetizioni comprese
     playing_history: list[float] = field(default_factory=list)  # rating dopo ogni risposta di partita (no ripetizioni)
+    prove: set[str] = field(default_factory=set)  # domande di prova pianificate (tattiche.DomandaDiProva)
 
 
 class Engine:
@@ -48,10 +49,13 @@ class Engine:
 
     def __init__(self, questions: Callable[[], dict[str, float]], rng: random.Random | None = None,
                  modello: ModelloRating | None = None,
-                 categories: Callable[[], dict[str, str]] | None = None):
+                 categories: Callable[[], dict[str, str]] | None = None,
+                 related: Callable[[], dict[str, list[str]]] | None = None):
         self.questions = questions  # funzione che restituisce {id domanda: rating}
         # funzione che restituisce {id domanda: categoria}; senza, l'engine ignora le categorie
         self.categories = categories or (lambda: {})
+        # funzione che restituisce {id domanda: [altre categorie]} per le domande incrociate (relatedCategories)
+        self.related = related or (lambda: {})
         self.rng = rng or random.Random()
         self.modello = modello or AdattatoreGlicko()
         self.sessions: dict[str, SessionState] = {}
@@ -68,7 +72,8 @@ class Engine:
         state = self.sessions.get(session_id)
         if state is None:
             state = self.sessions[session_id] = SessionState(
-                from_start=kind == "QuestionServed" and payload.get("index") == 0)
+                from_start=kind == "QuestionServed" and payload.get("index") == 0,
+                pianificatore=nuovo_pianificatore(self.rng))
         if kind == "QuestionServed":
             state.asked.add(payload["questionId"])
             category = self.categories().get(payload["questionId"])
@@ -77,8 +82,25 @@ class Engine:
             state.served_index[payload["servedId"]] = payload["index"]
             return []
         if kind == "AnswerSubmitted":
-            return self._on_answer(env, state, payload)
+            contesto = self.analizza(env)
+            return self.pianifica(env, contesto) if contesto else []
         return []
+
+    def analizza(self, env: dict) -> dict | None:
+        """Monitor + Analyze di una risposta (AnswerSubmitted): aggiorna rating, materie, flow e stato del giocatore.
+
+        Restituisce quello che serve a pianifica() (indice e fasi), o None se non c'è niente da pianificare.
+        """
+        payload = env.get("payload") or {}
+        state = self.sessions.get(env.get("sessionId"))
+        if state is None:
+            state = self.sessions[env["sessionId"]] = SessionState(pianificatore=nuovo_pianificatore(self.rng))
+        return self._analizza(env, state, payload)
+
+    def pianifica(self, env: dict, contesto: dict) -> list[dict]:
+        """Plan + Execute: sceglie la prossima domanda (o la fine partita) e restituisce il QuestionPlanned."""
+        state = self.sessions.get(env.get("sessionId"))
+        return self._pianifica(env, state, **contesto) if state else []
 
     def final_rating(self, session_id: str) -> int | None:
         """Rating da scrivere in sessions.finalRating, o None se l'engine non ha visto la partita dall'inizio.
@@ -91,7 +113,7 @@ class Engine:
             return None
         return round(state.rating)
 
-    def _on_answer(self, env: dict, state: SessionState, payload: dict) -> list[dict]:
+    def _analizza(self, env: dict, state: SessionState, payload: dict) -> dict | None:
         questions = self.questions()
         phase = payload.get("phase", "playing")
         correct = bool(payload.get("correct"))
@@ -104,8 +126,11 @@ class Engine:
         in_category = state.categories.valutazione(category, state.rating) if category else player
         # Domanda ripetuta (vendetta): misura la memoria, non il livello → non tocca né rating né flow.
         is_repeat = state.repetition.is_repeat(question_id)
+        # Domanda di prova (più difficile) sbagliata: era prevista, quindi non dice che il giocatore è in difficoltà
+        # → non tocca flow e stato del giocatore. Il rating sì (scende poco, perché era difficile).
+        prova_sbagliata = question_id in state.prove and not correct
 
-        if phase == "playing" and not is_repeat:  # in calibrazione si stima solo il livello, il flow parte dalla partita
+        if phase == "playing" and not is_repeat and not prova_sbagliata:  # in calibrazione si stima solo il livello, il flow parte dalla partita
             expected = self.modello.probabilita(in_category, question)  # prima dell'aggiornamento: è la previsione
             state.flow.update(answer_signal(
                 expected, correct,
@@ -117,8 +142,11 @@ class Engine:
                  and relative_time(payload.get("responseTimeMs", 0), payload.get("timeLimitMs")) < TOO_FAST)
         counts = not (lucky and not state.profilo.stato.premia_risposte_fortunate())
         if not is_repeat and counts:
-            if category:
-                state.categories.update(category, state.rating, question, correct)
+            # Factory Method: la domanda (standard o incrociata) sa quali rating per materia aggiorna
+            catalogo = Catalogo(questions, categories, self.related())
+            domanda = creatore_per(catalogo, question_id).prepara(catalogo, question_id)
+            for agg in domanda.aggiornamenti():
+                state.categories.update(agg.categoria, state.rating, agg.domanda, correct, conta=agg.conta)
             new = self.modello.aggiorna(player, question, correct, calibrazione=phase == "calibration")
             if phase == "calibration":
                 state.calibration_steps.append(new.rating - state.rating)
@@ -130,16 +158,22 @@ class Engine:
 
         index = state.served_index.pop(payload.get("servedId"), None)
         if index is None:  # QuestionServed perso (es. engine avviato a metà partita): niente piano, il backend va in fallback
-            return []
+            return None
         state.repetition.record(question_id, index, correct, phase, is_repeat)
         next_phase = next_phase_after(state, phase, answered=index + 1)
         # Analyze: il segnale della risposta aggiorna lo stato del giocatore (Calibrazione → Flow → Noia…)
-        state.profilo.registra(segnale_da_risposta(
-            correct, payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
-            payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
-            calibrazione_conclusa=phase == "calibration" and next_phase == "playing"))
-        tattiche = state.profilo.tattiche_ammesse()
+        if not prova_sbagliata:
+            state.profilo.registra(segnale_da_risposta(
+                correct, payload.get("responseTimeMs", 0), payload.get("timeLimitMs"), bool(payload.get("timedOut")),
+                payload.get("stake", 0), payload.get("balanceBefore", 0), phase,
+                calibrazione_conclusa=phase == "calibration" and next_phase == "playing"))
+        # il bandit premia la tattica della domanda appena risposta se il giocatore è (ancora) in Flow
+        state.pianificatore.ricompensa(isinstance(state.profilo.stato, Flow))
+        return {"phase": phase, "index": index, "next_phase": next_phase}
 
+    def _pianifica(self, env: dict, state: SessionState, phase: str, index: int, next_phase: str) -> list[dict]:
+        questions = self.questions()
+        categories = self.categories()
         bank_categories = {categories[q] for q in questions if q in categories}
         if phase == "playing" and rating_converged(state.playing_answers, state.playing_history,
                                                    state.categories.answers, bank_categories):
@@ -148,19 +182,17 @@ class Engine:
                 "afterIndex": index, "playerRating": round(state.rating, 1), "phase": "playing",
                 "ratingConverged": True, "reason": "rating_converged"})]
 
-        repeat = None
-        if phase == "playing" and RIPETIZIONE_SPAZIATA in tattiche:  # mai in calibrazione né in frustrazione
-            repeat = pick_repeat(state.repetition, index + 1, state.flow.index, questions, self.rng)
-            if repeat and state.categories.would_repeat_too_much(categories.get(repeat)):
-                repeat = None  # la vendetta aspetta: sarebbe la 3ª domanda di fila della stessa materia
-        state.repetition.planned(repeat is not None)
-        if repeat:
-            next_id, reason = repeat, "spaced_repetition"
+        # Plan: il pianificatore (Strategy) fa scegliere al bandit una tattica tra quelle ammesse e applicabili
+        contesto = Contesto(state, Catalogo(questions, categories, self.related()), index + 1, next_phase, self.rng)
+        tattica, domanda = state.pianificatore.pianifica(contesto)
+        next_id = domanda.id if domanda else None
+        state.repetition.planned(tattica == RIPETIZIONE_SPAZIATA)
+        if tattica == RIPETIZIONE_SPAZIATA:
+            reason = "spaced_repetition"
+        elif tattica == DOMANDA_DI_PROVA and next_id:
+            reason = "domanda_di_prova"
+            state.prove.add(next_id)
         else:
-            pool, level = self._pool_for_next(state, questions, categories, next_phase,
-                                              pressione=PRESSIONE_CATEGORIA in tattiche)
-            target = rating_for_expected(level, state.profilo.probabilita_bersaglio())
-            next_id = choose_question(pool, target, state.asked, self.rng)
             # reason = stato del giocatore che ha deciso la difficoltà (flow, noia, frustrazione, disattenzione)
             reason = "calibration" if next_phase == "calibration" else state.profilo.stato.nome
         if next_id is None:
@@ -176,17 +208,6 @@ class Engine:
             # anche sulla prima domanda della partita; in calibrazione niente timeLimitMs (nessun timer nel tutorial)
             plan["timeLimitMs"] = time_limit_ms(state.flow)
         return [envelope("QuestionPlanned", env, plan)]
-
-
-    def _pool_for_next(self, state: SessionState, questions: dict[str, float], categories: dict[str, str],
-                       phase: str, pressione: bool = True) -> tuple[dict[str, float], float]:
-        """Prima la categoria, poi le sue domande e il livello del giocatore in quella categoria."""
-        available = sorted({categories[q] for q in questions if q in categories and q not in state.asked})
-        category = choose_category(state.categories, available, state.rating, phase, self.rng, pressione)
-        if category is None:  # niente categorie (o tutte esaurite): come prima, su tutta la banca
-            return questions, state.rating
-        pool = {q: r for q, r in questions.items() if categories.get(q) == category}
-        return pool, state.categories.estimate(category, state.rating)
 
     def category_ratings(self, session_id: str) -> dict[str, int] | None:
         """Rating per categoria da salvare in players.categoryRatings (solo le categorie viste in partita)."""

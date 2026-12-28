@@ -7,8 +7,8 @@ import { stakeError } from '../game/stakeRules.js';
 
 // 2 domande per categoria (la più facile e la più difficile) da backend/src/db/questions.seed.json
 const QUESTIONS = [
-  {"questionId":"an-0016","category":"Analisi matematica","text":"Quanto vale ln(1)?","options":["0","1","e","Non è definito"]},
-  {"questionId":"an-0045","category":"Analisi matematica","text":"Qual è lo sviluppo di Taylor di sin(x) in 0 fino al terzo ordine?","options":["x − x³/6","x + x³/6","1 − x²/2","x − x³/3"]},
+  {"questionId":"an-0016","category":"Analisi matematica","text":"Quanto vale ln(1)?","options":["0","1","e","Non è definito"],"explanation":"ln(1) = 0 perché e⁰ = 1.","why":[null,"ln(e) = 1, non ln(1).","e è la base del logaritmo, non il suo valore in 1.","1 è nel dominio del logaritmo (x > 0)."]},
+  {"questionId":"an-0045","category":"Analisi matematica","text":"Qual è lo sviluppo di Taylor di sin(x) in 0 fino al terzo ordine?","options":["x − x³/6","x + x³/6","1 − x²/2","x − x³/3"],"explanation":"sin(x) = x − x³/3! + …, e 3! = 6, quindi x − x³/6.","why":[null,"I segni si alternano: il termine di terzo grado è negativo.","1 − x²/2 è lo sviluppo del coseno.","Al denominatore va il fattoriale 3! = 6, non 3."]},
   {"questionId":"fis-0016","category":"Fisica","text":"Qual è l'unità di misura dell'energia nel Sistema internazionale?","options":["Joule","Watt","Newton","Pascal"]},
   {"questionId":"fis-0045","category":"Fisica","text":"Qual è la frequenza di risonanza (in hertz) di un circuito LC?","options":["1/(2π·√(L·C))","2π·√(L·C)","1/√(L·C)","√(L/C)"]},
   {"questionId":"prog-0016","category":"Programmazione","text":"In C, quale funzione si usa per stampare a video?","options":["printf","scanf","print","System.out.println"]},
@@ -28,8 +28,12 @@ const QUESTIONS = [
 
 const START_BALANCE = 1000;
 const CALIBRATION_TOTAL = 6; // come il backend a engine spento (con l'engine: da 5 a 8)
+const CALIBRATION_MIN = 5;
+const CALIBRATION_MAX = 8;
 const TIME_LIMITS = [30000, 40000]; // timer di riserva del backend
-const PLAYING_UNTIL_CONVERGED = 12; // dopo 12 domande di partita il mock chiude con rating_converged
+// Dopo 26 domande di partita il mock chiude con rating_converged: con le materie a rotazione sono 4 risposte per
+// materia, come il minimo dell'engine, così la schermata finale mostra le etichette per materia.
+const PLAYING_UNTIL_CONVERGED = 26;
 
 const STAKE_MESSAGES = {
   INVALID_STAKE: 'Puntata non valida',
@@ -94,6 +98,8 @@ function state(s) {
     balance: s.balance,
     questionsAnswered: s.answers.length,
     calibrationTotal: CALIBRATION_TOTAL,
+    calibrationMin: CALIBRATION_MIN,
+    calibrationMax: CALIBRATION_MAX,
   };
 }
 
@@ -123,32 +129,43 @@ function result(s) {
     finalBalance: s.balance,
     endReason: s.endReason ?? null,
     population: { percentile, mean, stdDev, histogram },
-    categories: categories(s.answers, rating),
+    categories: mockCategories(s.answers, rating),
   };
 }
 
-// Punti forti e deboli per materia (semplificato, stessa forma di backend/src/game/categories.js):
-// rating della materia = rating finale spostato in base a quanto si è risposto meglio o peggio della media.
-function categories(answers, rating) {
-  const giuste = answers.filter((a) => a.correct).length / (answers.length || 1);
-  const perMateria = new Map();
+// Etichette con le stesse regole di backend/src/game/categories.js (copiate: la build del frontend non vede il backend)
+function strengthOf({ rating, rd, answers }, finalRating) {
+  if (answers < 3) return 'few_answers';
+  const margin = Math.max(100, rd);
+  if (rating >= finalRating + margin) return 'strong';
+  if (rating <= finalRating - margin) return 'weak';
+  return 'average';
+}
+
+// Rating per materia finto (rating generale spostato dalla % di giuste nella materia), già ordinato come fa il
+// backend: dalla più forte alla più debole, quelle con poche risposte in fondo.
+function mockCategories(answers, rating) {
+  const accuracy = answers.length ? answers.filter((a) => a.correct).length / answers.length : 0;
+  const byCategory = {};
   for (const a of answers) {
-    if (!a.category) continue;
-    const m = perMateria.get(a.category) ?? { n: 0, ok: 0 };
-    m.n += 1;
-    m.ok += a.correct ? 1 : 0;
-    perMateria.set(a.category, m);
+    const c = (byCategory[a.category] ??= { right: 0, answers: 0 });
+    c.answers += 1;
+    if (a.correct) c.right += 1;
   }
-  const list = [...perMateria].map(([category, m]) => {
-    const r = Math.round(rating + (m.ok / m.n - giuste) * 400);
-    let strength = 'average';
-    if (m.n < 3) strength = 'few_answers';
-    else if (r >= rating + 100) strength = 'strong';
-    else if (r <= rating - 100) strength = 'weak';
-    return { category, rating: r, answers: m.n, strength };
-  });
+  const results = {};
+  for (const [category, c] of Object.entries(byCategory)) {
+    const item = { category, rating: Math.round(rating + (c.right / c.answers - accuracy) * 600), answers: c.answers };
+    results[category] = { ...item, strength: strengthOf({ ...item, rd: 80 }, rating) };
+  }
   const few = (c) => (c.strength === 'few_answers' ? 1 : 0);
-  return list.sort((a, b) => few(a) - few(b) || b.rating - a.rating);
+  return Object.values(results).sort((x, y) => few(x) - few(y) || y.rating - x.rating);
+}
+
+// Materia a rotazione (quella uscita meno volte), domanda a caso dentro la materia
+function nextMockQuestion(answers) {
+  const count = (cat) => answers.filter((a) => a.category === cat).length;
+  const min = Math.min(...QUESTIONS.map((q) => count(q.category)));
+  return pick(QUESTIONS.filter((q) => count(q.category) === min));
 }
 
 export const mockApi = {
@@ -177,12 +194,15 @@ export const mockApi = {
     const s = getOrFail(sessionId);
     if (s.phase === 'ended') fail('SESSION_ENDED', 'La partita è finita');
     if (!s.pending) {
-      const q = pick(QUESTIONS);
+      const q = nextMockQuestion(s.answers);
       const options = q.options.map((text, i) => ({ optionId: `${q.questionId}-o${i}`, text }));
       s.pending = {
         servedId: id('served'),
         questionId: q.questionId,
+        category: q.category,
         correctOptionId: options[0].optionId,
+        explanation: q.explanation ?? null,
+        why: Object.fromEntries(options.map((o, i) => [o.optionId, q.why?.[i] ?? null])),
         served: {
           questionId: q.questionId,
           text: q.text,
@@ -209,9 +229,11 @@ export const mockApi = {
     const correct = optionId === s.pending.correctOptionId;
     const delta = isTutorial ? 0 : correct ? stake : -stake;
     s.balance += delta;
-    const category = QUESTIONS.find((q) => q.questionId === s.pending.questionId)?.category;
-    s.answers.push({ questionId: s.pending.questionId, category, correct, stake, phase: s.phase });
+    s.answers.push({ questionId: s.pending.questionId, category: s.pending.category, correct, stake });
     const correctOptionId = s.pending.correctOptionId;
+    // Spiegazioni (proposta del 26 dic, campi opzionali): solo le domande di Analisi del mock le hanno
+    const explanation = s.pending.explanation ?? undefined;
+    const chosenWhy = (!correct && s.pending.why?.[optionId]) || undefined;
     s.pending = null;
 
     if (s.phase === 'calibration' && s.answers.length >= CALIBRATION_TOTAL) s.phase = 'playing';
@@ -227,7 +249,7 @@ export const mockApi = {
     }
     persist();
 
-    return { correct, correctOptionId, stake, delta, balance: s.balance, phase: s.phase, endReason };
+    return { correct, correctOptionId, stake, delta, balance: s.balance, phase: s.phase, endReason, explanation, chosenWhy };
   },
 
   async endSession(sessionId) {

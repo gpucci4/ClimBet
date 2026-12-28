@@ -23,8 +23,9 @@ RIPETIZIONE_SPAZIATA = "ripetizione_spaziata"
 DISTRATTORI_SU_MISURA = "distrattori_su_misura"
 DOMANDE_INCROCIATE = "domande_incrociate"
 PRESSIONE_CATEGORIA = "pressione_categoria"
+DOMANDA_DI_PROVA = "domanda_di_prova"  # ogni 4–5 domande una più difficile: il rating può salire (Nitti, 27 dic)
 TUTTE_LE_TATTICHE = frozenset({PUNTO_DEBOLE, BIAS_POSIZIONE, RIPETIZIONE_SPAZIATA, DISTRATTORI_SU_MISURA,
-                               DOMANDE_INCROCIATE, PRESSIONE_CATEGORIA})
+                               DOMANDE_INCROCIATE, PRESSIONE_CATEGORIA, DOMANDA_DI_PROVA})
 
 # Tipi di segnale
 NOIA = "noia"                # giusta, veloce e con puntata alta
@@ -36,6 +37,8 @@ TOO_FAST = 0.15        # tempo relativo sotto cui una risposta è "velocissima" 
 HIGH_STAKE = 0.30      # puntata alta: almeno il 30% del saldo
 SIGNALS_KEPT = 6       # quanti segnali ricorda il profilo
 TO_NOIA = 3            # segnali consecutivi concordi per passare da Flow a Noia…
+TO_NOIA_FACILI = 4     # …o risposte giuste e veloci di fila, con qualunque puntata (Nitti, 27 dic: chi punta poco
+                       # non arrivava mai in Noia, anche se le domande erano troppo facili per lui)
 TO_FRUSTRAZIONE = 3    # …a Frustrazione…
 TO_DISATTENZIONE = 2   # …a Disattenzione (segnale più netto)
 BACK_TO_FLOW = 2       # segnali "nella norma" consecutivi per tornare a Flow
@@ -48,6 +51,7 @@ class Segnale:
     velocissima: bool
     fase: str = "playing"
     calibrazione_conclusa: bool = False  # l'incertezza del rating è scesa sotto la soglia (vedi engine.py)
+    facile: bool = False                 # giusta e veloce (tempo relativo ≤ FAST), con qualunque puntata
 
 
 def segnale_da_risposta(correct: bool, response_time_ms: int, time_limit_ms: int | None, timed_out: bool,
@@ -64,7 +68,8 @@ def segnale_da_risposta(correct: bool, response_time_ms: int, time_limit_ms: int
         tipo = NOIA
     else:
         tipo = NORMA
-    return Segnale(tipo, correct, velocissima, phase, calibrazione_conclusa)
+    facile = correct and not timed_out and t <= FAST
+    return Segnale(tipo, correct, velocissima, phase, calibrazione_conclusa, facile)
 
 
 def concordi(segnali, n: int, condizione) -> bool:
@@ -119,7 +124,8 @@ class Flow(StatoGiocatore):
             return Disattenzione()
         if concordi(segnali, TO_FRUSTRAZIONE, lambda s: s.tipo in (ERRORE, DISTRAZIONE)):
             return Frustrazione()
-        if concordi(segnali, TO_NOIA, lambda s: s.tipo == NOIA):
+        if (concordi(segnali, TO_NOIA, lambda s: s.tipo == NOIA)
+                or concordi(segnali, TO_NOIA_FACILI, lambda s: s.facile)):
             return Noia()
         return self
 
@@ -132,7 +138,8 @@ class Noia(StatoGiocatore):
     nome, p = "noia", 0.55
 
     def valuta(self, segnali):
-        if concordi(segnali, BACK_TO_FLOW, lambda s: s.tipo != NOIA):
+        # si torna in Flow quando le risposte smettono di essere giuste e veloci (un segnale NOIA è sempre "facile")
+        if concordi(segnali, BACK_TO_FLOW, lambda s: not s.facile):
             return Flow()
         return self
 

@@ -49,10 +49,16 @@ class CategoryState:
         v = self.offsets.get(category) or Valutazione(0.0, CATEGORY_SPREAD)
         return Valutazione(overall + v.rating, v.rd)
 
-    def update(self, category: str, overall: float, question: Valutazione, correct: bool) -> None:
-        """Registra la risposta e ricalcola gli scarti di tutte le categorie rispetto al rating generale attuale."""
+    def update(self, category: str, overall: float, question: Valutazione, correct: bool,
+               conta: bool = True) -> None:
+        """Registra la risposta e ricalcola gli scarti di tutte le categorie rispetto al rating generale attuale.
+
+        conta=False: la risposta pesa sullo scarto ma non conta tra le risposte della categoria (materia collegata
+        di una domanda incrociata, che la tocca solo in parte).
+        """
         self.history.setdefault(category, []).append((question.rating, question.rd, 1.0 if correct else 0.0))
-        self.answers[category] = self.answers.get(category, 0) + 1
+        if conta:
+            self.answers[category] = self.answers.get(category, 0) + 1
         self.offsets = {c: estimate_offset(h, overall) for c, h in self.history.items()}
         self._recenter()
 

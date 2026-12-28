@@ -18,7 +18,10 @@ export function createMongoStore(db) {
     async upsertQuestions(docs) {
       if (!docs.length) return 0;
       const res = await questions.bulkWrite(
-        docs.map((doc) => ({ updateOne: { filter: { _id: doc._id }, update: { $setOnInsert: doc }, upsert: true } })),
+        // rating e timesServed li aggiorna il gioco: solo al primo inserimento; il resto segue il seed.
+        docs.map(({ _id, rating, timesServed, ...content }) => ({
+          updateOne: { filter: { _id }, update: { $set: content, $setOnInsert: { rating, timesServed } }, upsert: true },
+        })),
       );
       return res.upsertedCount;
     },

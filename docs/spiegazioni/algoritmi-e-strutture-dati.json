@@ -1,0 +1,1086 @@
+{
+  "categoria": "Algoritmi e strutture dati",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026; preparata con Claude, vedi README.md",
+  "domande": [
+    {
+      "id": "asd-0016",
+      "rating": 500,
+      "domanda": "Cos'è un algoritmo?",
+      "risposta_corretta": "Una sequenza finita di passi che risolve un problema",
+      "spiegazione": "Un algoritmo è una sequenza finita di passi precisi che, partendo dai dati, risolve un problema; si può scrivere in qualunque linguaggio.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0016-b",
+          "testo": "Un linguaggio di programmazione",
+          "perche": "Il linguaggio serve a scrivere l'algoritmo, non è l'algoritmo."
+        },
+        {
+          "optionId": "asd-0016-c",
+          "testo": "Un programma già compilato",
+          "perche": "Il programma compilato è una realizzazione dell'algoritmo, non l'algoritmo."
+        },
+        {
+          "optionId": "asd-0016-d",
+          "testo": "Un tipo di dato",
+          "perche": "Un tipo di dato descrive valori, non passi per risolvere un problema."
+        }
+      ]
+    },
+    {
+      "id": "asd-0017",
+      "rating": 500,
+      "domanda": "In una pila (stack), quale operazione inserisce un elemento?",
+      "risposta_corretta": "push",
+      "spiegazione": "push mette un elemento in cima alla pila.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0017-b",
+          "testo": "pop",
+          "perche": "pop toglie l'elemento in cima, non lo inserisce."
+        },
+        {
+          "optionId": "asd-0017-c",
+          "testo": "enqueue",
+          "perche": "enqueue inserisce in una coda, non in una pila."
+        },
+        {
+          "optionId": "asd-0017-d",
+          "testo": "peek",
+          "perche": "peek legge la cima senza cambiare la pila."
+        }
+      ]
+    },
+    {
+      "id": "asd-0018",
+      "rating": 550,
+      "domanda": "In una coda (FIFO), quale elemento esce per primo?",
+      "risposta_corretta": "Il primo inserito",
+      "spiegazione": "Coda = FIFO (First In, First Out): esce per primo l'elemento entrato per primo, come in fila alla cassa.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0018-b",
+          "testo": "L'ultimo inserito",
+          "perche": "L'ultimo inserito esce per primo in una pila (LIFO), non in una coda."
+        },
+        {
+          "optionId": "asd-0018-c",
+          "testo": "Il più piccolo",
+          "perche": "Il più piccolo esce per primo in una coda con priorità, non in una coda semplice."
+        },
+        {
+          "optionId": "asd-0018-d",
+          "testo": "Uno a caso",
+          "perche": "L'ordine di uscita è fissato: quello di arrivo."
+        }
+      ]
+    },
+    {
+      "id": "asd-0019",
+      "rating": 550,
+      "domanda": "Quanti confronti servono, nel caso peggiore, per trovare il massimo in un array di n elementi?",
+      "risposta_corretta": "n − 1",
+      "spiegazione": "Si tiene il massimo provvisorio e lo si confronta con gli altri n − 1 elementi: n − 1 confronti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0019-b",
+          "testo": "n²",
+          "perche": "Non serve confrontare ogni coppia: basta un confronto per elemento."
+        },
+        {
+          "optionId": "asd-0019-c",
+          "testo": "log n",
+          "perche": "log n basta per cercare in un array ordinato, non per trovare il massimo di uno qualunque."
+        },
+        {
+          "optionId": "asd-0019-d",
+          "testo": "n/2",
+          "perche": "Ogni elemento va guardato almeno una volta: la metà non basta."
+        }
+      ]
+    },
+    {
+      "id": "asd-0020",
+      "rating": 600,
+      "domanda": "Cosa contiene un nodo di una lista concatenata semplice?",
+      "risposta_corretta": "Un valore e un riferimento al nodo successivo",
+      "spiegazione": "Ogni nodo di una lista semplice contiene il dato e il riferimento (puntatore) al nodo successivo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0020-b",
+          "testo": "Solo un valore",
+          "perche": "Senza il riferimento al successivo i nodi non sarebbero collegati."
+        },
+        {
+          "optionId": "asd-0020-c",
+          "testo": "Un valore e i riferimenti al precedente e al successivo",
+          "perche": "Il riferimento anche al precedente c'è nelle liste doppie, non in quelle semplici."
+        },
+        {
+          "optionId": "asd-0020-d",
+          "testo": "Un valore e il suo indice",
+          "perche": "Le liste non hanno indici: si scorre da un nodo al successivo."
+        }
+      ]
+    },
+    {
+      "id": "asd-0021",
+      "rating": 600,
+      "domanda": "Come si chiama un nodo di un albero che non ha figli?",
+      "risposta_corretta": "Foglia",
+      "spiegazione": "Un nodo senza figli si chiama foglia.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0021-b",
+          "testo": "Radice",
+          "perche": "La radice è il nodo in cima, senza padre."
+        },
+        {
+          "optionId": "asd-0021-c",
+          "testo": "Ramo",
+          "perche": "Ramo indica un collegamento (arco) o un sottoalbero, non un nodo senza figli."
+        },
+        {
+          "optionId": "asd-0021-d",
+          "testo": "Padre",
+          "perche": "Un padre ha almeno un figlio."
+        }
+      ]
+    },
+    {
+      "id": "asd-0022",
+      "rating": 600,
+      "domanda": "Al massimo quanti nodi ha un albero binario di altezza 1 (radice a profondità 0)?",
+      "risposta_corretta": "3",
+      "spiegazione": "Con altezza 1 ci sono la radice e al massimo 2 figli: 1 + 2 = 3 nodi (in generale 2ʰ⁺¹ − 1).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0022-b",
+          "testo": "2",
+          "perche": "Hai contato solo i figli: c'è anche la radice."
+        },
+        {
+          "optionId": "asd-0022-c",
+          "testo": "1",
+          "perche": "Con un solo nodo l'altezza è 0."
+        },
+        {
+          "optionId": "asd-0022-d",
+          "testo": "4",
+          "perche": "4 è il numero massimo di nodi al livello 2, non il totale con altezza 1."
+        }
+      ]
+    },
+    {
+      "id": "asd-0023",
+      "rating": 650,
+      "domanda": "Cosa fa l'operazione pop su una pila?",
+      "risposta_corretta": "Rimuove e restituisce l'elemento in cima",
+      "spiegazione": "pop toglie l'elemento in cima alla pila e lo restituisce.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0023-b",
+          "testo": "Rimuove l'elemento in fondo",
+          "perche": "In una pila si lavora solo sulla cima, mai sul fondo."
+        },
+        {
+          "optionId": "asd-0023-c",
+          "testo": "Legge la cima senza rimuoverla",
+          "perche": "Leggere la cima senza toglierla è peek (o top)."
+        },
+        {
+          "optionId": "asd-0023-d",
+          "testo": "Aggiunge un elemento",
+          "perche": "Aggiungere è push."
+        }
+      ]
+    },
+    {
+      "id": "asd-0024",
+      "rating": 650,
+      "domanda": "Quale notazione indica un limite superiore asintotico della complessità?",
+      "risposta_corretta": "O grande",
+      "spiegazione": "O grande è un limite superiore: f(n) = O(g(n)) se f cresce al più come g, a meno di costanti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0024-b",
+          "testo": "Ω (omega)",
+          "perche": "Ω indica un limite inferiore."
+        },
+        {
+          "optionId": "asd-0024-c",
+          "testo": "Θ (theta)",
+          "perche": "Θ indica un limite stretto, superiore e inferiore insieme."
+        },
+        {
+          "optionId": "asd-0024-d",
+          "testo": "Σ (sigma)",
+          "perche": "Σ indica una sommatoria, non una complessità."
+        }
+      ]
+    },
+    {
+      "id": "asd-0025",
+      "rating": 650,
+      "domanda": "Cos'è un grafo?",
+      "risposta_corretta": "Un insieme di nodi collegati da archi",
+      "spiegazione": "Un grafo è un insieme di nodi (vertici) collegati da archi, senza vincoli di forma.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0025-b",
+          "testo": "Un albero con una radice",
+          "perche": "Un albero è un caso particolare di grafo (connesso e senza cicli)."
+        },
+        {
+          "optionId": "asd-0025-c",
+          "testo": "Una tabella di righe e colonne",
+          "perche": "Una tabella di righe e colonne può rappresentare un grafo (matrice di adiacenza), ma non è il grafo."
+        },
+        {
+          "optionId": "asd-0025-d",
+          "testo": "Una lista ordinata",
+          "perche": "Una lista ordinata è una sequenza, non ha archi."
+        }
+      ]
+    },
+    {
+      "id": "asd-0001",
+      "rating": 700,
+      "domanda": "Quale struttura dati segue la regola LIFO (Last In, First Out)?",
+      "risposta_corretta": "Pila (stack)",
+      "spiegazione": "La pila è LIFO: l'ultimo elemento inserito è il primo a uscire, come una pila di piatti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0001-b",
+          "testo": "Coda (queue)",
+          "perche": "La coda è FIFO: esce per primo il primo inserito."
+        },
+        {
+          "optionId": "asd-0001-c",
+          "testo": "Albero binario",
+          "perche": "Un albero binario non ha una regola fissa di uscita."
+        },
+        {
+          "optionId": "asd-0001-d",
+          "testo": "Tabella hash",
+          "perche": "Una tabella hash accede per chiave, non per ordine di inserimento."
+        }
+      ]
+    },
+    {
+      "id": "asd-0026",
+      "rating": 700,
+      "domanda": "Qual è la complessità per accedere al primo elemento di una lista concatenata?",
+      "risposta_corretta": "O(1)",
+      "spiegazione": "La lista ha sempre il riferimento alla testa: il primo elemento si raggiunge subito, O(1).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0026-b",
+          "testo": "O(n)",
+          "perche": "O(n) è il costo per arrivare a un elemento qualunque, non al primo."
+        },
+        {
+          "optionId": "asd-0026-c",
+          "testo": "O(log n)",
+          "perche": "Non c'è niente da dimezzare: il primo è già raggiungibile."
+        },
+        {
+          "optionId": "asd-0026-d",
+          "testo": "O(n²)",
+          "perche": "Basta un passo, non n²."
+        }
+      ]
+    },
+    {
+      "id": "asd-0027",
+      "rating": 700,
+      "domanda": "In un grafo non orientato, cosa indica il grado di un nodo?",
+      "risposta_corretta": "Il numero di archi incidenti nel nodo",
+      "spiegazione": "Il grado di un nodo è il numero di archi che lo toccano.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0027-b",
+          "testo": "La distanza dalla radice",
+          "perche": "La distanza dalla radice è la profondità, in un albero."
+        },
+        {
+          "optionId": "asd-0027-c",
+          "testo": "Il numero totale di nodi",
+          "perche": "Il numero totale di nodi riguarda il grafo intero, non un nodo."
+        },
+        {
+          "optionId": "asd-0027-d",
+          "testo": "Il peso del nodo",
+          "perche": "I pesi di solito stanno sugli archi, e comunque non sono il grado."
+        }
+      ]
+    },
+    {
+      "id": "asd-0002",
+      "rating": 750,
+      "domanda": "Quale struttura dati segue la regola FIFO (First In, First Out)?",
+      "risposta_corretta": "Coda (queue)",
+      "spiegazione": "La coda è FIFO: il primo elemento inserito è il primo a uscire.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0002-b",
+          "testo": "Pila (stack)",
+          "perche": "La pila è LIFO, il contrario."
+        },
+        {
+          "optionId": "asd-0002-c",
+          "testo": "Heap",
+          "perche": "Lo heap fa uscire l'elemento con priorità più alta, non il primo inserito."
+        },
+        {
+          "optionId": "asd-0002-d",
+          "testo": "Grafo",
+          "perche": "Un grafo non ha un ordine di inserimento e uscita."
+        }
+      ]
+    },
+    {
+      "id": "asd-0028",
+      "rating": 750,
+      "domanda": "Qual è la complessità del selection sort?",
+      "risposta_corretta": "O(n²)",
+      "spiegazione": "Il selection sort cerca ogni volta il minimo tra gli elementi rimasti: n + (n−1) + … ≈ n²/2 confronti, sempre O(n²).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0028-b",
+          "testo": "O(n log n)",
+          "perche": "O(n log n) è dei migliori ordinamenti (merge sort, heap sort), non del selection sort."
+        },
+        {
+          "optionId": "asd-0028-c",
+          "testo": "O(n)",
+          "perche": "Anche con l'array già ordinato fa tutti i confronti: non scende a O(n)."
+        },
+        {
+          "optionId": "asd-0028-d",
+          "testo": "O(log n)",
+          "perche": "Nessun ordinamento può essere O(log n): ogni elemento va guardato."
+        }
+      ]
+    },
+    {
+      "id": "asd-0003",
+      "rating": 800,
+      "domanda": "Qual è la complessità della ricerca lineare nel caso peggiore?",
+      "risposta_corretta": "O(n)",
+      "spiegazione": "Nel caso peggiore l'elemento è l'ultimo o manca: bisogna guardare tutti gli n elementi, O(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0003-b",
+          "testo": "O(log n)",
+          "perche": "O(log n) è la ricerca binaria, che richiede un array ordinato."
+        },
+        {
+          "optionId": "asd-0003-c",
+          "testo": "O(1)",
+          "perche": "O(1) è il caso migliore (elemento in prima posizione), non il peggiore."
+        },
+        {
+          "optionId": "asd-0003-d",
+          "testo": "O(n²)",
+          "perche": "Ogni elemento si guarda una volta sola: non n²."
+        }
+      ]
+    },
+    {
+      "id": "asd-0029",
+      "rating": 800,
+      "domanda": "Quale di queste funzioni cresce più velocemente per n grande?",
+      "risposta_corretta": "2ⁿ",
+      "spiegazione": "Una funzione esponenziale come 2ⁿ supera qualunque polinomio per n grande (già 2²⁰ ≈ 10⁶ contro 20³ = 8000).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0029-b",
+          "testo": "n³",
+          "perche": "n³ è un polinomio: prima o poi 2ⁿ lo supera."
+        },
+        {
+          "optionId": "asd-0029-c",
+          "testo": "n·log n",
+          "perche": "n·log n cresce poco più che linearmente."
+        },
+        {
+          "optionId": "asd-0029-d",
+          "testo": "n²",
+          "perche": "n² è un polinomio di grado 2, più lento anche di n³."
+        }
+      ]
+    },
+    {
+      "id": "asd-0004",
+      "rating": 850,
+      "domanda": "Qual è la complessità della ricerca binaria su un array ordinato di n elementi?",
+      "risposta_corretta": "O(log n)",
+      "spiegazione": "A ogni passo la ricerca binaria dimezza l'intervallo: dopo log₂ n passi resta un elemento, O(log n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0004-b",
+          "testo": "O(n)",
+          "perche": "O(n) è la ricerca lineare, che guarda tutti gli elementi."
+        },
+        {
+          "optionId": "asd-0004-c",
+          "testo": "O(n log n)",
+          "perche": "n log n è il costo di un buon ordinamento, non della ricerca."
+        },
+        {
+          "optionId": "asd-0004-d",
+          "testo": "O(1)",
+          "perche": "Serve più di un passo: l'intervallo si dimezza log n volte."
+        }
+      ]
+    },
+    {
+      "id": "asd-0030",
+      "rating": 850,
+      "domanda": "Cosa caratterizza un algoritmo di ordinamento stabile?",
+      "risposta_corretta": "Mantiene l'ordine relativo degli elementi con chiavi uguali",
+      "spiegazione": "Un ordinamento è stabile se elementi con chiavi uguali restano nell'ordine in cui erano.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0030-b",
+          "testo": "Ha sempre complessità O(n log n)",
+          "perche": "La stabilità non riguarda la complessità: insertion sort è stabile e O(n²)."
+        },
+        {
+          "optionId": "asd-0030-c",
+          "testo": "Ordina senza memoria aggiuntiva",
+          "perche": "Ordinare senza memoria aggiuntiva si dice «in loco» (in place)."
+        },
+        {
+          "optionId": "asd-0030-d",
+          "testo": "Non usa la ricorsione",
+          "perche": "La ricorsione non c'entra: merge sort è ricorsivo e stabile."
+        }
+      ]
+    },
+    {
+      "id": "asd-0005",
+      "rating": 900,
+      "domanda": "Quale condizione serve per applicare la ricerca binaria su un array?",
+      "risposta_corretta": "L'array deve essere ordinato",
+      "spiegazione": "La ricerca binaria decide se andare a destra o a sinistra confrontando con l'elemento centrale: funziona solo se l'array è ordinato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0005-b",
+          "testo": "L'array non deve avere duplicati",
+          "perche": "I duplicati non impediscono la ricerca binaria."
+        },
+        {
+          "optionId": "asd-0005-c",
+          "testo": "La lunghezza deve essere una potenza di 2",
+          "perche": "La lunghezza può essere qualunque: si prende il centro arrotondato."
+        },
+        {
+          "optionId": "asd-0005-d",
+          "testo": "Gli elementi devono essere numeri",
+          "perche": "Basta che gli elementi si possano confrontare e ordinare (anche stringhe)."
+        }
+      ]
+    },
+    {
+      "id": "asd-0031",
+      "rating": 900,
+      "domanda": "Qual è la complessità media della ricerca in una tabella hash ben dimensionata?",
+      "risposta_corretta": "O(1)",
+      "spiegazione": "La funzione hash calcola subito la posizione della chiave: in media O(1), se la tabella non è troppo piena.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0031-b",
+          "testo": "O(log n)",
+          "perche": "O(log n) è la ricerca in un albero bilanciato."
+        },
+        {
+          "optionId": "asd-0031-c",
+          "testo": "O(n)",
+          "perche": "O(n) è il caso peggiore, con tutte le chiavi in collisione."
+        },
+        {
+          "optionId": "asd-0031-d",
+          "testo": "O(n log n)",
+          "perche": "n log n è il costo di un ordinamento, non di una ricerca."
+        }
+      ]
+    },
+    {
+      "id": "asd-0032",
+      "rating": 900,
+      "domanda": "Quale strategia usa il merge sort?",
+      "risposta_corretta": "Divide et impera",
+      "spiegazione": "Il merge sort divide l'array a metà, ordina le due metà e le fonde: è divide et impera.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0032-b",
+          "testo": "Greedy",
+          "perche": "Greedy fa a ogni passo la scelta migliore del momento, senza dividere il problema."
+        },
+        {
+          "optionId": "asd-0032-c",
+          "testo": "Programmazione dinamica",
+          "perche": "La programmazione dinamica riusa sottoproblemi che si ripetono; nel merge sort le metà sono indipendenti."
+        },
+        {
+          "optionId": "asd-0032-d",
+          "testo": "Backtracking",
+          "perche": "Il backtracking prova le scelte e torna indietro se falliscono."
+        }
+      ]
+    },
+    {
+      "id": "asd-0006",
+      "rating": 950,
+      "domanda": "Qual è la complessità dell'accesso a un elemento di un array tramite indice?",
+      "risposta_corretta": "O(1)",
+      "spiegazione": "L'indirizzo dell'elemento i si calcola direttamente (inizio + i · dimensione): accesso in O(1).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0006-b",
+          "testo": "O(n)",
+          "perche": "O(n) è l'accesso per posizione in una lista concatenata, non in un array."
+        },
+        {
+          "optionId": "asd-0006-c",
+          "testo": "O(log n)",
+          "perche": "Non serve cercare: la posizione si calcola con una formula."
+        },
+        {
+          "optionId": "asd-0006-d",
+          "testo": "O(n²)",
+          "perche": "Basta un calcolo, non n²."
+        }
+      ]
+    },
+    {
+      "id": "asd-0033",
+      "rating": 950,
+      "domanda": "Quale struttura dati usa la visita in profondità (DFS) se implementata senza ricorsione?",
+      "risposta_corretta": "Una pila",
+      "spiegazione": "La DFS va il più a fondo possibile e poi torna indietro: senza ricorsione si usa una pila (LIFO).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0033-b",
+          "testo": "Una coda",
+          "perche": "La coda si usa nella visita in ampiezza (BFS)."
+        },
+        {
+          "optionId": "asd-0033-c",
+          "testo": "Un heap",
+          "perche": "Lo heap si usa in algoritmi come Dijkstra, non nella DFS."
+        },
+        {
+          "optionId": "asd-0033-d",
+          "testo": "Una tabella hash",
+          "perche": "La tabella hash può segnare i nodi visitati, ma non decide l'ordine della visita."
+        }
+      ]
+    },
+    {
+      "id": "asd-0007",
+      "rating": 1000,
+      "domanda": "Qual è la complessità del bubble sort nel caso peggiore?",
+      "risposta_corretta": "O(n²)",
+      "spiegazione": "Nel caso peggiore (array al contrario) il bubble sort fa circa n²/2 scambi: O(n²).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0007-b",
+          "testo": "O(n log n)",
+          "perche": "O(n log n) è dei migliori ordinamenti, non del bubble sort."
+        },
+        {
+          "optionId": "asd-0007-c",
+          "testo": "O(n)",
+          "perche": "O(n) è il caso migliore (array già ordinato, con il controllo sugli scambi)."
+        },
+        {
+          "optionId": "asd-0007-d",
+          "testo": "O(log n)",
+          "perche": "Nessun ordinamento può essere O(log n)."
+        }
+      ]
+    },
+    {
+      "id": "asd-0034",
+      "rating": 1000,
+      "domanda": "Qual è la complessità dell'insertion sort su un array già ordinato?",
+      "risposta_corretta": "O(n)",
+      "spiegazione": "Su un array ordinato l'insertion sort fa un solo confronto per elemento, senza spostamenti: O(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0034-b",
+          "testo": "O(n²)",
+          "perche": "O(n²) è il caso peggiore (array al contrario), non quello già ordinato."
+        },
+        {
+          "optionId": "asd-0034-c",
+          "testo": "O(log n)",
+          "perche": "Ogni elemento va comunque guardato: almeno O(n)."
+        },
+        {
+          "optionId": "asd-0034-d",
+          "testo": "O(n log n)",
+          "perche": "Non divide l'array: fa un passo per elemento."
+        }
+      ]
+    },
+    {
+      "id": "asd-0035",
+      "rating": 1000,
+      "domanda": "In un max-heap, dove si trova l'elemento più grande?",
+      "risposta_corretta": "Nella radice",
+      "spiegazione": "In un max-heap ogni padre è maggiore o uguale ai figli: il massimo è nella radice.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0035-b",
+          "testo": "In una foglia",
+          "perche": "Nelle foglie stanno gli elementi più piccoli, non il massimo."
+        },
+        {
+          "optionId": "asd-0035-c",
+          "testo": "Nell'ultimo nodo dell'array",
+          "perche": "L'ultimo nodo dell'array è una foglia."
+        },
+        {
+          "optionId": "asd-0035-d",
+          "testo": "Nel figlio sinistro della radice",
+          "perche": "Il figlio sinistro è minore o uguale alla radice."
+        }
+      ]
+    },
+    {
+      "id": "asd-0008",
+      "rating": 1050,
+      "domanda": "Qual è la complessità del merge sort nel caso peggiore?",
+      "risposta_corretta": "O(n log n)",
+      "spiegazione": "Il merge sort dimezza l'array log n volte e a ogni livello fonde n elementi: O(n log n), anche nel caso peggiore.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0008-b",
+          "testo": "O(n²)",
+          "perche": "O(n²) è il caso peggiore del quicksort, non del merge sort."
+        },
+        {
+          "optionId": "asd-0008-c",
+          "testo": "O(n)",
+          "perche": "Nessun ordinamento basato su confronti può essere O(n) nel caso peggiore."
+        },
+        {
+          "optionId": "asd-0008-d",
+          "testo": "O(log n)",
+          "perche": "Ogni elemento va spostato: non basta O(log n)."
+        }
+      ]
+    },
+    {
+      "id": "asd-0036",
+      "rating": 1050,
+      "domanda": "Quanti archi ha un albero con n nodi?",
+      "risposta_corretta": "n − 1",
+      "spiegazione": "Un albero è connesso e senza cicli: con n nodi ha esattamente n − 1 archi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0036-b",
+          "testo": "n",
+          "perche": "Con n archi si formerebbe un ciclo."
+        },
+        {
+          "optionId": "asd-0036-c",
+          "testo": "n + 1",
+          "perche": "Con n + 1 archi ci sarebbero almeno due cicli."
+        },
+        {
+          "optionId": "asd-0036-d",
+          "testo": "n(n − 1)/2",
+          "perche": "n(n − 1)/2 sono gli archi di un grafo completo."
+        }
+      ]
+    },
+    {
+      "id": "asd-0009",
+      "rating": 1100,
+      "domanda": "Qual è la complessità del quicksort nel caso peggiore?",
+      "risposta_corretta": "O(n²)",
+      "spiegazione": "Se il pivot è sempre il minimo o il massimo (es. array già ordinato), le partizioni sono sbilanciate: O(n²).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0009-b",
+          "testo": "O(n log n)",
+          "perche": "O(n log n) è il caso medio, non il peggiore."
+        },
+        {
+          "optionId": "asd-0009-c",
+          "testo": "O(n)",
+          "perche": "Nessun ordinamento basato su confronti è O(n) nel caso peggiore."
+        },
+        {
+          "optionId": "asd-0009-d",
+          "testo": "O(2ⁿ)",
+          "perche": "Il quicksort non prova tutte le combinazioni: non è esponenziale."
+        }
+      ]
+    },
+    {
+      "id": "asd-0037",
+      "rating": 1100,
+      "domanda": "Cos'è una collisione in una tabella hash?",
+      "risposta_corretta": "Due chiavi diverse che finiscono nella stessa posizione",
+      "spiegazione": "Una collisione avviene quando la funzione hash manda due chiavi diverse nella stessa posizione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0037-b",
+          "testo": "La stessa chiave inserita due volte",
+          "perche": "La stessa chiave inserita due volte è un duplicato, non una collisione."
+        },
+        {
+          "optionId": "asd-0037-c",
+          "testo": "La tabella piena",
+          "perche": "La tabella piena è un problema di dimensione, non una collisione."
+        },
+        {
+          "optionId": "asd-0037-d",
+          "testo": "Un valore di hash negativo",
+          "perche": "Il valore di hash si riporta comunque a una posizione valida: il segno non c'entra."
+        }
+      ]
+    },
+    {
+      "id": "asd-0010",
+      "rating": 1150,
+      "domanda": "Quale visita di un albero binario di ricerca restituisce le chiavi in ordine crescente?",
+      "risposta_corretta": "Visita simmetrica (in-order)",
+      "spiegazione": "Nella visita in-order si visita il sottoalbero sinistro, poi la radice, poi il destro: in un BST dà le chiavi in ordine crescente.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0010-b",
+          "testo": "Visita anticipata (pre-order)",
+          "perche": "Il pre-order visita prima la radice: non dà l'ordine crescente."
+        },
+        {
+          "optionId": "asd-0010-c",
+          "testo": "Visita posticipata (post-order)",
+          "perche": "Il post-order visita la radice per ultima: non dà l'ordine crescente."
+        },
+        {
+          "optionId": "asd-0010-d",
+          "testo": "Visita per livelli",
+          "perche": "La visita per livelli segue la profondità, non l'ordine delle chiavi."
+        }
+      ]
+    },
+    {
+      "id": "asd-0038",
+      "rating": 1150,
+      "domanda": "Quale algoritmo trova un albero ricoprente minimo di un grafo pesato?",
+      "risposta_corretta": "Kruskal",
+      "spiegazione": "Kruskal prende gli archi dal più leggero e scarta quelli che chiudono un ciclo: ottiene un albero ricoprente minimo (come Prim).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0038-b",
+          "testo": "Dijkstra",
+          "perche": "Dijkstra trova i cammini minimi da un nodo, non l'albero ricoprente minimo."
+        },
+        {
+          "optionId": "asd-0038-c",
+          "testo": "Visita in profondità (DFS)",
+          "perche": "La DFS trova un albero ricoprente qualsiasi, senza guardare i pesi."
+        },
+        {
+          "optionId": "asd-0038-d",
+          "testo": "Bellman-Ford",
+          "perche": "Bellman-Ford trova i cammini minimi, anche con pesi negativi."
+        }
+      ]
+    },
+    {
+      "id": "asd-0011",
+      "rating": 1200,
+      "domanda": "Qual è l'altezza minima di un albero binario con n nodi?",
+      "risposta_corretta": "Θ(log n)",
+      "spiegazione": "L'altezza è minima quando l'albero è il più pieno possibile: ogni livello raddoppia i nodi, quindi altezza circa log₂ n.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0011-b",
+          "testo": "Θ(n)",
+          "perche": "Θ(n) è l'altezza massima, con l'albero ridotto a una catena."
+        },
+        {
+          "optionId": "asd-0011-c",
+          "testo": "Θ(1)",
+          "perche": "Con n che cresce cresce anche l'altezza: non può restare costante."
+        },
+        {
+          "optionId": "asd-0011-d",
+          "testo": "Θ(n log n)",
+          "perche": "L'altezza non può superare n − 1."
+        }
+      ]
+    },
+    {
+      "id": "asd-0039",
+      "rating": 1200,
+      "domanda": "Qual è la complessità della ricerca in un albero AVL con n nodi?",
+      "risposta_corretta": "O(log n)",
+      "spiegazione": "Un AVL resta bilanciato dopo ogni inserimento, quindi la sua altezza è O(log n) e la ricerca costa O(log n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0039-b",
+          "testo": "O(n)",
+          "perche": "O(n) è il caso peggiore di un BST non bilanciato; l'AVL lo evita."
+        },
+        {
+          "optionId": "asd-0039-c",
+          "testo": "O(1)",
+          "perche": "Bisogna scendere lungo l'albero: non basta un passo."
+        },
+        {
+          "optionId": "asd-0039-d",
+          "testo": "O(n log n)",
+          "perche": "La ricerca segue un solo cammino: non n log n."
+        }
+      ]
+    },
+    {
+      "id": "asd-0012",
+      "rating": 1250,
+      "domanda": "Qual è il costo della ricerca in un albero binario di ricerca non bilanciato, nel caso peggiore?",
+      "risposta_corretta": "O(n)",
+      "spiegazione": "Senza bilanciamento, inserendo le chiavi in ordine l'albero diventa una catena: la ricerca può costare O(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0012-b",
+          "testo": "O(log n)",
+          "perche": "O(log n) vale solo se l'albero è bilanciato."
+        },
+        {
+          "optionId": "asd-0012-c",
+          "testo": "O(1)",
+          "perche": "O(1) è il caso in cui la chiave è nella radice, non il peggiore."
+        },
+        {
+          "optionId": "asd-0012-d",
+          "testo": "O(n log n)",
+          "perche": "La ricerca segue un solo cammino lungo al più n: non n log n."
+        }
+      ]
+    },
+    {
+      "id": "asd-0040",
+      "rating": 1250,
+      "domanda": "Quale tecnica salva le soluzioni dei sottoproblemi per non ricalcolarle?",
+      "risposta_corretta": "Programmazione dinamica",
+      "spiegazione": "La programmazione dinamica memorizza le soluzioni dei sottoproblemi (es. in una tabella) per riusarle invece di ricalcolarle.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0040-b",
+          "testo": "Divide et impera",
+          "perche": "Divide et impera risolve sottoproblemi indipendenti, senza memorizzarli."
+        },
+        {
+          "optionId": "asd-0040-c",
+          "testo": "Algoritmo greedy",
+          "perche": "Greedy fa una scelta alla volta senza rivedere i sottoproblemi."
+        },
+        {
+          "optionId": "asd-0040-d",
+          "testo": "Backtracking",
+          "perche": "Il backtracking esplora le scelte e torna indietro, senza memorizzare."
+        }
+      ]
+    },
+    {
+      "id": "asd-0013",
+      "rating": 1300,
+      "domanda": "Quale struttura dati usa la visita in ampiezza (BFS) di un grafo?",
+      "risposta_corretta": "Coda",
+      "spiegazione": "La BFS visita i nodi per distanza crescente dalla sorgente: usa una coda (FIFO).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0013-b",
+          "testo": "Pila",
+          "perche": "La pila si usa nella visita in profondità (DFS)."
+        },
+        {
+          "optionId": "asd-0013-c",
+          "testo": "Heap",
+          "perche": "Lo heap si usa in Dijkstra, quando gli archi hanno pesi."
+        },
+        {
+          "optionId": "asd-0013-d",
+          "testo": "Tabella hash",
+          "perche": "La tabella hash può segnare i visitati, ma l'ordine lo dà la coda."
+        }
+      ]
+    },
+    {
+      "id": "asd-0041",
+      "rating": 1300,
+      "domanda": "Qual è la complessità di Dijkstra con heap binario, su un grafo con V nodi ed E archi?",
+      "risposta_corretta": "O((V + E)·log V)",
+      "spiegazione": "Con uno heap binario ogni estrazione e ogni aggiornamento costa O(log V): in tutto O((V + E)·log V).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0041-b",
+          "testo": "O(V·E)",
+          "perche": "O(V·E) è il costo di Bellman-Ford."
+        },
+        {
+          "optionId": "asd-0041-c",
+          "testo": "O(V + E)",
+          "perche": "O(V + E) è il costo di BFS e DFS, senza pesi."
+        },
+        {
+          "optionId": "asd-0041-d",
+          "testo": "O(E²)",
+          "perche": "Il costo non è quadratico negli archi."
+        }
+      ]
+    },
+    {
+      "id": "asd-0042",
+      "rating": 1350,
+      "domanda": "Quale relazione di ricorrenza descrive il merge sort?",
+      "risposta_corretta": "T(n) = 2T(n/2) + O(n)",
+      "spiegazione": "Il merge sort fa 2 chiamate su metà array, T(n/2) ciascuna, più O(n) per fondere: T(n) = 2T(n/2) + O(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0042-b",
+          "testo": "T(n) = T(n/2) + O(1)",
+          "perche": "T(n/2) + O(1) è la ricerca binaria (una sola metà)."
+        },
+        {
+          "optionId": "asd-0042-c",
+          "testo": "T(n) = T(n − 1) + O(n)",
+          "perche": "T(n − 1) + O(n) descrive ordinamenti come il selection sort."
+        },
+        {
+          "optionId": "asd-0042-d",
+          "testo": "T(n) = 2T(n − 1) + O(1)",
+          "perche": "2T(n − 1) + O(1) cresce in modo esponenziale (es. torre di Hanoi)."
+        }
+      ]
+    },
+    {
+      "id": "asd-0043",
+      "rating": 1400,
+      "domanda": "Qual è il limite inferiore, nel caso peggiore, per gli ordinamenti basati su confronti?",
+      "risposta_corretta": "Ω(n·log n)",
+      "spiegazione": "Ogni ordinamento basato su confronti deve distinguere n! permutazioni: servono almeno log(n!) ≈ n·log n confronti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0043-b",
+          "testo": "Ω(n)",
+          "perche": "Ω(n) è il minimo per leggere gli elementi, ma con i soli confronti non basta."
+        },
+        {
+          "optionId": "asd-0043-c",
+          "testo": "Ω(n²)",
+          "perche": "Ω(n²) è troppo: merge sort ordina in O(n log n)."
+        },
+        {
+          "optionId": "asd-0043-d",
+          "testo": "Ω(log n)",
+          "perche": "Ogni elemento va almeno letto: non basta log n."
+        }
+      ]
+    },
+    {
+      "id": "asd-0014",
+      "rating": 1450,
+      "domanda": "In quale caso l'algoritmo di Dijkstra può dare risultati sbagliati?",
+      "risposta_corretta": "Con archi di peso negativo",
+      "spiegazione": "Dijkstra considera definitiva la distanza di un nodo appena lo estrae: un arco negativo trovato dopo potrebbe accorciarla.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0014-b",
+          "testo": "Con grafi che contengono cicli",
+          "perche": "Dijkstra funziona con i cicli, purché i pesi non siano negativi."
+        },
+        {
+          "optionId": "asd-0014-c",
+          "testo": "Con grafi non orientati",
+          "perche": "Funziona anche sui grafi non orientati."
+        },
+        {
+          "optionId": "asd-0014-d",
+          "testo": "Con archi di peso zero",
+          "perche": "I pesi zero non sono negativi: vanno bene."
+        }
+      ]
+    },
+    {
+      "id": "asd-0044",
+      "rating": 1500,
+      "domanda": "Qual è la soluzione della ricorrenza T(n) = 2T(n/2) + O(1)?",
+      "risposta_corretta": "O(n)",
+      "spiegazione": "Ogni livello raddoppia le chiamate ma costa O(1) ciascuna: 1 + 2 + 4 + … + n ≈ 2n, quindi O(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0044-b",
+          "testo": "O(n·log n)",
+          "perche": "O(n log n) è la soluzione con + O(n) (merge sort), non con + O(1)."
+        },
+        {
+          "optionId": "asd-0044-c",
+          "testo": "O(log n)",
+          "perche": "O(log n) è la soluzione di T(n/2) + O(1), con una sola chiamata."
+        },
+        {
+          "optionId": "asd-0044-d",
+          "testo": "O(n²)",
+          "perche": "Le chiamate sono in tutto circa 2n, non n²."
+        }
+      ]
+    },
+    {
+      "id": "asd-0015",
+      "rating": 1550,
+      "domanda": "Qual è il costo dell'inserimento di un elemento in un heap binario di n elementi, nel caso peggiore?",
+      "risposta_corretta": "O(log n)",
+      "spiegazione": "Il nuovo elemento si mette in fondo e risale verso la radice: al massimo l'altezza dello heap, O(log n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0015-b",
+          "testo": "O(1)",
+          "perche": "Mettere in fondo è O(1), ma poi bisogna ripristinare l'ordine dello heap."
+        },
+        {
+          "optionId": "asd-0015-c",
+          "testo": "O(n)",
+          "perche": "Risale lungo un solo cammino, non tocca tutti gli n elementi."
+        },
+        {
+          "optionId": "asd-0015-d",
+          "testo": "O(n log n)",
+          "perche": "Un solo inserimento costa O(log n); n log n è costruire uno heap inserendo n elementi."
+        }
+      ]
+    },
+    {
+      "id": "asd-0045",
+      "rating": 1600,
+      "domanda": "Cosa sostiene la congettura P ≠ NP?",
+      "risposta_corretta": "Esistono problemi verificabili in tempo polinomiale ma non risolvibili in tempo polinomiale",
+      "spiegazione": "P ≠ NP dice che esistono problemi le cui soluzioni si verificano in tempo polinomiale ma non si trovano in tempo polinomiale. È ancora aperta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0045-b",
+          "testo": "Nessun problema è risolvibile in tempo polinomiale",
+          "perche": "Molti problemi sono risolvibili in tempo polinomiale: è la classe P."
+        },
+        {
+          "optionId": "asd-0045-c",
+          "testo": "I problemi NP sono indecidibili",
+          "perche": "I problemi NP sono decidibili: si possono sempre risolvere, magari lentamente."
+        },
+        {
+          "optionId": "asd-0045-d",
+          "testo": "Ogni problema NP è anche in P",
+          "perche": "Ogni problema NP in P vorrebbe dire P = NP, il contrario della congettura."
+        }
+      ]
+    }
+  ]
+}

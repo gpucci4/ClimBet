@@ -1,0 +1,1086 @@
+{
+  "categoria": "Fisica",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
+  "domande": [
+    {
+      "id": "fis-0016",
+      "rating": 500,
+      "domanda": "Qual è l'unità di misura dell'energia nel Sistema internazionale?",
+      "risposta_corretta": "Joule",
+      "spiegazione": "Il joule (J) è l'unità dell'energia e del lavoro: 1 J = 1 N·m, il lavoro di 1 newton lungo 1 metro.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0016-b",
+          "testo": "Watt",
+          "perche": "Il watt è l'unità della potenza, cioè energia al secondo (1 W = 1 J/s)."
+        },
+        {
+          "optionId": "fis-0016-c",
+          "testo": "Newton",
+          "perche": "Il newton è l'unità della forza, non dell'energia."
+        },
+        {
+          "optionId": "fis-0016-d",
+          "testo": "Pascal",
+          "perche": "Il pascal è l'unità della pressione (forza su superficie)."
+        }
+      ]
+    },
+    {
+      "id": "fis-0017",
+      "rating": 500,
+      "domanda": "Qual è l'unità di misura della potenza nel Sistema internazionale?",
+      "risposta_corretta": "Watt",
+      "spiegazione": "Il watt (W) è l'unità della potenza: energia trasferita in un secondo, 1 W = 1 J/s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0017-b",
+          "testo": "Joule",
+          "perche": "Il joule misura l'energia; la potenza è energia divisa per tempo."
+        },
+        {
+          "optionId": "fis-0017-c",
+          "testo": "Volt",
+          "perche": "Il volt è l'unità della tensione elettrica."
+        },
+        {
+          "optionId": "fis-0017-d",
+          "testo": "Ampere",
+          "perche": "L'ampere è l'unità della corrente elettrica."
+        }
+      ]
+    },
+    {
+      "id": "fis-0018",
+      "rating": 550,
+      "domanda": "Qual è l'unità di misura della corrente elettrica nel Sistema internazionale?",
+      "risposta_corretta": "Ampere",
+      "spiegazione": "L'ampere (A) è l'unità della corrente elettrica: 1 A = 1 coulomb di carica al secondo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0018-b",
+          "testo": "Volt",
+          "perche": "Il volt è l'unità della tensione (differenza di potenziale)."
+        },
+        {
+          "optionId": "fis-0018-c",
+          "testo": "Ohm",
+          "perche": "L'ohm è l'unità della resistenza."
+        },
+        {
+          "optionId": "fis-0018-d",
+          "testo": "Coulomb",
+          "perche": "Il coulomb misura la carica, non la carica che passa al secondo."
+        }
+      ]
+    },
+    {
+      "id": "fis-0019",
+      "rating": 550,
+      "domanda": "Un'auto percorre 120 km in 2 ore: qual è la sua velocità media?",
+      "risposta_corretta": "60 km/h",
+      "spiegazione": "Velocità media = spazio / tempo = 120 km / 2 h = 60 km/h.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0019-b",
+          "testo": "240 km/h",
+          "perche": "Hai moltiplicato spazio e tempo invece di dividere."
+        },
+        {
+          "optionId": "fis-0019-c",
+          "testo": "120 km/h",
+          "perche": "120 km è lo spazio percorso in 2 ore, non in una."
+        },
+        {
+          "optionId": "fis-0019-d",
+          "testo": "30 km/h",
+          "perche": "Hai diviso per 2 due volte (120 / 2 / 2)."
+        }
+      ]
+    },
+    {
+      "id": "fis-0020",
+      "rating": 600,
+      "domanda": "Qual è l'unità di misura della resistenza elettrica?",
+      "risposta_corretta": "Ohm",
+      "spiegazione": "L'ohm (Ω) è l'unità della resistenza: per la legge di Ohm 1 Ω = 1 V / 1 A.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0020-b",
+          "testo": "Volt",
+          "perche": "Il volt è l'unità della tensione."
+        },
+        {
+          "optionId": "fis-0020-c",
+          "testo": "Ampere",
+          "perche": "L'ampere è l'unità della corrente."
+        },
+        {
+          "optionId": "fis-0020-d",
+          "testo": "Farad",
+          "perche": "Il farad è l'unità della capacità di un condensatore."
+        }
+      ]
+    },
+    {
+      "id": "fis-0021",
+      "rating": 600,
+      "domanda": "Come si calcola la densità di un corpo?",
+      "risposta_corretta": "Massa diviso volume",
+      "spiegazione": "La densità è la massa per unità di volume: d = m/V (in kg/m³).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0021-b",
+          "testo": "Volume diviso massa",
+          "perche": "È il contrario: la massa va al numeratore."
+        },
+        {
+          "optionId": "fis-0021-c",
+          "testo": "Massa per volume",
+          "perche": "La densità si ottiene dividendo, non moltiplicando."
+        },
+        {
+          "optionId": "fis-0021-d",
+          "testo": "Peso diviso superficie",
+          "perche": "Peso diviso superficie è una pressione."
+        }
+      ]
+    },
+    {
+      "id": "fis-0022",
+      "rating": 600,
+      "domanda": "Qual è il peso di un corpo di massa m vicino alla superficie terrestre?",
+      "risposta_corretta": "P = m·g",
+      "spiegazione": "Il peso è la forza di gravità: P = m·g, con g ≈ 9,81 m/s².",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0022-b",
+          "testo": "P = m/g",
+          "perche": "L'accelerazione di gravità moltiplica la massa, non la divide."
+        },
+        {
+          "optionId": "fis-0022-c",
+          "testo": "P = m·v",
+          "perche": "m·v è la quantità di moto, non il peso."
+        },
+        {
+          "optionId": "fis-0022-d",
+          "testo": "P = m",
+          "perche": "Massa e peso sono grandezze diverse: la massa si misura in kg, il peso è una forza e si misura in newton."
+        }
+      ]
+    },
+    {
+      "id": "fis-0023",
+      "rating": 650,
+      "domanda": "Come si chiama la grandezza che misura la variazione della velocità nel tempo?",
+      "risposta_corretta": "Accelerazione",
+      "spiegazione": "L'accelerazione è la variazione della velocità nel tempo: a = Δv/Δt (in m/s²).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0023-b",
+          "testo": "Spostamento",
+          "perche": "Lo spostamento è la variazione della posizione, non della velocità."
+        },
+        {
+          "optionId": "fis-0023-c",
+          "testo": "Quantità di moto",
+          "perche": "La quantità di moto è p = m·v, non una variazione nel tempo."
+        },
+        {
+          "optionId": "fis-0023-d",
+          "testo": "Forza",
+          "perche": "La forza causa l'accelerazione (F = m·a), ma non è la stessa grandezza."
+        }
+      ]
+    },
+    {
+      "id": "fis-0024",
+      "rating": 650,
+      "domanda": "Quale formula dà la potenza elettrica assorbita da un resistore?",
+      "risposta_corretta": "P = V·I",
+      "spiegazione": "La potenza elettrica è tensione per corrente: P = V·I (in watt).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0024-b",
+          "testo": "P = V/I",
+          "perche": "V/I è la resistenza (legge di Ohm), non la potenza."
+        },
+        {
+          "optionId": "fis-0024-c",
+          "testo": "P = I/V",
+          "perche": "I/V è l'inverso della resistenza, non la potenza."
+        },
+        {
+          "optionId": "fis-0024-d",
+          "testo": "P = V + I",
+          "perche": "Tensione e corrente sono grandezze diverse: non si sommano."
+        }
+      ]
+    },
+    {
+      "id": "fis-0025",
+      "rating": 650,
+      "domanda": "Se si raddoppia la massa di un corpo, a parità di forza applicata, la sua accelerazione:",
+      "risposta_corretta": "Si dimezza",
+      "spiegazione": "Da F = m·a: a = F/m. Con la stessa forza, se m raddoppia a si dimezza.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0025-b",
+          "testo": "Raddoppia",
+          "perche": "La massa è al denominatore: più massa, meno accelerazione."
+        },
+        {
+          "optionId": "fis-0025-c",
+          "testo": "Resta uguale",
+          "perche": "L'accelerazione dipende dalla massa: a = F/m."
+        },
+        {
+          "optionId": "fis-0025-d",
+          "testo": "Quadruplica",
+          "perche": "L'accelerazione diminuisce, non aumenta: con massa doppia si dimezza."
+        }
+      ]
+    },
+    {
+      "id": "fis-0001",
+      "rating": 700,
+      "domanda": "Qual è l'unità di misura della forza nel Sistema internazionale?",
+      "risposta_corretta": "Newton",
+      "spiegazione": "Il newton (N) è l'unità della forza: 1 N = 1 kg·m/s², la forza che dà 1 m/s² a 1 kg.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0001-b",
+          "testo": "Joule",
+          "perche": "Il joule è l'unità dell'energia (forza per spostamento)."
+        },
+        {
+          "optionId": "fis-0001-c",
+          "testo": "Watt",
+          "perche": "Il watt è l'unità della potenza."
+        },
+        {
+          "optionId": "fis-0001-d",
+          "testo": "Pascal",
+          "perche": "Il pascal è l'unità della pressione (forza su superficie)."
+        }
+      ]
+    },
+    {
+      "id": "fis-0026",
+      "rating": 700,
+      "domanda": "Qual è l'energia potenziale gravitazionale di un corpo di massa m ad altezza h (vicino al suolo)?",
+      "risposta_corretta": "m·g·h",
+      "spiegazione": "Vicino al suolo l'energia potenziale gravitazionale è U = m·g·h: peso per altezza.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0026-b",
+          "testo": "½·m·v²",
+          "perche": "½·m·v² è l'energia cinetica."
+        },
+        {
+          "optionId": "fis-0026-c",
+          "testo": "m·g/h",
+          "perche": "L'altezza moltiplica, non divide: più in alto, più energia."
+        },
+        {
+          "optionId": "fis-0026-d",
+          "testo": "m·h",
+          "perche": "Manca g: m·h non è un'energia."
+        }
+      ]
+    },
+    {
+      "id": "fis-0027",
+      "rating": 700,
+      "domanda": "Qual è l'unità di misura della pressione nel Sistema internazionale?",
+      "risposta_corretta": "Pascal",
+      "spiegazione": "Il pascal (Pa) è l'unità della pressione nel SI: 1 Pa = 1 N/m².",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0027-b",
+          "testo": "Bar",
+          "perche": "Il bar si usa per la pressione ma non è un'unità del SI (1 bar = 10⁵ Pa)."
+        },
+        {
+          "optionId": "fis-0027-c",
+          "testo": "Newton",
+          "perche": "Il newton misura una forza; la pressione è forza divisa per superficie."
+        },
+        {
+          "optionId": "fis-0027-d",
+          "testo": "Joule",
+          "perche": "Il joule è l'unità dell'energia."
+        }
+      ]
+    },
+    {
+      "id": "fis-0002",
+      "rating": 750,
+      "domanda": "Come si scrive il secondo principio della dinamica?",
+      "risposta_corretta": "F = m·a",
+      "spiegazione": "Il secondo principio della dinamica dice che la forza è massa per accelerazione: F = m·a.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0002-b",
+          "testo": "F = m·v",
+          "perche": "m·v è la quantità di moto, non la forza."
+        },
+        {
+          "optionId": "fis-0002-c",
+          "testo": "E = m·c²",
+          "perche": "E = m·c² è l'equivalenza massa-energia della relatività."
+        },
+        {
+          "optionId": "fis-0002-d",
+          "testo": "F = m/a",
+          "perche": "Massa e accelerazione si moltiplicano, non si dividono."
+        }
+      ]
+    },
+    {
+      "id": "fis-0028",
+      "rating": 750,
+      "domanda": "Qual è l'unità di misura della frequenza?",
+      "risposta_corretta": "Hertz",
+      "spiegazione": "L'hertz (Hz) è l'unità della frequenza: 1 Hz = un ciclo al secondo (1/s).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0028-b",
+          "testo": "Secondo",
+          "perche": "Il secondo misura il periodo; la frequenza è il suo inverso."
+        },
+        {
+          "optionId": "fis-0028-c",
+          "testo": "Metro",
+          "perche": "Il metro misura una lunghezza."
+        },
+        {
+          "optionId": "fis-0028-d",
+          "testo": "Radiante",
+          "perche": "Il radiante misura un angolo."
+        }
+      ]
+    },
+    {
+      "id": "fis-0003",
+      "rating": 800,
+      "domanda": "Qual è l'unità di misura della carica elettrica nel Sistema internazionale?",
+      "risposta_corretta": "Coulomb",
+      "spiegazione": "Il coulomb (C) è l'unità della carica elettrica: 1 C = 1 A·s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0003-b",
+          "testo": "Ampere",
+          "perche": "L'ampere misura la corrente, cioè la carica al secondo."
+        },
+        {
+          "optionId": "fis-0003-c",
+          "testo": "Volt",
+          "perche": "Il volt è l'unità della tensione."
+        },
+        {
+          "optionId": "fis-0003-d",
+          "testo": "Farad",
+          "perche": "Il farad è l'unità della capacità."
+        }
+      ]
+    },
+    {
+      "id": "fis-0029",
+      "rating": 800,
+      "domanda": "Che relazione c'è tra il periodo T e la frequenza f di un fenomeno periodico?",
+      "risposta_corretta": "f = 1/T",
+      "spiegazione": "Frequenza e periodo sono l'uno l'inverso dell'altro: f = 1/T.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0029-b",
+          "testo": "f = T",
+          "perche": "Più lungo è il periodo, più bassa è la frequenza: non sono uguali."
+        },
+        {
+          "optionId": "fis-0029-c",
+          "testo": "f = 2π·T",
+          "perche": "2π lega la frequenza alla pulsazione (ω = 2π·f), e comunque T va al denominatore."
+        },
+        {
+          "optionId": "fis-0029-d",
+          "testo": "f = T²",
+          "perche": "Il legame è l'inverso, non il quadrato."
+        }
+      ]
+    },
+    {
+      "id": "fis-0004",
+      "rating": 850,
+      "domanda": "Come si scrive la legge di Ohm?",
+      "risposta_corretta": "V = R·I",
+      "spiegazione": "Legge di Ohm: la tensione ai capi di un resistore è V = R·I.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0004-b",
+          "testo": "V = R/I",
+          "perche": "Resistenza e corrente si moltiplicano, non si dividono."
+        },
+        {
+          "optionId": "fis-0004-c",
+          "testo": "P = R·I²",
+          "perche": "R·I² è la potenza dissipata, non la tensione."
+        },
+        {
+          "optionId": "fis-0004-d",
+          "testo": "I = R·V",
+          "perche": "Dalla legge di Ohm I = V/R, non R·V."
+        }
+      ]
+    },
+    {
+      "id": "fis-0030",
+      "rating": 850,
+      "domanda": "Come si scrive la quantità di moto di un corpo?",
+      "risposta_corretta": "p = m·v",
+      "spiegazione": "La quantità di moto è massa per velocità: p = m·v.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0030-b",
+          "testo": "p = m·a",
+          "perche": "Massa per accelerazione è la forza."
+        },
+        {
+          "optionId": "fis-0030-c",
+          "testo": "p = ½·m·v²",
+          "perche": "½·m·v² è l'energia cinetica."
+        },
+        {
+          "optionId": "fis-0030-d",
+          "testo": "p = m/v",
+          "perche": "Massa e velocità si moltiplicano, non si dividono."
+        }
+      ]
+    },
+    {
+      "id": "fis-0005",
+      "rating": 900,
+      "domanda": "Quanto vale circa l'accelerazione di gravità sulla superficie terrestre?",
+      "risposta_corretta": "9,81 m/s²",
+      "spiegazione": "Sulla superficie terrestre g ≈ 9,81 m/s²: ogni secondo la velocità di caduta cresce di circa 9,81 m/s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0005-b",
+          "testo": "9,81 km/s²",
+          "perche": "L'unità è sbagliata: 9,81 km/s² sarebbe mille volte troppo."
+        },
+        {
+          "optionId": "fis-0005-c",
+          "testo": "98,1 m/s²",
+          "perche": "Il valore è dieci volte troppo grande."
+        },
+        {
+          "optionId": "fis-0005-d",
+          "testo": "1,62 m/s²",
+          "perche": "1,62 m/s² è l'accelerazione di gravità sulla Luna."
+        }
+      ]
+    },
+    {
+      "id": "fis-0031",
+      "rating": 900,
+      "domanda": "Qual è la capacità equivalente di due condensatori uguali C in parallelo?",
+      "risposta_corretta": "2C",
+      "spiegazione": "In parallelo le capacità si sommano: C + C = 2C.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0031-b",
+          "testo": "C/2",
+          "perche": "C/2 è il risultato in serie, non in parallelo."
+        },
+        {
+          "optionId": "fis-0031-c",
+          "testo": "C",
+          "perche": "In parallelo la capacità totale cresce: non resta C."
+        },
+        {
+          "optionId": "fis-0031-d",
+          "testo": "C²",
+          "perche": "Le capacità si sommano, non si moltiplicano."
+        }
+      ]
+    },
+    {
+      "id": "fis-0032",
+      "rating": 900,
+      "domanda": "In un urto perfettamente anelastico, quale grandezza totale si conserva?",
+      "risposta_corretta": "La quantità di moto",
+      "spiegazione": "In ogni urto, se non ci sono forze esterne, si conserva la quantità di moto totale; nell'urto anelastico non si conserva l'energia cinetica.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0032-b",
+          "testo": "L'energia cinetica",
+          "perche": "Nell'urto anelastico parte dell'energia cinetica si trasforma (calore, deformazione)."
+        },
+        {
+          "optionId": "fis-0032-c",
+          "testo": "La velocità di ciascun corpo",
+          "perche": "Le velocità dei singoli corpi cambiano: dopo l'urto si muovono insieme."
+        },
+        {
+          "optionId": "fis-0032-d",
+          "testo": "Nessuna",
+          "perche": "La quantità di moto totale si conserva sempre in un sistema isolato."
+        }
+      ]
+    },
+    {
+      "id": "fis-0006",
+      "rating": 950,
+      "domanda": "Qual è l'espressione dell'energia cinetica di un corpo?",
+      "risposta_corretta": "½·m·v²",
+      "spiegazione": "L'energia cinetica è E = ½·m·v².",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0006-b",
+          "testo": "m·v²",
+          "perche": "Manca il fattore ½."
+        },
+        {
+          "optionId": "fis-0006-c",
+          "testo": "m·g·h",
+          "perche": "m·g·h è l'energia potenziale gravitazionale."
+        },
+        {
+          "optionId": "fis-0006-d",
+          "testo": "m·v",
+          "perche": "m·v è la quantità di moto."
+        }
+      ]
+    },
+    {
+      "id": "fis-0033",
+      "rating": 950,
+      "domanda": "In un moto circolare uniforme con velocità v e raggio r, quanto vale l'accelerazione centripeta?",
+      "risposta_corretta": "v²/r",
+      "spiegazione": "Nel moto circolare uniforme l'accelerazione centripeta è a = v²/r, diretta verso il centro.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0033-b",
+          "testo": "v/r",
+          "perche": "La velocità va al quadrato."
+        },
+        {
+          "optionId": "fis-0033-c",
+          "testo": "v·r",
+          "perche": "Il raggio va al denominatore: curve più strette, accelerazione maggiore."
+        },
+        {
+          "optionId": "fis-0033-d",
+          "testo": "0",
+          "perche": "Il modulo della velocità è costante ma la direzione cambia: l'accelerazione non è zero."
+        }
+      ]
+    },
+    {
+      "id": "fis-0007",
+      "rating": 1000,
+      "domanda": "Qual è la resistenza equivalente di due resistori uguali R in serie?",
+      "risposta_corretta": "2R",
+      "spiegazione": "In serie le resistenze si sommano: R + R = 2R.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0007-b",
+          "testo": "R/2",
+          "perche": "R/2 è il risultato in parallelo, non in serie."
+        },
+        {
+          "optionId": "fis-0007-c",
+          "testo": "R",
+          "perche": "In serie la resistenza totale cresce: non resta R."
+        },
+        {
+          "optionId": "fis-0007-d",
+          "testo": "R²",
+          "perche": "Le resistenze in serie si sommano, non si moltiplicano."
+        }
+      ]
+    },
+    {
+      "id": "fis-0034",
+      "rating": 1000,
+      "domanda": "Quanta energia è immagazzinata in un condensatore di capacità C alla tensione V?",
+      "risposta_corretta": "½·C·V²",
+      "spiegazione": "L'energia in un condensatore carico è U = ½·C·V².",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0034-b",
+          "testo": "C·V",
+          "perche": "C·V è la carica Q, non l'energia."
+        },
+        {
+          "optionId": "fis-0034-c",
+          "testo": "C·V²",
+          "perche": "Manca il fattore ½."
+        },
+        {
+          "optionId": "fis-0034-d",
+          "testo": "½·C·V",
+          "perche": "La tensione va al quadrato."
+        }
+      ]
+    },
+    {
+      "id": "fis-0035",
+      "rating": 1000,
+      "domanda": "Un corpo lasciato cadere da fermo, senza attrito, dopo 2 s ha velocità circa:",
+      "risposta_corretta": "19,6 m/s",
+      "spiegazione": "In caduta libera da fermo v = g·t ≈ 9,8 · 2 = 19,6 m/s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0035-b",
+          "testo": "9,8 m/s",
+          "perche": "9,8 m/s è la velocità dopo 1 secondo, non dopo 2."
+        },
+        {
+          "optionId": "fis-0035-c",
+          "testo": "39,2 m/s",
+          "perche": "Hai moltiplicato per t² invece che per t."
+        },
+        {
+          "optionId": "fis-0035-d",
+          "testo": "4,9 m/s",
+          "perche": "4,9 è il valore di ½·g, che compare nella formula dello spazio (½·g·t²); la velocità è g·t."
+        }
+      ]
+    },
+    {
+      "id": "fis-0008",
+      "rating": 1050,
+      "domanda": "Qual è la resistenza equivalente di due resistori uguali R in parallelo?",
+      "risposta_corretta": "R/2",
+      "spiegazione": "In parallelo si sommano gli inversi: 1/R + 1/R = 2/R, quindi la resistenza equivalente è R/2.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0008-b",
+          "testo": "2R",
+          "perche": "2R è il risultato in serie."
+        },
+        {
+          "optionId": "fis-0008-c",
+          "testo": "2/R",
+          "perche": "2/R è la somma degli inversi: bisogna ancora fare l'inverso."
+        },
+        {
+          "optionId": "fis-0008-d",
+          "testo": "R",
+          "perche": "In parallelo la resistenza diminuisce: non resta R."
+        }
+      ]
+    },
+    {
+      "id": "fis-0036",
+      "rating": 1050,
+      "domanda": "Quanto vale il lavoro di una forza sempre perpendicolare allo spostamento?",
+      "risposta_corretta": "Zero",
+      "spiegazione": "Il lavoro è L = F·s·cos θ: se la forza è perpendicolare allo spostamento cos 90° = 0, quindi L = 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0036-b",
+          "testo": "F·s",
+          "perche": "F·s vale solo quando forza e spostamento sono paralleli."
+        },
+        {
+          "optionId": "fis-0036-c",
+          "testo": "È massimo",
+          "perche": "Il lavoro è massimo con forza parallela allo spostamento, non perpendicolare."
+        },
+        {
+          "optionId": "fis-0036-d",
+          "testo": "È negativo",
+          "perche": "Il lavoro è negativo quando la forza si oppone allo spostamento."
+        }
+      ]
+    },
+    {
+      "id": "fis-0009",
+      "rating": 1100,
+      "domanda": "Quanto vale circa la velocità della luce nel vuoto?",
+      "risposta_corretta": "3 × 10⁸ m/s",
+      "spiegazione": "Nel vuoto la luce viaggia a circa 3 × 10⁸ m/s (300 000 km/s).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0009-b",
+          "testo": "3 × 10⁵ m/s",
+          "perche": "3 × 10⁵ è il valore in km/s, non in m/s."
+        },
+        {
+          "optionId": "fis-0009-c",
+          "testo": "343 m/s",
+          "perche": "343 m/s è la velocità del suono nell'aria."
+        },
+        {
+          "optionId": "fis-0009-d",
+          "testo": "3 × 10¹⁰ m/s",
+          "perche": "3 × 10¹⁰ è il valore in cm/s, non in m/s."
+        }
+      ]
+    },
+    {
+      "id": "fis-0037",
+      "rating": 1100,
+      "domanda": "In una trasformazione adiabatica, quanto calore scambia il sistema con l'esterno?",
+      "risposta_corretta": "Zero",
+      "spiegazione": "Adiabatica significa senza scambi di calore: Q = 0, e il lavoro cambia solo l'energia interna.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0037-b",
+          "testo": "Quanto il lavoro compiuto",
+          "perche": "In un'adiabatica il lavoro è uguale a −ΔU, mentre il calore è zero."
+        },
+        {
+          "optionId": "fis-0037-c",
+          "testo": "Una quantità costante non nulla",
+          "perche": "Il calore scambiato è nullo per definizione."
+        },
+        {
+          "optionId": "fis-0037-d",
+          "testo": "Dipende solo dalla temperatura finale",
+          "perche": "Q = 0 sempre, qualunque sia la temperatura finale."
+        }
+      ]
+    },
+    {
+      "id": "fis-0010",
+      "rating": 1150,
+      "domanda": "Come varia la forza di Coulomb tra due cariche puntiformi con la distanza r?",
+      "risposta_corretta": "Come 1/r²",
+      "spiegazione": "La forza di Coulomb è F = k·q₁·q₂/r²: diminuisce con il quadrato della distanza.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0010-b",
+          "testo": "Come 1/r",
+          "perche": "L'esponente è 2: 1/r è l'andamento del potenziale, non della forza."
+        },
+        {
+          "optionId": "fis-0010-c",
+          "testo": "Come r²",
+          "perche": "La forza diminuisce con la distanza, non cresce."
+        },
+        {
+          "optionId": "fis-0010-d",
+          "testo": "Come 1/r³",
+          "perche": "L'esponente è 2, non 3."
+        }
+      ]
+    },
+    {
+      "id": "fis-0038",
+      "rating": 1150,
+      "domanda": "Cosa afferma la legge di Gauss per il campo elettrico?",
+      "risposta_corretta": "Il flusso di E attraverso una superficie chiusa vale Q interna / ε₀",
+      "spiegazione": "La legge di Gauss: il flusso di E attraverso una superficie chiusa è la carica interna divisa per ε₀.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0038-b",
+          "testo": "Il flusso di E attraverso una superficie chiusa è sempre nullo",
+          "perche": "Il flusso è nullo solo se dentro la superficie non c'è carica netta."
+        },
+        {
+          "optionId": "fis-0038-c",
+          "testo": "La circuitazione di E è sempre nulla",
+          "perche": "Quella è la circuitazione del campo elettrostatico, non la legge di Gauss."
+        },
+        {
+          "optionId": "fis-0038-d",
+          "testo": "Il campo vale sempre Q/(4πε₀r²)",
+          "perche": "Q/(4πε₀r²) è il campo di una carica puntiforme: un caso particolare."
+        }
+      ]
+    },
+    {
+      "id": "fis-0011",
+      "rating": 1200,
+      "domanda": "Quanto vale il lavoro di una forza conservativa lungo un percorso chiuso?",
+      "risposta_corretta": "Zero",
+      "spiegazione": "Una forza conservativa ha lavoro nullo su ogni percorso chiuso: dipende solo dai punti di partenza e arrivo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0011-b",
+          "testo": "Dipende dal percorso",
+          "perche": "È proprio la definizione: il lavoro di una forza conservativa non dipende dal percorso."
+        },
+        {
+          "optionId": "fis-0011-c",
+          "testo": "È sempre positivo",
+          "perche": "Tornando al punto di partenza il lavoro totale è zero."
+        },
+        {
+          "optionId": "fis-0011-d",
+          "testo": "È pari all'energia cinetica finale",
+          "perche": "Il lavoro di una forza conservativa è −ΔU: tornando al punto di partenza ΔU = 0, quindi il lavoro è zero, qualunque sia l'energia cinetica."
+        }
+      ]
+    },
+    {
+      "id": "fis-0039",
+      "rating": 1200,
+      "domanda": "Che direzione ha la forza di Lorentz su una carica in moto in un campo magnetico?",
+      "risposta_corretta": "Perpendicolare sia alla velocità sia al campo",
+      "spiegazione": "La forza di Lorentz F = q·v × B è perpendicolare sia alla velocità sia al campo magnetico.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0039-b",
+          "testo": "Parallela al campo magnetico",
+          "perche": "Una carica che si muove parallela a B non subisce forza: F non è mai parallela a B."
+        },
+        {
+          "optionId": "fis-0039-c",
+          "testo": "Parallela alla velocità",
+          "perche": "La forza è perpendicolare alla velocità, per questo non fa lavoro."
+        },
+        {
+          "optionId": "fis-0039-d",
+          "testo": "Opposta alla velocità",
+          "perche": "Non frena la carica: è perpendicolare alla velocità e ne cambia solo la direzione."
+        }
+      ]
+    },
+    {
+      "id": "fis-0040",
+      "rating": 1250,
+      "domanda": "Qual è il rendimento massimo di una macchina termica tra una sorgente fredda T₁ e una calda T₂ (in kelvin)?",
+      "risposta_corretta": "1 − T₁/T₂",
+      "spiegazione": "Il rendimento di Carnot è η = 1 − T₁/T₂ (T₁ fredda, T₂ calda): nessuna macchina reale fa meglio.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0040-b",
+          "testo": "T₁/T₂",
+          "perche": "T₁/T₂ è la parte di calore persa, non il rendimento."
+        },
+        {
+          "optionId": "fis-0040-c",
+          "testo": "1 − T₂/T₁",
+          "perche": "Il rapporto è rovesciato: verrebbe un rendimento negativo."
+        },
+        {
+          "optionId": "fis-0040-d",
+          "testo": "1",
+          "perche": "Rendimento 1 è impossibile per il secondo principio della termodinamica."
+        }
+      ]
+    },
+    {
+      "id": "fis-0012",
+      "rating": 1300,
+      "domanda": "Qual è l'unità di misura del campo magnetico nel Sistema internazionale?",
+      "risposta_corretta": "Tesla",
+      "spiegazione": "Il tesla (T) è l'unità del campo magnetico B nel SI.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0012-b",
+          "testo": "Weber",
+          "perche": "Il weber è l'unità del flusso magnetico (tesla per metro quadro)."
+        },
+        {
+          "optionId": "fis-0012-c",
+          "testo": "Henry",
+          "perche": "L'henry è l'unità dell'induttanza."
+        },
+        {
+          "optionId": "fis-0012-d",
+          "testo": "Gauss",
+          "perche": "Il gauss misura il campo magnetico ma non è del SI (1 G = 10⁻⁴ T)."
+        }
+      ]
+    },
+    {
+      "id": "fis-0041",
+      "rating": 1300,
+      "domanda": "Qual è l'unità di misura dell'induttanza?",
+      "risposta_corretta": "Henry",
+      "spiegazione": "L'henry (H) è l'unità dell'induttanza: 1 H = 1 Wb/A.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0041-b",
+          "testo": "Farad",
+          "perche": "Il farad è l'unità della capacità."
+        },
+        {
+          "optionId": "fis-0041-c",
+          "testo": "Tesla",
+          "perche": "Il tesla è l'unità del campo magnetico."
+        },
+        {
+          "optionId": "fis-0041-d",
+          "testo": "Weber",
+          "perche": "Il weber è l'unità del flusso magnetico."
+        }
+      ]
+    },
+    {
+      "id": "fis-0013",
+      "rating": 1350,
+      "domanda": "Primo principio della termodinamica (Q assorbito e L compiuto dal sistema):",
+      "risposta_corretta": "ΔU = Q − L",
+      "spiegazione": "Con Q assorbito e L compiuto dal sistema: ΔU = Q − L. Il lavoro fatto verso l'esterno toglie energia.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0013-b",
+          "testo": "ΔU = Q + L",
+          "perche": "Con questa convenzione il lavoro compiuto dal sistema si sottrae."
+        },
+        {
+          "optionId": "fis-0013-c",
+          "testo": "ΔU = 0",
+          "perche": "ΔU = 0 vale solo in casi particolari (es. trasformazione ciclica)."
+        },
+        {
+          "optionId": "fis-0013-d",
+          "testo": "ΔS ≥ 0",
+          "perche": "ΔS ≥ 0 è il secondo principio, non il primo."
+        }
+      ]
+    },
+    {
+      "id": "fis-0042",
+      "rating": 1350,
+      "domanda": "Qual è la costante di tempo di un circuito RC?",
+      "risposta_corretta": "τ = R·C",
+      "spiegazione": "La costante di tempo di un circuito RC è τ = R·C (in secondi).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0042-b",
+          "testo": "τ = R/C",
+          "perche": "Resistenza e capacità si moltiplicano."
+        },
+        {
+          "optionId": "fis-0042-c",
+          "testo": "τ = 1/(R·C)",
+          "perche": "1/(R·C) è l'inverso della costante di tempo."
+        },
+        {
+          "optionId": "fis-0042-d",
+          "testo": "τ = √(R·C)",
+          "perche": "Non c'è radice: la radice compare nella frequenza dei circuiti LC."
+        }
+      ]
+    },
+    {
+      "id": "fis-0043",
+      "rating": 1400,
+      "domanda": "Cosa afferma il secondo principio della termodinamica (enunciato di Clausius)?",
+      "risposta_corretta": "Il calore non passa spontaneamente da un corpo freddo a uno caldo",
+      "spiegazione": "Enunciato di Clausius: il calore non passa spontaneamente da un corpo freddo a uno più caldo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0043-b",
+          "testo": "L'energia di un sistema isolato si conserva",
+          "perche": "La conservazione dell'energia è il primo principio, non il secondo."
+        },
+        {
+          "optionId": "fis-0043-c",
+          "testo": "L'entropia di un sistema isolato diminuisce sempre",
+          "perche": "In un sistema isolato l'entropia non diminuisce mai: aumenta o resta costante."
+        },
+        {
+          "optionId": "fis-0043-d",
+          "testo": "Una macchina termica può avere rendimento 1",
+          "perche": "Rendimento 1 è proprio ciò che il secondo principio esclude."
+        }
+      ]
+    },
+    {
+      "id": "fis-0014",
+      "rating": 1450,
+      "domanda": "Secondo la legge di Faraday-Neumann, la f.e.m. indotta in un circuito è uguale a:",
+      "risposta_corretta": "−dΦ(B)/dt",
+      "spiegazione": "Faraday-Neumann: la f.e.m. indotta è meno la derivata nel tempo del flusso di B: −dΦ(B)/dt.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0014-b",
+          "testo": "−dB/dt",
+          "perche": "Conta il flusso del campo attraverso il circuito, non solo il campo."
+        },
+        {
+          "optionId": "fis-0014-c",
+          "testo": "Φ(B)",
+          "perche": "Non conta il flusso, ma come varia nel tempo."
+        },
+        {
+          "optionId": "fis-0014-d",
+          "testo": "μ₀·I",
+          "perche": "μ₀·I compare nella legge di Ampère, non in quella di Faraday."
+        }
+      ]
+    },
+    {
+      "id": "fis-0044",
+      "rating": 1500,
+      "domanda": "Cosa afferma la legge di Ampère (correnti stazionarie)?",
+      "risposta_corretta": "La circuitazione di B è μ₀ per la corrente concatenata",
+      "spiegazione": "Legge di Ampère: la circuitazione di B lungo una linea chiusa è μ₀ per la corrente concatenata.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0044-b",
+          "testo": "Il flusso di B attraverso una superficie chiusa è nullo",
+          "perche": "Il flusso nullo di B è la legge di Gauss per il magnetismo."
+        },
+        {
+          "optionId": "fis-0044-c",
+          "testo": "La f.e.m. indotta è −dΦ(B)/dt",
+          "perche": "Quella è la legge di Faraday-Neumann."
+        },
+        {
+          "optionId": "fis-0044-d",
+          "testo": "La circuitazione di E è nulla",
+          "perche": "La circuitazione di E nulla vale per il campo elettrostatico."
+        }
+      ]
+    },
+    {
+      "id": "fis-0015",
+      "rating": 1550,
+      "domanda": "Qual è il periodo di un pendolo semplice per piccole oscillazioni?",
+      "risposta_corretta": "2π·√(L/g)",
+      "spiegazione": "Per piccole oscillazioni il periodo del pendolo è T = 2π·√(L/g): non dipende dalla massa.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0015-b",
+          "testo": "2π·√(g/L)",
+          "perche": "Il rapporto è rovesciato: un pendolo più lungo oscilla più lentamente."
+        },
+        {
+          "optionId": "fis-0015-c",
+          "testo": "2π·√(m/k)",
+          "perche": "2π·√(m/k) è il periodo di una massa attaccata a una molla."
+        },
+        {
+          "optionId": "fis-0015-d",
+          "testo": "√(L/g)",
+          "perche": "Manca il fattore 2π."
+        }
+      ]
+    },
+    {
+      "id": "fis-0045",
+      "rating": 1600,
+      "domanda": "Qual è la frequenza di risonanza (in hertz) di un circuito LC?",
+      "risposta_corretta": "1/(2π·√(L·C))",
+      "spiegazione": "La risonanza è a ω = 1/√(L·C); in hertz f = ω/2π = 1/(2π·√(L·C)).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0045-b",
+          "testo": "2π·√(L·C)",
+          "perche": "2π·√(L·C) è il periodo di oscillazione, cioè l'inverso della frequenza."
+        },
+        {
+          "optionId": "fis-0045-c",
+          "testo": "1/√(L·C)",
+          "perche": "1/√(L·C) è la pulsazione ω (in rad/s), non la frequenza in hertz."
+        },
+        {
+          "optionId": "fis-0045-d",
+          "testo": "√(L/C)",
+          "perche": "√(L/C) è l'impedenza caratteristica, non una frequenza."
+        }
+      ]
+    }
+  ]
+}

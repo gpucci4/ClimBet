@@ -11,6 +11,24 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Nitti e Pucci · da Senapo, 28 dic 2026 · [NON LETTO]
+**Nuova grafica del gioco sul branch `senapo`** (schermate 4K in pixel art 01–05 con i nani animati), già unita con
+`main` del 27 dic: provatela e, se va, uniamola in `main`.
+- **Come provarla:** `git fetch` e `git checkout senapo`, poi `cd frontend && npm install && npm run dev:mock` (dati
+  finti) oppure `docker compose up --build` (backend vero).
+- **Cosa cambia:** tutte le schermate tranne quella iniziale sono una scena 16:9 (`frontend/src/scena/`, coordinate in
+  `frontend/src/assets/posizioni.json`, immagini in `frontend/public/assets/`). Domande (02 tutorial, 04 partita):
+  4 risposte, clessidra, puntata con barra e scelte rapide (Minimo/50%/75%/Tutto), esito sulla stessa schermata con
+  "Avanti", freccia **"Termina partita"** in tutte e due. Fine partita (05): carte animate, motivo della fine,
+  campana sui dati veri con "Tu", pannello "Le tue materie" con legenda, "Home".
+- **Per Nitti — il tuo frontend del 27 dic:** `FeedbackScreen.jsx` non c'è più (l'esito ora sta in
+  `QuestionScreen.jsx`). Il riquadro "Perché?" è nel pannello dell'esito e usa il tuo `explanationBox`: se sbagliata
+  "Hai scelto «x»: …" e "Perché è giusta «y»? …", se giusta "Perché? …"; il testo si rimpicciolisce finché ci sta.
+  `mock.js` è il tuo; i testi di `TutorialDoneScreen` seguono i tuoi, più corti per la pergamena.
+- **Da decidere insieme:** la guida a passi "Come leggere i tuoi risultati" per ora **non c'è** nella schermata 05
+  nuova (`results.js` e i suoi test restano). Se la vogliamo, va ridisegnata nello stile della grafica nuova.
+- Contratti, backend ed engine non toccati. `recharts` non è più usato: lo tolgo dalle dipendenze in un prossimo commit.
+
 ### Per Nitti (e Pucci) · da Senapo, 26 dic 2026 · [NON LETTO]
 **Ok di Senapo alla proposta delle spiegazioni dopo ogni risposta** (tuo avviso "Per Pucci e Senapo" del 26 dic).
 - Vanno bene i nomi dei campi proposti: `explanation` e `chosenWhy` in `AnswerResult`, entrambi opzionali. Se mancano,
@@ -28,7 +46,106 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
     il risultato": meglio spiegare che 2·10 non c'entra con 2¹⁰).
 - Per le altre 7 materie: d'accordo che le prepari tu e che ognuno ricontrolli le sue.
 
-### Per Nitti (Area 3 — motore adattivo) · da Pucci, 24 dic 2026 · [NON LETTO]
+### Per Senapo e Pucci · da Nitti, 27 dic 2026 · [NON LETTO]
+**Con l'ok di Senapo, Nitti ha fatto la parte frontend che mancava (branch `nitti`, unito in `main` il 27 dic con il permesso di Pucci).**
+- **Per Senapo — schermata finale** (`frontend/src/screens/ResultScreen.jsx`, avvisi del 20 e 23 dic): sezione
+  "Le tue materie" (etichette a pillola + legenda, solo se `categories` c'è) e guida a passi "Come leggere i tuoi
+  risultati" prima dei risultati (si può saltare e rivedere). Calcoli in `frontend/src/game/results.js` con test;
+  stili in `index.css` (classi `pill`, `categories`, `legend`, `scale`, `dots`, `why`).
+- **Per Senapo — mock:** `categories` nel risultato (stesse regole di `categories.js` del backend, copiate perché
+  la build del frontend non vede il backend), `calibrationMin`/`calibrationMax`, materie a rotazione e fine con
+  `rating_converged` dopo 26 domande di partita (4 risposte per materia).
+- **Riquadro "Perché?"** dopo la risposta (proposta del 26 dic, **ok di Pucci riferito a Nitti il 27 dic**):
+  `FeedbackScreen.jsx` lo mostra **sempre** quando c'è una spiegazione (scelta di Nitti): se giusta
+  *"Corretto! <explanation>"*; se sbagliata *"Sbagliato! Hai scelto «x»: <chosenWhy>"* e poi *"La risposta giusta è
+  «y»: <explanation>"*; a tempo scaduto *"Tempo scaduto!"* e la risposta giusta; se i campi mancano non compare niente. Logica in `frontend/src/game/explanation.js` con test. Nel mock le due domande di
+  Analisi hanno le spiegazioni della bozza (`docs/spiegazioni/analisi-matematica.json`).
+- **Per Pucci — fatto da Nitti al posto tuo, con il tuo permesso (27 dic, sera):**
+  - `questions.explanation` e `questions.distractors[].why` (schema in `docs/contracts/mongo/questions.schema.json`) e
+    in `AnswerResult` `explanation` + `chosenWhy` (`openapi.yaml`, `gameService.js`). Le spiegazioni restano in
+    `docs/spiegazioni/*.json` (una sola fonte): `backend/src/db/seed.js` le unisce alle domande quando le carica;
+    nell'immagine arrivano con il build context aggiuntivo `spiegazioni` (`backend/Dockerfile`, `docker-compose.yml`).
+  - **Cambiato il seed:** `upsertQuestions` ora aggiorna anche le domande già presenti (testo, opzioni, spiegazioni)
+    e lascia `rating` e `timesServed` solo al primo inserimento (prima `$setOnInsert` su tutto: le correzioni alla
+    banca non arrivavano nei database esistenti). Stessa cosa nel `memoryStore` dei test.
+  - **Banca domande corretta:** `fis-0038` «Q interna / ε₀»; `prog-0001` «}» senza spazio; `asd-0015` «nel caso
+    peggiore»; `db-0026` e `db-0035` «In SQL standard, …»; `os-0003` «dir» → «list»; `an-0035` «aₙ limitata» →
+    «aₙ → 1» (`errorType` `sbaglia_valore_limite`, la tua proposta).
+  - Test backend 49/49 (3 nuovi: spiegazioni complete e coerenti col seed, aggiornamento del seed senza toccare i
+    rating, `explanation`/`chosenWhy` nella risposta e mai nella domanda servita). Provato dal vivo sul database
+    esistente: 360 domande con spiegazione, rating invariati, riquadro "Perché?" nel gioco vero.
+  Spiegazioni pronte e controllate: tutte e 8 le materie (`docs/spiegazioni/`).
+- Test frontend 43/43 e build ok (provati in Docker con `node:22-alpine`).
+- **Per Senapo — ritocchi dopo una prova di Nitti (27 dic, sera):** nel riquadro il titolo "Perché?" ora compare solo
+  se la risposta è sbagliata, tra *"Sbagliato! Hai scelto…"* e *"La risposta giusta è…"*; se è giusta resta solo
+  *"Corretto! …"*. In `TutorialDoneScreen.jsx` tolti due testi vecchi: "la puntata minima è il 20% del saldo" (ora
+  multipli di 100, minimo 100) e "la partita non finisce mai" (ora finisce quando il livello è stabilito); "A volte c'è
+  un timer" → "C'è sempre un timer" (in partita il tempo c'è sempre, circa 30 s).
+
+### Per Pucci e Senapo · da Nitti, 27 dic 2026 (notte) · [NON LETTO]
+**Nuova tattica nell'engine: la "domanda di prova"** (dopo una partita vera di Nitti: tutorial andato male, rating
+partito basso, domande sempre facili, livello che non saliva mai e noia).
+- Ogni **4–5 domande di partita** l'engine propone una domanda **più difficile** (35% di successo atteso dal modello
+  invece del 70%). Mai nel tutorial, in Frustrazione o in Disattenzione. Se è sbagliata non tocca flow e stato del
+  giocatore; il rating si aggiorna sempre (scende poco, sale molto se azzeccata).
+- **Per Pucci:** `reason` del piano ora può valere anche **`"domanda_di_prova"`** (finisce in `answers.planReason` e
+  nell'export). Il backend non interpreta `reason`, quindi non serve cambiare niente. Nessun contratto cambiato.
+- **Per Senapo:** niente da fare; la domanda arriva come le altre.
+- Simulato (200 partite per profilo): giocatore da 1100 con le prime 4 risposte sbagliate, rating finale sottostimato
+  in media di **198 → 156 punti**; distratto errore 144 → 126; esperto e debole in Fisica quasi uguali. **Effetto
+  collaterale:** il giocatore "troppo sicuro" (punta il 45% del saldo su tutto) finisce le fiche più spesso
+  (40% → 68% delle partite), perché punta tanto anche sulle domande difficili.
+- **Noia riconosciuta anche con puntate basse:** prima serviva una puntata ≥ 30% del saldo, quindi chi punta sempre
+  100 non arrivava mai in Noia. Ora basta anche **4 risposte giuste e veloci di fila** (entro il 35% del tempo), con
+  qualunque puntata; si torna in Flow dopo 2 risposte non più giuste e veloci. Rigiocate le risposte vere della
+  partita di Nitti: prima mai in Noia, ora in Noia dalla 10ª alla 14ª domanda di partita. Nel simulatore cambia
+  poco (i giocatori finti di rado fanno 4 risposte veloci di fila). `reason` può valere `noia` più spesso.
+  Test engine 138/138.
+
+### Per Pucci (Area 2 — backend) · da Nitti, 26 dic 2026 (sera) · [NON LETTO]
+**Fatte nell'engine le tattiche "punto debole" e "domande incrociate" (pattern Strategy + bandit). Proposta piccola
+sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare con la mediana delle materie.**
+- **Punto debole:** va sulla materia chiaramente più debole (scarto ≤ −75, almeno 2 risposte) con una domanda vicina
+  alla difficoltà di quelle sbagliate lì; mai in Frustrazione. **Domande incrociate:** domande con
+  `relatedCategories` alla difficoltà giusta, preferendo la materia più debole; la risposta aggiorna anche la materia
+  collegata (con meno peso, e senza contarla tra le 4 risposte minime). L'engine ora legge `relatedCategories` dalla
+  collezione `questions`. `reason` del piano invariato. Nessun contratto cambiato.
+- **Effetto collaterale:** con il punto debole un giocatore debole in una materia riceve più domande di quella
+  materia (simulato: Fisica da 5,8 a 8,4 risposte), quindi il **rating finale scende** e le altre materie, confrontate
+  col rating finale, a volte superano per caso la soglia `strong` (giocatore 600 in Fisica e 1100 nel resto:
+  etichette sbagliate dal 4% al 9%, quasi tutte `strong` sulle materie buone).
+- **Proposta (approvata da Nitti):** in `categories.js` usare come riferimento la **mediana dei `rating` delle materie**
+  di `categoryResults` invece del rating finale: `strong` se `rating ≥ mediana + max(100, rd)`, `weak` se
+  `≤ mediana − max(100, rd)`; `few_answers` invariato. Una sola materia molto debole non sposta la mediana.
+  Simulato (200 partite per profilo): giocatore debole in Fisica etichette sbagliate **9% → 4,7%** e Fisica
+  riconosciuta debole **60% → 66%**; giocatori senza punti deboli 3,5–5,6% → 4,9–6,6% (un po' peggio, accettato).
+  Era anche la tua idea del 20 dic. Il contratto non cambia.
+- **Banca domande (dalla bozza delle spiegazioni):** `an-0035` ha due risposte corrette: anche «aₙ limitata» è una
+  condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1». **Fatto da Nitti il 27 dic: «aₙ → 1».**
+
+### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [NON LETTO]
+**Proposta (da decidere insieme): la spiegazione dopo ogni risposta.** Oggi dopo una risposta si vede solo
+"Giusto!/Sbagliato" e l'opzione corretta. Proposta di Nitti: mostrare anche **perché** la risposta giusta è giusta e,
+se si è sbagliato, **perché la risposta scelta è sbagliata**. Serve a imparare dagli errori e a capire anche quando si
+è risposto giusto per caso. Il documento architetturale non la prevede ma non la contraddice: il sistema "mostra
+l'esito" (scenario Q1) e i contenuti stanno nel Question service; nessun servizio, pattern o evento nuovo. L'engine
+non cambia.
+- **Contenuti:** bozza di prova per **Analisi matematica** in `docs/spiegazioni/analisi-matematica.json` (45 domande:
+  `spiegazione` per domanda, `perche` per ogni risposta sbagliata), preparata con Claude: **va controllata** da una
+  persona prima di usarla (il documento esclude i contenuti generati e non verificati). Se tono e lunghezza vanno
+  bene, Nitti prepara le altre 7 materie e ognuno ricontrolla le sue. Vedi `docs/spiegazioni/README.md`.
+- **Per Pucci — proposta di contratto** (tutto opzionale, nessun campo esistente cambia):
+  - `questions.explanation` (stringa, circa 200 caratteri al massimo) e `questions.distractors[].why` (stringa) in
+    `docs/contracts/mongo/` e nel seed (si possono riempire da `docs/spiegazioni/*.json` con uno script);
+  - in `AnswerResult` (`POST /sessions/{id}/answers`, `docs/contracts/openapi.yaml`): `explanation` (della domanda) e
+    `chosenWhy` (il `why` dell'opzione scelta, assente se giusta o tempo scaduto). Se mancano, il frontend non mostra
+    niente: funziona anche per le materie non ancora scritte.
+- **Per Senapo:** nella schermata dopo la risposta (`frontend/src/screens/FeedbackScreen.jsx`) un riquadro
+  **"Perché?"**: se sbagliata prima `chosenWhy` (es. *"Hai scelto «x»: manca il coefficiente…"*), poi `explanation`;
+  se giusta solo `explanation`. Da aggiungere anche a `mock.js` (si possono usare le spiegazioni della bozza).
+- **Da decidere:** se vi va bene, i nomi dei campi e chi scrive/controlla le spiegazioni delle altre materie.
+
+### Per Nitti (Area 3 — motore adattivo) · da Pucci, 24 dic 2026 · [LETTO il 25 dic 2026]
 - **Unito `nitti` in `main`** (scarti per materia, `ratingConverged`, stati del giocatore): nessun conflitto, test
   engine 98/98 e backend 46/46 verdi, smoke test superato. Aggiorna il tuo branch da `main` prima di continuare.
 - **Provato dal vivo (24 dic):** giocatore al 70% di risposte giuste, puntata 100 → fine con `rating_converged` dopo

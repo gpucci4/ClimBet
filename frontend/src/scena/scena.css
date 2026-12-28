@@ -315,6 +315,15 @@
 .esito__riga .piu { color: #6fe08a; }
 .esito__riga .meno { color: #ff8a80; }
 .esito__nota { font-size: calc(52 * var(--u)); font-weight: 500; color: #e8d9bd; }
+/* con le spiegazioni ("Perché?"): esito in una riga, testo sotto che si adatta allo spazio */
+.esito--perche { justify-content: flex-start; gap: calc(14 * var(--u)); padding: calc(36 * var(--u)) calc(70 * var(--u)); }
+.esito--perche .esito__titolo { font-size: calc(76 * var(--u)); }
+.esito--perche .esito__riga { font-size: calc(50 * var(--u)); }
+.esito--perche .esito__nota { font-size: calc(40 * var(--u)); }
+.esito__testa { display: flex; align-items: baseline; gap: calc(40 * var(--u)); }
+.esito__spiegazione { position: relative; flex: 1; min-height: 0; align-items: flex-start; color: #f4e7cf; font-weight: 500; }
+.esito__spiegazione p + p { margin-top: calc(12 * var(--u)); }
+.esito__etichetta { color: #ffd15e; font-weight: 800; }
 
 /* scritta sotto la freccia "Termina partita" (schermate 02 e 04) */
 .indietro-etichetta {

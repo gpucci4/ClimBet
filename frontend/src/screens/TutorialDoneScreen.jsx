@@ -19,8 +19,8 @@ export default function TutorialDoneScreen({ session, onContinue, loading, error
         </p>
         <ul>
           <li>
-            <strong>Ora si punta:</strong> su ogni domanda scommetti parte del saldo ({session.balance} punti, minimo{' '}
-            {minStake(session.balance)}).
+            <strong>Ora si punta:</strong> su ogni domanda scommetti parte del saldo ({session.balance} punti), a multipli
+            di 100, minimo {minStake(session.balance)}.
           </li>
           <li>
             <strong>Punta tanto solo se sei sicuro.</strong>
@@ -29,7 +29,7 @@ export default function TutorialDoneScreen({ session, onContinue, loading, error
             <strong>La difficoltà cambia</strong> in base a come rispondi.
           </li>
           <li>
-            <strong>A volte c'è un timer.</strong>
+            <strong>C'è sempre un timer</strong> (circa mezzo minuto).
           </li>
           <li>
             <strong>Puoi fermarti quando vuoi.</strong>

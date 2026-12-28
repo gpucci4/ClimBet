@@ -28,6 +28,7 @@ services:
       context: ./backend
       additional_contexts:
         contracts: ./docs/contracts   # schemi Mongo per i validatori
+        spiegazioni: ./docs/spiegazioni   # spiegazioni delle risposte, unite alle domande dal seed
     restart: unless-stopped
     env_file:
       - path: .env

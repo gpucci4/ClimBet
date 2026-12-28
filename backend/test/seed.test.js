@@ -39,3 +39,22 @@ test('seed: almeno 45 domande per categoria, con molte domande facili', () => {
     assert.ok(Math.max(...ratings) >= 1300, `${cat}: mancano domande difficili`);
   }
 });
+
+test('spiegazioni: ogni domanda ha la spiegazione e ogni risposta sbagliata il suo perché', async () => {
+  const { loadExplanations } = await import('../src/db/seed.js');
+  const explanations = await loadExplanations();
+  const seedIds = new Set(questions.map((q) => q._id));
+  // i file di docs/spiegazioni/ parlano solo di domande e opzioni che esistono nel seed
+  for (const [id, e] of explanations) {
+    assert.ok(seedIds.has(id), `spiegazione per una domanda che non esiste: ${id}`);
+    const q = questions.find((x) => x._id === id);
+    for (const optionId of e.why.keys()) {
+      assert.ok(q.distractors.some((d) => d.optionId === optionId), `${id}: perché per un'opzione inesistente ${optionId}`);
+    }
+  }
+  for (const q of questions) {
+    assert.equal(typeof q.explanation, 'string', `${q._id}: manca la spiegazione`);
+    assert.ok(q.explanation.length > 0 && q.explanation.length <= 200, `${q._id}: spiegazione vuota o oltre 200 caratteri`);
+    for (const d of q.distractors) assert.ok(d.why?.trim(), `${q._id}: manca il perché di ${d.optionId}`);
+  }
+});
