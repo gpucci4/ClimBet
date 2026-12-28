@@ -37,7 +37,10 @@ echo "✓ 3 domande servite e risposte"
 
 post "/sessions/$SID/end" > /dev/null || fail "fine partita non riuscita"
 RESULT=$(curl -sf "$API/sessions/$SID/result") || fail "risultato non disponibile"
-echo "✓ risultato: $(echo "$RESULT" | json '"livello " + d["level"] + ", rating " + str(d["rating"])')"
+# Partita chiusa durante il tutorial (3 risposte): niente rating né livello, ma la campana degli altri c'è.
+echo "$RESULT" | json 'd["rated"] is False and d["rating"] is None and d["level"] is None and d["population"]["percentile"] is None' \
+  | grep -qx True || fail "partita chiusa nel tutorial: il risultato non dovrebbe avere un rating"
+echo "✓ risultato: nessun rating (tutorial non finito), campana degli altri presente"
 
 N=$(docker compose exec -T mongo mongosh climbetter --quiet --eval "db.answers.countDocuments({sessionId: '$SID'})")
 [ "$N" = 3 ] || fail "in Mongo ci sono $N risposte invece di 3"

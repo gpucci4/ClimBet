@@ -79,7 +79,10 @@ export function createGameService({
   async function finish(s, reason, expect = {}) {
     const answers = await store.listAnswers(s._id);
     const finalRating = s.finalRating ?? provisionalRating(answers, rules.startRating, rules.eloK);
-    const set = { phase: 'ended', pending: null, endedAt: now(), endReason: reason, finalRating };
+    // Il rating vale solo se il tutorial è finito (la partita era arrivata in fase playing): chi esce prima
+    // non riceve rating né livello e non entra nella popolazione del grafico.
+    const rated = s.phase === 'playing';
+    const set = { phase: 'ended', pending: null, endedAt: now(), endReason: reason, finalRating, rated };
     if (!(await store.updateSession(s._id, set, expect))) return null;
     const ended = { ...s, ...set };
     await events.publish('SessionEnded', { sessionId: s._id, playerId: s.playerId }, {
@@ -91,24 +94,29 @@ export function createGameService({
     return ended;
   }
 
+  // Partite chiuse prima di questa regola (rated assente): valutate se avevano almeno le domande minime del tutorial.
+  const isRated = (s) => (typeof s.rated === 'boolean' ? s.rated : s.questionsAnswered >= rules.calibrationMin);
+
   async function toResult(s) {
-    const rating = s.finalRating;
-    const categories = categoryStrengths(s.categoryResults, rating);
+    const rated = isRated(s);
+    const rating = rated ? s.finalRating : null;
+    const categories = rated ? categoryStrengths(s.categoryResults, rating) : [];
+    const ratings = await store.endedRatings({ minAnswers: rules.calibrationMin, excludePlayerId: s.playerId });
+    const population = populationStats(ratings, rating ?? rules.startRating);
     return {
       sessionId: s._id,
       playerId: s.playerId,
+      rated,
       rating,
-      level: levelLabel(rating),
+      level: rated ? levelLabel(rating) : null,
       questionsAnswered: s.questionsAnswered,
       accuracy: s.questionsAnswered ? s.correctCount / s.questionsAnswered : 0,
       finalBalance: s.balance,
       endReason: s.endReason ?? null,
       ...(categories.length ? { categories } : {}),
-      // Confronto solo con gli altri giocatori e solo con partite che hanno finito la calibrazione.
-      population: populationStats(
-        await store.endedRatings({ minAnswers: rules.calibrationTotal, excludePlayerId: s.playerId }),
-        rating,
-      ),
+      // Confronto solo con gli altri giocatori e solo con partite che hanno finito il tutorial;
+      // senza rating la campana resta, ma senza il punto del giocatore (percentile null).
+      population: rated ? population : { ...population, percentile: null },
     };
   }
 

@@ -11,6 +11,23 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Senapo e Nitti · da Pucci, 28 dic 2026 (notte) · [NON LETTO]
+**Niente rating se il tutorial non è finito (decisione di Pucci dopo il test).** Prima, chi usciva subito (anche
+senza rispondere) vedeva comunque rating, livello e posizione tra gli altri, calcolati su 0–2 risposte.
+- **Backend (fatto, contratto cambiato in `SessionResult`):** se la partita finisce prima che il tutorial sia finito
+  (uscita, inattività, fiche finite durante il tutorial), `GET /result` e `POST /end` danno **`rated: false`**,
+  **`rating: null`**, **`level: null`**, niente `categories`, e **`population.percentile: null`** (`mean`, `stdDev`
+  e `histogram` restano: la campana degli altri si può mostrare senza "Tu"). Con il tutorial finito `rated: true` e
+  tutto come prima. Queste partite non entrano più nella popolazione degli altri (`sessions.rated`). Vedi
+  `docs/contracts/openapi.yaml`. Test backend 55/55, smoke test aggiornato (la sua partita da 3 risposte ora deve
+  risultare senza rating).
+- **Per Senapo — da fare presto:** oggi `ResultScreen.jsx` fa `Math.round(result.rating)`, quindi con `null` mostra
+  **rating 0, "Principiante" e "sopra allo 0%"**. Con `rated === false`: niente carte livello/rating, niente "Tu"
+  sulla campana (o niente campana), e un messaggio tipo *"Finisci il tutorial per scoprire il tuo livello"* con
+  "Gioca ancora". Aggiornare anche `mock.js` (uscita durante il tutorial → `rated: false`).
+- **Per Nitti:** niente da cambiare. L'engine può continuare a scrivere `finalRating` anche nel tutorial: il backend lo
+  lascia nel database (serve all'export) ma non lo mostra. `players.categoryRatings` lo scrivi già solo in partita.
+
 ### Per Nitti e Senapo · da Pucci, 28 dic 2026 (sera) · [NON LETTO]
 **Domande ripetute: nel test di Pucci sembravano un errore del gioco.** Nella sua partita (20 domande) 3 domande
 sbagliate sono tornate dopo 8–13 domande (`spaced_repetition`, la "vendetta"); nella partita da ~47 domande sono

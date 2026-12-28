@@ -56,7 +56,7 @@ export function createMemoryStore({ questions = [] } = {}) {
     async endedRatings({ minAnswers = 0, excludePlayerId = null } = {}) {
       const latest = new Map(); // playerId → ultima sessione finita
       for (const s of sessions.values()) {
-        if (s.phase !== 'ended' || s.finalRating == null || s.questionsAnswered < minAnswers) continue;
+        if (s.phase !== 'ended' || s.rated === false || s.finalRating == null || s.questionsAnswered < minAnswers) continue;
         if (s.playerId === excludePlayerId) continue;
         const prev = latest.get(s.playerId);
         if (!prev || s.endedAt > prev.endedAt) latest.set(s.playerId, s);

@@ -491,7 +491,7 @@ test('risultato: categories dai rating per materia dell\'engine, assente senza d
   const ctx = await setup();
   const { call, store } = ctx;
   const { sessionId } = (await call('POST', '/sessions')).body;
-  await answer(ctx, sessionId, { right: true, stake: 1 });
+  for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, sessionId, { right: true, stake: 1 }); // tutorial finito
   store.sessions.get(sessionId).finalRating = 1000;
   let res = (await call('POST', `/sessions/${sessionId}/end`)).body;
   assert.equal('categories' in res, false); // engine spento: niente sezione
@@ -546,4 +546,41 @@ test('repeated vale anche per le domande viste dallo stesso giocatore in una par
   const other = (await call('POST', '/sessions', { nickname: 'altro' })).body;
   await game.applyPlan(planned(other.sessionId, { questionId: old.questionId, afterIndex: -1 }));
   assert.equal((await call('POST', `/sessions/${other.sessionId}/next-question`)).body.repeated, false);
+});
+
+test('senza tutorial finito niente rating: rated false, rating e level null, fuori dalla popolazione', async () => {
+  const ctx = await setup();
+  const { call, store } = ctx;
+  // Esce senza rispondere.
+  const zero = (await call('POST', '/sessions')).body;
+  let res = (await call('POST', `/sessions/${zero.sessionId}/end`)).body;
+  assert.equal(res.rated, false);
+  assert.equal(res.rating, null);
+  assert.equal(res.level, null);
+  assert.equal(res.population.percentile, null);
+  assert.ok(res.population.histogram.length > 0); // la campana degli altri resta
+
+  // Esce a metà tutorial, anche se l'engine aveva già scritto un rating e i rating per materia.
+  const half = (await call('POST', '/sessions')).body;
+  for (let i = 0; i < 3; i++) await answer(ctx, half.sessionId, { right: true, stake: 1 });
+  Object.assign(store.sessions.get(half.sessionId), {
+    finalRating: 1250, categoryResults: { Fisica: { rating: 1300, rd: 90, answers: 3 } },
+  });
+  res = (await call('POST', `/sessions/${half.sessionId}/end`)).body;
+  assert.equal(res.rated, false);
+  assert.equal(res.rating, null);
+  assert.equal('categories' in res, false);
+  assert.equal(store.sessions.get(half.sessionId).rated, false);
+  assert.equal(store.sessions.get(half.sessionId).finalRating, 1250); // il dato resta per l'export
+
+  // Tutorial finito: rating e posizione ci sono.
+  const full = (await call('POST', '/sessions')).body;
+  for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, full.sessionId, { right: true, stake: 1 });
+  res = (await call('POST', `/sessions/${full.sessionId}/end`)).body;
+  assert.equal(res.rated, true);
+  assert.equal(typeof res.rating, 'number');
+  assert.equal(typeof res.population.percentile, 'number');
+
+  // Le partite senza rating non entrano nella popolazione degli altri.
+  assert.deepEqual(await store.endedRatings({ minAnswers: 0 }), [store.sessions.get(full.sessionId).finalRating]);
 });

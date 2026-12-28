@@ -146,6 +146,10 @@
         "null"
       ]
     },
+    "rated": {
+      "type": "boolean",
+      "description": "Scritto dal backend a fine partita: true se il tutorial era finito (partita arrivata in fase playing). Se false il risultato non ha rating né livello e la partita non entra nella popolazione del grafico. Assente nelle partite chiuse prima del 28 dic 2026"
+    },
     "categoryResults": {
       "type": "object",
       "description": "Scritto dall'engine dopo ogni risposta: rating per materia della singola partita. answers = risposte in quella materia (con 1–2 il rating è poco affidabile); prudent = rating − 2·RD. Il backend ne ricava SessionResult.categories.",

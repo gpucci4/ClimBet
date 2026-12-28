@@ -65,6 +65,9 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   di 5 partite valide usa una distribuzione a priori (media 1000, dev. std 200): le partite di prova e gli smoke
   test (3 risposte) non sporcano le statistiche. La stima segnaposto del backend resta solo come riserva, se l'engine
   non ha seguito la partita dall'inizio (spento o riavviato a partita in corso).
+- **Rating solo dopo il tutorial:** se la partita finisce prima della fine del tutorial (uscita, inattività, fiche
+  finite) il risultato ha `rated: false`, `rating` e `level` a `null`, niente `categories` e `population.percentile`
+  a `null`; la partita non entra nella popolazione del grafico degli altri (`sessions.rated`, scritto a fine partita).
 - **Domande che tornano:** la domanda servita ha `repeated: true` se il giocatore l'ha già vista, in questa partita
   o in una sua partita precedente (stesso `playerId`, da rimandare in `POST /sessions`), così il frontend può dire
   che è un ritorno e non sembra un errore. Quali domande far tornare lo decide l'engine.

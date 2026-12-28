@@ -231,8 +231,19 @@ components:
       properties:
         sessionId: { type: string }
         playerId: { type: string }
-        rating: { type: number, description: Rating Elo finale del giocatore }
-        level: { type: string, description: 'Etichetta leggibile (es. "Intermedio"), opzionale' }
+        rated:
+          type: boolean
+          description: >-
+            false se la partita è finita prima della fine del tutorial (uscita, inattività o fiche finite durante
+            il tutorial): allora rating e level sono null, categories manca e population.percentile è null
+            (la campana degli altri si può mostrare, ma senza "Tu"). Il frontend dice che serve finire il tutorial
+            per avere un livello. Se manca vale true.
+        rating:
+          type: [number, "null"]
+          description: Rating Elo finale del giocatore; null se rated è false.
+        level:
+          type: [string, "null"]
+          description: 'Etichetta leggibile (es. "Intermedio"), opzionale; null se rated è false.'
         questionsAnswered: { type: integer }
         accuracy: { type: number, minimum: 0, maximum: 1 }
         finalBalance: { type: integer }
@@ -263,7 +274,11 @@ components:
           description: Dati per il grafico a campana con il punto del giocatore. Calcolati sugli altri giocatori (ultima partita di ciascuno, solo se ha finito la calibrazione); con meno di 5 partite valide è una distribuzione a priori (media 1000, dev. std 200).
           required: [percentile, mean, stdDev, histogram]
           properties:
-            percentile: { type: number, minimum: 0, maximum: 100 }
+            percentile:
+              type: [number, "null"]
+              minimum: 0
+              maximum: 100
+              description: Percentuale di giocatori sotto il giocatore; null se rated è false.
             mean: { type: number }
             stdDev: { type: number }
             histogram:

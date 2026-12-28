@@ -67,7 +67,7 @@ export function createMongoStore(db) {
     // Rating della popolazione per il grafico finale: solo partite "vere" (almeno minAnswers risposte),
     // una per giocatore (l'ultima finita), escluso il giocatore stesso.
     async endedRatings({ minAnswers = 0, excludePlayerId = null } = {}) {
-      const match = { phase: 'ended', finalRating: { $ne: null }, questionsAnswered: { $gte: minAnswers } };
+      const match = { phase: 'ended', rated: { $ne: false }, finalRating: { $ne: null }, questionsAnswered: { $gte: minAnswers } };
       if (excludePlayerId) match.playerId = { $ne: excludePlayerId };
       const docs = await sessions
         .aggregate([
