@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { api, useMock } from './api/client.js';
 import { gameReducer, initialState } from './game/gameReducer.js';
 import { resumeSession, savedSession } from './game/resume.js';
+import { createSessionForPlayer } from './game/player.js';
 import StartScreen from './screens/StartScreen.jsx';
 import QuestionScreen from './screens/QuestionScreen.jsx';
 import ResultScreen from './screens/ResultScreen.jsx';
@@ -67,7 +68,7 @@ export default function App() {
 
   const start = (nickname) =>
     run(async () => {
-      const s = await api.createSession(nickname || undefined);
+      const s = await createSessionForPlayer(api, nickname);
       savedSession.save(s.sessionId);
       dispatch({ type: 'SESSION_STARTED', session: s });
       // In calibrazione si passa prima dalla schermata del tutorial
@@ -165,6 +166,7 @@ function canzonePer(screen, question, result) {
   if (screen === 'intro') return 'preparazione'; // 01
   if (screen === 'tutorialDone') return 'partita'; // 03
   if (screen === 'result') {
+    if (result?.rated === false || result?.rating == null) return 'fine_basso'; // uscito nel tutorial: niente livello
     const livello = FINE_PER_LIVELLO[result?.level] ? result.level : levelOf(result?.rating ?? 0);
     return FINE_PER_LIVELLO[livello]; // 05
   }

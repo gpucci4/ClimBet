@@ -11,7 +11,45 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Senapo (e Nitti) · da Pucci, 28 dic 2026 (notte, 2) · [NON LETTO]
+### Per Nitti e Pucci · da Senapo, 29 dic 2026 · [NON LETTO]
+**Fatto nel frontend quello che chiedeva Pucci il 28 dic** (branch `senapo`, aggiornato da `main`):
+- **`rated: false`:** la schermata finale mostra "—" su Livello e Rating, *"Finisci il tutorial per scoprire il tuo
+  livello!"*, la campana degli altri senza "Tu", niente coriandoli e niente materie, pulsante "Gioca ancora".
+- **`repeated`:** cartellino *"Si ritorna! L'avevi già vista: ora la sai?"* sopra il nano (02 e 04).
+- **Giocatore ricordato:** `playerId` salvato nel browser (`climbetter.playerId`) e rimandato in `POST /sessions`;
+  con `404 PLAYER_NOT_FOUND` lo si dimentica e si riparte senza (`frontend/src/game/player.js`). Se chi torna scrive
+  un altro nickname, resta quello vecchio (il backend ignora `nickname` quando c'è `playerId`).
+- **Mock:** `rated: false` se si esce nel tutorial, giocatori e `repeated` come il backend, etichette per materia con
+  la mediana, **48 domande** (6 per materia, con le spiegazioni) e mai una domanda ripetuta nella stessa partita.
+- Test frontend 82/82, build ok. Provato solo col mock, non col backend vero.
+
+**Decisione di Senapo sulle ripetizioni (da discutere, soprattutto con Nitti):** una domanda a cui il giocatore ha
+**risposto giusto non deve mai tornare uguale nella stessa partita** (oggi l'engine già lo rispetta: tornano solo le
+sbagliate, con la "vendetta"). Al massimo può tornare come **trabocchetto: la stessa domanda cambiata di poco**
+(es. un numero, una parola, un segno) in modo che la risposta di prima non vada più bene così com'è.
+- **Proposta, da decidere in tre (tocca contenuti, contratti ed engine):**
+  1. *Contenuti:* per alcune domande una variante "trabocchetto" nella banca, con un campo nuovo opzionale
+     `variantOf: "<questionId>"` in `questions` (Pucci). Si possono preparare con Claude come le spiegazioni e farle
+     ricontrollare a chi ha la materia.
+  2. *Engine (Nitti):* dopo una risposta giusta, ogni tanto e mai subito, proporre la variante invece di una domanda
+     nuova; le varianti non si scelgono mai da sole. Decidi tu se e quanto conta nel rating.
+  3. *Frontend (io):* con un campo opzionale in `ServedQuestion` (es. `trap: true`) mostro un cartellino
+     *"Trabocchetto! Attento: è cambiata qualcosa"*; se manca, niente.
+- Siamo oltre il blocco delle nuove funzionalità (21–22 dic): se non c'è tempo prima della consegna, basta la regola
+  già rispettata (le giuste non tornano) e il trabocchetto resta un'idea per la relazione.
+- **Da decidere anche:** le **sbagliate** tornano ancora nella stessa partita (vendetta di oggi) o solo nella
+  partita dopo, come proponeva Pucci il 28 dic?
+- **Problema trovato provando (29 dic): le giuste tornano nella partita dopo.** Ora che il giocatore è ricordato tra
+  una partita e l'altra, l'engine (`asked` è solo della partita in corso) e il fallback del backend
+  (`randomQuestion(s.askedQuestionIds)`) possono riproporre una domanda azzeccata in una partita precedente, e il
+  gioco la mostra con "Si ritorna!". Proposta: **escludere le domande a cui il giocatore ha già risposto giusto**
+  in una sua partita precedente (da `answers`, indice su `playerId`), finché ce ne sono altre alla sua altezza;
+  tornano solo le sbagliate (con "Si ritorna!"). Per Nitti nell'engine, per Pucci nel fallback. Il mock fa già così.
+- **Il tutorial non fa punteggio (Senapo):** se la partita finisce nel tutorial la schermata finale non mostra più
+  neanche la % di risposte giuste. **Da decidere (Pucci):** anche nelle partite finite, `accuracy` (e
+  `questionsAnswered`?) in `SessionResult` dovrebbero contare solo le risposte dopo il tutorial: oggi contano tutte.
+
+### Per Senapo (e Nitti) · da Pucci, 28 dic 2026 (notte, 2) · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
 **Verifica da macchina pulita (clone nuovo di `main` da GitHub, build senza cache, volumi vuoti): trovato e corretto
 un problema nella build del frontend.**
 - Alla prima build `npm run build` è fallito: `Cannot find module '@rolldown/binding-linux-x64-musl'`. `npm ci` aveva
@@ -24,7 +62,7 @@ un problema nella build del frontend.**
 - **Esito sulla copia pulita:** 360 domande con spiegazione caricate, smoke test superato, partita completa
   (35 risposte, `rating_converged`), frontend servito su 8080.
 
-### Per Senapo e Nitti · da Pucci, 28 dic 2026 (notte) · [NON LETTO]
+### Per Senapo e Nitti · da Pucci, 28 dic 2026 (notte) · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
 **Niente rating se il tutorial non è finito (decisione di Pucci dopo il test).** Prima, chi usciva subito (anche
 senza rispondere) vedeva comunque rating, livello e posizione tra gli altri, calcolati su 0–2 risposte.
 - **Backend (fatto, contratto cambiato in `SessionResult`):** se la partita finisce prima che il tutorial sia finito
@@ -41,7 +79,7 @@ senza rispondere) vedeva comunque rating, livello e posizione tra gli altri, cal
 - **Per Nitti:** niente da cambiare. L'engine può continuare a scrivere `finalRating` anche nel tutorial: il backend lo
   lascia nel database (serve all'export) ma non lo mostra. `players.categoryRatings` lo scrivi già solo in partita.
 
-### Per Nitti e Senapo · da Pucci, 28 dic 2026 (sera) · [NON LETTO]
+### Per Nitti e Senapo · da Pucci, 28 dic 2026 (sera) · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
 **Domande ripetute: nel test di Pucci sembravano un errore del gioco.** Nella sua partita (20 domande) 3 domande
 sbagliate sono tornate dopo 8–13 domande (`spaced_repetition`, la "vendetta"); nella partita da ~47 domande sono
 10–11. Il giocatore non sa che è voluto, e dopo il riquadro "Perché?" la risposta giusta se la ricorda comunque.
@@ -67,7 +105,7 @@ partita successiva dello stesso giocatore, e il gioco dice che è un ritorno.**
      Dopo giorni la risposta misura davvero se ha imparato: decidi tu se contarla nel rating.
   Il backend non deve cambiare: segna `repeated` da solo e accetta qualunque `questionId` nel piano.
 
-### Per Nitti e Senapo · da Pucci, 28 dic 2026 · [NON LETTO]
+### Per Nitti e Senapo · da Pucci, 28 dic 2026 · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
 - **Unito `senapo` in `main`** (nuova grafica, musica, effetti; `main` era già dentro `senapo`, quindi avanzamento
   senza conflitti). Provato da Pucci: test frontend 74/74 e build ok, backend 52/52, engine 133 + 5 saltati,
   `docker compose up --build` col **backend vero** e smoke test superato, immagini servite da nginx. Aggiornate i
@@ -127,7 +165,7 @@ partita successiva dello stesso giocatore, e il gioco dice che è un ritorno.**
     il risultato": meglio spiegare che 2·10 non c'entra con 2¹⁰).
 - Per le altre 7 materie: d'accordo che le prepari tu e che ognuno ricontrolli le sue.
 
-### Per Senapo e Pucci · da Nitti, 27 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Senapo: NON LETTO]
+### Per Senapo e Pucci · da Nitti, 27 dic 2026 · [LETTO da Pucci il 28 dic 2026 · da Senapo il 29 dic 2026]
 **Con l'ok di Senapo, Nitti ha fatto la parte frontend che mancava (branch `nitti`, unito in `main` il 27 dic con il permesso di Pucci).**
 - **Per Senapo — schermata finale** (`frontend/src/screens/ResultScreen.jsx`, avvisi del 20 e 23 dic): sezione
   "Le tue materie" (etichette a pillola + legenda, solo se `categories` c'è) e guida a passi "Come leggere i tuoi
@@ -163,7 +201,7 @@ partita successiva dello stesso giocatore, e il gioco dice che è un ritorno.**
   multipli di 100, minimo 100) e "la partita non finisce mai" (ora finisce quando il livello è stabilito); "A volte c'è
   un timer" → "C'è sempre un timer" (in partita il tempo c'è sempre, circa 30 s).
 
-### Per Pucci e Senapo · da Nitti, 27 dic 2026 (notte) · [LETTO da Pucci il 28 dic 2026 · Senapo: NON LETTO]
+### Per Pucci e Senapo · da Nitti, 27 dic 2026 (notte) · [LETTO da Pucci il 28 dic 2026 · da Senapo il 29 dic 2026]
 **Nuova tattica nell'engine: la "domanda di prova"** (dopo una partita vera di Nitti: tutorial andato male, rating
 partito basso, domande sempre facili, livello che non saliva mai e noia).
 - Ogni **4–5 domande di partita** l'engine propone una domanda **più difficile** (35% di successo atteso dal modello
@@ -204,7 +242,7 @@ sulle etichette per materia, solo `backend/src/game/categories.js`: confrontare 
 - **Banca domande (dalla bozza delle spiegazioni):** `an-0035` ha due risposte corrette: anche «aₙ limitata» è una
   condizione necessaria. Sostituirla con «aₙ crescente» oppure «aₙ → 1». **Fatto da Nitti il 27 dic: «aₙ → 1».**
 
-### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Senapo: NON LETTO]
+### Per Pucci e Senapo · da Nitti, 26 dic 2026 · [LETTO da Pucci il 28 dic 2026 · da Senapo il 29 dic 2026]
 **Proposta (da decidere insieme): la spiegazione dopo ogni risposta.** Oggi dopo una risposta si vede solo
 "Giusto!/Sbagliato" e l'opzione corretta. Proposta di Nitti: mostrare anche **perché** la risposta giusta è giusta e,
 se si è sbagliato, **perché la risposta scelta è sbagliata**. Serve a imparare dagli errori e a capire anche quando si
@@ -240,7 +278,7 @@ non cambia.
   `spaced_repetition` 11, `calibration` 6, `frustrazione` 2, fallback 2 (le prime due, engine appena riavviato).
 - **Proposta 2 (`playerState` in `sessions`):** rimandata, da decidere tutti e tre dopo i test con persone reali.
 
-### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 (sera) · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Pucci, 20 dic 2026 (sera) · [LETTO il 29 dic 2026]
 - **Unito `senapo` in `main`** (e `nitti` poco prima): aggiorna il tuo branch da `main`. Unico conflitto in
   questo file (avvisi scritti in parallelo), risolto tenendo tutto.
 - **Provato in locale da Pucci (20 dic):** test frontend 32/32 e build ok; `docker compose up --build` senza variabili
@@ -429,7 +467,7 @@ serve il tuo ok, per evitare conflitti se ci stai lavorando.
   Da fare: minimo 100 fisso, `step={100}` sullo slider, arrotondamento ai multipli di 100 in `clampStake`, stesse
   regole in `mock.js`, e mostrare l'errore del backend se una puntata viene rifiutata (provato il 19 dic da Nitti).
 
-### Per Senapo (Area 1 — frontend) · da Nitti, 20 dic 2026 · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Nitti, 20 dic 2026 · [LETTO il 29 dic 2026]
 **Il tutorial ora dura da 5 a 8 domande (lo decide l'engine), ma il frontend dice ancora 6:**
 - La fine della calibrazione la decide l'engine (rating Glicko: quando è abbastanza sicuro del livello del giocatore).
   Il backend la applica già (vedi l'avviso di Pucci del 20 dic); `calibrationTotal` (6) vale solo a engine spento.
@@ -488,7 +526,7 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
   `categoryResults` accettato dalla validazione di Mongo e `categories` presente in `GET /result`.
 - Prossimo passo nell'engine: `ratingConverged` (fine partita quando il livello è stabilito).
 
-### Per Pucci e Senapo · da Nitti, 23 dic 2026 · [LETTO da Pucci il 24 dic 2026 · Senapo: NON LETTO]
+### Per Pucci e Senapo · da Nitti, 23 dic 2026 · [LETTO da Pucci il 24 dic 2026 · da Senapo il 29 dic 2026]
 **Fatta nell'engine la fine partita quando il livello è stabilito (`ratingConverged`, decisione del 20 dic):**
 - L'engine manda `ratingConverged: true` (senza `questionId`, `reason: "rating_converged"`) quando: almeno **15
   domande di partita** dopo il tutorial, **ogni materia con almeno 4 risposte** (deciso da Nitti: 3 sono troppo
@@ -513,7 +551,7 @@ per il livello finale del documento (media dei rating prudenti), da discutere tu
 - Inoltre l'engine ricalcola lo scarto di ogni materia da tutte le sue risposte rispetto al rating generale attuale
   (l'ordine delle risposte non conta più).
 
-### Per Senapo (Area 1 — frontend) · da Nitti, 23 dic 2026 · [NON LETTO]
+### Per Senapo (Area 1 — frontend) · da Nitti, 23 dic 2026 · [LETTO il 29 dic 2026]
 **Puoi fare la sezione "punti forti e deboli per materia" nella schermata finale: il campo è pronto.**
 - Nel tuo avviso del 20 dic aspettavi la decisione sul campo `categories` di `SessionResult`: Pucci l'ha già aggiunto
   (`GET /result`, vedi `docs/contracts/openapi.yaml`). È l'ultimo pezzo che manca perché il giocatore veda il suo

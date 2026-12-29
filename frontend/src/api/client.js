@@ -24,7 +24,9 @@ async function request(method, path, body) {
 }
 
 const realApi = {
-  createSession: (nickname) => request('POST', '/sessions', nickname ? { nickname } : {}),
+  // { playerId, nickname }: entrambi facoltativi; con playerId il backend continua lo stesso giocatore
+  createSession: ({ playerId, nickname } = {}) =>
+    request('POST', '/sessions', { ...(playerId && { playerId }), ...(nickname && { nickname }) }),
   getSession: (sessionId) => request('GET', `/sessions/${sessionId}`),
   nextQuestion: (sessionId) => request('POST', `/sessions/${sessionId}/next-question`),
   submitAnswer: (sessionId, answer) => request('POST', `/sessions/${sessionId}/answers`, answer),

@@ -27,6 +27,8 @@ const BOTTONE = posizioni.sprite['02_04_bottone_rispondi_normale'];
 const INDIETRO = posizioni.sprite['04_bottone_indietro_normale'];
 // Riquadro scuro in basso (fiche infinite nella 02, puntata nella 04): dopo la risposta ci va l'esito
 const PANNELLO_ESITO = [1630, 1340, 1920, 510];
+// Cartellino "Si ritorna!": a sinistra, sotto "Termina partita" e sopra il cappello del nano (spazio libero in 02 e 04)
+const RITORNO = [90, 480, 960, 170];
 
 // Domanda con le risposte, nella grafica 02 (tutorial, senza puntata) o 04 (partita, con puntata e timer).
 // Dopo la risposta resta sulla stessa schermata: risposte colorate, esito nel pannello in basso e "Avanti".
@@ -134,6 +136,14 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
       <TestoAdattato rect={P.testo_domanda} max={92} min={46} as="h1" className="domanda-testo">
         {question.text}
       </TestoAdattato>
+
+      {/* Domanda già vista (ServedQuestion.repeated, avviso di Pucci del 28 dic): si dice che è un ritorno voluto */}
+      {question.repeated === true && (
+        <div className="domanda-ritorno" style={box(RITORNO)} role="note">
+          <b>Si ritorna!</b>
+          <span>L'avevi già vista: ora la sai?</span>
+        </div>
+      )}
 
       {/* Le opzioni arrivano già mescolate dal server: le mostriamo in quest'ordine */}
       <div role="radiogroup" aria-label="Risposte">

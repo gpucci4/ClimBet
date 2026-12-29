@@ -39,16 +39,21 @@ const T = { carte: 400, conta: 1300, frase: 2700, curva: 3100, tu: 4700, festa: 
 
 // Schermata finale (grafica 05): livello, rating, % giuste, domande; campana degli altri giocatori disegnata sui
 // dati veri (population) con "Tu"; "Le tue materie" (categories) in un riquadro a parte; "Home" torna al titolo.
+//
+// Partita chiusa prima della fine del tutorial (rated: false, avviso di Pucci del 28 dic): niente livello, rating,
+// percentuale e "Tu"; la campana degli altri resta e si invita a rigiocare.
 export default function ResultScreen({ result, onRestart }) {
   const { population } = result;
-  const rating = Math.round(result.rating);
-  const categorie = result.categories ?? [];
+  const valutata = result.rated !== false && Number.isFinite(result.rating);
+  const rating = valutata ? Math.round(result.rating) : 0;
+  const categorie = valutata ? (result.categories ?? []) : [];
   const [materie, setMaterie] = useState(false);
   const ratingMostrato = useConta(rating, T.conta, 1300);
   const carte = [
-    ['livello', result.level ?? livello(rating), 'Livello'],
-    ['rating', ratingMostrato, 'Rating'],
-    ['risposte_giuste', `${Math.round(result.accuracy * 100)}%`, 'Risposte giuste'],
+    ['livello', valutata ? (result.level ?? livello(rating)) : '—', 'Livello'],
+    ['rating', valutata ? ratingMostrato : '—', 'Rating'],
+    // Il tutorial non fa punteggio: se la partita è finita lì niente percentuale di risposte giuste
+    ['risposte_giuste', valutata ? `${Math.round(result.accuracy * 100)}%` : '—', 'Risposte giuste'],
     ['domande', result.questionsAnswered, 'Domande'],
   ];
   const larghezze = { livello: 440, rating: 260, risposte_giuste: 380, domande: 260 };
@@ -69,7 +74,7 @@ export default function ResultScreen({ result, onRestart }) {
             min={40}
             className="carta-valore"
           >
-            <span className="entra" style={{ animationDelay: `${T.carte + i * 250}ms` }} aria-label={`${etichetta}: ${chiave === 'rating' ? rating : valore}`}>
+            <span className="entra" style={{ animationDelay: `${T.carte + i * 250}ms` }} aria-label={`${etichetta}: ${valore === '—' ? 'non calcolato' : chiave === 'rating' ? rating : valore}`}>
               {valore}
             </span>
           </TestoAdattato>
@@ -79,11 +84,20 @@ export default function ResultScreen({ result, onRestart }) {
       <div className="risultato-frase entra" style={{ left: px(FX - 1300), top: px(FY - 55), width: px(2600), height: px(110), animationDelay: `${T.frase}ms` }}>
         <span>
           {END_REASONS[result.endReason] && <span className="risultato-motivo">{END_REASONS[result.endReason]} </span>}
-          Sei sopra al <strong>{Math.round(population.percentile)}%</strong> dei giocatori.
+          {valutata && Number.isFinite(population.percentile) ? (
+            <>
+              Sei sopra al <strong>{Math.round(population.percentile)}%</strong> dei giocatori.
+            </>
+          ) : (
+            <>
+              Finisci il <strong>tutorial</strong> per scoprire il tuo livello!
+            </>
+          )}
         </span>
       </div>
 
       <Campana mean={population.mean} stdDev={population.stdDev} />
+      {valutata && (
       <img
         className="scena-sprite risultato-tu"
         src={sprite(TU)}
@@ -91,10 +105,16 @@ export default function ResultScreen({ result, onRestart }) {
         draggable={false}
         style={{ ...spriteBox(TU, xTu - TU_W / 2, G.asse_y - TU_H), animationDelay: `${T.tu}ms` }}
       />
+      )}
 
-      {result.endReason !== 'player_quit' && <Festa />}
+      {valutata && result.endReason !== 'player_quit' && <Festa />}
       {materie && <Materie categorie={categorie} />}
 
+      {!valutata && (
+        <BottoneTesto pos={{ x: 1990, y: 1806 }} onClick={onRestart}>
+          Gioca ancora
+        </BottoneTesto>
+      )}
       {categorie.length > 0 && (
         <BottoneTesto pos={{ x: 1990, y: 1806 }} onClick={() => setMaterie(!materie)}>
           {materie ? 'Torna al grafico' : 'Le tue materie'}

@@ -459,3 +459,33 @@
   .entra, .campana-linea, .campana-area, .risultato-tu { animation-duration: 1ms !important; animation-delay: 0ms !important; }
   .festa { display: none; }
 }
+
+/* "Si ritorna!": domanda già vista (ServedQuestion.repeated), cartellino nello stile del dialogo */
+.domanda-ritorno {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  box-sizing: border-box;
+  border: calc(8 * var(--u)) solid #e8b04a;
+  outline: calc(6 * var(--u)) solid #1a0d14;
+  border-radius: calc(14 * var(--u));
+  background: linear-gradient(#3a2433, #1d1220);
+  box-shadow: 0 calc(14 * var(--u)) 0 #120a10;
+  color: #f4e7cf;
+  font-size: calc(44 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  animation: ritorno-entra 0.5s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.domanda-ritorno b { color: #ffd15e; font-size: calc(68 * var(--u)); font-weight: 900; line-height: 1; text-shadow: 0 calc(5 * var(--u)) 0 #120a10; }
+@keyframes ritorno-entra {
+  from { opacity: 0; transform: scale(0.5) rotate(-12deg); }
+  to { opacity: 1; transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .domanda-ritorno { animation: none; }
+}
