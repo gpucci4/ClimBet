@@ -82,7 +82,7 @@ def domanda_bilanciata(stato: Contesto, catalogo: Catalogo, pressione: bool,
         pool = {q: r for q, r in catalogo.rating.items() if catalogo.categorie.get(q) == categoria}
         livello = s.categories.estimate(categoria, s.rating)
     bersaglio = rating_for_expected(livello, probabilita if probabilita is not None else s.profilo.probabilita_bersaglio())
-    return _domanda(catalogo, choose_question(pool, bersaglio, s.asked, stato.rng))
+    return _domanda(catalogo, choose_question(pool, bersaglio, s.asked, stato.rng, evita=s.evita()))
 
 
 def _domanda(catalogo: Catalogo, id_domanda: str | None) -> Domanda | None:
@@ -159,7 +159,7 @@ class PuntoDebole(Tattica):
         bersaglio = sum(sbagliate) / len(sbagliate) if sbagliate else normale
         bersaglio = max(normale - self.MAX_SPOSTAMENTO, min(normale + self.MAX_SPOSTAMENTO, bersaglio))
         pool = {q: r for q, r in catalogo.rating.items() if catalogo.categorie.get(q) == materia}
-        return _domanda(catalogo, choose_question(pool, bersaglio, s.asked, stato.rng))
+        return _domanda(catalogo, choose_question(pool, bersaglio, s.asked, stato.rng, evita=s.evita()))
 
 
 class DomandeIncrociate(Tattica):
@@ -177,9 +177,10 @@ class DomandeIncrociate(Tattica):
         s, cat = stato.sessione, stato.catalogo
         p = s.profilo.probabilita_bersaglio()
         candidate = []
+        evita = s.evita()
         for q, altre in cat.collegate.items():
             principale = cat.categorie.get(q)
-            if q in s.asked or q not in cat.rating or not principale or s.categories.would_repeat_too_much(principale):
+            if q in s.asked or q in evita or q not in cat.rating or not principale or s.categories.would_repeat_too_much(principale):
                 continue
             bersaglio = rating_for_expected(s.categories.estimate(principale, s.rating), p)
             distanza = abs(cat.rating[q] - bersaglio)

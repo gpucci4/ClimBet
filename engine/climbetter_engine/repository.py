@@ -72,6 +72,24 @@ class RepositoryInMemoria(RepositoryEngine):
                 esito.rating_materie)
 
 
+class StoricoMongo:
+    """Risposte del giocatore nelle sue altre partite (collezione answers, indice su playerId), dalla più vecchia.
+
+    Serve alla ripetizione spaziata tra una partita e l'altra e a non riproporre le domande già azzeccate."""
+
+    def __init__(self, collection):
+        self.collection = collection
+
+    def __call__(self, player_id: str, session_id: str) -> list[tuple[str, bool]]:
+        try:
+            docs = self.collection.find({"playerId": player_id, "sessionId": {"$ne": session_id}},
+                                        {"questionId": 1, "correct": 1}).sort("answeredAt", 1)
+            return [(d["questionId"], bool(d.get("correct"))) for d in docs]
+        except Exception:  # senza storico la partita va avanti lo stesso, come per un giocatore nuovo
+            log.exception("storico di %s non letto", player_id[:8])
+            return []
+
+
 class CatalogoMongo:
     """Rating, categorie e materie collegate delle domande, letti da Mongo e ricaricati ogni REFRESH_S secondi
     (il seed lo fa il backend)."""

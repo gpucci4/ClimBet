@@ -12,7 +12,7 @@ from pymongo import MongoClient
 from .ciclo import costruisci_ciclo
 from .engine import Engine
 from .eventi import Evento
-from .repository import CatalogoMongo, RepositoryMongo
+from .repository import CatalogoMongo, RepositoryMongo, StoricoMongo
 
 GAME_STREAM = "climbetter:game"
 ENGINE_STREAM = "climbetter:engine"
@@ -26,7 +26,8 @@ def main() -> None:
     r = redis.Redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379"), decode_responses=True)
     db = MongoClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017/climbetter")).get_default_database()
     catalogo = CatalogoMongo(db.questions)
-    engine = Engine(catalogo, categories=catalogo.categories, related=catalogo.related_categories)
+    engine = Engine(catalogo, categories=catalogo.categories, related=catalogo.related_categories,
+                    storico=StoricoMongo(db.answers))
 
     def pubblica_piano(busta: dict) -> None:
         r.xadd(ENGINE_STREAM, {"data": json.dumps(busta)}, maxlen=100000, approximate=True)

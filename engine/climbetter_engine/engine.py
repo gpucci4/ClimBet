@@ -42,6 +42,17 @@ class SessionState:
     playing_answers: int = 0  # risposte date in partita (dopo il tutorial), ripetizioni comprese
     playing_history: list[float] = field(default_factory=list)  # rating dopo ogni risposta di partita (no ripetizioni)
     prove: set[str] = field(default_factory=set)  # domande di prova pianificate (tattiche.DomandaDiProva)
+    # domande azzeccate dal giocatore in una sua partita precedente: non si ripropongono finché ce ne sono altre
+    # alla sua altezza (avviso di Senapo del 29 dic: tornavano con il cartellino "Si ritorna!")
+    gia_azzeccate: set[str] = field(default_factory=set)
+    # domande sbagliate in passato e mai azzeccate: tornano solo con la ripetizione spaziata (al massimo MAX_PASSATE
+    # per partita), non scelte per caso dalle altre tattiche
+    gia_sbagliate: set[str] = field(default_factory=set)
+
+    def evita(self) -> set[str]:
+        """Domande da non scegliere con le tattiche normali: già viste in una partita precedente (azzeccate o
+        sbagliate); quelle sbagliate le fa tornare la ripetizione spaziata, al momento giusto."""
+        return self.gia_azzeccate | self.gia_sbagliate | set(self.repetition.pending)
 
 
 class Engine:
@@ -50,12 +61,16 @@ class Engine:
     def __init__(self, questions: Callable[[], dict[str, float]], rng: random.Random | None = None,
                  modello: ModelloRating | None = None,
                  categories: Callable[[], dict[str, str]] | None = None,
-                 related: Callable[[], dict[str, list[str]]] | None = None):
+                 related: Callable[[], dict[str, list[str]]] | None = None,
+                 storico: Callable[[str, str], list[tuple[str, bool]]] | None = None):
         self.questions = questions  # funzione che restituisce {id domanda: rating}
         # funzione che restituisce {id domanda: categoria}; senza, l'engine ignora le categorie
         self.categories = categories or (lambda: {})
         # funzione che restituisce {id domanda: [altre categorie]} per le domande incrociate (relatedCategories)
         self.related = related or (lambda: {})
+        # funzione (playerId, sessionId) -> [(id domanda, giusta)] delle risposte del giocatore nelle sue ALTRE
+        # partite, dalla più vecchia alla più recente (collezione answers); senza, ogni partita parte da zero
+        self.storico = storico or (lambda player_id, session_id: [])
         self.rng = rng or random.Random()
         self.modello = modello or AdattatoreGlicko()
         self.sessions: dict[str, SessionState] = {}
@@ -71,9 +86,7 @@ class Engine:
             return []
         state = self.sessions.get(session_id)
         if state is None:
-            state = self.sessions[session_id] = SessionState(
-                from_start=kind == "QuestionServed" and payload.get("index") == 0,
-                pianificatore=nuovo_pianificatore(self.rng))
+            state = self._nuova_sessione(env, from_start=kind == "QuestionServed" and payload.get("index") == 0)
         if kind == "QuestionServed":
             state.asked.add(payload["questionId"])
             category = self.categories().get(payload["questionId"])
@@ -94,8 +107,27 @@ class Engine:
         payload = env.get("payload") or {}
         state = self.sessions.get(env.get("sessionId"))
         if state is None:
-            state = self.sessions[env["sessionId"]] = SessionState(pianificatore=nuovo_pianificatore(self.rng))
+            state = self._nuova_sessione(env, from_start=False)
         return self._analizza(env, state, payload)
+
+    def _nuova_sessione(self, env: dict, from_start: bool) -> SessionState:
+        """Stato di una partita nuova (o vista dall'engine per la prima volta), con lo storico del giocatore."""
+        state = self.sessions[env["sessionId"]] = SessionState(
+            from_start=from_start, pianificatore=nuovo_pianificatore(self.rng))
+        player_id = env.get("playerId")
+        if player_id:
+            azzeccate, ultimo_errore = set(), {}
+            for i, (qid, giusta) in enumerate(self.storico(player_id, env["sessionId"])):
+                if giusta:
+                    azzeccate.add(qid)
+                else:
+                    ultimo_errore[qid] = i
+            state.gia_azzeccate = azzeccate
+            # tornano le sbagliate mai azzeccate, prima quelle sbagliate più di recente
+            sbagliate = sorted((q for q in ultimo_errore if q not in azzeccate), key=lambda q: -ultimo_errore[q])
+            state.gia_sbagliate = set(sbagliate)
+            state.repetition.carica_passate(sbagliate)
+        return state
 
     def pianifica(self, env: dict, contesto: dict) -> list[dict]:
         """Plan + Execute: sceglie la prossima domanda (o la fine partita) e restituisce il QuestionPlanned."""

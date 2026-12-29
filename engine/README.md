@@ -33,7 +33,13 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      e veloce, fino a 40 s se è in difficoltà (segue il flow index). Viene mandato anche per la prima domanda della
      partita; in calibrazione no: il backend lascia la domanda senza timer.
    - **ripetizione spaziata, la "vendetta"** (`reason: "spaced_repetition"`, `climbetter_engine/repetition.py`):
-     una domanda sbagliata torna più avanti nella partita, dentro una finestra (dalla 3ª alla 6ª domanda dopo
+     **dal 29 dic tra una partita e l'altra** (decisione di Pucci dopo i test, con il permesso di Nitti): all'inizio
+     della partita l'engine legge da `answers` le risposte del giocatore nelle sue partite precedenti
+     (`StoricoMongo` in `repository.py`); tornano al massimo 6 domande sbagliate e mai azzeccate (le più recenti),
+     una ogni ~5 domande dall'inizio della partita, una volta sola. Le domande già viste (azzeccate o sbagliate)
+     non le scelgono le altre tattiche finché ce ne sono altre entro 150 punti dal bersaglio (`choose_question`,
+     parametro `evita`). Il ritorno nella stessa partita resta nel codice (`STESSA_PARTITA`, spento) con le regole
+     di prima: una domanda sbagliata torna più avanti nella partita, dentro una finestra (dalla 3ª alla 6ª domanda dopo
      l'errore; se sbaglia ancora, dalla 6ª alla 10ª; massimo 2 ritorni). Dentro la finestra arriva con probabilità
      crescente e non mentre il giocatore è in difficoltà; all'ultima domanda torna comunque. Tra due ripetizioni
      ci sono almeno 2 domande nuove (al massimo una su tre è già vista); gli errori della calibrazione tornano in

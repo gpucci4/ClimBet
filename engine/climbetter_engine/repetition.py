@@ -1,6 +1,15 @@
 """Ripetizione spaziata, la "vendetta" (tattica 2 di CLAUDE.md).
 
-Una domanda sbagliata torna più avanti nella stessa partita, dentro una finestra (non a un passo fisso):
+Decisione di Pucci del 28 dic (con il permesso di Nitti, 29 dic): **le domande sbagliate non tornano più nella
+stessa partita** ma nella partita successiva dello stesso giocatore. Nei test con persone reali i ritorni dopo poche
+domande sembravano un errore del gioco, e dopo il riquadro "Perché?" la risposta giusta il giocatore se la ricorda
+comunque: dopo giorni la risposta misura davvero se ha imparato.
+- All'inizio della partita l'engine legge da `answers` le domande che il giocatore ha sbagliato nelle sue partite
+  precedenti e non ha mai azzeccato (carica_passate): ne fa tornare al massimo MAX_PASSATE, le più recenti prima,
+  una ogni PAST_STAGGER domande circa dall'inizio della partita (dopo il tutorial), ognuna al massimo una volta.
+- Il ritorno nella stessa partita resta disponibile (stessa_partita=True, regole qui sotto) ma l'engine non lo usa.
+
+Regole delle finestre (valgono per entrambi i casi). Una domanda torna dentro una finestra (non a un passo fisso):
 - primo ritorno tra la 3ª e la 6ª domanda dopo l'errore, secondo (se sbaglia ancora) tra la 6ª e la 10ª;
 - dentro la finestra il ritorno arriva con probabilità crescente (bassa all'inizio, certa all'ultima domanda),
   ma non mentre il giocatore è in difficoltà (flow index basso), così la vendetta ha più possibilità di riuscire;
@@ -23,6 +32,9 @@ MAX_RETURNS = 2
 STRUGGLING = -0.3        # flow index sotto cui si aspetta (se la finestra non è all'ultima domanda)
 MIN_GAP = 2              # domande nuove minime tra due ripetizioni
 CALIBRATION_STAGGER = 2  # distanza tra le finestre degli errori della calibrazione
+STESSA_PARTITA = False   # le sbagliate tornano nella stessa partita? (no dal 29 dic: tornano nella partita dopo)
+MAX_PASSATE = 6          # domande sbagliate nelle partite precedenti che tornano in una partita
+PAST_STAGGER = 5         # distanza tra le finestre delle domande delle partite precedenti (una ogni ~5 domande)
 
 
 @dataclass
@@ -43,6 +55,14 @@ class RepetitionState:
     since_last_repeat: int = MIN_GAP  # domande nuove pianificate dall'ultima ripetizione
     won: int = 0   # vendette riuscite
     lost: int = 0  # domande abbandonate dopo MAX_RETURNS ritorni sbagliati
+    stessa_partita: bool = STESSA_PARTITA
+
+    def carica_passate(self, sbagliate: list[str]) -> None:
+        """Domande sbagliate nelle partite precedenti (dalla più recente): tornano in questa partita, una volta sola.
+
+        La finestra si apre con la partita (dopo il tutorial), scaglionata di PAST_STAGGER domande."""
+        for qid in sbagliate[:MAX_PASSATE]:
+            self.pending.setdefault(qid, Pending(qid))
 
     def is_repeat(self, question_id: str) -> bool:
         """Una domanda in attesa che viene di nuovo risposta è una ripetizione (le altre non tornano mai)."""
@@ -53,7 +73,13 @@ class RepetitionState:
         if is_repeat:
             p = self.pending[question_id]
             p.returns += 1
-            if correct:
+            if not self.stessa_partita:  # torna una volta sola per partita; se sbagliata, tornerà nella prossima
+                del self.pending[question_id]
+                if correct:
+                    self.won += 1
+                else:
+                    self.lost += 1
+            elif correct:
                 del self.pending[question_id]
                 self.won += 1
             elif p.returns >= MAX_RETURNS:
@@ -61,13 +87,14 @@ class RepetitionState:
                 self.lost += 1
             else:
                 p.wrong_at = index  # nuova finestra, più larga, dal nuovo errore
-        elif not correct:
+        elif not correct and self.stessa_partita:
             self.pending[question_id] = Pending(question_id, wrong_at=index if phase == "playing" else None)
         if phase == "playing":
-            # errori della calibrazione: la finestra parte con la partita, scaglionata nell'ordine degli errori
+            # errori della calibrazione (o delle partite precedenti): la finestra parte con la partita, scaglionata
+            stagger = CALIBRATION_STAGGER if self.stessa_partita else PAST_STAGGER
             waiting = [p for p in self.pending.values() if p.wrong_at is None]
             for k, p in enumerate(waiting):
-                p.wrong_at = index + k * CALIBRATION_STAGGER
+                p.wrong_at = index + k * stagger
 
     def planned(self, repeat: bool) -> None:
         """Da chiamare dopo ogni piano: tiene il conto delle domande nuove dall'ultima ripetizione."""
