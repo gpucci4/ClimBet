@@ -584,3 +584,49 @@ test('senza tutorial finito niente rating: rated false, rating e level null, fuo
   // Le partite senza rating non entrano nella popolazione degli altri.
   assert.deepEqual(await store.endedRatings({ minAnswers: 0 }), [store.sessions.get(full.sessionId).finalRating]);
 });
+
+test('fallback: prima le domande mai viste dal giocatore, poi le sbagliate, mai le azzeccate prima', async () => {
+  const ctx = await setup();
+  const { call } = ctx;
+  const one = (await call('POST', '/sessions', { nickname: 'pucci' })).body;
+  const first = (await call('POST', `/sessions/${one.sessionId}/next-question`)).body;
+  await answer(ctx, one.sessionId, { right: true, stake: 1 }); // azzeccata
+  const second = (await call('POST', `/sessions/${one.sessionId}/next-question`)).body;
+  await answer(ctx, one.sessionId, { right: false, stake: 1 }); // sbagliata
+  await call('POST', `/sessions/${one.sessionId}/end`);
+
+  // Il memoryStore sceglie sempre la prima domanda libera della banca: senza la regola tornerebbe `first`.
+  const two = (await call('POST', '/sessions', { playerId: one.playerId })).body;
+  const q = (await call('POST', `/sessions/${two.sessionId}/next-question`)).body;
+  assert.ok(![first.questionId, second.questionId].includes(q.questionId)); // una mai vista
+  assert.equal(q.repeated, false);
+
+  // Banca quasi esaurita: restano solo la sbagliata e l'azzeccata → torna la sbagliata, segnata come ritorno.
+  for (const id of [...ctx.store.qs.keys()]) if (![first.questionId, second.questionId].includes(id)) ctx.store.qs.delete(id);
+  const three = (await call('POST', '/sessions', { playerId: one.playerId })).body;
+  const r = (await call('POST', `/sessions/${three.sessionId}/next-question`)).body;
+  assert.equal(r.questionId, second.questionId);
+  assert.equal(r.repeated, true);
+  // Un altro giocatore non ha storia: gli tocca la prima della banca.
+  const other = (await call('POST', '/sessions', { nickname: 'altro' })).body;
+  assert.equal((await call('POST', `/sessions/${other.sessionId}/next-question`)).body.questionId, first.questionId);
+});
+
+test('risultato: accuracy conta solo le risposte di partita, questionsAnswered tutte', async () => {
+  const ctx = await setup();
+  const { call } = ctx;
+  const { sessionId } = (await call('POST', '/sessions')).body;
+  for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, sessionId, { right: true, stake: 1 });
+  await answer(ctx, sessionId, { right: true, stake: 100 });
+  await answer(ctx, sessionId, { right: false, stake: 100 });
+  await answer(ctx, sessionId, { right: false, stake: 100 });
+  await answer(ctx, sessionId, { right: true, stake: 100 });
+  const res = (await call('POST', `/sessions/${sessionId}/end`)).body;
+  assert.equal(res.questionsAnswered, RULES.calibrationTotal + 4);
+  assert.equal(res.accuracy, 0.5); // il tutorial (tutto giusto) non conta
+
+  // Tutorial finito ma nessuna risposta di partita: 0, non le risposte del tutorial.
+  const b = (await call('POST', '/sessions')).body;
+  for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, b.sessionId, { right: true, stake: 1 });
+  assert.equal((await call('POST', `/sessions/${b.sessionId}/end`)).body.accuracy, 0);
+});

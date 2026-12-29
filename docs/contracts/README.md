@@ -61,7 +61,9 @@ Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players
 - **`reason` del piano:** il backend lo copia in `pending.planReason` e poi in `answers.planReason` (per l'export
   e la taratura degli stati del giocatore); non lo interpreta, quindi l'engine può aggiungere valori nuovi.
 - Un piano con domanda inesistente viene ignorato (fallback). Le domande pianificate possono ripetersi
-  (ripetizione spaziata), quelle del fallback no.
+  (ripetizione spaziata, dal 29 dic solo quelle delle partite precedenti), quelle del fallback no: il fallback
+  sceglie prima tra le domande mai viste dal giocatore, poi tra quelle non azzeccate prima, poi tra quelle non viste
+  in questa partita.
 
 **Fallback "stupido":** se l'engine è spento o non ha ancora risposto, il backend sceglie una domanda a caso
 (`source: "fallback"`). Così frontend e backend funzionano anche senza engine (scheletro end-to-end della settimana 7–13 dic).

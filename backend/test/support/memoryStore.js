@@ -50,6 +50,11 @@ export function createMemoryStore({ questions = [] } = {}) {
     async answeredInOtherSession(playerId, questionId, sessionId) {
       return answers.some((a) => a.playerId === playerId && a.questionId === questionId && a.sessionId !== sessionId);
     },
+    async seenInOtherSessions(playerId, sessionId, { correctOnly = false } = {}) {
+      return [...new Set(answers
+        .filter((a) => a.playerId === playerId && a.sessionId !== sessionId && (a.correct || !correctOnly))
+        .map((a) => a.questionId))];
+    },
     async listAnswers(sessionId) {
       return answers.filter((a) => a.sessionId === sessionId).sort((a, b) => a.index - b.index).map(clone);
     },

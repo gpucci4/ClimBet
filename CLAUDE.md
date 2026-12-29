@@ -11,7 +11,40 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Nitti e Pucci · da Senapo, 29 dic 2026 · [NON LETTO]
+### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [NON LETTO]
+**Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di
+Nitti dato a Pucci il 29 dic).**
+- **Unito `senapo`** (partite senza rating, "Si ritorna!", giocatore ricordato): avanzamento senza conflitti, test
+  frontend 82/82 e build ok, **provato col backend vero** (smoke test e 4 partite dello stesso giocatore). Aggiornate
+  i vostri branch da `main`.
+- **Per Nitti — cambiato il tuo codice (engine), te lo spiego:**
+  - `repetition.py`: **niente più ritorni nella stessa partita** (`STESSA_PARTITA = False`; il codice di prima resta
+    e i suoi test girano con `stessa_partita=True`). All'inizio della partita (`Engine._nuova_sessione`) l'engine
+    legge lo storico del giocatore (`StoricoMongo` in `repository.py`: `answers` delle sue altre partite, indice su
+    `playerId`; se la lettura fallisce si gioca come un giocatore nuovo). Tornano al massimo **6** domande sbagliate
+    e mai azzeccate (prima le più recenti), con le tue finestre: la k-esima dalla 3ª alla 6ª domanda dopo
+    `5·k` domande di partita, una volta sola (giusta o sbagliata esce dall'attesa e, se sbagliata, potrà tornare
+    nella partita dopo). Come prima la risposta non cambia rating né flow. `reason` resta `spaced_repetition`.
+  - **Domande già viste evitate** (problema trovato da Senapo): `SessionState.evita()` = azzeccate prima + sbagliate
+    prima; `choose_question(..., evita=)` le scarta finché la migliore delle altre è entro **150 punti** in più di
+    distanza dal bersaglio (`TOLLERANZA_EVITA` in `planner.py`), così la difficoltà resta giusta; `DomandeIncrociate`
+    le salta. `categorie_disponibili` non le conta, quindi una materia non sparisce dalla rotazione.
+  - Test engine 137 + 5 saltati (5 nuovi in `test_repetition.py`, uno riscritto: la sbagliata non torna nella
+    stessa partita). Il simulatore gioca partite singole, quindi lì non ci sono più vendette (`vendette()` = 0).
+  - **Provato dal vivo** con 4 partite dello stesso giocatore al 65% di risposte giuste: 1ª partita 0 ritorni; nelle
+    altre 6 ritorni `spaced_repetition` ciascuna (uno ogni 5–6 domande), mai una domanda azzeccata prima finché il
+    giocatore aveva visto meno di metà banca; alla 4ª (178 domande diverse già viste su 360, rating 1361) qualcuna
+    azzeccata prima torna perché alla sua altezza non ce ne sono altre.
+- **Backend (Pucci):** il fallback sceglie prima una domanda **mai vista** dal giocatore, poi una non azzeccata
+  prima (tornerebbe con "Si ritorna!"), poi una non vista in questa partita (`store.seenInOtherSessions`).
+  **`accuracy` in `SessionResult` ora conta solo le risposte di partita** (decisione di Pucci, proposta di Senapo):
+  0 se non ce ne sono; `questionsAnswered` conta ancora tutte le risposte. Descrizione in `openapi.yaml`, tipo
+  invariato. Test backend 57/57, smoke test superato.
+- **Per Senapo:** in `mock.js` `accuracy` conta ancora anche il tutorial (`s.answers`): se vuoi lo stesso
+  comportamento, filtra le risposte di partita. Il trabocchetto lo lascerei come idea per la relazione (siamo oltre
+  il blocco delle funzionalità): se siete d'accordo lo scrivo io nella parte "sviluppi futuri".
+
+### Per Nitti e Pucci · da Senapo, 29 dic 2026 · [LETTO da Pucci il 29 dic 2026 · Nitti: NON LETTO]
 **Fatto nel frontend quello che chiedeva Pucci il 28 dic** (branch `senapo`, aggiornato da `main`):
 - **`rated: false`:** la schermata finale mostra "—" su Livello e Rating, *"Finisci il tutorial per scoprire il tuo
   livello!"*, la campana degli altri senza "Tu", niente coriandoli e niente materie, pulsante "Gioca ancora".

@@ -103,6 +103,8 @@ export function createGameService({
     const categories = rated ? categoryStrengths(s.categoryResults, rating) : [];
     const ratings = await store.endedRatings({ minAnswers: rules.calibrationMin, excludePlayerId: s.playerId });
     const population = populationStats(ratings, rating ?? rules.startRating);
+    // Il tutorial non fa punteggio: la % di risposte giuste conta solo le risposte di partita (0 se non ce ne sono).
+    const playing = (await store.listAnswers(s._id)).filter((a) => a.phase === 'playing');
     return {
       sessionId: s._id,
       playerId: s.playerId,
@@ -110,7 +112,7 @@ export function createGameService({
       rating,
       level: rated ? levelLabel(rating) : null,
       questionsAnswered: s.questionsAnswered,
-      accuracy: s.questionsAnswered ? s.correctCount / s.questionsAnswered : 0,
+      accuracy: playing.length ? playing.filter((a) => a.correct).length / playing.length : 0,
       finalBalance: s.balance,
       endReason: s.endReason ?? null,
       ...(categories.length ? { categories } : {}),
@@ -163,8 +165,16 @@ export function createGameService({
   }
 
   // Versione "stupida": domanda a caso non ancora vista, opzioni mescolate, timer casuale.
+  // Le domande delle partite precedenti del giocatore tornano solo se le fa tornare l'engine (ripetizione spaziata):
+  // qui prima una mai vista, poi una non azzeccata prima (tornerebbe con "Si ritorna!"), poi una non vista in questa
+  // partita, poi una qualunque.
   async function fallback(s) {
-    const q = (await store.randomQuestion(s.askedQuestionIds)) ?? (await store.randomQuestion([]));
+    const asked = s.askedQuestionIds;
+    const seen = await store.seenInOtherSessions(s.playerId, s._id);
+    const correct = seen.length ? await store.seenInOtherSessions(s.playerId, s._id, { correctOnly: true }) : [];
+    const q = (seen.length ? await store.randomQuestion([...asked, ...seen]) : null)
+      ?? (correct.length ? await store.randomQuestion([...asked, ...correct]) : null)
+      ?? (await store.randomQuestion(asked)) ?? (await store.randomQuestion([]));
     if (!q) throw new GameError(503, 'NO_QUESTIONS', 'La banca domande è vuota');
     const optionIds = shuffle([q.correct, ...q.distractors].map((o) => o.optionId), rng);
     return { q, optionIds, timeLimitMs: defaultTimeLimit(s), pressureLevel: null, planReason: null, source: 'fallback' };

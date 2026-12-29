@@ -70,7 +70,12 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   a `null`; la partita non entra nella popolazione del grafico degli altri (`sessions.rated`, scritto a fine partita).
 - **Domande che tornano:** la domanda servita ha `repeated: true` se il giocatore l'ha già vista, in questa partita
   o in una sua partita precedente (stesso `playerId`, da rimandare in `POST /sessions`), così il frontend può dire
-  che è un ritorno e non sembra un errore. Quali domande far tornare lo decide l'engine.
+  che è un ritorno e non sembra un errore. Quali domande far tornare lo decide l'engine: dal 29 dic **niente
+  ritorni nella stessa partita**; nella partita dopo tornano al massimo 6 domande sbagliate prima e mai azzeccate,
+  circa una ogni 5 domande, e le domande già viste (soprattutto quelle azzeccate) non vengono riproposte finché ce
+  ne sono altre alla sua altezza (anche nel fallback del backend: prima le mai viste).
+- **% di risposte giuste:** `accuracy` nel risultato conta solo le risposte **di partita** (il tutorial non fa
+  punteggio); `questionsAnswered` conta tutte le risposte.
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia
   della partita; `GET /result` lo restituisce in `categories` con un'etichetta (`backend/src/game/categories.js`):
   `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è sopra / sotto la **mediana dei rating

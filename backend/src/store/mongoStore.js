@@ -64,6 +64,10 @@ export function createMongoStore(db) {
     answeredInOtherSession: async (playerId, questionId, sessionId) =>
       (await answers.findOne({ playerId, questionId, sessionId: { $ne: sessionId } }, { projection: { _id: 1 } })) !== null,
 
+    // Domande viste dal giocatore in un'altra partita (tutte, o solo quelle a cui ha risposto giusto).
+    seenInOtherSessions: (playerId, sessionId, { correctOnly = false } = {}) =>
+      answers.distinct('questionId', { playerId, sessionId: { $ne: sessionId }, ...(correctOnly ? { correct: true } : {}) }),
+
     // Rating della popolazione per il grafico finale: solo partite "vere" (almeno minAnswers risposte),
     // una per giocatore (l'ultima finita), escluso il giocatore stesso.
     async endedRatings({ minAnswers = 0, excludePlayerId = null } = {}) {
