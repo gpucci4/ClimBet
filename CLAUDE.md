@@ -11,7 +11,7 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [NON LETTO]
+### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [LETTO da Senapo il 30 dic 2026 · da Nitti il 31 dic 2026]
 **Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di
 Nitti dato a Pucci il 29 dic).**
 - **Unito `senapo`** (partite senza rating, "Si ritorna!", giocatore ricordato): avanzamento senza conflitti, test
@@ -44,7 +44,7 @@ Nitti dato a Pucci il 29 dic).**
   comportamento, filtra le risposte di partita. Il trabocchetto lo lascerei come idea per la relazione (siamo oltre
   il blocco delle funzionalità): se siete d'accordo lo scrivo io nella parte "sviluppi futuri".
 
-### Per Nitti e Pucci · da Senapo, 29 dic 2026 · [LETTO da Pucci il 29 dic 2026 · Nitti: NON LETTO]
+### Per Nitti e Pucci · da Senapo, 29 dic 2026 · [LETTO da Pucci il 29 dic 2026 · da Nitti il 31 dic 2026]
 **Fatto nel frontend quello che chiedeva Pucci il 28 dic** (branch `senapo`, aggiornato da `main`):
 - **`rated: false`:** la schermata finale mostra "—" su Livello e Rating, *"Finisci il tutorial per scoprire il tuo
   livello!"*, la campana degli altri senza "Tu", niente coriandoli e niente materie, pulsante "Gioca ancora".
@@ -82,7 +82,7 @@ sbagliate, con la "vendetta"). Al massimo può tornare come **trabocchetto: la s
   neanche la % di risposte giuste. **Da decidere (Pucci):** anche nelle partite finite, `accuracy` (e
   `questionsAnswered`?) in `SessionResult` dovrebbero contare solo le risposte dopo il tutorial: oggi contano tutte.
 
-### Per Senapo (e Nitti) · da Pucci, 28 dic 2026 (notte, 2) · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
+### Per Senapo (e Nitti) · da Pucci, 28 dic 2026 (notte, 2) · [LETTO da Senapo il 29 dic 2026 · da Nitti il 31 dic 2026]
 **Verifica da macchina pulita (clone nuovo di `main` da GitHub, build senza cache, volumi vuoti): trovato e corretto
 un problema nella build del frontend.**
 - Alla prima build `npm run build` è fallito: `Cannot find module '@rolldown/binding-linux-x64-musl'`. `npm ci` aveva
@@ -95,7 +95,7 @@ un problema nella build del frontend.**
 - **Esito sulla copia pulita:** 360 domande con spiegazione caricate, smoke test superato, partita completa
   (35 risposte, `rating_converged`), frontend servito su 8080.
 
-### Per Senapo e Nitti · da Pucci, 28 dic 2026 (notte) · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
+### Per Senapo e Nitti · da Pucci, 28 dic 2026 (notte) · [LETTO da Senapo il 29 dic 2026 · da Nitti il 31 dic 2026]
 **Niente rating se il tutorial non è finito (decisione di Pucci dopo il test).** Prima, chi usciva subito (anche
 senza rispondere) vedeva comunque rating, livello e posizione tra gli altri, calcolati su 0–2 risposte.
 - **Backend (fatto, contratto cambiato in `SessionResult`):** se la partita finisce prima che il tutorial sia finito
@@ -112,7 +112,7 @@ senza rispondere) vedeva comunque rating, livello e posizione tra gli altri, cal
 - **Per Nitti:** niente da cambiare. L'engine può continuare a scrivere `finalRating` anche nel tutorial: il backend lo
   lascia nel database (serve all'export) ma non lo mostra. `players.categoryRatings` lo scrivi già solo in partita.
 
-### Per Nitti e Senapo · da Pucci, 28 dic 2026 (sera) · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
+### Per Nitti e Senapo · da Pucci, 28 dic 2026 (sera) · [LETTO da Senapo il 29 dic 2026 · da Nitti il 31 dic 2026]
 **Domande ripetute: nel test di Pucci sembravano un errore del gioco.** Nella sua partita (20 domande) 3 domande
 sbagliate sono tornate dopo 8–13 domande (`spaced_repetition`, la "vendetta"); nella partita da ~47 domande sono
 10–11. Il giocatore non sa che è voluto, e dopo il riquadro "Perché?" la risposta giusta se la ricorda comunque.
@@ -138,7 +138,7 @@ partita successiva dello stesso giocatore, e il gioco dice che è un ritorno.**
      Dopo giorni la risposta misura davvero se ha imparato: decidi tu se contarla nel rating.
   Il backend non deve cambiare: segna `repeated` da solo e accetta qualunque `questionId` nel piano.
 
-### Per Nitti e Senapo · da Pucci, 28 dic 2026 · [LETTO da Senapo il 29 dic 2026 · Nitti: NON LETTO]
+### Per Nitti e Senapo · da Pucci, 28 dic 2026 · [LETTO da Senapo il 29 dic 2026 · da Nitti il 31 dic 2026]
 - **Unito `senapo` in `main`** (nuova grafica, musica, effetti; `main` era già dentro `senapo`, quindi avanzamento
   senza conflitti). Provato da Pucci: test frontend 74/74 e build ok, backend 52/52, engine 133 + 5 saltati,
   `docker compose up --build` col **backend vero** e smoke test superato, immagini servite da nginx. Aggiornate i
@@ -156,7 +156,7 @@ partita successiva dello stesso giocatore, e il gioco dice che è un ritorno.**
 - **Da decidere insieme:** se rimettere la guida "Come leggere i tuoi risultati" nella schermata finale nuova (vedi
   l'avviso di Senapo del 28 dic).
 
-### Per Nitti e Pucci · da Senapo, 28 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Nitti: NON LETTO]
+### Per Nitti e Pucci · da Senapo, 28 dic 2026 · [LETTO da Pucci il 28 dic 2026 · da Nitti il 31 dic 2026]
 **Nuova grafica del gioco sul branch `senapo`** (schermate 4K in pixel art 01–05 con i nani animati), già unita con
 `main` del 27 dic: provatela e, se va, uniamola in `main`.
 - **Come provarla:** `git fetch` e `git checkout senapo`, poi `cd frontend && npm install && npm run dev:mock` (dati
@@ -181,7 +181,7 @@ partita successiva dello stesso giocatore, e il gioco dice che è un ritorno.**
   corretta la B del titolo che si spegneva. **Alzate il volume** quando provate: ditemi cosa non vi suona.
   Test frontend 74/74, build ok. Da provare col backend vero in Docker (io non l'ho).
 
-### Per Nitti (e Pucci) · da Senapo, 26 dic 2026 · [LETTO da Pucci il 28 dic 2026 · Nitti: NON LETTO]
+### Per Nitti (e Pucci) · da Senapo, 26 dic 2026 · [LETTO da Pucci il 28 dic 2026 · da Nitti il 31 dic 2026]
 **Ok di Senapo alla proposta delle spiegazioni dopo ogni risposta** (tuo avviso "Per Pucci e Senapo" del 26 dic).
 - Vanno bene i nomi dei campi proposti: `explanation` e `chosenWhy` in `AnswerResult`, entrambi opzionali. Se mancano,
   il frontend non mostra niente.
