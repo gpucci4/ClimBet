@@ -19,6 +19,11 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
   domande già viste si evitano finché ce ne sono di nuove; `accuracy` conta solo le risposte di partita. Il mock ora
   ha **96 domande** (12 per materia, con le spiegazioni), abbastanza per 3 partite senza riproporre domande già viste.
 - Test frontend 85/85, build ok.
+- **Pulizia del frontend (30 dic):** tolto `recharts` dalle dipendenze (non lo usava più niente; il lockfile ha
+  ancora i pezzi nativi di rolldown per Linux, il controllo nel `Dockerfile` resta); `index.css` ridotto alla base
+  (gli stili delle schermate vecchie non servivano più); icona della scheda (`public/favicon.png`, una fiche);
+  **font nel progetto** (`public/fonts/`, licenza OFL) invece che da Google Fonts: alla demo il gioco è uguale
+  anche senza internet. Provata una partita intera con internet bloccato: nessun errore.
 
 ### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [LETTO da Senapo il 30 dic 2026 · Nitti: NON LETTO]
 **Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di
@@ -693,7 +698,7 @@ Componenti: **Nitti** (portavoce, coordina integrazione e test end-to-end), **Pu
 
 ## 4. Stack tecnologico
 - Database: **MongoDB** (deciso).
-- Frontend: **React + Vite** (grafici con Recharts)
+- Frontend: **React + Vite** (grafico a campana disegnato in SVG; Recharts tolto il 30 dic 2026)
 - Backend: **Node.js** + **Fastify**
 - Motore adattivo: **servizio separato in Python 3.12** (deciso con l'area 3; librerie `redis`, `pymongo`, test con `pytest`)
 - Bus di eventi: **Redis Streams**
