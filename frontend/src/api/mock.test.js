@@ -46,8 +46,8 @@ describe('mock', () => {
     const a = await mockApi.createSession();
     const seen = new Set();
     let repeated = false;
-    // 48 domande: entro 49 partite dello stesso giocatore una deve tornare
-    for (let i = 0; i < 49 && !repeated; i++) {
+    // 96 domande: entro 97 partite dello stesso giocatore una deve tornare
+    for (let i = 0; i < 97 && !repeated; i++) {
       const s = await mockApi.createSession({ playerId: a.playerId });
       const q = await mockApi.nextQuestion(s.sessionId);
       expect(q.repeated).toBe(seen.has(q.questionId));
@@ -60,7 +60,7 @@ describe('mock', () => {
   it('una domanda azzeccata in una partita precedente non torna (finché ce ne sono altre)', async () => {
     const a = await mockApi.createSession();
     const ids = new Set();
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 96; i++) {
       const s = await mockApi.createSession({ playerId: a.playerId });
       const q = await mockApi.nextQuestion(s.sessionId);
       const giusta = q.options.find((o) => o.optionId.endsWith('-o0'));
@@ -70,5 +70,57 @@ describe('mock', () => {
       expect(ids.has(q.questionId)).toBe(false);
       ids.add(q.questionId);
     }
+  });
+
+  it('le sbagliate tornano nella partita dopo (al massimo 6, dopo il tutorial), mai nella stessa', async () => {
+    const a = await mockApi.createSession();
+    const giuste = new Set();
+    const sbagliate = new Set();
+    // 1ª partita: sbaglia una domanda su tre, niente torna nella stessa partita
+    let phase = a.phase;
+    for (let i = 0; phase !== 'ended'; i++) {
+      const q = await mockApi.nextQuestion(a.sessionId);
+      expect(q.repeated).toBe(false);
+      const sbaglia = i % 3 === 1;
+      const opt = q.options.find((o) => o.optionId.endsWith(sbaglia ? '-o1' : '-o0'));
+      const r = await mockApi.submitAnswer(a.sessionId, { servedId: q.servedId, optionId: opt.optionId, stake: 100 });
+      (r.correct ? giuste : sbagliate).add(q.questionId);
+      phase = r.phase;
+    }
+    expect(sbagliate.size).toBeGreaterThan(6);
+    // 2ª partita dello stesso giocatore: tornano solo sbagliate, al massimo 6, mai nel tutorial, mai le giuste
+    const b = await mockApi.createSession({ playerId: a.playerId });
+    const ritorni = [];
+    phase = b.phase;
+    while (phase !== 'ended') {
+      const q = await mockApi.nextQuestion(b.sessionId);
+      expect(giuste.has(q.questionId)).toBe(false);
+      if (q.repeated) {
+        expect(sbagliate.has(q.questionId)).toBe(true);
+        expect(q.phase).toBe('playing');
+        ritorni.push(q.questionId);
+      }
+      const opt = q.options.find((o) => o.optionId.endsWith('-o0'));
+      const r = await mockApi.submitAnswer(b.sessionId, { servedId: q.servedId, optionId: opt.optionId, stake: 100 });
+      phase = r.phase;
+    }
+    expect(ritorni.length).toBeGreaterThanOrEqual(3);
+    expect(ritorni.length).toBeLessThanOrEqual(6);
+    expect(new Set(ritorni).size).toBe(ritorni.length);
+  });
+
+  it('il tutorial non conta nella % di risposte giuste', async () => {
+    const s = await mockApi.createSession();
+    let phase = s.phase;
+    while (phase !== 'ended') {
+      const q = await mockApi.nextQuestion(s.sessionId);
+      // tutorial tutto sbagliato, partita tutta giusta
+      const opt = q.options.find((o) => o.optionId.endsWith(q.phase === 'calibration' ? '-o1' : '-o0'));
+      const r = await mockApi.submitAnswer(s.sessionId, { servedId: q.servedId, optionId: opt.optionId, stake: 100 });
+      phase = r.phase;
+    }
+    const r = await mockApi.getResult(s.sessionId);
+    expect(r.accuracy).toBe(1);
+    expect(r.questionsAnswered).toBe(32);
   });
 });

@@ -11,7 +11,16 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [NON LETTO]
+### Per Pucci (e Nitti) · da Senapo, 30 dic 2026 · [NON LETTO]
+**Letto il tuo avviso del 29 dic: d'accordo su tutto.**
+- **Trabocchetto:** ok, scrivilo tu negli "sviluppi futuri" della relazione.
+- **`mock.js` allineato alle tue regole:** le sbagliate non tornano nella stessa partita ma in quella dopo (al
+  massimo 6, prima le più recenti, una ogni ~5 domande dopo il tutorial, una volta sola, con "Si ritorna!"); le
+  domande già viste si evitano finché ce ne sono di nuove; `accuracy` conta solo le risposte di partita. Il mock ora
+  ha **96 domande** (12 per materia, con le spiegazioni), abbastanza per 3 partite senza riproporre domande già viste.
+- Test frontend 85/85, build ok.
+
+### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [LETTO da Senapo il 30 dic 2026 · Nitti: NON LETTO]
 **Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di
 Nitti dato a Pucci il 29 dic).**
 - **Unito `senapo`** (partite senza rating, "Si ritorna!", giocatore ricordato): avanzamento senza conflitti, test
