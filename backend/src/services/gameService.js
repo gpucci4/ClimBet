@@ -51,6 +51,8 @@ export function createGameService({
     // La fine della calibrazione la decide l'engine tra questi due limiti (calibrationTotal se è spento).
     calibrationMin: rules.calibrationMin,
     calibrationMax: rules.calibrationMax,
+    // Modalità: null = classica (tutte le materie), altrimenti la sola materia scelta.
+    category: s.category ?? null,
   });
 
   const optionText = (q, optionId) =>
@@ -100,11 +102,12 @@ export function createGameService({
   async function toResult(s) {
     const rated = isRated(s);
     const rating = rated ? s.finalRating : null;
-    const categories = rated ? categoryStrengths(s.categoryResults, rating) : [];
-    const ratings = await store.endedRatings({ minAnswers: rules.calibrationMin, excludePlayerId: s.playerId });
+    const category = s.category ?? null;
+    // Con una sola materia la sezione "Le tue materie" non serve.
+    const categories = rated && !category ? categoryStrengths(s.categoryResults, rating) : [];
+    // Confronto solo con le partite della stessa modalità (stessa materia, oppure classiche).
+    const ratings = await store.endedRatings({ minAnswers: rules.calibrationMin, excludePlayerId: s.playerId, category });
     const population = populationStats(ratings, rating ?? rules.startRating);
-    // Il tutorial non fa punteggio: la % di risposte giuste conta solo le risposte di partita (0 se non ce ne sono).
-    const playing = (await store.listAnswers(s._id)).filter((a) => a.phase === 'playing');
     return {
       sessionId: s._id,
       playerId: s.playerId,
@@ -112,9 +115,11 @@ export function createGameService({
       rating,
       level: rated ? levelLabel(rating) : null,
       questionsAnswered: s.questionsAnswered,
-      accuracy: playing.length ? playing.filter((a) => a.correct).length / playing.length : 0,
+      // % di risposte giuste su tutte le risposte, tutorial compreso (decisione di Pucci, 31 dic).
+      accuracy: s.questionsAnswered ? s.correctCount / s.questionsAnswered : 0,
       finalBalance: s.balance,
       endReason: s.endReason ?? null,
+      category,
       ...(categories.length ? { categories } : {}),
       // Confronto solo con gli altri giocatori e solo con partite che hanno finito il tutorial;
       // senza rating la campana resta, ma senza il punto del giocatore (percentile null).
@@ -168,13 +173,15 @@ export function createGameService({
   // Le domande delle partite precedenti del giocatore tornano solo se le fa tornare l'engine (ripetizione spaziata):
   // qui prima una mai vista, poi una non azzeccata prima (tornerebbe con "Si ritorna!"), poi una non vista in questa
   // partita, poi una qualunque.
+  // Nella modalità a materia singola tutto avviene dentro quella materia.
   async function fallback(s) {
     const asked = s.askedQuestionIds;
+    const cat = s.category ?? null;
     const seen = await store.seenInOtherSessions(s.playerId, s._id);
     const correct = seen.length ? await store.seenInOtherSessions(s.playerId, s._id, { correctOnly: true }) : [];
-    const q = (seen.length ? await store.randomQuestion([...asked, ...seen]) : null)
-      ?? (correct.length ? await store.randomQuestion([...asked, ...correct]) : null)
-      ?? (await store.randomQuestion(asked)) ?? (await store.randomQuestion([]));
+    const q = (seen.length ? await store.randomQuestion([...asked, ...seen], cat) : null)
+      ?? (correct.length ? await store.randomQuestion([...asked, ...correct], cat) : null)
+      ?? (await store.randomQuestion(asked, cat)) ?? (await store.randomQuestion([], cat));
     if (!q) throw new GameError(503, 'NO_QUESTIONS', 'La banca domande è vuota');
     const optionIds = shuffle([q.correct, ...q.distractors].map((o) => o.optionId), rng);
     return { q, optionIds, timeLimitMs: defaultTimeLimit(s), pressureLevel: null, planReason: null, source: 'fallback' };
@@ -183,7 +190,13 @@ export function createGameService({
   const defaultTimeLimit = (s) => (s.phase === 'calibration' ? null : pick(rules.timeLimits, rng));
 
   return {
-    async createSession({ playerId, nickname } = {}) {
+    // Materie della banca (per la scelta della modalità prima della partita).
+    listCategories: () => store.listCategories(),
+
+    async createSession({ playerId, nickname, category } = {}) {
+      if (category != null && !(await store.listCategories()).some((c) => c.category === category)) {
+        throw new GameError(400, 'UNKNOWN_CATEGORY', 'Materia inesistente');
+      }
       let player = null;
       if (playerId) {
         player = await store.getPlayer(playerId);
@@ -215,6 +228,7 @@ export function createGameService({
         plannedNext: null,
         finalRating: null,
         askedQuestionIds: [],
+        category: category ?? null,
       };
       await store.insertSession(session);
       return toState(session);
@@ -376,6 +390,7 @@ export function createGameService({
         phase: s.phase,
         timeLimitMs: answer.timeLimitMs,
         pressureLevel: answer.pressureLevel,
+        ...(s.category ? { sessionCategory: s.category } : {}),
       });
 
       // Il piano dell'engine per questa risposta (se è attivo lo aspettiamo un po') può decidere:

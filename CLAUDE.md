@@ -11,6 +11,39 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Senapo e Nitti · da Pucci, 31 dic 2026 · [LETTO da Nitti il 31 dic 2026 · Senapo: NON LETTO]
+**Nuova modalità di gioco (decisione di Pucci): prima della partita si sceglie tra la classica e una sola materia.**
+Fatti backend ed engine (contratto cambiato, solo campi nuovi opzionali); **manca la schermata di scelta (Senapo)**.
+- **Contratto** (`docs/contracts/openapi.yaml`): nuovo `GET /api/categories` → `[{category, questions}]` (le 8 materie,
+  in ordine alfabetico); `POST /sessions` accetta `category` (assente o `null` = classica; materia inesistente →
+  `400 UNKNOWN_CATEGORY`); `category` anche in `SessionState` e `SessionResult` (`null` = classica). Nuovo campo
+  `sessions.category` (schema Mongo) e `sessionCategory` in `AnswerSubmitted` (solo con una materia).
+- **Come si gioca con una materia:** tutte le domande, tutorial compreso, sono di quella materia; la partita dura da
+  **10 a 25 domande dopo il tutorial** e finisce prima se il livello è stabilito (`rating_converged`, stesso criterio
+  di rating fermo). Nel risultato niente `categories` (una materia sola), e la campana confronta **solo con le partite
+  della stessa materia** (le classiche solo con le classiche; con meno di 5 partite resta la distribuzione a priori).
+  Rating, livello, `rated` e `accuracy` come nella classica.
+- **Per Senapo — da fare:** una schermata di scelta prima della partita con **9 opzioni**: "Classica (tutte le
+  materie)" + le 8 materie (da `GET /api/categories`, o scritte a mano come riserva), e mandare `category` in
+  `POST /sessions`. Nella schermata finale conviene mostrare la materia (`result.category`) e, se c'è, niente pannello
+  "Le tue materie" (già così: il campo `categories` manca). Da aggiungere anche a `mock.js` (domande solo della
+  materia, fine dopo 10–25 domande di partita, `category` nello stato e nel risultato).
+- **Per Nitti — cambiato il tuo codice (engine, col tuo permesso):** `Engine._catalogo` restringe la banca alla
+  materia (niente domande incrociate), `CategoryState.unica` spegne il limite "mai 3 di fila della stessa materia",
+  `_imposta_materia` fa tornare solo le sbagliate passate di quella materia; in `convergence.py`
+  `MIN_PLAYING_MATERIA = 10`, `MAX_PLAYING_MATERIA = 25` (`rating_converged(..., materia_singola=True)`). La modalità
+  classica non cambia. Test engine 140 + 5 saltati (3 nuovi in `test_convergence.py`).
+- **Provato dal vivo:** Fisica al 70% → 20 risposte, rating 945; Basi di dati al 45% → 20, 715; Reti al 90% → 18,
+  1496; Sistemi operativi al 50% → 21, 1032; tutte `rating_converged`, solo domande della materia scelta. Classica
+  al 65% → 35 risposte, 8 materie. Test backend 59/59, smoke test superato.
+- **Banca domande portata a 100 per materia (800 in tutto, decisione di Pucci):** 55 domande nuove per materia
+  (`…-0046`…`…-0100`), dal I al III anno (rating 500–1700, circa un quarto sotto 750), ognuna con spiegazione e
+  perché delle risposte sbagliate in `docs/spiegazioni/`. **Preparate con Claude: vanno ricontrollate** come le
+  spiegazioni del 27 dic (le voci nuove hanno `"nota": "… da controllare"`; dopo il controllo si toglie la nota).
+  Per aggiungerne altre: `scripts/add-questions.py`. Test backend 59/59 (il seed ora chiede ≥ 100 per materia),
+  engine 145/145 con la banca vera, Mongo ha accettato le 440 nuove con la validazione; nelle prove dal vivo
+  42 risposte su 100 erano su domande nuove.
+
 ### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [LETTO da Senapo il 30 dic 2026 · da Nitti il 31 dic 2026]
 **Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di
 Nitti dato a Pucci il 29 dic).**
@@ -37,11 +70,11 @@ Nitti dato a Pucci il 29 dic).**
     azzeccata prima torna perché alla sua altezza non ce ne sono altre.
 - **Backend (Pucci):** il fallback sceglie prima una domanda **mai vista** dal giocatore, poi una non azzeccata
   prima (tornerebbe con "Si ritorna!"), poi una non vista in questa partita (`store.seenInOtherSessions`).
-  **`accuracy` in `SessionResult` ora conta solo le risposte di partita** (decisione di Pucci, proposta di Senapo):
-  0 se non ce ne sono; `questionsAnswered` conta ancora tutte le risposte. Descrizione in `openapi.yaml`, tipo
-  invariato. Test backend 57/57, smoke test superato.
-- **Per Senapo:** in `mock.js` `accuracy` conta ancora anche il tutorial (`s.answers`): se vuoi lo stesso
-  comportamento, filtra le risposte di partita. Il trabocchetto lo lascerei come idea per la relazione (siamo oltre
+  ~~`accuracy` solo di partita~~ — **cambiato di nuovo il 31 dic (decisione di Pucci): `accuracy` in
+  `SessionResult` conta tutte le risposte, tutorial compreso** (come prima del 29 dic e come `questionsAnswered`;
+  0 se nessuna risposta). Descrizione in `openapi.yaml`, tipo invariato. Test backend 57/57, smoke test superato.
+- **Per Senapo:** in `mock.js` `accuracy` conta già anche il tutorial (`s.answers`), come il backend dal 31 dic:
+  **non serve cambiarlo**. Il trabocchetto lo lascerei come idea per la relazione (siamo oltre
   il blocco delle funzionalità): se siete d'accordo lo scrivo io nella parte "sviluppi futuri".
 
 ### Per Nitti e Pucci · da Senapo, 29 dic 2026 · [LETTO da Pucci il 29 dic 2026 · da Nitti il 31 dic 2026]

@@ -51,6 +51,56 @@
       ]
     },
     {
+      "id": "db-0046",
+      "rating": 500,
+      "domanda": "Come si chiama, in una base di dati relazionale, l'insieme di righe e colonne che contiene i dati?",
+      "risposta_corretta": "Tabella (relazione)",
+      "spiegazione": "Nel modello relazionale i dati stanno in tabelle, chiamate anche relazioni.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0046-b",
+          "testo": "Cartella",
+          "perche": "Le cartelle sono del file system."
+        },
+        {
+          "optionId": "db-0046-c",
+          "testo": "Documento",
+          "perche": "Documento è il termine di MongoDB."
+        },
+        {
+          "optionId": "db-0046-d",
+          "testo": "Indice",
+          "perche": "L'indice serve a cercare più in fretta nei dati."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0047",
+      "rating": 500,
+      "domanda": "Quale clausola SQL indica da quale tabella leggere i dati?",
+      "risposta_corretta": "FROM",
+      "spiegazione": "In SELECT … FROM tabella, FROM indica la tabella (o le tabelle) da cui leggere.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0047-b",
+          "testo": "WHERE",
+          "perche": "WHERE filtra le righe."
+        },
+        {
+          "optionId": "db-0047-c",
+          "testo": "INTO",
+          "perche": "INTO si usa con INSERT."
+        },
+        {
+          "optionId": "db-0047-d",
+          "testo": "TABLE",
+          "perche": "TABLE compare in CREATE o DROP TABLE, non in SELECT."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0018",
       "rating": 550,
       "domanda": "Quale comando SQL elimina righe da una tabella?",
@@ -97,6 +147,56 @@
           "perche": "CHANGE non è un comando SQL per modificare righe."
         }
       ]
+    },
+    {
+      "id": "db-0048",
+      "rating": 550,
+      "domanda": "Quale funzione SQL restituisce il valore più grande di una colonna?",
+      "risposta_corretta": "MAX",
+      "spiegazione": "MAX è una funzione di aggregazione che restituisce il massimo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0048-b",
+          "testo": "TOP",
+          "perche": "TOP è un'estensione di SQL Server per limitare le righe."
+        },
+        {
+          "optionId": "db-0048-c",
+          "testo": "SUM",
+          "perche": "SUM somma i valori."
+        },
+        {
+          "optionId": "db-0048-d",
+          "testo": "HIGH",
+          "perche": "HIGH non è una funzione SQL."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0049",
+      "rating": 550,
+      "domanda": "Quale funzione SQL somma i valori di una colonna?",
+      "risposta_corretta": "SUM",
+      "spiegazione": "SUM restituisce la somma dei valori non nulli.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0049-b",
+          "testo": "COUNT",
+          "perche": "COUNT conta le righe, non somma i valori."
+        },
+        {
+          "optionId": "db-0049-c",
+          "testo": "ADD",
+          "perche": "ADD non è una funzione di aggregazione."
+        },
+        {
+          "optionId": "db-0049-d",
+          "testo": "TOTAL",
+          "perche": "TOTAL non è una funzione standard."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0020",
@@ -171,6 +271,81 @@
       ]
     },
     {
+      "id": "db-0050",
+      "rating": 600,
+      "domanda": "Quale operatore SQL seleziona i valori compresi in un intervallo?",
+      "risposta_corretta": "BETWEEN",
+      "spiegazione": "x BETWEEN 10 AND 20 equivale a x >= 10 AND x <= 20 (estremi inclusi).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0050-b",
+          "testo": "IN",
+          "perche": "IN controlla l'appartenenza a un elenco di valori."
+        },
+        {
+          "optionId": "db-0050-c",
+          "testo": "LIKE",
+          "perche": "LIKE confronta stringhe con un modello."
+        },
+        {
+          "optionId": "db-0050-d",
+          "testo": "RANGE",
+          "perche": "RANGE non è un operatore di confronto SQL."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0051",
+      "rating": 600,
+      "domanda": "Quale operatore SQL controlla se un valore è in un elenco (es. 'Bari', 'Lecce')?",
+      "risposta_corretta": "IN",
+      "spiegazione": "città IN ('Bari', 'Lecce') è vero se la città è una delle due.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0051-b",
+          "testo": "BETWEEN",
+          "perche": "BETWEEN controlla un intervallo."
+        },
+        {
+          "optionId": "db-0051-c",
+          "testo": "EXISTS",
+          "perche": "EXISTS controlla se una sottoquery restituisce righe."
+        },
+        {
+          "optionId": "db-0051-d",
+          "testo": "ANY",
+          "perche": "ANY confronta con il risultato di una sottoquery."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0052",
+      "rating": 600,
+      "domanda": "Come si controlla in SQL se un attributo non ha valore?",
+      "risposta_corretta": "attributo IS NULL",
+      "spiegazione": "NULL non è un valore: si confronta con IS NULL, non con =.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0052-b",
+          "testo": "attributo = NULL",
+          "perche": "attributo = NULL dà UNKNOWN, mai vero."
+        },
+        {
+          "optionId": "db-0052-c",
+          "testo": "attributo = 0",
+          "perche": "0 è un valore; NULL indica che manca."
+        },
+        {
+          "optionId": "db-0052-d",
+          "testo": "attributo = ''",
+          "perche": "La stringa vuota è un valore."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0023",
       "rating": 650,
       "domanda": "Quale comando SQL crea una nuova tabella?",
@@ -241,6 +416,81 @@
           "perche": "SELECT restituisce i dati, non solo i nomi delle colonne."
         }
       ]
+    },
+    {
+      "id": "db-0053",
+      "rating": 650,
+      "domanda": "In SQL, quale parola chiave dà un nome nuovo a una colonna del risultato?",
+      "risposta_corretta": "AS",
+      "spiegazione": "SELECT nome AS studente rinomina la colonna nel risultato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0053-b",
+          "testo": "RENAME",
+          "perche": "RENAME cambia nome a una tabella, non a una colonna del risultato."
+        },
+        {
+          "optionId": "db-0053-c",
+          "testo": "NAME",
+          "perche": "NAME non è una parola chiave di SELECT."
+        },
+        {
+          "optionId": "db-0053-d",
+          "testo": "LABEL",
+          "perche": "LABEL non esiste in SQL standard."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0054",
+      "rating": 650,
+      "domanda": "In un ORDER BY, quale parola chiave ordina dal più grande al più piccolo?",
+      "risposta_corretta": "DESC",
+      "spiegazione": "DESC vuol dire decrescente; ASC (il default) crescente.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0054-b",
+          "testo": "ASC",
+          "perche": "ASC è l'ordine crescente."
+        },
+        {
+          "optionId": "db-0054-c",
+          "testo": "DOWN",
+          "perche": "DOWN non è una parola chiave SQL."
+        },
+        {
+          "optionId": "db-0054-d",
+          "testo": "REVERSE",
+          "perche": "REVERSE non si usa in ORDER BY."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0055",
+      "rating": 650,
+      "domanda": "In MongoDB, come si chiama l'equivalente di una tabella?",
+      "risposta_corretta": "Collezione",
+      "spiegazione": "Una collezione contiene documenti (JSON/BSON), come una tabella contiene righe.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0055-b",
+          "testo": "Schema",
+          "perche": "Lo schema descrive la struttura dei dati."
+        },
+        {
+          "optionId": "db-0055-c",
+          "testo": "Documento",
+          "perche": "Un documento corrisponde a una riga."
+        },
+        {
+          "optionId": "db-0055-d",
+          "testo": "Campo",
+          "perche": "Un campo corrisponde a una colonna."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0001",
@@ -315,6 +565,81 @@
       ]
     },
     {
+      "id": "db-0056",
+      "rating": 700,
+      "domanda": "Nel modello Entità-Relazione, cosa rappresenta un rettangolo?",
+      "risposta_corretta": "Un'entità",
+      "spiegazione": "Le entità sono gli oggetti di interesse, per esempio Studente o Corso.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0056-b",
+          "testo": "Un'associazione",
+          "perche": "Le associazioni sono i rombi."
+        },
+        {
+          "optionId": "db-0056-c",
+          "testo": "Un attributo",
+          "perche": "Gli attributi sono ovali o pallini."
+        },
+        {
+          "optionId": "db-0056-d",
+          "testo": "Una chiave",
+          "perche": "Le chiavi si indicano sottolineando o annerendo gli attributi."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0057",
+      "rating": 700,
+      "domanda": "Quale comando SQL toglie una colonna o cambia la struttura di una tabella?",
+      "risposta_corretta": "ALTER TABLE",
+      "spiegazione": "ALTER TABLE aggiunge, toglie o modifica colonne e vincoli di una tabella esistente.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0057-b",
+          "testo": "UPDATE",
+          "perche": "UPDATE modifica i valori delle righe, non la struttura."
+        },
+        {
+          "optionId": "db-0057-c",
+          "testo": "DROP TABLE",
+          "perche": "DROP TABLE elimina tutta la tabella."
+        },
+        {
+          "optionId": "db-0057-d",
+          "testo": "MODIFY",
+          "perche": "MODIFY da solo non è un comando SQL."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0058",
+      "rating": 700,
+      "domanda": "In MongoDB, quale metodo cerca i documenti di una collezione?",
+      "risposta_corretta": "find",
+      "spiegazione": "db.collezione.find({ … }) restituisce i documenti che rispettano il filtro.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0058-b",
+          "testo": "select",
+          "perche": "SELECT è SQL."
+        },
+        {
+          "optionId": "db-0058-c",
+          "testo": "search",
+          "perche": "search non è un metodo delle collezioni."
+        },
+        {
+          "optionId": "db-0058-d",
+          "testo": "get",
+          "perche": "get non è un metodo delle collezioni MongoDB."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0002",
       "rating": 750,
       "domanda": "Quale comando SQL aggiunge nuove righe a una tabella?",
@@ -361,6 +686,81 @@
           "perche": "MATCH non è l'operatore standard per questi modelli."
         }
       ]
+    },
+    {
+      "id": "db-0059",
+      "rating": 750,
+      "domanda": "Cosa restituisce SELECT COUNT(DISTINCT città) FROM studenti?",
+      "risposta_corretta": "Il numero di città diverse",
+      "spiegazione": "DISTINCT toglie i duplicati prima di contare.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0059-b",
+          "testo": "Il numero di studenti",
+          "perche": "Senza DISTINCT si conterebbero tutte le righe con la città."
+        },
+        {
+          "optionId": "db-0059-c",
+          "testo": "L'elenco delle città",
+          "perche": "L'elenco lo dà SELECT DISTINCT città, senza COUNT."
+        },
+        {
+          "optionId": "db-0059-d",
+          "testo": "La città più frequente",
+          "perche": "Non c'è nessun ordinamento per frequenza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0060",
+      "rating": 750,
+      "domanda": "Quale clausola SQL raggruppa le righe con lo stesso valore di un attributo?",
+      "risposta_corretta": "GROUP BY",
+      "spiegazione": "Con GROUP BY le funzioni di aggregazione si calcolano per ogni gruppo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0060-b",
+          "testo": "ORDER BY",
+          "perche": "ORDER BY ordina, non raggruppa."
+        },
+        {
+          "optionId": "db-0060-c",
+          "testo": "HAVING",
+          "perche": "HAVING filtra i gruppi già creati."
+        },
+        {
+          "optionId": "db-0060-d",
+          "testo": "DISTINCT",
+          "perche": "DISTINCT toglie i duplicati senza aggregare."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0100",
+      "rating": 750,
+      "domanda": "In SQL, cosa fa la clausola LIMIT 5 (in MySQL, PostgreSQL, SQLite)?",
+      "risposta_corretta": "Restituisce al massimo 5 righe",
+      "spiegazione": "Si usa spesso con ORDER BY, per esempio per i primi 5 risultati.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0100-b",
+          "testo": "Restituisce la quinta riga",
+          "perche": "Per saltare righe si usa OFFSET."
+        },
+        {
+          "optionId": "db-0100-c",
+          "testo": "Filtra le righe con valore minore di 5",
+          "perche": "Il filtro sui valori si fa con WHERE."
+        },
+        {
+          "optionId": "db-0100-d",
+          "testo": "Restituisce 5 colonne",
+          "perche": "LIMIT riguarda le righe, non le colonne."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0003",
@@ -411,6 +811,81 @@
       ]
     },
     {
+      "id": "db-0061",
+      "rating": 800,
+      "domanda": "Cosa succede inserendo in una tabella una riga con la stessa chiave primaria di una già presente?",
+      "risposta_corretta": "L'inserimento viene rifiutato",
+      "spiegazione": "La chiave primaria deve essere unica: il DBMS segnala la violazione del vincolo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0061-b",
+          "testo": "La riga vecchia viene sostituita",
+          "perche": "SQL standard non sovrascrive: serve un UPDATE."
+        },
+        {
+          "optionId": "db-0061-c",
+          "testo": "Le due righe convivono",
+          "perche": "Il vincolo di chiave primaria lo impedisce."
+        },
+        {
+          "optionId": "db-0061-d",
+          "testo": "La chiave viene cambiata da sola",
+          "perche": "Il DBMS non cambia le chiavi da solo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0062",
+      "rating": 800,
+      "domanda": "Cos'è una vista (VIEW) in SQL?",
+      "risposta_corretta": "Una tabella virtuale definita da una query",
+      "spiegazione": "La vista non contiene dati propri: il risultato si calcola dalla query quando la si usa.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0062-b",
+          "testo": "Una copia fisica di una tabella",
+          "perche": "Una copia salvata è una vista materializzata, non una vista normale."
+        },
+        {
+          "optionId": "db-0062-c",
+          "testo": "Un indice",
+          "perche": "L'indice velocizza le ricerche."
+        },
+        {
+          "optionId": "db-0062-d",
+          "testo": "Un utente con permessi di sola lettura",
+          "perche": "I permessi si gestiscono con GRANT."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0063",
+      "rating": 800,
+      "domanda": "Nel modello ER, cosa indica una cardinalità (0,1)?",
+      "risposta_corretta": "Partecipazione facoltativa, al massimo una volta",
+      "spiegazione": "L'entità può non partecipare all'associazione, o partecipare una volta sola.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0063-b",
+          "testo": "Partecipazione obbligatoria",
+          "perche": "Obbligatoria significa minimo 1."
+        },
+        {
+          "optionId": "db-0063-c",
+          "testo": "Molte partecipazioni",
+          "perche": "Molte si indicano con N come massimo."
+        },
+        {
+          "optionId": "db-0063-d",
+          "testo": "Nessuna partecipazione mai",
+          "perche": "Il massimo 1 permette una partecipazione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0004",
       "rating": 850,
       "domanda": "Cos'è una chiave primaria?",
@@ -457,6 +932,81 @@
           "perche": "La chiave si indica con un cerchio pieno o sottolineando l'attributo."
         }
       ]
+    },
+    {
+      "id": "db-0064",
+      "rating": 850,
+      "domanda": "Quale vincolo SQL impone che i valori di una colonna siano tutti diversi, senza essere chiave primaria?",
+      "risposta_corretta": "UNIQUE",
+      "spiegazione": "UNIQUE vieta i duplicati; a differenza della chiave primaria, ammette valori NULL.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0064-b",
+          "testo": "NOT NULL",
+          "perche": "NOT NULL vieta i valori mancanti, non i duplicati."
+        },
+        {
+          "optionId": "db-0064-c",
+          "testo": "CHECK",
+          "perche": "CHECK impone una condizione sul valore."
+        },
+        {
+          "optionId": "db-0064-d",
+          "testo": "DEFAULT",
+          "perche": "DEFAULT dà un valore predefinito."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0065",
+      "rating": 850,
+      "domanda": "Cosa fa ON DELETE CASCADE su una chiave esterna?",
+      "risposta_corretta": "Elimina le righe collegate quando si elimina la riga riferita",
+      "spiegazione": "Cancellando un cliente si cancellano anche i suoi ordini.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0065-b",
+          "testo": "Impedisce di eliminare la riga riferita",
+          "perche": "Questo è il comportamento di RESTRICT o NO ACTION."
+        },
+        {
+          "optionId": "db-0065-c",
+          "testo": "Mette NULL nelle righe collegate",
+          "perche": "Questo è ON DELETE SET NULL."
+        },
+        {
+          "optionId": "db-0065-d",
+          "testo": "Elimina tutta la tabella",
+          "perche": "Sono eliminate solo le righe collegate."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0066",
+      "rating": 850,
+      "domanda": "In MongoDB, cosa fa l'operatore $gt in un filtro?",
+      "risposta_corretta": "Seleziona i valori maggiori di quello dato",
+      "spiegazione": "{ voto: { $gt: 27 } } trova i documenti con voto maggiore di 27.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0066-b",
+          "testo": "Maggiore o uguale",
+          "perche": "Maggiore o uguale è $gte."
+        },
+        {
+          "optionId": "db-0066-c",
+          "testo": "Raggruppa i documenti",
+          "perche": "Raggruppare è $group nella pipeline."
+        },
+        {
+          "optionId": "db-0066-d",
+          "testo": "Minore di",
+          "perche": "Minore di è $lt."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0005",
@@ -531,6 +1081,81 @@
       ]
     },
     {
+      "id": "db-0067",
+      "rating": 900,
+      "domanda": "Cosa restituisce un CROSS JOIN tra una tabella di 3 righe e una di 4 righe?",
+      "risposta_corretta": "12 righe",
+      "spiegazione": "Il prodotto cartesiano accoppia ogni riga della prima con ogni riga della seconda: 3 · 4.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0067-b",
+          "testo": "7 righe",
+          "perche": "Le righe si moltiplicano."
+        },
+        {
+          "optionId": "db-0067-c",
+          "testo": "4 righe",
+          "perche": "Senza condizione non c'è nessun filtro."
+        },
+        {
+          "optionId": "db-0067-d",
+          "testo": "3 righe",
+          "perche": "Non è un LEFT JOIN."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0068",
+      "rating": 900,
+      "domanda": "Cosa fa una sottoquery nella clausola WHERE (es. WHERE voto > (SELECT AVG(voto) FROM esami))?",
+      "risposta_corretta": "Calcola un valore usato nel confronto",
+      "spiegazione": "Qui la sottoquery calcola la media e la query esterna tiene i voti sopra la media.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0068-b",
+          "testo": "Crea una tabella nuova",
+          "perche": "Una sottoquery non crea tabelle."
+        },
+        {
+          "optionId": "db-0068-c",
+          "testo": "Ordina il risultato",
+          "perche": "L'ordinamento si fa con ORDER BY."
+        },
+        {
+          "optionId": "db-0068-d",
+          "testo": "Non è permessa in SQL",
+          "perche": "Le sottoquery nel WHERE sono SQL standard."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0069",
+      "rating": 900,
+      "domanda": "Cosa garantisce la \"D\" dell'acronimo ACID?",
+      "risposta_corretta": "Durabilità: le modifiche confermate non si perdono",
+      "spiegazione": "Dopo il COMMIT i dati sopravvivono anche a un guasto (grazie al log).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0069-b",
+          "testo": "Distribuzione dei dati",
+          "perche": "ACID non parla di distribuzione."
+        },
+        {
+          "optionId": "db-0069-c",
+          "testo": "Disponibilità continua",
+          "perche": "La disponibilità è un concetto del teorema CAP."
+        },
+        {
+          "optionId": "db-0069-d",
+          "testo": "Dati senza duplicati",
+          "perche": "Non riguarda i duplicati."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0006",
       "rating": 950,
       "domanda": "Quale funzione di aggregazione SQL conta le righe?",
@@ -577,6 +1202,81 @@
           "perche": "Il prodotto cartesiano è il CROSS JOIN."
         }
       ]
+    },
+    {
+      "id": "db-0070",
+      "rating": 950,
+      "domanda": "Cosa garantisce la \"C\" dell'acronimo ACID?",
+      "risposta_corretta": "Consistenza: la transazione porta la base di dati da uno stato valido a un altro",
+      "spiegazione": "Alla fine della transazione tutti i vincoli di integrità sono rispettati.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0070-b",
+          "testo": "Concorrenza",
+          "perche": "La concorrenza la gestisce l'isolamento."
+        },
+        {
+          "optionId": "db-0070-c",
+          "testo": "Compressione dei dati",
+          "perche": "Non riguarda la compressione."
+        },
+        {
+          "optionId": "db-0070-d",
+          "testo": "Che le copie siano sempre uguali",
+          "perche": "Questa è la consistenza del teorema CAP, un concetto diverso."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0071",
+      "rating": 950,
+      "domanda": "Cosa fa ROLLBACK in una transazione?",
+      "risposta_corretta": "Annulla le modifiche non ancora confermate",
+      "spiegazione": "La base di dati torna allo stato di inizio transazione (o all'ultimo savepoint).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0071-b",
+          "testo": "Conferma le modifiche",
+          "perche": "Questo lo fa COMMIT."
+        },
+        {
+          "optionId": "db-0071-c",
+          "testo": "Elimina la tabella",
+          "perche": "Questo lo fa DROP TABLE."
+        },
+        {
+          "optionId": "db-0071-d",
+          "testo": "Ripete la transazione",
+          "perche": "Non la ripete: la annulla."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0072",
+      "rating": 950,
+      "domanda": "Cosa restituisce A RIGHT JOIN B?",
+      "risposta_corretta": "Tutte le righe di B, con quelle corrispondenti di A (o NULL)",
+      "spiegazione": "È il simmetrico del LEFT JOIN: si tengono tutte le righe della tabella di destra.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0072-b",
+          "testo": "Tutte le righe di A",
+          "perche": "Questo è il LEFT JOIN."
+        },
+        {
+          "optionId": "db-0072-c",
+          "testo": "Solo le righe con una corrispondenza",
+          "perche": "Questo è l'INNER JOIN."
+        },
+        {
+          "optionId": "db-0072-d",
+          "testo": "Tutte le righe di entrambe",
+          "perche": "Questo è il FULL OUTER JOIN."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0007",
@@ -651,6 +1351,81 @@
       ]
     },
     {
+      "id": "db-0073",
+      "rating": 1000,
+      "domanda": "Cosa restituisce SELECT COUNT(voto) se la colonna voto ha 10 righe di cui 3 NULL?",
+      "risposta_corretta": "7",
+      "spiegazione": "COUNT(colonna) conta solo i valori non NULL; COUNT(*) conterebbe 10.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0073-b",
+          "testo": "10",
+          "perche": "10 è il risultato di COUNT(*)."
+        },
+        {
+          "optionId": "db-0073-c",
+          "testo": "3",
+          "perche": "Si contano i valori presenti, non i NULL."
+        },
+        {
+          "optionId": "db-0073-d",
+          "testo": "NULL",
+          "perche": "COUNT non restituisce mai NULL."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0074",
+      "rating": 1000,
+      "domanda": "Quale operatore dell'algebra relazionale sceglie le righe che rispettano una condizione?",
+      "risposta_corretta": "Selezione (σ)",
+      "spiegazione": "σ_condizione(R) tiene solo le tuple che soddisfano la condizione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0074-b",
+          "testo": "Proiezione (π)",
+          "perche": "La proiezione sceglie le colonne."
+        },
+        {
+          "optionId": "db-0074-c",
+          "testo": "Join (⋈)",
+          "perche": "Il join combina due relazioni."
+        },
+        {
+          "optionId": "db-0074-d",
+          "testo": "Unione (∪)",
+          "perche": "L'unione mette insieme due relazioni compatibili."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0075",
+      "rating": 1000,
+      "domanda": "Cosa fa l'operatore UNION tra due SELECT?",
+      "risposta_corretta": "Unisce i risultati togliendo i duplicati",
+      "spiegazione": "Le due query devono avere colonne compatibili; UNION ALL tiene i duplicati.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0075-b",
+          "testo": "Fa un join tra le tabelle",
+          "perche": "UNION mette le righe una sotto l'altra, non affiancate."
+        },
+        {
+          "optionId": "db-0075-c",
+          "testo": "Restituisce le righe comuni",
+          "perche": "Le righe comuni le restituisce INTERSECT."
+        },
+        {
+          "optionId": "db-0075-d",
+          "testo": "Tiene anche i duplicati",
+          "perche": "Questo lo fa UNION ALL."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0008",
       "rating": 1050,
       "domanda": "Come si traduce nel modello relazionale un'associazione molti a molti (N:M)?",
@@ -697,6 +1472,56 @@
           "perche": "Gli indici non c'entrano con le proprietà delle transazioni."
         }
       ]
+    },
+    {
+      "id": "db-0076",
+      "rating": 1050,
+      "domanda": "Cosa fa EXISTS (sottoquery) in una condizione SQL?",
+      "risposta_corretta": "È vero se la sottoquery restituisce almeno una riga",
+      "spiegazione": "Spesso si usa con una sottoquery correlata alla query esterna.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0076-b",
+          "testo": "Controlla che una tabella esista",
+          "perche": "Non controlla l'esistenza di tabelle."
+        },
+        {
+          "optionId": "db-0076-c",
+          "testo": "Conta le righe della sottoquery",
+          "perche": "Non conta: dice solo se ce n'è almeno una."
+        },
+        {
+          "optionId": "db-0076-d",
+          "testo": "È vero se la sottoquery restituisce NULL",
+          "perche": "Non guarda i valori, solo se ci sono righe."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0077",
+      "rating": 1050,
+      "domanda": "Come si traduce nel modello relazionale un'associazione 1:N tra Dipartimento e Impiegato?",
+      "risposta_corretta": "Con una chiave esterna verso Dipartimento nella tabella Impiegato",
+      "spiegazione": "Ogni impiegato riferisce il suo unico dipartimento: non serve una tabella in più.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0077-b",
+          "testo": "Con una tabella ponte",
+          "perche": "La tabella ponte serve per le associazioni N:M."
+        },
+        {
+          "optionId": "db-0077-c",
+          "testo": "Con una chiave esterna verso Impiegato nella tabella Dipartimento",
+          "perche": "Un dipartimento ha molti impiegati: non basta una sola chiave esterna."
+        },
+        {
+          "optionId": "db-0077-d",
+          "testo": "Unendo le due tabelle in una",
+          "perche": "Creerebbe ridondanza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0009",
@@ -747,6 +1572,56 @@
       ]
     },
     {
+      "id": "db-0078",
+      "rating": 1100,
+      "domanda": "Quale indice usano di solito i DBMS relazionali per le ricerche per intervallo?",
+      "risposta_corretta": "B+ albero",
+      "spiegazione": "Le foglie sono ordinate e collegate: si trova l'inizio dell'intervallo e si scorre.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0078-b",
+          "testo": "Indice hash",
+          "perche": "L'hash va bene per le uguaglianze, non per gli intervalli."
+        },
+        {
+          "optionId": "db-0078-c",
+          "testo": "Lista concatenata",
+          "perche": "Sarebbe una scansione lineare."
+        },
+        {
+          "optionId": "db-0078-d",
+          "testo": "Nessun indice",
+          "perche": "Gli indici servono proprio a questo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0079",
+      "rating": 1100,
+      "domanda": "Cosa indica un attributo multivalore nel modello ER (es. più numeri di telefono)?",
+      "risposta_corretta": "Un attributo che può avere più valori per la stessa entità",
+      "spiegazione": "Nel modello relazionale diventa una tabella a parte, per rispettare la prima forma normale.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0079-b",
+          "testo": "Un attributo chiave",
+          "perche": "Una chiave identifica l'entità."
+        },
+        {
+          "optionId": "db-0079-c",
+          "testo": "Un attributo calcolato",
+          "perche": "Un attributo calcolato è un attributo derivato."
+        },
+        {
+          "optionId": "db-0079-d",
+          "testo": "Un attributo obbligatorio",
+          "perche": "Multivalore non vuol dire obbligatorio."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0010",
       "rating": 1150,
       "domanda": "Cosa restituisce un INNER JOIN tra due tabelle?",
@@ -795,6 +1670,56 @@
       ]
     },
     {
+      "id": "db-0080",
+      "rating": 1150,
+      "domanda": "Cosa si intende per lettura sporca (dirty read)?",
+      "risposta_corretta": "Leggere dati scritti da una transazione non ancora confermata",
+      "spiegazione": "Se quella transazione fa ROLLBACK, si è letto un valore che non è mai esistito.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0080-b",
+          "testo": "Leggere due volte valori diversi",
+          "perche": "Questa è la lettura non ripetibile."
+        },
+        {
+          "optionId": "db-0080-c",
+          "testo": "Vedere comparire righe nuove",
+          "perche": "Questo è il fenomeno delle righe fantasma."
+        },
+        {
+          "optionId": "db-0080-d",
+          "testo": "Leggere dati corrotti sul disco",
+          "perche": "Il problema riguarda la concorrenza, non il disco."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0081",
+      "rating": 1150,
+      "domanda": "Cosa garantisce il livello di isolamento SERIALIZABLE?",
+      "risposta_corretta": "Che l'esecuzione concorrente equivalga a una in serie",
+      "spiegazione": "Evita letture sporche, letture non ripetibili e fantasmi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0081-b",
+          "testo": "Che le transazioni girino davvero una alla volta",
+          "perche": "Possono girare insieme: conta che il risultato sia equivalente a una esecuzione in serie."
+        },
+        {
+          "optionId": "db-0081-c",
+          "testo": "Solo l'assenza di letture sporche",
+          "perche": "Questo è READ COMMITTED."
+        },
+        {
+          "optionId": "db-0081-d",
+          "testo": "Nessuna garanzia",
+          "perche": "È il livello più forte."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0039",
       "rating": 1200,
       "domanda": "Cosa restituisce SELECT AVG(voto) se alcuni voti sono NULL?",
@@ -817,6 +1742,56 @@
           "perche": "La query è valida: i NULL sono gestiti."
         }
       ]
+    },
+    {
+      "id": "db-0082",
+      "rating": 1200,
+      "domanda": "Cos'è una chiave candidata?",
+      "risposta_corretta": "Un insieme minimo di attributi che identifica ogni tupla",
+      "spiegazione": "Tra le chiavi candidate se ne sceglie una come chiave primaria.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0082-b",
+          "testo": "Qualunque insieme di attributi che contiene una chiave",
+          "perche": "Questa è una superchiave: la chiave candidata è minima."
+        },
+        {
+          "optionId": "db-0082-c",
+          "testo": "Una chiave esterna",
+          "perche": "La chiave esterna riferisce un'altra tabella."
+        },
+        {
+          "optionId": "db-0082-d",
+          "testo": "Un attributo senza duplicati per caso",
+          "perche": "Conta il vincolo dello schema, non i dati di un momento."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0083",
+      "rating": 1200,
+      "domanda": "Cosa produce SELECT corso, AVG(voto) FROM esami GROUP BY corso HAVING AVG(voto) > 25?",
+      "risposta_corretta": "La media dei voti dei soli corsi con media sopra 25",
+      "spiegazione": "GROUP BY calcola la media per corso, HAVING scarta i gruppi con media ≤ 25.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0083-b",
+          "testo": "Gli esami con voto sopra 25",
+          "perche": "Per filtrare i singoli esami si userebbe WHERE."
+        },
+        {
+          "optionId": "db-0083-c",
+          "testo": "Un errore: HAVING non accetta funzioni",
+          "perche": "HAVING serve proprio a filtrare sulle aggregazioni."
+        },
+        {
+          "optionId": "db-0083-d",
+          "testo": "La media di tutti i corsi",
+          "perche": "HAVING toglie i gruppi che non rispettano la condizione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0011",
@@ -867,6 +1842,56 @@
       ]
     },
     {
+      "id": "db-0084",
+      "rating": 1250,
+      "domanda": "Quando una relazione è in seconda forma normale (2NF)?",
+      "risposta_corretta": "In 1NF e senza dipendenze parziali dalla chiave",
+      "spiegazione": "Ogni attributo non chiave dipende da tutta la chiave, non da una sua parte.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0084-b",
+          "testo": "Senza dipendenze transitive",
+          "perche": "Questo è il requisito della 3NF."
+        },
+        {
+          "optionId": "db-0084-c",
+          "testo": "Con valori atomici",
+          "perche": "Questa è la 1NF."
+        },
+        {
+          "optionId": "db-0084-d",
+          "testo": "Con un solo attributo chiave",
+          "perche": "Una chiave semplice basta per la 2NF, ma non è la definizione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0085",
+      "rating": 1250,
+      "domanda": "Cosa calcola la chiusura X⁺ di un insieme di attributi X rispetto alle dipendenze funzionali?",
+      "risposta_corretta": "Tutti gli attributi determinati da X",
+      "spiegazione": "Se X⁺ contiene tutti gli attributi della relazione, X è una superchiave.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0085-b",
+          "testo": "Le chiavi esterne di X",
+          "perche": "Non riguarda le chiavi esterne."
+        },
+        {
+          "optionId": "db-0085-c",
+          "testo": "Gli attributi che determinano X",
+          "perche": "La chiusura segue le dipendenze da X in avanti."
+        },
+        {
+          "optionId": "db-0085-d",
+          "testo": "Le tuple con valori uguali su X",
+          "perche": "La chiusura si calcola sullo schema, non sui dati."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0012",
       "rating": 1300,
       "domanda": "Quale operatore dell'algebra relazionale sceglie le colonne di una relazione?",
@@ -913,6 +1938,56 @@
           "perche": "Le forme normali non riguardano i NULL."
         }
       ]
+    },
+    {
+      "id": "db-0086",
+      "rating": 1300,
+      "domanda": "Cosa fa l'operatore di divisione dell'algebra relazionale (R ÷ S)?",
+      "risposta_corretta": "Trova i valori di R legati a tutte le tuple di S",
+      "spiegazione": "Per esempio gli studenti che hanno superato tutti i corsi elencati in S.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0086-b",
+          "testo": "Divide i valori numerici",
+          "perche": "Non fa operazioni aritmetiche."
+        },
+        {
+          "optionId": "db-0086-c",
+          "testo": "Separa R in due tabelle",
+          "perche": "Questo è una decomposizione."
+        },
+        {
+          "optionId": "db-0086-d",
+          "testo": "Trova le tuple di R non presenti in S",
+          "perche": "Questa è la differenza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0087",
+      "rating": 1300,
+      "domanda": "Quale fenomeno descrive righe nuove che compaiono rieseguendo la stessa query nella transazione?",
+      "risposta_corretta": "Righe fantasma (phantom read)",
+      "spiegazione": "Un'altra transazione ha inserito righe che soddisfano la condizione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0087-b",
+          "testo": "Lettura sporca",
+          "perche": "La lettura sporca riguarda dati non confermati."
+        },
+        {
+          "optionId": "db-0087-c",
+          "testo": "Aggiornamento perso",
+          "perche": "L'aggiornamento perso riguarda due scritture sullo stesso dato."
+        },
+        {
+          "optionId": "db-0087-d",
+          "testo": "Deadlock",
+          "perche": "Il deadlock è un'attesa circolare tra transazioni."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0013",
@@ -963,6 +2038,56 @@
       ]
     },
     {
+      "id": "db-0088",
+      "rating": 1350,
+      "domanda": "Cos'è un deadlock tra transazioni?",
+      "risposta_corretta": "Due o più transazioni che aspettano a vicenda un lock",
+      "spiegazione": "Nessuna può proseguire: il DBMS ne annulla una per sbloccare le altre.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0088-b",
+          "testo": "Una transazione troppo lunga",
+          "perche": "Una transazione lunga non è per forza bloccata."
+        },
+        {
+          "optionId": "db-0088-c",
+          "testo": "Un errore di sintassi SQL",
+          "perche": "Il deadlock non c'entra con la sintassi."
+        },
+        {
+          "optionId": "db-0088-d",
+          "testo": "Una lettura sporca",
+          "perche": "La lettura sporca è un'anomalia diversa."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0089",
+      "rating": 1350,
+      "domanda": "Cosa fa un indice clustered (primario) rispetto a uno non clustered?",
+      "risposta_corretta": "Ordina fisicamente le righe della tabella secondo la chiave",
+      "spiegazione": "Ce n'è uno solo per tabella; gli indici non clustered puntano alle righe.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0089-b",
+          "testo": "Ce ne possono essere tanti per tabella",
+          "perche": "I dati si possono ordinare fisicamente in un solo modo."
+        },
+        {
+          "optionId": "db-0089-c",
+          "testo": "Non velocizza le ricerche",
+          "perche": "Velocizza molto le ricerche per intervallo."
+        },
+        {
+          "optionId": "db-0089-d",
+          "testo": "Si usa solo in MongoDB",
+          "perche": "Esiste in quasi tutti i DBMS relazionali."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0043",
       "rating": 1400,
       "domanda": "Cosa garantisce il protocollo di locking a due fasi (2PL)?",
@@ -985,6 +2110,56 @@
           "perche": "Una transazione può comunque fallire e fare ROLLBACK."
         }
       ]
+    },
+    {
+      "id": "db-0090",
+      "rating": 1400,
+      "domanda": "Cosa registra il write-ahead log (WAL) di un DBMS?",
+      "risposta_corretta": "Le modifiche prima che siano scritte nei file dei dati",
+      "spiegazione": "Dopo un guasto il log permette di rifare le transazioni confermate e annullare le altre.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0090-b",
+          "testo": "Le query più lente",
+          "perche": "Le query lente le registra lo slow query log."
+        },
+        {
+          "optionId": "db-0090-c",
+          "testo": "I login degli utenti",
+          "perche": "Questo è un log di accesso."
+        },
+        {
+          "optionId": "db-0090-d",
+          "testo": "Solo gli errori",
+          "perche": "Registra le modifiche, non solo gli errori."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0091",
+      "rating": 1400,
+      "domanda": "Cosa afferma il teorema CAP per i sistemi distribuiti?",
+      "risposta_corretta": "Con una partizione di rete non si hanno insieme consistenza e disponibilità",
+      "spiegazione": "Durante una partizione bisogna scegliere tra C (consistenza) e A (disponibilità).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0091-b",
+          "testo": "Si possono garantire sempre tutte e tre",
+          "perche": "Il teorema dice proprio che non si può."
+        },
+        {
+          "optionId": "db-0091-c",
+          "testo": "Riguarda le transazioni ACID",
+          "perche": "La C del CAP è diversa dalla C di ACID."
+        },
+        {
+          "optionId": "db-0091-d",
+          "testo": "Vale solo per MongoDB",
+          "perche": "Vale per ogni sistema distribuito."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0014",
@@ -1011,6 +2186,56 @@
       ]
     },
     {
+      "id": "db-0092",
+      "rating": 1450,
+      "domanda": "Quale protocollo di controllo della concorrenza dà a ogni transazione un'etichetta temporale?",
+      "risposta_corretta": "Timestamp ordering",
+      "spiegazione": "Le operazioni in conflitto si eseguono nell'ordine dei timestamp; quelle fuori ordine vengono annullate.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0092-b",
+          "testo": "Two-phase locking",
+          "perche": "Il 2PL usa i lock, non i timestamp."
+        },
+        {
+          "optionId": "db-0092-c",
+          "testo": "Write-ahead logging",
+          "perche": "Il WAL serve al ripristino dopo i guasti."
+        },
+        {
+          "optionId": "db-0092-d",
+          "testo": "Sharding",
+          "perche": "Lo sharding distribuisce i dati tra server."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0093",
+      "rating": 1450,
+      "domanda": "Cos'è lo sharding in una base di dati?",
+      "risposta_corretta": "La divisione dei dati tra più server secondo una chiave",
+      "spiegazione": "Ogni server (shard) tiene una parte delle righe o dei documenti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0093-b",
+          "testo": "La copia degli stessi dati su più server",
+          "perche": "Questa è la replica."
+        },
+        {
+          "optionId": "db-0093-c",
+          "testo": "La compressione delle tabelle",
+          "perche": "Lo sharding non comprime niente."
+        },
+        {
+          "optionId": "db-0093-d",
+          "testo": "La divisione di una tabella in colonne",
+          "perche": "Questa è una partizione verticale."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0044",
       "rating": 1500,
       "domanda": "In MongoDB, quale fase della pipeline di aggregazione raggruppa i documenti?",
@@ -1033,6 +2258,56 @@
           "perche": "$sort ordina i documenti."
         }
       ]
+    },
+    {
+      "id": "db-0094",
+      "rating": 1500,
+      "domanda": "In MongoDB, cosa fa la fase $lookup di una pipeline di aggregazione?",
+      "risposta_corretta": "Unisce documenti di un'altra collezione (simile a un left join)",
+      "spiegazione": "Aggiunge un array con i documenti dell'altra collezione che corrispondono.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0094-b",
+          "testo": "Filtra i documenti",
+          "perche": "Per filtrare si usa $match."
+        },
+        {
+          "optionId": "db-0094-c",
+          "testo": "Raggruppa i documenti",
+          "perche": "Per raggruppare si usa $group."
+        },
+        {
+          "optionId": "db-0094-d",
+          "testo": "Crea un indice",
+          "perche": "Gli indici si creano con createIndex."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0095",
+      "rating": 1500,
+      "domanda": "Quale forma normale garantisce sempre una decomposizione che preserva le dipendenze?",
+      "risposta_corretta": "Terza forma normale (3NF)",
+      "spiegazione": "In 3NF si può sempre decomporre senza perdita e preservando le dipendenze; in BCNF non sempre.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0095-b",
+          "testo": "BCNF",
+          "perche": "In BCNF a volte una dipendenza si perde."
+        },
+        {
+          "optionId": "db-0095-c",
+          "testo": "Prima forma normale",
+          "perche": "La 1NF riguarda solo l'atomicità dei valori."
+        },
+        {
+          "optionId": "db-0095-d",
+          "testo": "Nessuna",
+          "perche": "La 3NF lo garantisce."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "db-0015",
@@ -1059,6 +2334,31 @@
       ]
     },
     {
+      "id": "db-0096",
+      "rating": 1550,
+      "domanda": "Cosa fa il protocollo two-phase commit (2PC) in una transazione distribuita?",
+      "risposta_corretta": "Fa confermare o annullare la transazione a tutti i nodi insieme",
+      "spiegazione": "Il coordinatore chiede a tutti se sono pronti e poi decide per tutti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0096-b",
+          "testo": "Divide i lock in due fasi",
+          "perche": "Questo è il two-phase locking."
+        },
+        {
+          "optionId": "db-0096-c",
+          "testo": "Fa due copie dei dati",
+          "perche": "Non c'entra con la replica."
+        },
+        {
+          "optionId": "db-0096-d",
+          "testo": "Conferma i nodi uno alla volta",
+          "perche": "La decisione è unica per tutti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "db-0045",
       "rating": 1600,
       "domanda": "Cosa garantisce una decomposizione senza perdita (lossless join)?",
@@ -1081,6 +2381,81 @@
           "perche": "Gli attributi comuni servono proprio a ricostruire il join."
         }
       ]
+    },
+    {
+      "id": "db-0097",
+      "rating": 1600,
+      "domanda": "Cosa afferma la regola di Armstrong della transitività?",
+      "risposta_corretta": "Se X → Y e Y → Z allora X → Z",
+      "spiegazione": "È uno degli assiomi con cui si ricavano tutte le dipendenze implicate.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0097-b",
+          "testo": "Se X → Y allora Y → X",
+          "perche": "Le dipendenze funzionali non sono simmetriche."
+        },
+        {
+          "optionId": "db-0097-c",
+          "testo": "Se Y ⊆ X allora X → Y",
+          "perche": "Questa è la riflessività."
+        },
+        {
+          "optionId": "db-0097-d",
+          "testo": "Se X → Y allora XZ → YZ",
+          "perche": "Questo è l'aumento."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0098",
+      "rating": 1650,
+      "domanda": "Cosa garantisce MVCC (controllo di concorrenza multiversione)?",
+      "risposta_corretta": "Che le letture non blocchino le scritture",
+      "spiegazione": "Ogni transazione legge una versione coerente dei dati, mentre le altre scrivono versioni nuove.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0098-b",
+          "testo": "Che ci sia una sola versione dei dati",
+          "perche": "Si tengono più versioni insieme."
+        },
+        {
+          "optionId": "db-0098-c",
+          "testo": "Che non servano mai i lock",
+          "perche": "Le scritture in conflitto si coordinano comunque."
+        },
+        {
+          "optionId": "db-0098-d",
+          "testo": "Che i dati siano replicati",
+          "perche": "Le versioni stanno sullo stesso server."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "db-0099",
+      "rating": 1700,
+      "domanda": "Perché l'ottimizzatore di query preferisce eseguire prima le selezioni e poi i join?",
+      "risposta_corretta": "Le selezioni riducono le tuple da unire",
+      "spiegazione": "Spingere σ verso il basso nell'albero della query riduce il costo dei join.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "db-0099-b",
+          "testo": "Perché i join non si possono riordinare",
+          "perche": "Riordinare i join è una delle ottimizzazioni principali."
+        },
+        {
+          "optionId": "db-0099-c",
+          "testo": "Perché le selezioni usano meno CPU",
+          "perche": "Il guadagno viene dalle tuple in meno nei join."
+        },
+        {
+          "optionId": "db-0099-d",
+          "testo": "Non fa differenza",
+          "perche": "Può cambiare il costo di ordini di grandezza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     }
   ]
 }

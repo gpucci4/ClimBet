@@ -51,6 +51,56 @@
       ]
     },
     {
+      "id": "asd-0046",
+      "rating": 500,
+      "domanda": "In una pila (stack), quale elemento si toglie per primo?",
+      "risposta_corretta": "L'ultimo inserito",
+      "spiegazione": "La pila è LIFO: si toglie dalla cima, dove c'è l'ultimo elemento messo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0046-b",
+          "testo": "Il primo inserito",
+          "perche": "Il primo inserito esce per primo nella coda (FIFO)."
+        },
+        {
+          "optionId": "asd-0046-c",
+          "testo": "Il più piccolo",
+          "perche": "Questo succede in una coda con priorità (min-heap)."
+        },
+        {
+          "optionId": "asd-0046-d",
+          "testo": "Uno a caso",
+          "perche": "L'ordine è sempre fissato: LIFO."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0047",
+      "rating": 500,
+      "domanda": "Come si chiama il nodo in cima a un albero, che non ha padre?",
+      "risposta_corretta": "Radice",
+      "spiegazione": "La radice è l'unico nodo senza padre; da lì parte ogni cammino.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0047-b",
+          "testo": "Foglia",
+          "perche": "Le foglie sono i nodi senza figli."
+        },
+        {
+          "optionId": "asd-0047-c",
+          "testo": "Tronco",
+          "perche": "Tronco non è un termine usato per gli alberi."
+        },
+        {
+          "optionId": "asd-0047-d",
+          "testo": "Nodo interno",
+          "perche": "Un nodo interno ha almeno un figlio, ma può avere un padre."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0018",
       "rating": 550,
       "domanda": "In una coda (FIFO), quale elemento esce per primo?",
@@ -97,6 +147,56 @@
           "perche": "Ogni elemento va guardato almeno una volta: la metà non basta."
         }
       ]
+    },
+    {
+      "id": "asd-0048",
+      "rating": 550,
+      "domanda": "Quale operazione aggiunge un elemento in fondo a una coda?",
+      "risposta_corretta": "enqueue",
+      "spiegazione": "enqueue inserisce in fondo; dequeue toglie dalla testa.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0048-b",
+          "testo": "dequeue",
+          "perche": "dequeue toglie dalla testa."
+        },
+        {
+          "optionId": "asd-0048-c",
+          "testo": "pop",
+          "perche": "pop toglie dalla cima di una pila."
+        },
+        {
+          "optionId": "asd-0048-d",
+          "testo": "peek",
+          "perche": "peek legge l'elemento senza toglierlo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0049",
+      "rating": 550,
+      "domanda": "Quanti elementi visita la ricerca lineare, nel caso migliore, in un array di n elementi?",
+      "risposta_corretta": "1",
+      "spiegazione": "Nel caso migliore l'elemento cercato è il primo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0049-b",
+          "testo": "n",
+          "perche": "n è il caso peggiore."
+        },
+        {
+          "optionId": "asd-0049-c",
+          "testo": "n/2",
+          "perche": "n/2 è circa il caso medio."
+        },
+        {
+          "optionId": "asd-0049-d",
+          "testo": "log n",
+          "perche": "log n riguarda la ricerca binaria."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0020",
@@ -171,6 +271,81 @@
       ]
     },
     {
+      "id": "asd-0050",
+      "rating": 600,
+      "domanda": "Cosa rappresenta la complessità temporale di un algoritmo?",
+      "risposta_corretta": "Come cresce il numero di operazioni al crescere dell'input",
+      "spiegazione": "Si studia come cambia il costo quando l'input diventa grande, non il tempo esatto in secondi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0050-b",
+          "testo": "Il tempo esatto in secondi",
+          "perche": "Il tempo reale dipende dalla macchina; la complessità no."
+        },
+        {
+          "optionId": "asd-0050-c",
+          "testo": "La memoria occupata",
+          "perche": "Questa è la complessità spaziale."
+        },
+        {
+          "optionId": "asd-0050-d",
+          "testo": "Il numero di righe di codice",
+          "perche": "Programmi brevi possono essere molto costosi."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0051",
+      "rating": 600,
+      "domanda": "In un array di n elementi, quali sono gli indici validi (partendo da 0)?",
+      "risposta_corretta": "Da 0 a n − 1",
+      "spiegazione": "Il primo elemento ha indice 0, quindi l'ultimo ha indice n − 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0051-b",
+          "testo": "Da 1 a n",
+          "perche": "Si parte da 0 (come in C e Java)."
+        },
+        {
+          "optionId": "asd-0051-c",
+          "testo": "Da 0 a n",
+          "perche": "n è fuori dall'array: è l'errore off-by-one."
+        },
+        {
+          "optionId": "asd-0051-d",
+          "testo": "Da 1 a n − 1",
+          "perche": "Mancherebbe il primo elemento."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0052",
+      "rating": 600,
+      "domanda": "Cos'è un albero binario?",
+      "risposta_corretta": "Un albero in cui ogni nodo ha al massimo due figli",
+      "spiegazione": "I due figli si chiamano sinistro e destro.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0052-b",
+          "testo": "Un albero con esattamente due nodi",
+          "perche": "Binario riguarda il numero di figli, non di nodi."
+        },
+        {
+          "optionId": "asd-0052-c",
+          "testo": "Un albero che contiene solo 0 e 1",
+          "perche": "Binario non riguarda i valori."
+        },
+        {
+          "optionId": "asd-0052-d",
+          "testo": "Un albero con due radici",
+          "perche": "Un albero ha una sola radice."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0023",
       "rating": 650,
       "domanda": "Cosa fa l'operazione pop su una pila?",
@@ -241,6 +416,81 @@
           "perche": "Una lista ordinata è una sequenza, non ha archi."
         }
       ]
+    },
+    {
+      "id": "asd-0053",
+      "rating": 650,
+      "domanda": "Cosa significa che un grafo è orientato?",
+      "risposta_corretta": "Gli archi hanno una direzione",
+      "spiegazione": "Un arco va da un nodo a un altro: (u, v) è diverso da (v, u).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0053-b",
+          "testo": "I nodi sono ordinati",
+          "perche": "Orientato riguarda gli archi, non l'ordine dei nodi."
+        },
+        {
+          "optionId": "asd-0053-c",
+          "testo": "Il grafo non ha cicli",
+          "perche": "Un grafo orientato può avere cicli."
+        },
+        {
+          "optionId": "asd-0053-d",
+          "testo": "Gli archi hanno un peso",
+          "perche": "Questo è un grafo pesato."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0054",
+      "rating": 650,
+      "domanda": "Qual è la complessità per inserire un elemento in testa a una lista concatenata?",
+      "risposta_corretta": "O(1)",
+      "spiegazione": "Basta creare il nodo e collegarlo alla vecchia testa: nessuno scorrimento.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0054-b",
+          "testo": "O(n)",
+          "perche": "Inserire in testa a un array costa O(n), perché bisogna spostare tutti gli elementi."
+        },
+        {
+          "optionId": "asd-0054-c",
+          "testo": "O(log n)",
+          "perche": "Non c'è nessuna ricerca da fare."
+        },
+        {
+          "optionId": "asd-0054-d",
+          "testo": "O(n²)",
+          "perche": "Un singolo inserimento non costa così tanto."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0055",
+      "rating": 650,
+      "domanda": "Quale di questi algoritmi ordina un array?",
+      "risposta_corretta": "Insertion sort",
+      "spiegazione": "Insertion sort inserisce ogni elemento al suo posto nella parte già ordinata.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0055-b",
+          "testo": "Ricerca binaria",
+          "perche": "La ricerca binaria cerca un elemento in un array già ordinato."
+        },
+        {
+          "optionId": "asd-0055-c",
+          "testo": "Dijkstra",
+          "perche": "Dijkstra calcola i cammini minimi in un grafo."
+        },
+        {
+          "optionId": "asd-0055-d",
+          "testo": "BFS",
+          "perche": "BFS visita un grafo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0001",
@@ -315,6 +565,81 @@
       ]
     },
     {
+      "id": "asd-0056",
+      "rating": 700,
+      "domanda": "Qual è la complessità per accedere all'i-esimo elemento di una lista concatenata?",
+      "risposta_corretta": "O(n)",
+      "spiegazione": "Bisogna scorrere la lista dalla testa seguendo i collegamenti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0056-b",
+          "testo": "O(1)",
+          "perche": "L'accesso diretto per indice è degli array."
+        },
+        {
+          "optionId": "asd-0056-c",
+          "testo": "O(log n)",
+          "perche": "O(log n) è tipico degli alberi bilanciati."
+        },
+        {
+          "optionId": "asd-0056-d",
+          "testo": "O(n²)",
+          "perche": "Basta uno scorrimento."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0057",
+      "rating": 700,
+      "domanda": "Quanti nodi ha al massimo un albero binario di altezza 2 (radice a profondità 0)?",
+      "risposta_corretta": "7",
+      "spiegazione": "1 + 2 + 4 = 7: a ogni livello i nodi possono raddoppiare.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0057-b",
+          "testo": "4",
+          "perche": "4 sono le foglie dell'ultimo livello."
+        },
+        {
+          "optionId": "asd-0057-c",
+          "testo": "6",
+          "perche": "Bisogna contare anche la radice."
+        },
+        {
+          "optionId": "asd-0057-d",
+          "testo": "3",
+          "perche": "3 è il massimo per altezza 1."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0058",
+      "rating": 700,
+      "domanda": "Cos'è un cammino in un grafo?",
+      "risposta_corretta": "Una sequenza di nodi collegati da archi consecutivi",
+      "spiegazione": "Ogni nodo della sequenza è collegato al successivo da un arco.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0058-b",
+          "testo": "Un insieme qualsiasi di nodi",
+          "perche": "I nodi devono essere collegati da archi."
+        },
+        {
+          "optionId": "asd-0058-c",
+          "testo": "Un arco che torna sullo stesso nodo",
+          "perche": "Questo si chiama cappio."
+        },
+        {
+          "optionId": "asd-0058-d",
+          "testo": "L'arco più lungo",
+          "perche": "Un cammino può essere fatto di più archi."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0002",
       "rating": 750,
       "domanda": "Quale struttura dati segue la regola FIFO (First In, First Out)?",
@@ -361,6 +686,81 @@
           "perche": "Nessun ordinamento può essere O(log n): ogni elemento va guardato."
         }
       ]
+    },
+    {
+      "id": "asd-0059",
+      "rating": 750,
+      "domanda": "Qual è la complessità dell'insertion sort nel caso peggiore?",
+      "risposta_corretta": "O(n²)",
+      "spiegazione": "Con l'array in ordine inverso ogni elemento va spostato fino all'inizio.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0059-b",
+          "testo": "O(n)",
+          "perche": "O(n) è il caso migliore, con l'array già ordinato."
+        },
+        {
+          "optionId": "asd-0059-c",
+          "testo": "O(n log n)",
+          "perche": "Questa è la complessità del merge sort."
+        },
+        {
+          "optionId": "asd-0059-d",
+          "testo": "O(log n)",
+          "perche": "Ordinare richiede almeno di guardare tutti gli elementi."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0060",
+      "rating": 750,
+      "domanda": "Che cos'è un ciclo in un grafo?",
+      "risposta_corretta": "Un cammino che inizia e finisce nello stesso nodo",
+      "spiegazione": "Un ciclo torna al punto di partenza passando per almeno un arco.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0060-b",
+          "testo": "Un nodo senza archi",
+          "perche": "Questo è un nodo isolato."
+        },
+        {
+          "optionId": "asd-0060-c",
+          "testo": "Un ciclo for nel codice",
+          "perche": "Qui ciclo è un concetto dei grafi."
+        },
+        {
+          "optionId": "asd-0060-d",
+          "testo": "Un grafo con tutti gli archi possibili",
+          "perche": "Questo è un grafo completo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0099",
+      "rating": 750,
+      "domanda": "Cosa fa una funzione di hash in una tabella hash?",
+      "risposta_corretta": "Trasforma una chiave nell'indice di una cella",
+      "spiegazione": "Così si trova la cella di una chiave in tempo costante, senza scorrere la tabella.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0099-b",
+          "testo": "Ordina le chiavi",
+          "perche": "Una tabella hash non tiene le chiavi in ordine."
+        },
+        {
+          "optionId": "asd-0099-c",
+          "testo": "Cifra i dati per sicurezza",
+          "perche": "Qui l'hash serve a trovare la posizione, non a proteggere i dati."
+        },
+        {
+          "optionId": "asd-0099-d",
+          "testo": "Conta gli elementi",
+          "perche": "Non conta niente: calcola una posizione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0003",
@@ -411,6 +811,81 @@
       ]
     },
     {
+      "id": "asd-0061",
+      "rating": 800,
+      "domanda": "Qual è la complessità per inserire un elemento in un array ordinato mantenendolo ordinato?",
+      "risposta_corretta": "O(n)",
+      "spiegazione": "Il posto si trova anche in O(log n), ma poi bisogna spostare gli elementi successivi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0061-b",
+          "testo": "O(log n)",
+          "perche": "La ricerca è O(log n), ma lo spostamento costa O(n)."
+        },
+        {
+          "optionId": "asd-0061-c",
+          "testo": "O(1)",
+          "perche": "Inserire in mezzo richiede di spostare gli elementi."
+        },
+        {
+          "optionId": "asd-0061-d",
+          "testo": "O(n log n)",
+          "perche": "Non serve riordinare tutto l'array."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0062",
+      "rating": 800,
+      "domanda": "Cosa garantisce la proprietà di un albero binario di ricerca?",
+      "risposta_corretta": "A sinistra chiavi minori, a destra chiavi maggiori",
+      "spiegazione": "Per ogni nodo, il sottoalbero sinistro ha chiavi minori e quello destro maggiori.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0062-b",
+          "testo": "Il padre è maggiore di entrambi i figli",
+          "perche": "Questa è la proprietà di un max-heap."
+        },
+        {
+          "optionId": "asd-0062-c",
+          "testo": "L'albero è sempre bilanciato",
+          "perche": "Un albero binario di ricerca qualunque può essere sbilanciato."
+        },
+        {
+          "optionId": "asd-0062-d",
+          "testo": "Le foglie sono tutte allo stesso livello",
+          "perche": "Questo vale per gli alberi perfetti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0063",
+      "rating": 800,
+      "domanda": "Qual è la complessità di trovare il minimo in un array non ordinato di n elementi?",
+      "risposta_corretta": "O(n)",
+      "spiegazione": "Bisogna guardare ogni elemento almeno una volta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0063-b",
+          "testo": "O(1)",
+          "perche": "In un array ordinato il minimo è il primo elemento."
+        },
+        {
+          "optionId": "asd-0063-c",
+          "testo": "O(log n)",
+          "perche": "La ricerca binaria richiede un array ordinato."
+        },
+        {
+          "optionId": "asd-0063-d",
+          "testo": "O(n²)",
+          "perche": "Basta un solo passaggio."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0004",
       "rating": 850,
       "domanda": "Qual è la complessità della ricerca binaria su un array ordinato di n elementi?",
@@ -457,6 +932,81 @@
           "perche": "La ricorsione non c'entra: merge sort è ricorsivo e stabile."
         }
       ]
+    },
+    {
+      "id": "asd-0064",
+      "rating": 850,
+      "domanda": "Cos'è un algoritmo ricorsivo?",
+      "risposta_corretta": "Un algoritmo che chiama sé stesso su un problema più piccolo",
+      "spiegazione": "Serve un caso base che si risolve direttamente, altrimenti la ricorsione non finisce.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0064-b",
+          "testo": "Un algoritmo che usa solo cicli",
+          "perche": "Questo è un algoritmo iterativo."
+        },
+        {
+          "optionId": "asd-0064-c",
+          "testo": "Un algoritmo che non termina mai",
+          "perche": "Con un caso base la ricorsione termina."
+        },
+        {
+          "optionId": "asd-0064-d",
+          "testo": "Un algoritmo che ripete lo stesso input",
+          "perche": "Ogni chiamata lavora su un problema più piccolo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0065",
+      "rating": 850,
+      "domanda": "Quante volte, al massimo, la ricerca binaria dimezza un array di 1024 elementi?",
+      "risposta_corretta": "10",
+      "spiegazione": "1024 = 2¹⁰: dopo 10 dimezzamenti resta un solo elemento.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0065-b",
+          "testo": "512",
+          "perche": "512 è la metà di 1024, cioè dopo un solo passo."
+        },
+        {
+          "optionId": "asd-0065-c",
+          "testo": "1024",
+          "perche": "1024 confronti sono quelli della ricerca lineare."
+        },
+        {
+          "optionId": "asd-0065-d",
+          "testo": "32",
+          "perche": "32 è √1024."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0066",
+      "rating": 850,
+      "domanda": "Cosa contiene una matrice di adiacenza di un grafo con n nodi?",
+      "risposta_corretta": "Una tabella n × n che indica se c'è un arco tra i nodi i e j",
+      "spiegazione": "La cella (i, j) vale 1 (o il peso) se esiste l'arco da i a j.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0066-b",
+          "testo": "Per ogni nodo, la lista dei vicini",
+          "perche": "Questa è la lista di adiacenza."
+        },
+        {
+          "optionId": "asd-0066-c",
+          "testo": "Solo i pesi dei nodi",
+          "perche": "Riguarda gli archi, non i nodi."
+        },
+        {
+          "optionId": "asd-0066-d",
+          "testo": "Una tabella n × 2",
+          "perche": "Servono n righe e n colonne."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0005",
@@ -531,6 +1081,81 @@
       ]
     },
     {
+      "id": "asd-0067",
+      "rating": 900,
+      "domanda": "Quanto spazio occupa una matrice di adiacenza per un grafo con V nodi?",
+      "risposta_corretta": "O(V²)",
+      "spiegazione": "Ha una cella per ogni coppia di nodi, anche se gli archi sono pochi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0067-b",
+          "testo": "O(V + E)",
+          "perche": "O(V + E) è lo spazio delle liste di adiacenza."
+        },
+        {
+          "optionId": "asd-0067-c",
+          "testo": "O(V)",
+          "perche": "Servono le celle per tutte le coppie."
+        },
+        {
+          "optionId": "asd-0067-d",
+          "testo": "O(E)",
+          "perche": "Lo spazio non dipende da quanti archi ci sono."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0068",
+      "rating": 900,
+      "domanda": "Cosa fa l'algoritmo di partizione del quicksort?",
+      "risposta_corretta": "Divide l'array in elementi minori e maggiori del pivot",
+      "spiegazione": "Dopo la partizione il pivot è al suo posto definitivo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0068-b",
+          "testo": "Divide l'array a metà esatta",
+          "perche": "Il merge sort divide a metà; il quicksort divide attorno al pivot."
+        },
+        {
+          "optionId": "asd-0068-c",
+          "testo": "Fonde due array ordinati",
+          "perche": "Fondere due array ordinati è il passo di merge."
+        },
+        {
+          "optionId": "asd-0068-d",
+          "testo": "Trova il minimo",
+          "perche": "Non cerca il minimo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0069",
+      "rating": 900,
+      "domanda": "Qual è il costo dell'operazione push su una pila implementata con una lista concatenata?",
+      "risposta_corretta": "O(1)",
+      "spiegazione": "Si inserisce in testa alla lista, che fa da cima della pila.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0069-b",
+          "testo": "O(n)",
+          "perche": "Non serve scorrere la lista: si lavora in testa."
+        },
+        {
+          "optionId": "asd-0069-c",
+          "testo": "O(log n)",
+          "perche": "Non c'è nessuna ricerca."
+        },
+        {
+          "optionId": "asd-0069-d",
+          "testo": "Dipende dal valore inserito",
+          "perche": "Il costo non dipende dal valore."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0006",
       "rating": 950,
       "domanda": "Qual è la complessità dell'accesso a un elemento di un array tramite indice?",
@@ -577,6 +1202,56 @@
           "perche": "La tabella hash può segnare i nodi visitati, ma non decide l'ordine della visita."
         }
       ]
+    },
+    {
+      "id": "asd-0070",
+      "rating": 950,
+      "domanda": "Qual è il costo di estrarre il massimo da un max-heap di n elementi?",
+      "risposta_corretta": "O(log n)",
+      "spiegazione": "Si toglie la radice, si mette l'ultimo elemento in cima e lo si fa scendere (heapify).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0070-b",
+          "testo": "O(1)",
+          "perche": "Leggere il massimo costa O(1), toglierlo no."
+        },
+        {
+          "optionId": "asd-0070-c",
+          "testo": "O(n)",
+          "perche": "Non serve guardare tutti gli elementi."
+        },
+        {
+          "optionId": "asd-0070-d",
+          "testo": "O(n log n)",
+          "perche": "O(n log n) è il costo dell'heapsort completo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0071",
+      "rating": 950,
+      "domanda": "Cosa fa la visita in ampiezza (BFS) di un grafo?",
+      "risposta_corretta": "Visita i nodi per livelli di distanza dalla sorgente",
+      "spiegazione": "Prima i vicini della sorgente, poi i vicini dei vicini, usando una coda.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0071-b",
+          "testo": "Va il più lontano possibile prima di tornare indietro",
+          "perche": "Questa è la visita in profondità (DFS)."
+        },
+        {
+          "optionId": "asd-0071-c",
+          "testo": "Visita i nodi in ordine di peso",
+          "perche": "Questo assomiglia a Dijkstra."
+        },
+        {
+          "optionId": "asd-0071-d",
+          "testo": "Visita solo le foglie",
+          "perche": "Visita tutti i nodi raggiungibili."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0007",
@@ -651,6 +1326,81 @@
       ]
     },
     {
+      "id": "asd-0072",
+      "rating": 1000,
+      "domanda": "Qual è la complessità della BFS su un grafo con V nodi ed E archi (liste di adiacenza)?",
+      "risposta_corretta": "O(V + E)",
+      "spiegazione": "Ogni nodo entra in coda una volta e ogni arco si guarda un numero costante di volte.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0072-b",
+          "testo": "O(V²)",
+          "perche": "O(V²) vale con la matrice di adiacenza."
+        },
+        {
+          "optionId": "asd-0072-c",
+          "testo": "O(V·E)",
+          "perche": "I costi si sommano, non si moltiplicano."
+        },
+        {
+          "optionId": "asd-0072-d",
+          "testo": "O(E log V)",
+          "perche": "Questa è la complessità di Dijkstra con heap."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0073",
+      "rating": 1000,
+      "domanda": "Qual è la complessità dell'heapsort nel caso peggiore?",
+      "risposta_corretta": "O(n log n)",
+      "spiegazione": "La costruzione dell'heap costa O(n), poi n estrazioni costano O(log n) ciascuna.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0073-b",
+          "testo": "O(n²)",
+          "perche": "O(n²) è il caso peggiore del quicksort."
+        },
+        {
+          "optionId": "asd-0073-c",
+          "testo": "O(n)",
+          "perche": "O(n) è solo la costruzione dell'heap."
+        },
+        {
+          "optionId": "asd-0073-d",
+          "testo": "O(log n)",
+          "perche": "O(log n) è una singola estrazione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0074",
+      "rating": 1000,
+      "domanda": "Cosa è un ordinamento topologico di un grafo orientato aciclico?",
+      "risposta_corretta": "Un ordine dei nodi in cui ogni arco va da un nodo a uno successivo",
+      "spiegazione": "Se c'è l'arco u → v, u viene prima di v; esiste solo se il grafo non ha cicli.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0074-b",
+          "testo": "Un ordine dei nodi per numero di archi",
+          "perche": "Non conta il grado dei nodi."
+        },
+        {
+          "optionId": "asd-0074-c",
+          "testo": "Un ordine per distanza dalla radice",
+          "perche": "Questo è l'ordine della BFS."
+        },
+        {
+          "optionId": "asd-0074-d",
+          "testo": "Un ordine valido anche con i cicli",
+          "perche": "Con un ciclo nessun ordine soddisfa tutti gli archi."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0008",
       "rating": 1050,
       "domanda": "Qual è la complessità del merge sort nel caso peggiore?",
@@ -697,6 +1447,56 @@
           "perche": "n(n − 1)/2 sono gli archi di un grafo completo."
         }
       ]
+    },
+    {
+      "id": "asd-0075",
+      "rating": 1050,
+      "domanda": "Qual è la complessità del counting sort su n interi compresi tra 0 e k?",
+      "risposta_corretta": "O(n + k)",
+      "spiegazione": "Conta le occorrenze di ogni valore (array di k elementi) e poi le riscrive in ordine.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0075-b",
+          "testo": "O(n log n)",
+          "perche": "Il counting sort non confronta elementi: il limite Ω(n log n) non vale."
+        },
+        {
+          "optionId": "asd-0075-c",
+          "testo": "O(n·k)",
+          "perche": "I due passaggi si sommano."
+        },
+        {
+          "optionId": "asd-0075-d",
+          "testo": "O(k²)",
+          "perche": "Non c'è un doppio ciclo su k."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0076",
+      "rating": 1050,
+      "domanda": "In una tabella hash con concatenamento, cosa si fa in caso di collisione?",
+      "risposta_corretta": "Si mette l'elemento nella lista della stessa cella",
+      "spiegazione": "Ogni cella contiene una lista di tutti gli elementi con quello hash.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0076-b",
+          "testo": "Si cerca la prossima cella libera",
+          "perche": "Questo è l'indirizzamento aperto."
+        },
+        {
+          "optionId": "asd-0076-c",
+          "testo": "Si scarta il nuovo elemento",
+          "perche": "Nessun elemento viene perso."
+        },
+        {
+          "optionId": "asd-0076-d",
+          "testo": "Si raddoppia sempre la tabella",
+          "perche": "Il ridimensionamento dipende dal fattore di carico, non da ogni collisione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0009",
@@ -747,6 +1547,81 @@
       ]
     },
     {
+      "id": "asd-0077",
+      "rating": 1100,
+      "domanda": "Qual è il costo medio di una ricerca in una tabella hash con fattore di carico α (concatenamento)?",
+      "risposta_corretta": "O(1 + α)",
+      "spiegazione": "Si calcola l'hash (O(1)) e si scorre una lista di lunghezza media α.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0077-b",
+          "testo": "O(α²)",
+          "perche": "Le liste si scorrono una volta sola."
+        },
+        {
+          "optionId": "asd-0077-c",
+          "testo": "O(log n)",
+          "perche": "O(log n) è tipico degli alberi bilanciati."
+        },
+        {
+          "optionId": "asd-0077-d",
+          "testo": "O(n)",
+          "perche": "O(n) è il caso peggiore, con tutti gli elementi in una sola cella."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0078",
+      "rating": 1100,
+      "domanda": "Cosa calcola l'algoritmo di Dijkstra?",
+      "risposta_corretta": "I cammini minimi da una sorgente con pesi non negativi",
+      "spiegazione": "Estrae ogni volta il nodo più vicino ancora da sistemare e aggiorna le distanze dei vicini.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0078-b",
+          "testo": "Un albero ricoprente minimo",
+          "perche": "Questo lo fanno Kruskal e Prim."
+        },
+        {
+          "optionId": "asd-0078-c",
+          "testo": "I cammini minimi anche con pesi negativi",
+          "perche": "Con pesi negativi serve Bellman-Ford."
+        },
+        {
+          "optionId": "asd-0078-d",
+          "testo": "L'ordinamento topologico",
+          "perche": "Questo si fa con una DFS."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0100",
+      "rating": 1100,
+      "domanda": "Qual è la complessità della visita in profondità (DFS) su V nodi ed E archi, con liste di adiacenza?",
+      "risposta_corretta": "O(V + E)",
+      "spiegazione": "Ogni nodo si visita una volta e ogni arco si esamina un numero costante di volte, come nella BFS.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0100-b",
+          "testo": "O(V²)",
+          "perche": "O(V²) vale con la matrice di adiacenza."
+        },
+        {
+          "optionId": "asd-0100-c",
+          "testo": "O(V·E)",
+          "perche": "I costi di nodi e archi si sommano."
+        },
+        {
+          "optionId": "asd-0100-d",
+          "testo": "O(log V)",
+          "perche": "Bisogna visitare tutti i nodi raggiungibili."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0010",
       "rating": 1150,
       "domanda": "Quale visita di un albero binario di ricerca restituisce le chiavi in ordine crescente?",
@@ -793,6 +1668,56 @@
           "perche": "Bellman-Ford trova i cammini minimi, anche con pesi negativi."
         }
       ]
+    },
+    {
+      "id": "asd-0079",
+      "rating": 1150,
+      "domanda": "Quale algoritmo trova i cammini minimi da una sorgente anche con archi di peso negativo?",
+      "risposta_corretta": "Bellman-Ford",
+      "spiegazione": "Rilassa tutti gli archi V − 1 volte e riconosce i cicli negativi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0079-b",
+          "testo": "Dijkstra",
+          "perche": "Dijkstra non funziona con pesi negativi."
+        },
+        {
+          "optionId": "asd-0079-c",
+          "testo": "Kruskal",
+          "perche": "Kruskal trova un albero ricoprente minimo."
+        },
+        {
+          "optionId": "asd-0079-d",
+          "testo": "BFS",
+          "perche": "La BFS trova cammini minimi solo con archi tutti di peso uguale."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0080",
+      "rating": 1150,
+      "domanda": "Qual è la complessità di Bellman-Ford su un grafo con V nodi ed E archi?",
+      "risposta_corretta": "O(V·E)",
+      "spiegazione": "V − 1 passate, e in ogni passata si rilassano tutti gli E archi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0080-b",
+          "testo": "O(V + E)",
+          "perche": "O(V + E) è il costo di una visita."
+        },
+        {
+          "optionId": "asd-0080-c",
+          "testo": "O(E log V)",
+          "perche": "Questo è Dijkstra con heap."
+        },
+        {
+          "optionId": "asd-0080-d",
+          "testo": "O(V³)",
+          "perche": "O(V³) è Floyd-Warshall."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0011",
@@ -843,6 +1768,56 @@
       ]
     },
     {
+      "id": "asd-0081",
+      "rating": 1200,
+      "domanda": "Cosa calcola l'algoritmo di Floyd-Warshall?",
+      "risposta_corretta": "I cammini minimi tra tutte le coppie di nodi",
+      "spiegazione": "Programmazione dinamica: prova ogni nodo come tappa intermedia, in O(V³).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0081-b",
+          "testo": "I cammini minimi da una sola sorgente",
+          "perche": "Da una sola sorgente si usano Dijkstra o Bellman-Ford."
+        },
+        {
+          "optionId": "asd-0081-c",
+          "testo": "Il flusso massimo",
+          "perche": "Il flusso massimo lo calcola Ford-Fulkerson."
+        },
+        {
+          "optionId": "asd-0081-d",
+          "testo": "Un albero ricoprente minimo",
+          "perche": "Per l'albero ricoprente servono Kruskal o Prim."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0082",
+      "rating": 1200,
+      "domanda": "Quale strategia usa l'algoritmo di Kruskal?",
+      "risposta_corretta": "Greedy: aggiunge gli archi dal più leggero, se non formano cicli",
+      "spiegazione": "Usa una struttura union-find per controllare in fretta i cicli.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0082-b",
+          "testo": "Divide et impera",
+          "perche": "Kruskal non divide il problema in sottoproblemi."
+        },
+        {
+          "optionId": "asd-0082-c",
+          "testo": "Programmazione dinamica",
+          "perche": "Non salva soluzioni di sottoproblemi."
+        },
+        {
+          "optionId": "asd-0082-d",
+          "testo": "Backtracking",
+          "perche": "Non torna mai indietro sulle scelte."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0012",
       "rating": 1250,
       "domanda": "Qual è il costo della ricerca in un albero binario di ricerca non bilanciato, nel caso peggiore?",
@@ -889,6 +1864,56 @@
           "perche": "Il backtracking esplora le scelte e torna indietro, senza memorizzare."
         }
       ]
+    },
+    {
+      "id": "asd-0083",
+      "rating": 1250,
+      "domanda": "Qual è il caso peggiore del quicksort con pivot sempre il primo elemento?",
+      "risposta_corretta": "Un array già ordinato",
+      "spiegazione": "Ogni partizione lascia un lato vuoto: n livelli di ricorsione, O(n²).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0083-b",
+          "testo": "Un array casuale",
+          "perche": "Con un array casuale il costo atteso è O(n log n)."
+        },
+        {
+          "optionId": "asd-0083-c",
+          "testo": "Un array con tutti gli elementi diversi",
+          "perche": "Contano l'ordine e il pivot, non l'unicità."
+        },
+        {
+          "optionId": "asd-0083-d",
+          "testo": "Un array di due elementi",
+          "perche": "Con due elementi il costo è minimo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0084",
+      "rating": 1250,
+      "domanda": "Quale problema risolve la programmazione dinamica nel calcolo di Fibonacci ricorsivo?",
+      "risposta_corretta": "Ricalcola gli stessi valori molte volte",
+      "spiegazione": "Memorizzando i risultati il costo passa da esponenziale a O(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0084-b",
+          "testo": "Usa troppa memoria",
+          "perche": "La versione ingenua usa poca memoria ma moltissimo tempo."
+        },
+        {
+          "optionId": "asd-0084-c",
+          "testo": "Dà risultati sbagliati",
+          "perche": "Il risultato è giusto, solo lentissimo."
+        },
+        {
+          "optionId": "asd-0084-d",
+          "testo": "Non termina",
+          "perche": "Termina, ma dopo un tempo esponenziale."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0013",
@@ -939,6 +1964,56 @@
       ]
     },
     {
+      "id": "asd-0085",
+      "rating": 1300,
+      "domanda": "Qual è la complessità dell'algoritmo di Prim con heap binario, su V nodi ed E archi?",
+      "risposta_corretta": "O(E log V)",
+      "spiegazione": "Ogni arco può causare un aggiornamento nell'heap, che costa O(log V).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0085-b",
+          "testo": "O(V + E)",
+          "perche": "Questa è la complessità di una visita."
+        },
+        {
+          "optionId": "asd-0085-c",
+          "testo": "O(V·E)",
+          "perche": "O(V·E) è Bellman-Ford."
+        },
+        {
+          "optionId": "asd-0085-d",
+          "testo": "O(V³)",
+          "perche": "O(V³) è Floyd-Warshall."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0086",
+      "rating": 1300,
+      "domanda": "Cosa fa l'operazione union-find find(x)?",
+      "risposta_corretta": "Restituisce il rappresentante dell'insieme di x",
+      "spiegazione": "Due elementi stanno nello stesso insieme se find restituisce lo stesso rappresentante.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0086-b",
+          "testo": "Cerca x in un array ordinato",
+          "perche": "Non è una ricerca in un array."
+        },
+        {
+          "optionId": "asd-0086-c",
+          "testo": "Unisce due insiemi",
+          "perche": "Unire due insiemi è l'operazione union."
+        },
+        {
+          "optionId": "asd-0086-d",
+          "testo": "Trova il cammino minimo verso x",
+          "perche": "Non riguarda i cammini."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0042",
       "rating": 1350,
       "domanda": "Quale relazione di ricorrenza descrive il merge sort?",
@@ -961,6 +2036,56 @@
           "perche": "2T(n − 1) + O(1) cresce in modo esponenziale (es. torre di Hanoi)."
         }
       ]
+    },
+    {
+      "id": "asd-0087",
+      "rating": 1350,
+      "domanda": "Qual è la soluzione della ricorrenza T(n) = T(n/2) + O(1)?",
+      "risposta_corretta": "O(log n)",
+      "spiegazione": "Il problema si dimezza a ogni passo con costo costante: è la ricorrenza della ricerca binaria.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0087-b",
+          "testo": "O(n)",
+          "perche": "O(n) si ha con 2T(n/2) + O(1)."
+        },
+        {
+          "optionId": "asd-0087-c",
+          "testo": "O(n log n)",
+          "perche": "O(n log n) è 2T(n/2) + O(n)."
+        },
+        {
+          "optionId": "asd-0087-d",
+          "testo": "O(1)",
+          "perche": "Ogni livello costa O(1) e ci sono log n livelli."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0088",
+      "rating": 1350,
+      "domanda": "Qual è l'altezza massima di un albero AVL con n nodi?",
+      "risposta_corretta": "O(log n)",
+      "spiegazione": "Le rotazioni mantengono le altezze dei sottoalberi entro 1 di differenza: l'altezza resta logaritmica.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0088-b",
+          "testo": "O(n)",
+          "perche": "O(n) è il caso peggiore di un albero non bilanciato."
+        },
+        {
+          "optionId": "asd-0088-c",
+          "testo": "O(1)",
+          "perche": "L'altezza cresce con n."
+        },
+        {
+          "optionId": "asd-0088-d",
+          "testo": "O(√n)",
+          "perche": "Il bilanciamento dà un'altezza logaritmica."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0043",
@@ -987,6 +2112,56 @@
       ]
     },
     {
+      "id": "asd-0089",
+      "rating": 1400,
+      "domanda": "Qual è la soluzione della ricorrenza T(n) = 4T(n/2) + O(n)?",
+      "risposta_corretta": "O(n²)",
+      "spiegazione": "Teorema master: a = 4, b = 2, n^(log₂4) = n² domina il termine O(n).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0089-b",
+          "testo": "O(n log n)",
+          "perche": "Varrebbe con a = 2."
+        },
+        {
+          "optionId": "asd-0089-c",
+          "testo": "O(n)",
+          "perche": "Il termine O(n) è dominato dalle 4 chiamate."
+        },
+        {
+          "optionId": "asd-0089-d",
+          "testo": "O(n² log n)",
+          "perche": "Il log compare solo quando i due termini sono uguali."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0090",
+      "rating": 1400,
+      "domanda": "Qual è il costo ammortizzato dell'inserimento in fondo a un array dinamico che raddoppia quando è pieno?",
+      "risposta_corretta": "O(1)",
+      "spiegazione": "I raddoppi costano O(n), ma sono abbastanza rari che, distribuiti, danno O(1) a inserimento.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0090-b",
+          "testo": "O(n)",
+          "perche": "O(n) è il costo del singolo inserimento che causa il raddoppio."
+        },
+        {
+          "optionId": "asd-0090-c",
+          "testo": "O(log n)",
+          "perche": "Il numero di raddoppi è log n, ma il costo per inserimento è costante."
+        },
+        {
+          "optionId": "asd-0090-d",
+          "testo": "O(n²)",
+          "perche": "Il costo totale di n inserimenti è O(n)."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0014",
       "rating": 1450,
       "domanda": "In quale caso l'algoritmo di Dijkstra può dare risultati sbagliati?",
@@ -1009,6 +2184,56 @@
           "perche": "I pesi zero non sono negativi: vanno bene."
         }
       ]
+    },
+    {
+      "id": "asd-0091",
+      "rating": 1450,
+      "domanda": "Cosa calcola l'algoritmo di Ford-Fulkerson?",
+      "risposta_corretta": "Il flusso massimo in una rete",
+      "spiegazione": "Cerca cammini aumentanti nella rete residua finché ce ne sono.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0091-b",
+          "testo": "I cammini minimi",
+          "perche": "I cammini minimi li calcolano Dijkstra e Bellman-Ford."
+        },
+        {
+          "optionId": "asd-0091-c",
+          "testo": "L'albero ricoprente minimo",
+          "perche": "L'albero ricoprente lo trovano Kruskal e Prim."
+        },
+        {
+          "optionId": "asd-0091-d",
+          "testo": "Le componenti fortemente connesse",
+          "perche": "Per le componenti fortemente connesse servono Tarjan o Kosaraju."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0092",
+      "rating": 1450,
+      "domanda": "Che cosa dice il teorema max-flow min-cut?",
+      "risposta_corretta": "Il flusso massimo è uguale alla capacità del taglio minimo",
+      "spiegazione": "Il valore del flusso massimo da s a t è uguale alla capacità minima di un taglio che separa s da t.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0092-b",
+          "testo": "Il flusso massimo è la somma di tutte le capacità",
+          "perche": "Il flusso è limitato dal taglio più stretto."
+        },
+        {
+          "optionId": "asd-0092-c",
+          "testo": "Il taglio minimo è sempre di un arco",
+          "perche": "Un taglio può contenere molti archi."
+        },
+        {
+          "optionId": "asd-0092-d",
+          "testo": "Flusso e taglio non sono legati",
+          "perche": "Sono uguali: è un caso di dualità."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "asd-0044",
@@ -1035,6 +2260,56 @@
       ]
     },
     {
+      "id": "asd-0093",
+      "rating": 1500,
+      "domanda": "Quale algoritmo trova le componenti fortemente connesse di un grafo orientato in O(V + E)?",
+      "risposta_corretta": "Tarjan (o Kosaraju)",
+      "spiegazione": "Entrambi usano visite in profondità.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0093-b",
+          "testo": "Dijkstra",
+          "perche": "Dijkstra calcola cammini minimi."
+        },
+        {
+          "optionId": "asd-0093-c",
+          "testo": "Prim",
+          "perche": "Prim trova un albero ricoprente minimo."
+        },
+        {
+          "optionId": "asd-0093-d",
+          "testo": "Floyd-Warshall",
+          "perche": "Floyd-Warshall costa O(V³) e calcola distanze."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0094",
+      "rating": 1500,
+      "domanda": "Qual è il costo di una ricerca in un B-albero di ordine t con n chiavi, contando gli accessi al disco?",
+      "risposta_corretta": "O(log_t n)",
+      "spiegazione": "Ogni nodo ha molti figli, quindi l'albero è basso: pochi accessi al disco.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0094-b",
+          "testo": "O(n)",
+          "perche": "O(n) è il costo di una lista."
+        },
+        {
+          "optionId": "asd-0094-c",
+          "testo": "O(t·n)",
+          "perche": "Non si guardano tutti i nodi."
+        },
+        {
+          "optionId": "asd-0094-d",
+          "testo": "O(1)",
+          "perche": "Servono tanti accessi quanti sono i livelli."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0015",
       "rating": 1550,
       "domanda": "Qual è il costo dell'inserimento di un elemento in un heap binario di n elementi, nel caso peggiore?",
@@ -1059,6 +2334,31 @@
       ]
     },
     {
+      "id": "asd-0095",
+      "rating": 1550,
+      "domanda": "Il problema dello zaino 0/1 con programmazione dinamica costa O(n·W). Perché non è polinomiale?",
+      "risposta_corretta": "W è un numero, e il suo valore cresce esponenzialmente con i bit dell'input",
+      "spiegazione": "È pseudo-polinomiale: polinomiale nel valore di W, non nella sua lunghezza in bit.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0095-b",
+          "testo": "Perché n è esponenziale",
+          "perche": "n è il numero di oggetti, una quantità normale dell'input."
+        },
+        {
+          "optionId": "asd-0095-c",
+          "testo": "Perché la programmazione dinamica è sempre esponenziale",
+          "perche": "Molti algoritmi di programmazione dinamica sono polinomiali."
+        },
+        {
+          "optionId": "asd-0095-d",
+          "testo": "In realtà è polinomiale",
+          "perche": "Conta la dimensione dell'input in bit."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "asd-0045",
       "rating": 1600,
       "domanda": "Cosa sostiene la congettura P ≠ NP?",
@@ -1081,6 +2381,81 @@
           "perche": "Ogni problema NP in P vorrebbe dire P = NP, il contrario della congettura."
         }
       ]
+    },
+    {
+      "id": "asd-0096",
+      "rating": 1600,
+      "domanda": "Cosa significa che un problema è NP-completo?",
+      "risposta_corretta": "Sta in NP e ogni problema NP si riduce a lui in tempo polinomiale",
+      "spiegazione": "Se uno solo si risolvesse in tempo polinomiale, allora P = NP.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0096-b",
+          "testo": "Non si può risolvere",
+          "perche": "I problemi NP-completi sono risolvibili, forse lentamente."
+        },
+        {
+          "optionId": "asd-0096-c",
+          "testo": "Si risolve in tempo polinomiale",
+          "perche": "Non si conosce un algoritmo polinomiale."
+        },
+        {
+          "optionId": "asd-0096-d",
+          "testo": "È più difficile di tutti i problemi decidibili",
+          "perche": "Esistono problemi decidibili molto più difficili."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0097",
+      "rating": 1650,
+      "domanda": "Quale di questi problemi è NP-completo?",
+      "risposta_corretta": "SAT (soddisfacibilità booleana)",
+      "spiegazione": "Per il teorema di Cook-Levin SAT è stato il primo problema NP-completo dimostrato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0097-b",
+          "testo": "Ordinare un array",
+          "perche": "Ordinare si fa in O(n log n)."
+        },
+        {
+          "optionId": "asd-0097-c",
+          "testo": "Cammino minimo con pesi positivi",
+          "perche": "Dijkstra lo risolve in tempo polinomiale."
+        },
+        {
+          "optionId": "asd-0097-d",
+          "testo": "Il problema della fermata",
+          "perche": "È indecidibile, non sta in NP."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "asd-0098",
+      "rating": 1700,
+      "domanda": "Cosa afferma l'indecidibilità del problema della fermata (halting problem)?",
+      "risposta_corretta": "Nessun algoritmo decide per ogni programma e input se termina",
+      "spiegazione": "Turing lo ha dimostrato con un argomento diagonale.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "asd-0098-b",
+          "testo": "Ogni programma prima o poi termina",
+          "perche": "Esistono programmi che non terminano."
+        },
+        {
+          "optionId": "asd-0098-c",
+          "testo": "Non si sa se P = NP",
+          "perche": "P = NP è una questione aperta, diversa."
+        },
+        {
+          "optionId": "asd-0098-d",
+          "testo": "Si decide in tempo esponenziale",
+          "perche": "Non è decidibile in nessun tempo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     }
   ]
 }

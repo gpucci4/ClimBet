@@ -18,6 +18,7 @@
     "timedOut": { "type": "boolean" },
     "phase": { "enum": ["calibration", "playing"] },
     "timeLimitMs": { "type": ["integer", "null"] },
-    "pressureLevel": { "type": ["integer", "null"] }
+    "pressureLevel": { "type": ["integer", "null"] },
+    "sessionCategory": { "type": "string", "description": "Solo nella modalità a materia singola: la materia scelta. L'engine sceglie domande solo di questa materia e usa i limiti di durata della modalità (10–25 domande di partita). Assente = modalità classica" }
   }
 }

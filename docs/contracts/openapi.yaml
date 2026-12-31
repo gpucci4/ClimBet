@@ -29,6 +29,13 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 30
+                category:
+                  type: [string, "null"]
+                  description: >-
+                    Modalità a materia singola: tutte le domande (tutorial compreso) di questa materia, una di
+                    GET /categories. Assente o null = modalità classica (tutte le materie). Materia inesistente →
+                    400 UNKNOWN_CATEGORY. La partita a materia singola dura da 10 a 25 domande dopo il tutorial
+                    (finisce prima se il livello è stabilito).
       responses:
         "201":
           description: Sessione creata
@@ -36,6 +43,24 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/SessionState" }
         "400": { $ref: "#/components/responses/BadRequest" }
+
+  /categories:
+    get:
+      operationId: listCategories
+      summary: Materie della banca domande, per scegliere la modalità prima della partita
+      responses:
+        "200":
+          description: Materie in ordine alfabetico
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [category, questions]
+                  properties:
+                    category: { type: string }
+                    questions: { type: integer, description: Domande disponibili in questa materia }
 
   /sessions/{sessionId}:
     get:
@@ -161,6 +186,9 @@ components:
         calibrationTotal: { type: integer, description: "Domande di calibrazione se l'engine è spento (6)" }
         calibrationMin: { type: integer, description: "Minimo di domande di calibrazione (5): l'engine può chiuderla da qui" }
         calibrationMax: { type: integer, description: "Massimo di domande di calibrazione (8): poi si passa comunque alla partita" }
+        category:
+          type: [string, "null"]
+          description: Materia della modalità a materia singola; null = modalità classica.
 
     ServedQuestion:
       type: object
@@ -250,17 +278,22 @@ components:
           minimum: 0
           maximum: 1
           description: >
-            Quota di risposte giuste **solo nella partita** (dopo il tutorial, che non fa punteggio); 0 se il
-            giocatore non ha risposto a nessuna domanda di partita. questionsAnswered invece conta tutte le risposte,
-            tutorial compreso.
+            Quota di risposte giuste su tutte le risposte date, **tutorial compreso** (stesse risposte contate da
+            questionsAnswered); 0 se il giocatore non ha risposto a nessuna domanda.
         finalBalance: { type: integer }
         endReason: { $ref: "#/components/schemas/EndReason" }
+        category:
+          type: [string, "null"]
+          description: >-
+            Materia della modalità a materia singola; null = modalità classica. Con una materia il rating è il
+            livello in quella materia e population confronta solo con le partite della stessa materia.
         categories:
           type: array
           description: >-
             Punti forti e deboli per materia, dai rating per materia dell'engine (sessions.categoryResults).
             Ordinate dalla più forte alla più debole, con le materie con poche risposte in fondo.
-            Assente se l'engine non ha dati (es. engine spento): in quel caso il frontend non mostra la sezione.
+            Assente se l'engine non ha dati (es. engine spento) e nella modalità a materia singola: in quel caso
+            il frontend non mostra la sezione.
           items:
             type: object
             required: [category, rating, answers, strength]
@@ -278,7 +311,7 @@ components:
                   rd = incertezza della materia in sessions.categoryResults).
         population:
           type: object
-          description: Dati per il grafico a campana con il punto del giocatore. Calcolati sugli altri giocatori (ultima partita di ciascuno, solo se ha finito la calibrazione); con meno di 5 partite valide è una distribuzione a priori (media 1000, dev. std 200).
+          description: Dati per il grafico a campana con il punto del giocatore. Calcolati sugli altri giocatori (ultima partita di ciascuno della stessa modalità, classica o stessa materia, solo se ha finito la calibrazione); con meno di 5 partite valide è una distribuzione a priori (media 1000, dev. std 200).
           required: [percentile, mean, stdDev, histogram]
           properties:
             percentile:
@@ -307,7 +340,7 @@ components:
 
   responses:
     BadRequest:
-      description: Richiesta non valida (es. STAKE_TOO_HIGH, STAKE_TOO_LOW, STAKE_NOT_MULTIPLE, UNKNOWN_OPTION)
+      description: Richiesta non valida (es. STAKE_TOO_HIGH, STAKE_TOO_LOW, STAKE_NOT_MULTIPLE, UNKNOWN_OPTION, UNKNOWN_CATEGORY)
       content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
     NotFound:
       description: Sessione non trovata

@@ -51,6 +51,56 @@
       ]
     },
     {
+      "id": "fis-0046",
+      "rating": 500,
+      "domanda": "Qual è l'unità di misura della tensione elettrica nel Sistema internazionale?",
+      "risposta_corretta": "Volt",
+      "spiegazione": "Il volt (V) misura la differenza di potenziale: 1 V = 1 J/C, un joule per ogni coulomb di carica.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0046-b",
+          "testo": "Ampere",
+          "perche": "L'ampere misura la corrente elettrica."
+        },
+        {
+          "optionId": "fis-0046-c",
+          "testo": "Ohm",
+          "perche": "L'ohm misura la resistenza."
+        },
+        {
+          "optionId": "fis-0046-d",
+          "testo": "Watt",
+          "perche": "Il watt misura la potenza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0047",
+      "rating": 500,
+      "domanda": "Qual è l'unità di misura della temperatura nel Sistema internazionale?",
+      "risposta_corretta": "Kelvin",
+      "spiegazione": "Il kelvin (K) è l'unità SI della temperatura; 0 K è lo zero assoluto.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0047-b",
+          "testo": "Grado Celsius",
+          "perche": "Il grado Celsius è molto usato, ma l'unità fondamentale SI è il kelvin."
+        },
+        {
+          "optionId": "fis-0047-c",
+          "testo": "Joule",
+          "perche": "Il joule misura l'energia (anche il calore), non la temperatura."
+        },
+        {
+          "optionId": "fis-0047-d",
+          "testo": "Grado Fahrenheit",
+          "perche": "Il Fahrenheit non fa parte del Sistema internazionale."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0018",
       "rating": 550,
       "domanda": "Qual è l'unità di misura della corrente elettrica nel Sistema internazionale?",
@@ -97,6 +147,56 @@
           "perche": "Hai diviso per 2 due volte (120 / 2 / 2)."
         }
       ]
+    },
+    {
+      "id": "fis-0048",
+      "rating": 550,
+      "domanda": "Un corpo percorre 100 m in 20 s a velocità costante: qual è la sua velocità?",
+      "risposta_corretta": "5 m/s",
+      "spiegazione": "Velocità = spazio / tempo = 100 m / 20 s = 5 m/s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0048-b",
+          "testo": "2000 m/s",
+          "perche": "Hai moltiplicato spazio e tempo: va diviso."
+        },
+        {
+          "optionId": "fis-0048-c",
+          "testo": "0,2 m/s",
+          "perche": "Hai fatto tempo diviso spazio."
+        },
+        {
+          "optionId": "fis-0048-d",
+          "testo": "120 m/s",
+          "perche": "Hai sommato spazio e tempo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0049",
+      "rating": 550,
+      "domanda": "Qual è l'unità di misura della massa nel Sistema internazionale?",
+      "risposta_corretta": "Chilogrammo",
+      "spiegazione": "Il chilogrammo (kg) è l'unità fondamentale della massa.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0049-b",
+          "testo": "Newton",
+          "perche": "Il newton misura la forza, quindi anche il peso, non la massa."
+        },
+        {
+          "optionId": "fis-0049-c",
+          "testo": "Grammo",
+          "perche": "Il grammo è un sottomultiplo: l'unità SI è il chilogrammo."
+        },
+        {
+          "optionId": "fis-0049-d",
+          "testo": "Litro",
+          "perche": "Il litro misura un volume."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0020",
@@ -171,6 +271,81 @@
       ]
     },
     {
+      "id": "fis-0050",
+      "rating": 600,
+      "domanda": "A cosa è uguale il lavoro di una forza costante F parallela allo spostamento s?",
+      "risposta_corretta": "F·s",
+      "spiegazione": "Il lavoro è forza per spostamento (con la forza nella direzione del moto).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0050-b",
+          "testo": "F/s",
+          "perche": "Il lavoro cresce con lo spostamento: è un prodotto."
+        },
+        {
+          "optionId": "fis-0050-c",
+          "testo": "F·s²",
+          "perche": "Lo spostamento compare alla prima potenza."
+        },
+        {
+          "optionId": "fis-0050-d",
+          "testo": "½·F·s",
+          "perche": "Il fattore ½ non c'entra: compare nell'energia cinetica."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0051",
+      "rating": 600,
+      "domanda": "Cosa succede alla corrente in un resistore se, a parità di resistenza, la tensione raddoppia?",
+      "risposta_corretta": "Raddoppia",
+      "spiegazione": "Per la legge di Ohm I = V/R: con R fissa la corrente è proporzionale alla tensione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0051-b",
+          "testo": "Si dimezza",
+          "perche": "La corrente è proporzionale a V, non inversamente."
+        },
+        {
+          "optionId": "fis-0051-c",
+          "testo": "Resta uguale",
+          "perche": "Con R fissa, I cambia insieme a V."
+        },
+        {
+          "optionId": "fis-0051-d",
+          "testo": "Quadruplica",
+          "perche": "Quadruplica la potenza (V²/R), non la corrente."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0052",
+      "rating": 600,
+      "domanda": "Quale di queste grandezze è vettoriale?",
+      "risposta_corretta": "La velocità",
+      "spiegazione": "La velocità ha un modulo, una direzione e un verso: è un vettore.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0052-b",
+          "testo": "La massa",
+          "perche": "La massa è uno scalare: ha solo un valore."
+        },
+        {
+          "optionId": "fis-0052-c",
+          "testo": "La temperatura",
+          "perche": "La temperatura è uno scalare."
+        },
+        {
+          "optionId": "fis-0052-d",
+          "testo": "L'energia",
+          "perche": "L'energia è uno scalare."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0023",
       "rating": 650,
       "domanda": "Come si chiama la grandezza che misura la variazione della velocità nel tempo?",
@@ -241,6 +416,81 @@
           "perche": "L'accelerazione diminuisce, non aumenta: con massa doppia si dimezza."
         }
       ]
+    },
+    {
+      "id": "fis-0053",
+      "rating": 650,
+      "domanda": "Cosa afferma il primo principio della dinamica (principio d'inerzia)?",
+      "risposta_corretta": "Senza forze un corpo resta fermo o in moto rettilineo uniforme",
+      "spiegazione": "Se la forza totale è nulla, la velocità del corpo non cambia.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0053-b",
+          "testo": "Ogni azione ha una reazione uguale e contraria",
+          "perche": "Questo è il terzo principio."
+        },
+        {
+          "optionId": "fis-0053-c",
+          "testo": "F = m·a",
+          "perche": "Questo è il secondo principio."
+        },
+        {
+          "optionId": "fis-0053-d",
+          "testo": "Senza forze un corpo si ferma",
+          "perche": "Si ferma solo per l'attrito, che è una forza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0054",
+      "rating": 650,
+      "domanda": "Che cosa misura un amperometro?",
+      "risposta_corretta": "La corrente elettrica",
+      "spiegazione": "L'amperometro si mette in serie al circuito e misura la corrente che lo attraversa.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0054-b",
+          "testo": "La tensione",
+          "perche": "La tensione la misura il voltmetro, in parallelo."
+        },
+        {
+          "optionId": "fis-0054-c",
+          "testo": "La resistenza",
+          "perche": "La resistenza la misura l'ohmmetro."
+        },
+        {
+          "optionId": "fis-0054-d",
+          "testo": "La potenza",
+          "perche": "La potenza la misura il wattmetro."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0055",
+      "rating": 650,
+      "domanda": "Un corpo di 2 kg è spinto da una forza di 10 N senza attrito: qual è la sua accelerazione?",
+      "risposta_corretta": "5 m/s²",
+      "spiegazione": "a = F/m = 10 N / 2 kg = 5 m/s².",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0055-b",
+          "testo": "20 m/s²",
+          "perche": "Hai moltiplicato forza e massa: a = F/m."
+        },
+        {
+          "optionId": "fis-0055-c",
+          "testo": "0,2 m/s²",
+          "perche": "Hai fatto m/F."
+        },
+        {
+          "optionId": "fis-0055-d",
+          "testo": "12 m/s²",
+          "perche": "Hai sommato forza e massa."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0001",
@@ -315,6 +565,81 @@
       ]
     },
     {
+      "id": "fis-0056",
+      "rating": 700,
+      "domanda": "Qual è la velocità del suono nell'aria a temperatura ambiente, circa?",
+      "risposta_corretta": "340 m/s",
+      "spiegazione": "Nell'aria a circa 20 °C il suono viaggia a circa 340 m/s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0056-b",
+          "testo": "3 × 10⁸ m/s",
+          "perche": "Questa è la velocità della luce."
+        },
+        {
+          "optionId": "fis-0056-c",
+          "testo": "34 m/s",
+          "perche": "È dieci volte troppo poco."
+        },
+        {
+          "optionId": "fis-0056-d",
+          "testo": "1500 m/s",
+          "perche": "Circa 1500 m/s è la velocità del suono nell'acqua."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0057",
+      "rating": 700,
+      "domanda": "Come si chiama la forza che si oppone al moto tra due superfici a contatto?",
+      "risposta_corretta": "Attrito",
+      "spiegazione": "L'attrito agisce tra superfici a contatto e si oppone al loro scorrimento relativo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0057-b",
+          "testo": "Forza peso",
+          "perche": "Il peso è l'attrazione gravitazionale verso la Terra."
+        },
+        {
+          "optionId": "fis-0057-c",
+          "testo": "Forza centripeta",
+          "perche": "La forza centripeta curva la traiettoria, non frena lo scorrimento."
+        },
+        {
+          "optionId": "fis-0057-d",
+          "testo": "Spinta di Archimede",
+          "perche": "La spinta di Archimede agisce sui corpi immersi in un fluido."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0058",
+      "rating": 700,
+      "domanda": "Quanta energia consuma in 2 ore una lampada da 100 W?",
+      "risposta_corretta": "0,2 kWh",
+      "spiegazione": "Energia = potenza × tempo = 100 W × 2 h = 200 Wh = 0,2 kWh.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0058-b",
+          "testo": "50 Wh",
+          "perche": "Hai diviso la potenza per il tempo."
+        },
+        {
+          "optionId": "fis-0058-c",
+          "testo": "200 kWh",
+          "perche": "200 Wh sono 0,2 kWh, non 200 kWh."
+        },
+        {
+          "optionId": "fis-0058-d",
+          "testo": "100 Wh",
+          "perche": "Le ore sono 2: l'energia raddoppia."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0002",
       "rating": 750,
       "domanda": "Come si scrive il secondo principio della dinamica?",
@@ -361,6 +686,81 @@
           "perche": "Il radiante misura un angolo."
         }
       ]
+    },
+    {
+      "id": "fis-0059",
+      "rating": 750,
+      "domanda": "Due resistori da 6 Ω in parallelo: qual è la resistenza equivalente?",
+      "risposta_corretta": "3 Ω",
+      "spiegazione": "In parallelo 1/R = 1/6 + 1/6 = 1/3, quindi R = 3 Ω.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0059-b",
+          "testo": "12 Ω",
+          "perche": "12 Ω è la resistenza in serie."
+        },
+        {
+          "optionId": "fis-0059-c",
+          "testo": "6 Ω",
+          "perche": "Aggiungendo un ramo in parallelo la resistenza scende."
+        },
+        {
+          "optionId": "fis-0059-d",
+          "testo": "36 Ω",
+          "perche": "Hai moltiplicato le resistenze senza dividere per la somma."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0060",
+      "rating": 750,
+      "domanda": "Cosa afferma il terzo principio della dinamica?",
+      "risposta_corretta": "A ogni azione corrisponde una reazione uguale e contraria",
+      "spiegazione": "Se A esercita una forza su B, B esercita su A una forza uguale e opposta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0060-b",
+          "testo": "F = m·a",
+          "perche": "Questo è il secondo principio."
+        },
+        {
+          "optionId": "fis-0060-c",
+          "testo": "L'energia si conserva",
+          "perche": "Questo è un principio di conservazione, non il terzo principio."
+        },
+        {
+          "optionId": "fis-0060-d",
+          "testo": "Le due forze si annullano sullo stesso corpo",
+          "perche": "Azione e reazione agiscono su corpi diversi: non si annullano."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0100",
+      "rating": 750,
+      "domanda": "Cosa succede alla corrente in un circuito in serie con una pila e due lampadine se si aggiunge una terza lampadina uguale in serie?",
+      "risposta_corretta": "Diminuisce",
+      "spiegazione": "La resistenza totale cresce (3R invece di 2R), quindi con la stessa tensione la corrente scende.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0100-b",
+          "testo": "Aumenta",
+          "perche": "Più resistenza in serie significa meno corrente."
+        },
+        {
+          "optionId": "fis-0100-c",
+          "testo": "Resta uguale",
+          "perche": "La pila fornisce una tensione fissa, non una corrente fissa."
+        },
+        {
+          "optionId": "fis-0100-d",
+          "testo": "Si annulla",
+          "perche": "Il circuito resta chiuso: la corrente continua a passare."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0003",
@@ -411,6 +811,81 @@
       ]
     },
     {
+      "id": "fis-0061",
+      "rating": 800,
+      "domanda": "Un corpo cade da fermo, senza attrito, per 3 s: quanto spazio percorre, circa?",
+      "risposta_corretta": "44 m",
+      "spiegazione": "s = ½·g·t² = ½ · 9,8 · 9 ≈ 44 m.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0061-b",
+          "testo": "29 m",
+          "perche": "29 m/s è la velocità dopo 3 s, non lo spazio."
+        },
+        {
+          "optionId": "fis-0061-c",
+          "testo": "88 m",
+          "perche": "Manca il fattore ½."
+        },
+        {
+          "optionId": "fis-0061-d",
+          "testo": "15 m",
+          "perche": "Il tempo va al quadrato."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0062",
+      "rating": 800,
+      "domanda": "Cosa afferma il principio di Archimede?",
+      "risposta_corretta": "Un corpo immerso riceve una spinta pari al peso del fluido spostato",
+      "spiegazione": "La spinta verso l'alto è uguale al peso del volume di fluido spostato dal corpo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0062-b",
+          "testo": "La pressione si trasmette uguale in tutte le direzioni",
+          "perche": "Questo è il principio di Pascal."
+        },
+        {
+          "optionId": "fis-0062-c",
+          "testo": "La spinta è uguale al peso del corpo",
+          "perche": "Sono uguali solo quando il corpo galleggia in equilibrio."
+        },
+        {
+          "optionId": "fis-0062-d",
+          "testo": "La pressione cresce con la profondità",
+          "perche": "Questa è la legge di Stevino."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0063",
+      "rating": 800,
+      "domanda": "Qual è la capacità equivalente di due condensatori uguali C in serie?",
+      "risposta_corretta": "C/2",
+      "spiegazione": "In serie si sommano gli inversi: 1/C_eq = 1/C + 1/C = 2/C.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0063-b",
+          "testo": "2C",
+          "perche": "2C è la capacità in parallelo."
+        },
+        {
+          "optionId": "fis-0063-c",
+          "testo": "C",
+          "perche": "Mettendone due in serie la capacità scende."
+        },
+        {
+          "optionId": "fis-0063-d",
+          "testo": "C²",
+          "perche": "Le capacità non si moltiplicano."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0004",
       "rating": 850,
       "domanda": "Come si scrive la legge di Ohm?",
@@ -457,6 +932,81 @@
           "perche": "Massa e velocità si moltiplicano, non si dividono."
         }
       ]
+    },
+    {
+      "id": "fis-0064",
+      "rating": 850,
+      "domanda": "Quanto vale la pressione idrostatica a 10 m di profondità in acqua (oltre a quella atmosferica), circa?",
+      "risposta_corretta": "1 × 10⁵ Pa",
+      "spiegazione": "p = ρ·g·h = 1000 · 9,8 · 10 ≈ 10⁵ Pa, circa un'atmosfera.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0064-b",
+          "testo": "1 × 10³ Pa",
+          "perche": "Manca il fattore g ≈ 10."
+        },
+        {
+          "optionId": "fis-0064-c",
+          "testo": "10 Pa",
+          "perche": "La densità dell'acqua è 1000 kg/m³."
+        },
+        {
+          "optionId": "fis-0064-d",
+          "testo": "1 × 10⁷ Pa",
+          "perche": "È cento volte troppo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0065",
+      "rating": 850,
+      "domanda": "Quanto vale l'impulso di una forza F costante applicata per un tempo Δt?",
+      "risposta_corretta": "F·Δt",
+      "spiegazione": "L'impulso è forza per tempo ed è uguale alla variazione della quantità di moto.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0065-b",
+          "testo": "F/Δt",
+          "perche": "L'impulso cresce col tempo: è un prodotto."
+        },
+        {
+          "optionId": "fis-0065-c",
+          "testo": "F·s",
+          "perche": "F·s è il lavoro."
+        },
+        {
+          "optionId": "fis-0065-d",
+          "testo": "m·a",
+          "perche": "m·a è la forza stessa."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0066",
+      "rating": 850,
+      "domanda": "Una molla di costante k è allungata di x: quanto vale la forza elastica?",
+      "risposta_corretta": "−k·x",
+      "spiegazione": "Legge di Hooke: la forza è proporzionale all'allungamento e lo contrasta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0066-b",
+          "testo": "½·k·x²",
+          "perche": "Questa è l'energia potenziale della molla."
+        },
+        {
+          "optionId": "fis-0066-c",
+          "testo": "k/x",
+          "perche": "La forza cresce con l'allungamento."
+        },
+        {
+          "optionId": "fis-0066-d",
+          "testo": "k·x²",
+          "perche": "La forza è lineare in x."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0005",
@@ -531,6 +1081,81 @@
       ]
     },
     {
+      "id": "fis-0067",
+      "rating": 900,
+      "domanda": "Quanto vale l'energia potenziale elastica di una molla di costante k allungata di x?",
+      "risposta_corretta": "½·k·x²",
+      "spiegazione": "È il lavoro per allungare la molla: l'integrale di k·x da 0 a x.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0067-b",
+          "testo": "k·x",
+          "perche": "k·x è il modulo della forza."
+        },
+        {
+          "optionId": "fis-0067-c",
+          "testo": "k·x²",
+          "perche": "Manca il fattore ½."
+        },
+        {
+          "optionId": "fis-0067-d",
+          "testo": "½·k·x",
+          "perche": "L'allungamento va al quadrato."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0068",
+      "rating": 900,
+      "domanda": "Quale legge collega pressione, volume e temperatura di un gas perfetto?",
+      "risposta_corretta": "p·V = n·R·T",
+      "spiegazione": "Equazione di stato dei gas perfetti: n moli, R costante dei gas, T in kelvin.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0068-b",
+          "testo": "p·T = n·R·V",
+          "perche": "Volume e temperatura sono scambiati."
+        },
+        {
+          "optionId": "fis-0068-c",
+          "testo": "p = ρ·g·h",
+          "perche": "Questa è la pressione idrostatica (Stevino)."
+        },
+        {
+          "optionId": "fis-0068-d",
+          "testo": "p·V = costante sempre",
+          "perche": "Boyle vale solo a temperatura costante."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0069",
+      "rating": 900,
+      "domanda": "Un'onda ha frequenza 100 Hz e lunghezza d'onda 3 m: qual è la sua velocità?",
+      "risposta_corretta": "300 m/s",
+      "spiegazione": "v = λ·f = 3 m × 100 Hz = 300 m/s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0069-b",
+          "testo": "33 m/s",
+          "perche": "Hai diviso la frequenza per la lunghezza d'onda."
+        },
+        {
+          "optionId": "fis-0069-c",
+          "testo": "0,03 m/s",
+          "perche": "Hai fatto λ/f."
+        },
+        {
+          "optionId": "fis-0069-d",
+          "testo": "103 m/s",
+          "perche": "Hai sommato i valori."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0006",
       "rating": 950,
       "domanda": "Qual è l'espressione dell'energia cinetica di un corpo?",
@@ -577,6 +1202,56 @@
           "perche": "Il modulo della velocità è costante ma la direzione cambia: l'accelerazione non è zero."
         }
       ]
+    },
+    {
+      "id": "fis-0070",
+      "rating": 950,
+      "domanda": "Che direzione ha il campo elettrico generato da una carica puntiforme positiva?",
+      "risposta_corretta": "Radiale, uscente dalla carica",
+      "spiegazione": "Le linee di campo partono dalle cariche positive e vanno verso l'esterno.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0070-b",
+          "testo": "Radiale, entrante nella carica",
+          "perche": "Il campo entra nelle cariche negative."
+        },
+        {
+          "optionId": "fis-0070-c",
+          "testo": "Circolare attorno alla carica",
+          "perche": "Linee circolari sono quelle del campo magnetico di un filo."
+        },
+        {
+          "optionId": "fis-0070-d",
+          "testo": "Uniforme in una direzione",
+          "perche": "Il campo uniforme è quello tra le armature di un condensatore piano."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0071",
+      "rating": 950,
+      "domanda": "Un corpo in moto circolare uniforme ha velocità di modulo costante. La sua accelerazione è:",
+      "risposta_corretta": "Diversa da zero, diretta verso il centro",
+      "spiegazione": "La direzione della velocità cambia di continuo: serve un'accelerazione centripeta v²/r.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0071-b",
+          "testo": "Nulla",
+          "perche": "Il modulo è costante, ma il vettore velocità cambia direzione."
+        },
+        {
+          "optionId": "fis-0071-c",
+          "testo": "Tangente alla traiettoria",
+          "perche": "Un'accelerazione tangente cambierebbe il modulo della velocità."
+        },
+        {
+          "optionId": "fis-0071-d",
+          "testo": "Diretta verso l'esterno",
+          "perche": "La forza centrifuga è apparente: l'accelerazione è centripeta."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0007",
@@ -651,6 +1326,81 @@
       ]
     },
     {
+      "id": "fis-0072",
+      "rating": 1000,
+      "domanda": "Un corpo di massa 2 kg si muove a 3 m/s: qual è la sua energia cinetica?",
+      "risposta_corretta": "9 J",
+      "spiegazione": "E = ½·m·v² = ½ · 2 · 9 = 9 J.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0072-b",
+          "testo": "6 J",
+          "perche": "La velocità va al quadrato."
+        },
+        {
+          "optionId": "fis-0072-c",
+          "testo": "18 J",
+          "perche": "Manca il fattore ½."
+        },
+        {
+          "optionId": "fis-0072-d",
+          "testo": "3 J",
+          "perche": "Hai calcolato ½·m·v invece di ½·m·v²."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0073",
+      "rating": 1000,
+      "domanda": "Cosa succede alla forza gravitazionale tra due corpi se la loro distanza raddoppia?",
+      "risposta_corretta": "Diventa un quarto",
+      "spiegazione": "La forza di Newton va come 1/r²: con 2r diventa 1/4.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0073-b",
+          "testo": "Si dimezza",
+          "perche": "La dipendenza è da 1/r², non da 1/r."
+        },
+        {
+          "optionId": "fis-0073-c",
+          "testo": "Raddoppia",
+          "perche": "Allontanando i corpi la forza diminuisce."
+        },
+        {
+          "optionId": "fis-0073-d",
+          "testo": "Resta uguale",
+          "perche": "La forza dipende dalla distanza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0074",
+      "rating": 1000,
+      "domanda": "Qual è la potenza dissipata da un resistore R percorso dalla corrente I?",
+      "risposta_corretta": "R·I²",
+      "spiegazione": "P = V·I e V = R·I, quindi P = R·I² (effetto Joule).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0074-b",
+          "testo": "R·I",
+          "perche": "R·I è la tensione ai capi del resistore."
+        },
+        {
+          "optionId": "fis-0074-c",
+          "testo": "R/I²",
+          "perche": "La potenza cresce con la corrente."
+        },
+        {
+          "optionId": "fis-0074-d",
+          "testo": "I/R",
+          "perche": "Questa espressione non ha le dimensioni di una potenza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0008",
       "rating": 1050,
       "domanda": "Qual è la resistenza equivalente di due resistori uguali R in parallelo?",
@@ -697,6 +1447,81 @@
           "perche": "Il lavoro è negativo quando la forza si oppone allo spostamento."
         }
       ]
+    },
+    {
+      "id": "fis-0075",
+      "rating": 1050,
+      "domanda": "Qual è il lavoro compiuto da un gas che si espande a pressione costante p da V₁ a V₂?",
+      "risposta_corretta": "p·(V₂ − V₁)",
+      "spiegazione": "A pressione costante il lavoro è pressione per variazione di volume.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0075-b",
+          "testo": "p·V₂",
+          "perche": "Conta la variazione di volume, non il volume finale."
+        },
+        {
+          "optionId": "fis-0075-c",
+          "testo": "(V₂ − V₁)/p",
+          "perche": "Il lavoro è un prodotto p·ΔV."
+        },
+        {
+          "optionId": "fis-0075-d",
+          "testo": "0",
+          "perche": "Il lavoro è zero solo a volume costante."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0076",
+      "rating": 1050,
+      "domanda": "Qual è il campo elettrico tra le armature di un condensatore piano con densità di carica σ (nel vuoto)?",
+      "risposta_corretta": "σ/ε₀",
+      "spiegazione": "Tra le armature i campi delle due lastre si sommano: σ/(2ε₀) + σ/(2ε₀).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0076-b",
+          "testo": "σ/(2ε₀)",
+          "perche": "σ/(2ε₀) è il campo di una sola lastra."
+        },
+        {
+          "optionId": "fis-0076-c",
+          "testo": "0",
+          "perche": "Il campo è nullo fuori dalle armature, non tra di esse."
+        },
+        {
+          "optionId": "fis-0076-d",
+          "testo": "σ·ε₀",
+          "perche": "ε₀ va al denominatore."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0077",
+      "rating": 1050,
+      "domanda": "Due masse si urtano in modo perfettamente elastico. Cosa si conserva?",
+      "risposta_corretta": "Quantità di moto ed energia cinetica",
+      "spiegazione": "In un urto elastico si conservano entrambe.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0077-b",
+          "testo": "Solo la quantità di moto",
+          "perche": "Questo vale per gli urti anelastici."
+        },
+        {
+          "optionId": "fis-0077-c",
+          "testo": "Solo l'energia cinetica",
+          "perche": "La quantità di moto si conserva in ogni urto di un sistema isolato."
+        },
+        {
+          "optionId": "fis-0077-d",
+          "testo": "Nessuna delle due",
+          "perche": "In un sistema isolato la quantità di moto si conserva sempre."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0009",
@@ -747,6 +1572,56 @@
       ]
     },
     {
+      "id": "fis-0078",
+      "rating": 1100,
+      "domanda": "Qual è il momento d'inerzia di una massa puntiforme m a distanza r dall'asse di rotazione?",
+      "risposta_corretta": "m·r²",
+      "spiegazione": "Il momento d'inerzia di un punto è massa per distanza dall'asse al quadrato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0078-b",
+          "testo": "m·r",
+          "perche": "La distanza va al quadrato."
+        },
+        {
+          "optionId": "fis-0078-c",
+          "testo": "½·m·r²",
+          "perche": "½·m·r² è il momento d'inerzia di un disco pieno."
+        },
+        {
+          "optionId": "fis-0078-d",
+          "testo": "m/r²",
+          "perche": "Più la massa è lontana, più il momento d'inerzia cresce."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0079",
+      "rating": 1100,
+      "domanda": "Come si scrive il secondo principio della dinamica per le rotazioni?",
+      "risposta_corretta": "τ = I·α",
+      "spiegazione": "Momento della forza = momento d'inerzia × accelerazione angolare, come F = m·a.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0079-b",
+          "testo": "τ = m·a",
+          "perche": "Per le rotazioni massa e accelerazione diventano I e α."
+        },
+        {
+          "optionId": "fis-0079-c",
+          "testo": "L = I·α",
+          "perche": "Il momento angolare è L = I·ω."
+        },
+        {
+          "optionId": "fis-0079-d",
+          "testo": "τ = I·ω",
+          "perche": "Serve l'accelerazione angolare α, non la velocità ω."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0010",
       "rating": 1150,
       "domanda": "Come varia la forza di Coulomb tra due cariche puntiformi con la distanza r?",
@@ -793,6 +1668,56 @@
           "perche": "Q/(4πε₀r²) è il campo di una carica puntiforme: un caso particolare."
         }
       ]
+    },
+    {
+      "id": "fis-0080",
+      "rating": 1150,
+      "domanda": "Qual è il campo magnetico a distanza r da un filo rettilineo infinito percorso dalla corrente I?",
+      "risposta_corretta": "μ₀·I/(2π·r)",
+      "spiegazione": "Legge di Biot-Savart (o di Ampère): il campo decresce come 1/r e gira attorno al filo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0080-b",
+          "testo": "μ₀·I/(4π·r²)",
+          "perche": "La dipendenza da 1/r² è quella di una carica puntiforme."
+        },
+        {
+          "optionId": "fis-0080-c",
+          "testo": "μ₀·n·I",
+          "perche": "μ₀·n·I è il campo dentro un solenoide."
+        },
+        {
+          "optionId": "fis-0080-d",
+          "testo": "μ₀·I·r",
+          "perche": "Allontanandosi dal filo il campo diminuisce."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0081",
+      "rating": 1150,
+      "domanda": "Quanto vale il campo magnetico dentro un solenoide lungo con n spire per metro e corrente I?",
+      "risposta_corretta": "μ₀·n·I",
+      "spiegazione": "Dentro un solenoide lungo il campo è uniforme e vale μ₀·n·I.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0081-b",
+          "testo": "μ₀·I/(2π·r)",
+          "perche": "Questo è il campo di un filo rettilineo."
+        },
+        {
+          "optionId": "fis-0081-c",
+          "testo": "0",
+          "perche": "È all'esterno che il campo è quasi nullo."
+        },
+        {
+          "optionId": "fis-0081-d",
+          "testo": "μ₀·I/n",
+          "perche": "Più spire per metro danno un campo più intenso."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0011",
@@ -843,6 +1768,56 @@
       ]
     },
     {
+      "id": "fis-0082",
+      "rating": 1200,
+      "domanda": "Cosa afferma la legge di Lenz?",
+      "risposta_corretta": "La corrente indotta si oppone alla variazione di flusso che la genera",
+      "spiegazione": "È il significato del segno meno nella legge di Faraday-Neumann.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0082-b",
+          "testo": "La corrente indotta rafforza la variazione di flusso",
+          "perche": "Se la rafforzasse si creerebbe energia dal nulla."
+        },
+        {
+          "optionId": "fis-0082-c",
+          "testo": "La corrente è proporzionale alla tensione",
+          "perche": "Questa è la legge di Ohm."
+        },
+        {
+          "optionId": "fis-0082-d",
+          "testo": "Il flusso di B attraverso una superficie chiusa è nullo",
+          "perche": "Questa è la legge di Gauss per il campo magnetico."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0083",
+      "rating": 1200,
+      "domanda": "In una trasformazione isoterma di un gas perfetto, la variazione di energia interna è:",
+      "risposta_corretta": "Zero",
+      "spiegazione": "L'energia interna di un gas perfetto dipende solo dalla temperatura, che qui non cambia.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0083-b",
+          "testo": "Uguale al calore assorbito",
+          "perche": "Questo vale a volume costante."
+        },
+        {
+          "optionId": "fis-0083-c",
+          "testo": "Uguale al lavoro compiuto",
+          "perche": "Nell'isoterma è il calore assorbito a essere uguale al lavoro, mentre ΔU = 0."
+        },
+        {
+          "optionId": "fis-0083-d",
+          "testo": "Sempre positiva",
+          "perche": "Senza cambio di temperatura l'energia interna resta uguale."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0040",
       "rating": 1250,
       "domanda": "Qual è il rendimento massimo di una macchina termica tra una sorgente fredda T₁ e una calda T₂ (in kelvin)?",
@@ -865,6 +1840,56 @@
           "perche": "Rendimento 1 è impossibile per il secondo principio della termodinamica."
         }
       ]
+    },
+    {
+      "id": "fis-0084",
+      "rating": 1250,
+      "domanda": "Cosa afferma la legge di Gauss per il campo magnetico?",
+      "risposta_corretta": "Il flusso di B attraverso una superficie chiusa è zero",
+      "spiegazione": "Non esistono monopoli magnetici: le linee di B sono chiuse.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0084-b",
+          "testo": "Il flusso di B è proporzionale alla carica interna",
+          "perche": "Questa è la legge di Gauss per il campo elettrico."
+        },
+        {
+          "optionId": "fis-0084-c",
+          "testo": "La circuitazione di B è μ₀·I",
+          "perche": "Questa è la legge di Ampère."
+        },
+        {
+          "optionId": "fis-0084-d",
+          "testo": "La f.e.m. indotta è −dΦ/dt",
+          "perche": "Questa è la legge di Faraday-Neumann."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0085",
+      "rating": 1250,
+      "domanda": "Qual è il periodo di oscillazione di una massa m attaccata a una molla di costante k?",
+      "risposta_corretta": "2π·√(m/k)",
+      "spiegazione": "È un oscillatore armonico con ω = √(k/m), quindi T = 2π/ω.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0085-b",
+          "testo": "2π·√(k/m)",
+          "perche": "Massa e costante sono invertite: più massa, oscillazione più lenta."
+        },
+        {
+          "optionId": "fis-0085-c",
+          "testo": "2π·√(L/g)",
+          "perche": "Questo è il periodo del pendolo semplice."
+        },
+        {
+          "optionId": "fis-0085-d",
+          "testo": "√(m/k)",
+          "perche": "Manca il fattore 2π."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0012",
@@ -915,6 +1940,56 @@
       ]
     },
     {
+      "id": "fis-0086",
+      "rating": 1300,
+      "domanda": "Cosa dice il teorema dell'energia cinetica?",
+      "risposta_corretta": "Il lavoro totale delle forze è uguale alla variazione dell'energia cinetica",
+      "spiegazione": "Vale sempre, con forze conservative e non.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0086-b",
+          "testo": "L'energia cinetica si conserva sempre",
+          "perche": "Si conserva l'energia totale, e solo con forze conservative."
+        },
+        {
+          "optionId": "fis-0086-c",
+          "testo": "Il lavoro è uguale all'energia potenziale",
+          "perche": "Il lavoro delle forze conservative è −ΔU, ma il teorema parla di energia cinetica."
+        },
+        {
+          "optionId": "fis-0086-d",
+          "testo": "La quantità di moto è uguale all'impulso",
+          "perche": "Il teorema dell'impulso dice che l'impulso è uguale alla variazione della quantità di moto."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0087",
+      "rating": 1300,
+      "domanda": "Cosa succede all'entropia di un sistema isolato in una trasformazione irreversibile?",
+      "risposta_corretta": "Aumenta",
+      "spiegazione": "Secondo principio: in un sistema isolato l'entropia non diminuisce e cresce nei processi irreversibili.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0087-b",
+          "testo": "Diminuisce",
+          "perche": "Una diminuzione violerebbe il secondo principio."
+        },
+        {
+          "optionId": "fis-0087-c",
+          "testo": "Resta costante",
+          "perche": "Resta costante solo nelle trasformazioni reversibili."
+        },
+        {
+          "optionId": "fis-0087-d",
+          "testo": "Diventa zero",
+          "perche": "L'entropia tende a zero solo vicino allo zero assoluto."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0013",
       "rating": 1350,
       "domanda": "Primo principio della termodinamica (Q assorbito e L compiuto dal sistema):",
@@ -963,6 +2038,56 @@
       ]
     },
     {
+      "id": "fis-0088",
+      "rating": 1350,
+      "domanda": "Qual è l'impedenza di un condensatore C a pulsazione ω?",
+      "risposta_corretta": "1/(j·ω·C)",
+      "spiegazione": "La reattanza capacitiva diminuisce con la frequenza: Z = 1/(jωC).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0088-b",
+          "testo": "j·ω·C",
+          "perche": "jωC è l'ammettenza, l'inverso dell'impedenza."
+        },
+        {
+          "optionId": "fis-0088-c",
+          "testo": "j·ω·L",
+          "perche": "jωL è l'impedenza di un induttore."
+        },
+        {
+          "optionId": "fis-0088-d",
+          "testo": "C",
+          "perche": "L'impedenza dipende dalla frequenza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0089",
+      "rating": 1350,
+      "domanda": "Quanto vale la costante di tempo di un circuito RL?",
+      "risposta_corretta": "L/R",
+      "spiegazione": "La corrente si stabilizza in un tempo proporzionale a L/R.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0089-b",
+          "testo": "R·L",
+          "perche": "Il prodotto vale per R·C, non per L."
+        },
+        {
+          "optionId": "fis-0089-c",
+          "testo": "R/L",
+          "perche": "R/L ha le dimensioni dell'inverso di un tempo."
+        },
+        {
+          "optionId": "fis-0089-d",
+          "testo": "√(L·C)",
+          "perche": "√(LC) compare nella frequenza del circuito LC."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0043",
       "rating": 1400,
       "domanda": "Cosa afferma il secondo principio della termodinamica (enunciato di Clausius)?",
@@ -985,6 +2110,56 @@
           "perche": "Rendimento 1 è proprio ciò che il secondo principio esclude."
         }
       ]
+    },
+    {
+      "id": "fis-0090",
+      "rating": 1400,
+      "domanda": "Quanta energia è immagazzinata in un induttore L percorso dalla corrente I?",
+      "risposta_corretta": "½·L·I²",
+      "spiegazione": "È l'analogo magnetico dell'energia ½·C·V² del condensatore.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0090-b",
+          "testo": "L·I",
+          "perche": "L·I è il flusso concatenato."
+        },
+        {
+          "optionId": "fis-0090-c",
+          "testo": "½·L·I",
+          "perche": "La corrente va al quadrato."
+        },
+        {
+          "optionId": "fis-0090-d",
+          "testo": "½·C·V²",
+          "perche": "Questa è l'energia di un condensatore."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0091",
+      "rating": 1400,
+      "domanda": "Cosa rappresenta la corrente di spostamento introdotta da Maxwell?",
+      "risposta_corretta": "ε₀·dΦ(E)/dt",
+      "spiegazione": "Un campo elettrico che varia nel tempo genera un campo magnetico, come una corrente.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0091-b",
+          "testo": "μ₀·I",
+          "perche": "μ₀·I è la circuitazione di B per correnti stazionarie."
+        },
+        {
+          "optionId": "fis-0091-c",
+          "testo": "−dΦ(B)/dt",
+          "perche": "Questa è la f.e.m. indotta di Faraday."
+        },
+        {
+          "optionId": "fis-0091-d",
+          "testo": "La corrente nei conduttori",
+          "perche": "La corrente di spostamento esiste anche nel vuoto, senza cariche in moto."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0014",
@@ -1011,6 +2186,56 @@
       ]
     },
     {
+      "id": "fis-0092",
+      "rating": 1450,
+      "domanda": "Qual è il rendimento di una macchina di Carnot tra 300 K e 600 K?",
+      "risposta_corretta": "50%",
+      "spiegazione": "η = 1 − T_fredda/T_calda = 1 − 300/600 = 0,5.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0092-b",
+          "testo": "100%",
+          "perche": "Nessuna macchina termica arriva al 100%."
+        },
+        {
+          "optionId": "fis-0092-c",
+          "testo": "200%",
+          "perche": "Hai fatto T_calda/T_fredda: il rendimento non supera 1."
+        },
+        {
+          "optionId": "fis-0092-d",
+          "testo": "33%",
+          "perche": "Con le temperature date è 1 − 1/2."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0093",
+      "rating": 1450,
+      "domanda": "A che velocità si propaga un'onda elettromagnetica nel vuoto, in funzione di ε₀ e μ₀?",
+      "risposta_corretta": "1/√(ε₀·μ₀)",
+      "spiegazione": "Dalle equazioni di Maxwell: c = 1/√(ε₀μ₀) ≈ 3 × 10⁸ m/s.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0093-b",
+          "testo": "√(ε₀·μ₀)",
+          "perche": "Questa grandezza è l'inverso di c."
+        },
+        {
+          "optionId": "fis-0093-c",
+          "testo": "ε₀·μ₀",
+          "perche": "Manca la radice e va fatto l'inverso."
+        },
+        {
+          "optionId": "fis-0093-d",
+          "testo": "μ₀/ε₀",
+          "perche": "√(μ₀/ε₀) è l'impedenza del vuoto, non la velocità."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0044",
       "rating": 1500,
       "domanda": "Cosa afferma la legge di Ampère (correnti stazionarie)?",
@@ -1033,6 +2258,56 @@
           "perche": "La circuitazione di E nulla vale per il campo elettrostatico."
         }
       ]
+    },
+    {
+      "id": "fis-0094",
+      "rating": 1500,
+      "domanda": "Che cosa conserva un corpo su cui agiscono solo forze centrali (es. un pianeta attorno al Sole)?",
+      "risposta_corretta": "Il momento angolare",
+      "spiegazione": "Una forza centrale ha momento nullo rispetto al centro, quindi il momento angolare è costante.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0094-b",
+          "testo": "La velocità",
+          "perche": "Nelle orbite ellittiche la velocità cambia."
+        },
+        {
+          "optionId": "fis-0094-c",
+          "testo": "La quantità di moto",
+          "perche": "La forza cambia la direzione della quantità di moto."
+        },
+        {
+          "optionId": "fis-0094-d",
+          "testo": "L'energia cinetica",
+          "perche": "Si conserva l'energia totale, non quella cinetica."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0095",
+      "rating": 1500,
+      "domanda": "Qual è la frequenza di taglio (in hertz) di un filtro RC passa-basso?",
+      "risposta_corretta": "1/(2π·R·C)",
+      "spiegazione": "Alla frequenza di taglio la reattanza del condensatore è uguale a R e il guadagno scende di 3 dB.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0095-b",
+          "testo": "R·C",
+          "perche": "R·C è la costante di tempo, non una frequenza."
+        },
+        {
+          "optionId": "fis-0095-c",
+          "testo": "1/(R·C)",
+          "perche": "1/(RC) è la pulsazione di taglio, in rad/s."
+        },
+        {
+          "optionId": "fis-0095-d",
+          "testo": "1/(2π·√(L·C))",
+          "perche": "Questa è la frequenza di risonanza di un circuito LC."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "fis-0015",
@@ -1059,6 +2334,31 @@
       ]
     },
     {
+      "id": "fis-0096",
+      "rating": 1550,
+      "domanda": "Con la relatività ristretta, un orologio in moto rispetto a un osservatore appare:",
+      "risposta_corretta": "Andare più lento",
+      "spiegazione": "Dilatazione dei tempi: Δt = γ·Δt₀ con γ ≥ 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0096-b",
+          "testo": "Andare più veloce",
+          "perche": "Il tempo proprio è il più breve: l'orologio in moto rallenta."
+        },
+        {
+          "optionId": "fis-0096-c",
+          "testo": "Andare allo stesso ritmo",
+          "perche": "Questo vale solo nella meccanica classica."
+        },
+        {
+          "optionId": "fis-0096-d",
+          "testo": "Fermarsi",
+          "perche": "Si fermerebbe solo al limite della velocità della luce."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "fis-0045",
       "rating": 1600,
       "domanda": "Qual è la frequenza di risonanza (in hertz) di un circuito LC?",
@@ -1081,6 +2381,81 @@
           "perche": "√(L/C) è l'impedenza caratteristica, non una frequenza."
         }
       ]
+    },
+    {
+      "id": "fis-0097",
+      "rating": 1600,
+      "domanda": "In un circuito RLC serie alla frequenza di risonanza, l'impedenza è:",
+      "risposta_corretta": "Uguale a R (minima)",
+      "spiegazione": "Le reattanze di L e C si annullano, quindi resta solo la resistenza.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0097-b",
+          "testo": "Infinita",
+          "perche": "È infinita, idealmente, nel circuito LC parallelo."
+        },
+        {
+          "optionId": "fis-0097-c",
+          "testo": "Zero",
+          "perche": "Si annullano solo le reattanze: R resta."
+        },
+        {
+          "optionId": "fis-0097-d",
+          "testo": "Uguale a ω·L",
+          "perche": "La reattanza di L è compensata da quella di C."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0098",
+      "rating": 1650,
+      "domanda": "Qual è la relazione di de Broglie per una particella con quantità di moto p?",
+      "risposta_corretta": "λ = h/p",
+      "spiegazione": "Ogni particella ha una lunghezza d'onda inversamente proporzionale alla quantità di moto.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0098-b",
+          "testo": "λ = h·p",
+          "perche": "Più quantità di moto dà una lunghezza d'onda più corta."
+        },
+        {
+          "optionId": "fis-0098-c",
+          "testo": "E = h·f",
+          "perche": "Questa è la relazione di Planck per l'energia del fotone."
+        },
+        {
+          "optionId": "fis-0098-d",
+          "testo": "E = m·c²",
+          "perche": "Questa è l'equivalenza massa-energia."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "fis-0099",
+      "rating": 1700,
+      "domanda": "Cosa afferma il principio di indeterminazione di Heisenberg?",
+      "risposta_corretta": "Δx·Δp ≥ ħ/2",
+      "spiegazione": "Posizione e quantità di moto non si possono conoscere entrambe con precisione arbitraria.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "fis-0099-b",
+          "testo": "Δx·Δp = 0",
+          "perche": "Questo sarebbe vero solo nella fisica classica."
+        },
+        {
+          "optionId": "fis-0099-c",
+          "testo": "Δx + Δp ≥ ħ",
+          "perche": "Il vincolo riguarda il prodotto delle incertezze."
+        },
+        {
+          "optionId": "fis-0099-d",
+          "testo": "Δx·Δp ≤ ħ/2",
+          "perche": "ħ/2 è il minimo, non il massimo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     }
   ]
 }

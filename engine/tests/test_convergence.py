@@ -1,7 +1,8 @@
 import random
 
-from climbetter_engine.convergence import (MAX_PLAYING, MIN_PER_CATEGORY, MIN_PLAYING, STABLE_RANGE,
-                                           STABLE_WINDOW, categories_covered, is_stable, rating_converged)
+from climbetter_engine.convergence import (MAX_PLAYING, MAX_PLAYING_MATERIA, MIN_PER_CATEGORY, MIN_PLAYING,
+                                           MIN_PLAYING_MATERIA, STABLE_RANGE, STABLE_WINDOW, categories_covered,
+                                           is_stable, rating_converged)
 from climbetter_engine.engine import Engine
 
 CATS = {"A", "B"}
@@ -41,16 +42,17 @@ def env(kind, payload):
             "sessionId": "s1", "playerId": "p1", "payload": payload}
 
 
-def play(skill, seed=0, limit=200):
-    eng, rng = Engine(lambda: QUESTIONS, random.Random(seed), categories=lambda: CATEGORY_OF), random.Random(seed)
-    qid, phase, plans = "A-1000", "calibration", []
+def play(skill, seed=0, limit=200, materia=None, storico=None):
+    eng = Engine(lambda: QUESTIONS, random.Random(seed), categories=lambda: CATEGORY_OF, storico=storico)
+    rng = random.Random(seed)
+    qid, phase, plans = f"{materia or 'A'}-1000", "calibration", []
     for i in range(limit):
         eng.handle(env("QuestionServed", {"servedId": f"v{i}", "questionId": qid, "index": i}))
         p_ok = 1 / (1 + 10 ** ((QUESTIONS[qid] - skill) / 400))
         [plan] = eng.handle(env("AnswerSubmitted", {
             "servedId": f"v{i}", "questionId": qid, "optionId": "x", "correct": rng.random() < p_ok, "stake": 100,
             "balanceBefore": 1000, "responseTimeMs": 9000, "timeLimitMs": 30000 if phase == "playing" else None,
-            "timedOut": False, "phase": phase}))
+            "timedOut": False, "phase": phase, **({"sessionCategory": materia} if materia else {})}))
         plans.append(plan["payload"])
         if plan["payload"].get("ratingConverged"):
             break
@@ -75,3 +77,28 @@ def test_in_calibrazione_non_finisce_mai():
     _, plans = play(1100)
     calibration = [p for p in plans if p["phase"] == "calibration"]
     assert calibration and not any(p.get("ratingConverged") for p in calibration)
+
+
+def test_regole_di_fine_partita_con_una_materia_sola():
+    one, full = {"A"}, {"A": MIN_PLAYING_MATERIA}
+    assert not rating_converged(MIN_PLAYING_MATERIA - 1, STABLE, full, one, materia_singola=True)
+    assert rating_converged(MIN_PLAYING_MATERIA, STABLE, full, one, materia_singola=True)
+    assert not rating_converged(MIN_PLAYING_MATERIA, [900.0, 1100.0] * 4, full, one, materia_singola=True)
+    assert rating_converged(MAX_PLAYING_MATERIA, [900.0, 1100.0] * 4, full, one, materia_singola=True)
+
+
+def test_modalita_a_materia_singola_domande_solo_di_quella_materia_e_partita_da_10_a_25():
+    for seed in range(8):
+        eng, plans = play(1100, seed, materia="C")
+        assert plans[-1]["ratingConverged"] is True
+        assert all(p["questionId"].startswith("C-") for p in plans[:-1])
+        playing = sum(1 for p in plans[:-1] if p["phase"] == "playing") + 1
+        assert MIN_PLAYING_MATERIA <= playing <= MAX_PLAYING_MATERIA
+        assert set(eng.category_results("s1")) == {"C"}
+
+
+def test_modalita_a_materia_singola_tornano_solo_le_sbagliate_di_quella_materia():
+    passate = [("A-1000", False), ("C-1100", False), ("C-1050", False), ("B-900", False)]
+    eng, plans = play(1100, 0, materia="C", storico=lambda p, s: passate)
+    ritorni = [p["questionId"] for p in plans if p.get("reason") == "spaced_repetition"]
+    assert ritorni and set(ritorni) <= {"C-1100", "C-1050"}

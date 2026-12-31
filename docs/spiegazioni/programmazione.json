@@ -51,6 +51,56 @@
       ]
     },
     {
+      "id": "prog-0046",
+      "rating": 500,
+      "domanda": "In C, quale tipo si usa per un singolo carattere?",
+      "risposta_corretta": "char",
+      "spiegazione": "char occupa un byte e contiene un carattere (in realtà il suo codice numerico).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0046-b",
+          "testo": "string",
+          "perche": "In C non esiste un tipo string: una stringa è un array di char."
+        },
+        {
+          "optionId": "prog-0046-c",
+          "testo": "int",
+          "perche": "int si usa per i numeri interi."
+        },
+        {
+          "optionId": "prog-0046-d",
+          "testo": "letter",
+          "perche": "letter non è un tipo del C."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0047",
+      "rating": 500,
+      "domanda": "In C, quale parola chiave restituisce un valore da una funzione?",
+      "risposta_corretta": "return",
+      "spiegazione": "return termina la funzione e restituisce il valore al chiamante.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0047-b",
+          "testo": "break",
+          "perche": "break esce da un ciclo o da uno switch."
+        },
+        {
+          "optionId": "prog-0047-c",
+          "testo": "exit",
+          "perche": "exit termina tutto il programma."
+        },
+        {
+          "optionId": "prog-0047-d",
+          "testo": "output",
+          "perche": "output non è una parola chiave del C."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0018",
       "rating": 550,
       "domanda": "In C, quale operatore controlla se due valori sono uguali?",
@@ -97,6 +147,56 @@
           "perche": "Un confronto in C vale solo 0 o 1, mai 2."
         }
       ]
+    },
+    {
+      "id": "prog-0048",
+      "rating": 550,
+      "domanda": "In C, quale operatore significa \"e logico\" (AND)?",
+      "risposta_corretta": "&&",
+      "spiegazione": "&& è vero solo se entrambe le condizioni sono vere.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0048-b",
+          "testo": "&",
+          "perche": "& è l'AND bit a bit."
+        },
+        {
+          "optionId": "prog-0048-c",
+          "testo": "||",
+          "perche": "|| è l'OR logico."
+        },
+        {
+          "optionId": "prog-0048-d",
+          "testo": "and",
+          "perche": "and è la parola del Python, non del C."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0049",
+      "rating": 550,
+      "domanda": "In C, quale operatore significa \"diverso da\"?",
+      "risposta_corretta": "!=",
+      "spiegazione": "!= è vero quando i due valori sono diversi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0049-b",
+          "testo": "<>",
+          "perche": "<> si usa in SQL e Pascal, non in C."
+        },
+        {
+          "optionId": "prog-0049-c",
+          "testo": "=!",
+          "perche": "L'ordine giusto è !=."
+        },
+        {
+          "optionId": "prog-0049-d",
+          "testo": "!==",
+          "perche": "!== esiste in JavaScript, non in C."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0020",
@@ -171,6 +271,56 @@
       ]
     },
     {
+      "id": "prog-0050",
+      "rating": 600,
+      "domanda": "In C, quale ciclo esegue il corpo almeno una volta?",
+      "risposta_corretta": "do … while",
+      "spiegazione": "La condizione si controlla dopo il corpo, quindi la prima esecuzione avviene sempre.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0050-b",
+          "testo": "while",
+          "perche": "while controlla la condizione prima: il corpo può non essere mai eseguito."
+        },
+        {
+          "optionId": "prog-0050-c",
+          "testo": "for",
+          "perche": "Anche il for controlla la condizione prima di ogni giro."
+        },
+        {
+          "optionId": "prog-0050-d",
+          "testo": "if",
+          "perche": "if non è un ciclo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0051",
+      "rating": 600,
+      "domanda": "In Java, quale tipo si usa per i valori vero/falso?",
+      "risposta_corretta": "boolean",
+      "spiegazione": "boolean ha solo due valori: true e false.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0051-b",
+          "testo": "bool",
+          "perche": "bool è il nome in C++ e C99, in Java è boolean."
+        },
+        {
+          "optionId": "prog-0051-c",
+          "testo": "int",
+          "perche": "In C si usano gli int, in Java no."
+        },
+        {
+          "optionId": "prog-0051-d",
+          "testo": "bit",
+          "perche": "bit non è un tipo Java."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0023",
       "rating": 650,
       "domanda": "In C, quale funzione legge un valore inserito da tastiera?",
@@ -241,6 +391,81 @@
           "perche": "Hai sommato tutti i numeri: 2 + 3 + 4 = 9."
         }
       ]
+    },
+    {
+      "id": "prog-0052",
+      "rating": 650,
+      "domanda": "In C, quanto vale l'espressione (2 + 3) * 4?",
+      "risposta_corretta": "20",
+      "spiegazione": "Le parentesi fanno calcolare prima la somma: 5 · 4 = 20.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0052-b",
+          "testo": "14",
+          "perche": "Senza parentesi sarebbe 2 + 12 = 14."
+        },
+        {
+          "optionId": "prog-0052-c",
+          "testo": "24",
+          "perche": "(2 + 3) vale 5, non 6."
+        },
+        {
+          "optionId": "prog-0052-d",
+          "testo": "9",
+          "perche": "Hai sommato tutti i numeri."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0053",
+      "rating": 650,
+      "domanda": "In C, cosa stampa printf(\"%d\", 5 / 2 * 2);?",
+      "risposta_corretta": "4",
+      "spiegazione": "5 / 2 tra interi vale 2 (la parte frazionaria si scarta), poi 2 · 2 = 4.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0053-b",
+          "testo": "5",
+          "perche": "Con int la divisione tronca: 5 / 2 vale 2."
+        },
+        {
+          "optionId": "prog-0053-c",
+          "testo": "2",
+          "perche": "Dopo la divisione c'è ancora * 2."
+        },
+        {
+          "optionId": "prog-0053-d",
+          "testo": "1",
+          "perche": "Gli operatori si valutano da sinistra: (5/2)*2."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0054",
+      "rating": 650,
+      "domanda": "In C, quale specificatore di printf stampa un numero in virgola mobile?",
+      "risposta_corretta": "%f",
+      "spiegazione": "%f stampa float e double in notazione decimale.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0054-b",
+          "testo": "%d",
+          "perche": "%d stampa un intero."
+        },
+        {
+          "optionId": "prog-0054-c",
+          "testo": "%c",
+          "perche": "%c stampa un carattere."
+        },
+        {
+          "optionId": "prog-0054-d",
+          "testo": "%s",
+          "perche": "%s stampa una stringa."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0001",
@@ -315,6 +540,81 @@
       ]
     },
     {
+      "id": "prog-0055",
+      "rating": 700,
+      "domanda": "In C, cosa fa l'istruzione continue dentro un ciclo?",
+      "risposta_corretta": "Salta al giro successivo del ciclo",
+      "spiegazione": "Il resto del corpo viene saltato e il ciclo prosegue con la prossima iterazione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0055-b",
+          "testo": "Esce dal ciclo",
+          "perche": "Uscire dal ciclo è quello che fa break."
+        },
+        {
+          "optionId": "prog-0055-c",
+          "testo": "Termina il programma",
+          "perche": "Terminare il programma è quello che fa exit."
+        },
+        {
+          "optionId": "prog-0055-d",
+          "testo": "Ripete lo stesso giro",
+          "perche": "Non si ripete: si passa al giro successivo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0056",
+      "rating": 700,
+      "domanda": "In Java, come si dichiara un array di 10 interi?",
+      "risposta_corretta": "int[] a = new int[10];",
+      "spiegazione": "In Java gli array sono oggetti e si creano con new.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0056-b",
+          "testo": "int a[10];",
+          "perche": "Questa è la sintassi del C."
+        },
+        {
+          "optionId": "prog-0056-c",
+          "testo": "int a = new int(10);",
+          "perche": "new int(10) non è sintassi valida."
+        },
+        {
+          "optionId": "prog-0056-d",
+          "testo": "array<int> a(10);",
+          "perche": "Assomiglia al C++, ma non è Java."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0057",
+      "rating": 700,
+      "domanda": "In C, cosa vale l'espressione !0?",
+      "risposta_corretta": "1",
+      "spiegazione": "! è la negazione logica: 0 è falso, quindi !0 è vero, cioè 1.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0057-b",
+          "testo": "0",
+          "perche": "La negazione cambia il valore."
+        },
+        {
+          "optionId": "prog-0057-c",
+          "testo": "−1",
+          "perche": "−1 sarebbe ~0, il complemento bit a bit."
+        },
+        {
+          "optionId": "prog-0057-d",
+          "testo": "Errore di compilazione",
+          "perche": "!0 è un'espressione valida."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0002",
       "rating": 750,
       "domanda": "In C, quanto vale 7 / 2 se entrambi gli operandi sono int?",
@@ -361,6 +661,81 @@
           "perche": "++ aggiunge 1, non raddoppia."
         }
       ]
+    },
+    {
+      "id": "prog-0058",
+      "rating": 750,
+      "domanda": "In C, quale valore restituisce di solito main per dire che il programma è finito bene?",
+      "risposta_corretta": "0",
+      "spiegazione": "Per convenzione 0 indica successo; valori diversi indicano un errore.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0058-b",
+          "testo": "1",
+          "perche": "1 di solito indica un errore."
+        },
+        {
+          "optionId": "prog-0058-c",
+          "testo": "−1",
+          "perche": "Un valore diverso da 0 indica un errore."
+        },
+        {
+          "optionId": "prog-0058-d",
+          "testo": "true",
+          "perche": "main restituisce un int."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0059",
+      "rating": 750,
+      "domanda": "In C, quanto vale x dopo int x = 5; int y = x++;?",
+      "risposta_corretta": "6",
+      "spiegazione": "x++ incrementa x (che diventa 6) ma restituisce il valore di prima, quindi y vale 5.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0059-b",
+          "testo": "5",
+          "perche": "5 è il valore di y: x è stato incrementato."
+        },
+        {
+          "optionId": "prog-0059-c",
+          "testo": "7",
+          "perche": "L'incremento avviene una volta sola."
+        },
+        {
+          "optionId": "prog-0059-d",
+          "testo": "4",
+          "perche": "++ aumenta, non diminuisce."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0060",
+      "rating": 750,
+      "domanda": "In Java, quale metodo restituisce la lunghezza di una String s?",
+      "risposta_corretta": "s.length()",
+      "spiegazione": "Per le String length è un metodo; per gli array è un campo, a.length.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0060-b",
+          "testo": "s.length",
+          "perche": "Senza parentesi è il campo degli array."
+        },
+        {
+          "optionId": "prog-0060-c",
+          "testo": "s.size()",
+          "perche": "size() è delle collezioni (ArrayList…)."
+        },
+        {
+          "optionId": "prog-0060-d",
+          "testo": "strlen(s)",
+          "perche": "strlen è una funzione del C."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0003",
@@ -411,6 +786,81 @@
       ]
     },
     {
+      "id": "prog-0061",
+      "rating": 800,
+      "domanda": "In C, cosa stampa printf(\"%d\", 'A');?",
+      "risposta_corretta": "65",
+      "spiegazione": "Un char è un numero: il codice ASCII di 'A' è 65.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0061-b",
+          "testo": "A",
+          "perche": "Per stampare il carattere servirebbe %c."
+        },
+        {
+          "optionId": "prog-0061-c",
+          "testo": "1",
+          "perche": "Non è la posizione nell'alfabeto."
+        },
+        {
+          "optionId": "prog-0061-d",
+          "testo": "Errore di compilazione",
+          "perche": "Un char si può stampare come intero."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0062",
+      "rating": 800,
+      "domanda": "In C, cosa fa la funzione strlen?",
+      "risposta_corretta": "Conta i caratteri della stringa senza il '\\0'",
+      "spiegazione": "strlen scorre la stringa fino al terminatore e restituisce quanti caratteri ha trovato prima.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0062-b",
+          "testo": "Conta anche il '\\0' finale",
+          "perche": "Il terminatore non viene contato."
+        },
+        {
+          "optionId": "prog-0062-c",
+          "testo": "Restituisce la dimensione dell'array",
+          "perche": "Questo lo fa sizeof, e solo su un array vero."
+        },
+        {
+          "optionId": "prog-0062-d",
+          "testo": "Copia una stringa",
+          "perche": "Questo lo fa strcpy."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0063",
+      "rating": 800,
+      "domanda": "In Java, quale classe si usa per un array che cresce di dimensione?",
+      "risposta_corretta": "ArrayList",
+      "spiegazione": "ArrayList è una lista ridimensionabile: add aggiunge elementi in fondo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0063-b",
+          "testo": "Array",
+          "perche": "Gli array Java hanno dimensione fissa."
+        },
+        {
+          "optionId": "prog-0063-c",
+          "testo": "Vector3",
+          "perche": "Vector3 non è una classe standard di Java."
+        },
+        {
+          "optionId": "prog-0063-d",
+          "testo": "String",
+          "perche": "String contiene testo, non una lista."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0004",
       "rating": 850,
       "domanda": "In C, quale indice ha il primo elemento di un array?",
@@ -457,6 +907,81 @@
           "perche": "Il codice di uscita è il valore restituito da main, non argc."
         }
       ]
+    },
+    {
+      "id": "prog-0064",
+      "rating": 850,
+      "domanda": "In C, cosa succede se in uno switch manca il break alla fine di un case?",
+      "risposta_corretta": "L'esecuzione prosegue nel case successivo",
+      "spiegazione": "Si chiama fall-through: senza break si eseguono anche le istruzioni dei case dopo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0064-b",
+          "testo": "Errore di compilazione",
+          "perche": "Il break non è obbligatorio."
+        },
+        {
+          "optionId": "prog-0064-c",
+          "testo": "Si esce comunque dallo switch",
+          "perche": "In C non c'è un break implicito."
+        },
+        {
+          "optionId": "prog-0064-d",
+          "testo": "Si ricomincia dal primo case",
+          "perche": "Lo switch non torna indietro."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0065",
+      "rating": 850,
+      "domanda": "In C, cosa dichiara int a[3][4];?",
+      "risposta_corretta": "Una matrice di 3 righe e 4 colonne",
+      "spiegazione": "È un array di 3 elementi, ognuno un array di 4 int: 12 interi in tutto.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0065-b",
+          "testo": "Un array di 7 interi",
+          "perche": "Le dimensioni si moltiplicano: 3 · 4 = 12."
+        },
+        {
+          "optionId": "prog-0065-c",
+          "testo": "Una matrice di 4 righe e 3 colonne",
+          "perche": "Il primo indice è quello delle righe."
+        },
+        {
+          "optionId": "prog-0065-d",
+          "testo": "Due array separati",
+          "perche": "È un unico blocco di memoria."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0066",
+      "rating": 850,
+      "domanda": "In Java, cosa stampa System.out.println(\"1\" + 2 + 3);?",
+      "risposta_corretta": "123",
+      "spiegazione": "Si parte da una String: + concatena, quindi \"1\" + 2 = \"12\" e poi \"123\".",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0066-b",
+          "testo": "6",
+          "perche": "Con una String a sinistra + concatena."
+        },
+        {
+          "optionId": "prog-0066-c",
+          "testo": "15",
+          "perche": "Non si sommano 2 e 3: la String c'è già."
+        },
+        {
+          "optionId": "prog-0066-d",
+          "testo": "Errore di compilazione",
+          "perche": "Concatenare String e numeri è valido."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0005",
@@ -531,6 +1056,81 @@
       ]
     },
     {
+      "id": "prog-0067",
+      "rating": 900,
+      "domanda": "In C, quale funzione confronta due stringhe?",
+      "risposta_corretta": "strcmp",
+      "spiegazione": "strcmp restituisce 0 se le stringhe sono uguali, un valore negativo o positivo altrimenti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0067-b",
+          "testo": "==",
+          "perche": "== confronta gli indirizzi, non i caratteri."
+        },
+        {
+          "optionId": "prog-0067-c",
+          "testo": "strcpy",
+          "perche": "strcpy copia una stringa."
+        },
+        {
+          "optionId": "prog-0067-d",
+          "testo": "strcat",
+          "perche": "strcat concatena due stringhe."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0068",
+      "rating": 900,
+      "domanda": "In C, cosa fa l'operatore * applicato a un puntatore (es. *p)?",
+      "risposta_corretta": "Accede al valore puntato",
+      "spiegazione": "È la dereferenziazione: si legge o si scrive la variabile a cui p punta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0068-b",
+          "testo": "Restituisce l'indirizzo di p",
+          "perche": "Questo lo fa &p."
+        },
+        {
+          "optionId": "prog-0068-c",
+          "testo": "Moltiplica p",
+          "perche": "Come operatore unario * dereferenzia."
+        },
+        {
+          "optionId": "prog-0068-d",
+          "testo": "Libera la memoria",
+          "perche": "Questo lo fa free."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0069",
+      "rating": 900,
+      "domanda": "In Java, cos'è un costruttore?",
+      "risposta_corretta": "Un metodo speciale che inizializza un oggetto appena creato",
+      "spiegazione": "Ha lo stesso nome della classe, non ha tipo di ritorno e viene chiamato con new.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0069-b",
+          "testo": "Un metodo che distrugge l'oggetto",
+          "perche": "Java non ha distruttori: la memoria la libera il garbage collector."
+        },
+        {
+          "optionId": "prog-0069-c",
+          "testo": "Un metodo statico qualunque",
+          "perche": "Il costruttore non è statico e ha lo stesso nome della classe."
+        },
+        {
+          "optionId": "prog-0069-d",
+          "testo": "Una classe astratta",
+          "perche": "Il costruttore è un metodo, non una classe."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0006",
       "rating": 950,
       "domanda": "In C, cosa contiene una variabile di tipo puntatore?",
@@ -577,6 +1177,81 @@
           "perche": "Un metodo static si può chiamare quante volte si vuole."
         }
       ]
+    },
+    {
+      "id": "prog-0070",
+      "rating": 950,
+      "domanda": "In C, cosa contiene il nome di un array usato in un'espressione (es. a)?",
+      "risposta_corretta": "L'indirizzo del primo elemento",
+      "spiegazione": "In quasi tutte le espressioni il nome dell'array decade a un puntatore ad a[0].",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0070-b",
+          "testo": "Il primo elemento",
+          "perche": "Il primo elemento si legge con a[0] o *a."
+        },
+        {
+          "optionId": "prog-0070-c",
+          "testo": "La lunghezza dell'array",
+          "perche": "In C l'array non porta con sé la sua lunghezza."
+        },
+        {
+          "optionId": "prog-0070-d",
+          "testo": "Una copia dell'array",
+          "perche": "Gli array non si copiano nelle espressioni."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0071",
+      "rating": 950,
+      "domanda": "In Java, cosa fa la parola chiave this?",
+      "risposta_corretta": "Si riferisce all'oggetto su cui è chiamato il metodo",
+      "spiegazione": "Serve, per esempio, a distinguere un attributo da un parametro con lo stesso nome.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0071-b",
+          "testo": "Si riferisce alla superclasse",
+          "perche": "La superclasse si indica con super."
+        },
+        {
+          "optionId": "prog-0071-c",
+          "testo": "Crea un nuovo oggetto",
+          "perche": "Per creare un oggetto si usa new."
+        },
+        {
+          "optionId": "prog-0071-d",
+          "testo": "Si riferisce alla classe stessa (statica)",
+          "perche": "this non esiste nei metodi statici."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0072",
+      "rating": 950,
+      "domanda": "In C, quale funzione apre un file?",
+      "risposta_corretta": "fopen",
+      "spiegazione": "fopen restituisce un FILE* (NULL se fallisce); si chiude con fclose.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0072-b",
+          "testo": "open_file",
+          "perche": "Non è una funzione standard del C."
+        },
+        {
+          "optionId": "prog-0072-c",
+          "testo": "fread",
+          "perche": "fread legge da un file già aperto."
+        },
+        {
+          "optionId": "prog-0072-d",
+          "testo": "printf",
+          "perche": "printf scrive sullo standard output."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0007",
@@ -651,6 +1326,81 @@
       ]
     },
     {
+      "id": "prog-0073",
+      "rating": 1000,
+      "domanda": "In C, cosa restituisce malloc se non riesce ad allocare memoria?",
+      "risposta_corretta": "NULL",
+      "spiegazione": "Bisogna sempre controllare il risultato di malloc prima di usarlo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0073-b",
+          "testo": "0 byte allocati ma un puntatore valido",
+          "perche": "Se fallisce restituisce NULL."
+        },
+        {
+          "optionId": "prog-0073-c",
+          "testo": "Termina il programma",
+          "perche": "malloc non termina il programma da sola."
+        },
+        {
+          "optionId": "prog-0073-d",
+          "testo": "Un'eccezione",
+          "perche": "In C non ci sono eccezioni."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0074",
+      "rating": 1000,
+      "domanda": "In Java, cos'è un'interfaccia?",
+      "risposta_corretta": "Un insieme di metodi che una classe si impegna a implementare",
+      "spiegazione": "Una classe può implementare più interfacce con implements.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0074-b",
+          "testo": "Una classe con tutti i metodi già implementati",
+          "perche": "In un'interfaccia i metodi sono di solito astratti (salvo default)."
+        },
+        {
+          "optionId": "prog-0074-c",
+          "testo": "La parte grafica del programma",
+          "perche": "Qui interfaccia è un concetto del linguaggio, non la grafica."
+        },
+        {
+          "optionId": "prog-0074-d",
+          "testo": "Una classe che si può estendere una sola volta",
+          "perche": "Si possono implementare più interfacce."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0075",
+      "rating": 1000,
+      "domanda": "In C, cosa stampa: int a = 3, b = 4; printf(\"%d\", a > b ? a : b);?",
+      "risposta_corretta": "4",
+      "spiegazione": "L'operatore ternario sceglie b perché a > b è falso: stampa il massimo, 4.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0075-b",
+          "testo": "3",
+          "perche": "La condizione è falsa: si prende il valore dopo i due punti."
+        },
+        {
+          "optionId": "prog-0075-c",
+          "testo": "1",
+          "perche": "Non si stampa la condizione ma il valore scelto."
+        },
+        {
+          "optionId": "prog-0075-d",
+          "testo": "0",
+          "perche": "0 è il valore di a > b, non del ternario."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0008",
       "rating": 1050,
       "domanda": "In C, come vengono passati gli argomenti a una funzione?",
@@ -697,6 +1447,81 @@
           "perche": "2 è solo il risultato di 10 / 4: manca la moltiplicazione per 2."
         }
       ]
+    },
+    {
+      "id": "prog-0076",
+      "rating": 1050,
+      "domanda": "In C, cosa fa la funzione free?",
+      "risposta_corretta": "Libera la memoria allocata con malloc",
+      "spiegazione": "Dopo free il puntatore non va più usato (dangling pointer).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0076-b",
+          "testo": "Azzera la variabile",
+          "perche": "free non cambia né il puntatore né il contenuto."
+        },
+        {
+          "optionId": "prog-0076-c",
+          "testo": "Libera le variabili locali",
+          "perche": "Le variabili locali si liberano da sole all'uscita dalla funzione."
+        },
+        {
+          "optionId": "prog-0076-d",
+          "testo": "Chiude un file",
+          "perche": "Per i file si usa fclose."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0077",
+      "rating": 1050,
+      "domanda": "In C, perché per scambiare due variabili con una funzione si passano i loro indirizzi?",
+      "risposta_corretta": "Perché gli argomenti sono passati per valore",
+      "spiegazione": "La funzione riceve copie: per modificare le variabili originali servono i puntatori.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0077-b",
+          "testo": "Perché è più veloce",
+          "perche": "Il motivo è poter modificare gli originali."
+        },
+        {
+          "optionId": "prog-0077-c",
+          "testo": "Perché le variabili sono globali",
+          "perche": "Con le globali non servirebbero gli indirizzi."
+        },
+        {
+          "optionId": "prog-0077-d",
+          "testo": "Non serve: basta passarle normalmente",
+          "perche": "In C le copie non cambiano gli originali."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0078",
+      "rating": 1050,
+      "domanda": "In Java, che differenza c'è tra una classe astratta e un'interfaccia (fino a Java 7)?",
+      "risposta_corretta": "La classe astratta può avere attributi e metodi implementati",
+      "spiegazione": "Fino a Java 7 un'interfaccia aveva solo metodi astratti e costanti, mentre una classe astratta può avere stato e codice.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0078-b",
+          "testo": "Non c'è differenza",
+          "perche": "Si estende una sola classe, ma si implementano più interfacce."
+        },
+        {
+          "optionId": "prog-0078-c",
+          "testo": "L'interfaccia si può istanziare",
+          "perche": "Nessuna delle due si istanzia direttamente."
+        },
+        {
+          "optionId": "prog-0078-d",
+          "testo": "La classe astratta non ha metodi",
+          "perche": "Una classe astratta può avere metodi concreti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0009",
@@ -747,6 +1572,56 @@
       ]
     },
     {
+      "id": "prog-0079",
+      "rating": 1100,
+      "domanda": "In C, cosa contiene la stringa s dopo char s[10]; strcpy(s, \"ab\"); strcat(s, \"cd\");?",
+      "risposta_corretta": "\"abcd\"",
+      "spiegazione": "strcpy copia \"ab\", poi strcat aggiunge \"cd\" in fondo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0079-b",
+          "testo": "\"cd\"",
+          "perche": "strcat aggiunge, non sostituisce."
+        },
+        {
+          "optionId": "prog-0079-c",
+          "testo": "\"cdab\"",
+          "perche": "La nuova stringa va in fondo."
+        },
+        {
+          "optionId": "prog-0079-d",
+          "testo": "\"ab\"",
+          "perche": "strcat modifica s."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0080",
+      "rating": 1100,
+      "domanda": "In Java, cosa succede accedendo a un array con un indice fuori dai limiti?",
+      "risposta_corretta": "Viene lanciata ArrayIndexOutOfBoundsException",
+      "spiegazione": "Java controlla gli indici a run-time, a differenza del C.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0080-b",
+          "testo": "Comportamento indefinito come in C",
+          "perche": "In Java l'accesso è controllato."
+        },
+        {
+          "optionId": "prog-0080-c",
+          "testo": "Restituisce 0",
+          "perche": "Non viene restituito un valore di default."
+        },
+        {
+          "optionId": "prog-0080-d",
+          "testo": "Errore di compilazione",
+          "perche": "L'errore si vede a run-time."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0010",
       "rating": 1150,
       "domanda": "In Java, quale parola chiave crea un nuovo oggetto?",
@@ -793,6 +1668,81 @@
           "perche": "Il programma non arriva neanche a partire: non compila."
         }
       ]
+    },
+    {
+      "id": "prog-0081",
+      "rating": 1150,
+      "domanda": "In C, cosa fa typedef struct { int x, y; } Punto;?",
+      "risposta_corretta": "Definisce il tipo Punto per una struttura con x e y",
+      "spiegazione": "Dopo si può scrivere Punto p; invece di struct … p;.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0081-b",
+          "testo": "Crea una variabile Punto",
+          "perche": "Con typedef Punto è un tipo, non una variabile."
+        },
+        {
+          "optionId": "prog-0081-c",
+          "testo": "Alloca memoria per Punto",
+          "perche": "typedef non alloca niente."
+        },
+        {
+          "optionId": "prog-0081-d",
+          "testo": "Definisce una funzione Punto",
+          "perche": "Non c'è nessuna funzione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0082",
+      "rating": 1150,
+      "domanda": "In C, con struct Punto *p, come si accede al campo x?",
+      "risposta_corretta": "p->x",
+      "spiegazione": "p->x è un'abbreviazione di (*p).x.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0082-b",
+          "testo": "p.x",
+          "perche": "Il punto si usa con una struttura, non con un puntatore."
+        },
+        {
+          "optionId": "prog-0082-c",
+          "testo": "*p.x",
+          "perche": "Senza parentesi . ha la precedenza: sarebbe *(p.x)."
+        },
+        {
+          "optionId": "prog-0082-d",
+          "testo": "p[x]",
+          "perche": "Le parentesi quadre sono per gli indici."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0083",
+      "rating": 1150,
+      "domanda": "In Java, cosa fa il blocco finally?",
+      "risposta_corretta": "Viene eseguito sempre, con o senza eccezione",
+      "spiegazione": "Si usa per liberare risorse (file, connessioni) qualunque cosa succeda nel try.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0083-b",
+          "testo": "Viene eseguito solo se c'è un'eccezione",
+          "perche": "Questo è il comportamento di catch."
+        },
+        {
+          "optionId": "prog-0083-c",
+          "testo": "Termina il programma",
+          "perche": "finally non termina il programma."
+        },
+        {
+          "optionId": "prog-0083-d",
+          "testo": "Viene eseguito solo se non ci sono eccezioni",
+          "perche": "Viene eseguito in entrambi i casi."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0011",
@@ -843,6 +1793,56 @@
       ]
     },
     {
+      "id": "prog-0084",
+      "rating": 1200,
+      "domanda": "In C, cosa stampa: int x = 5; int *p = &x; *p = 8; printf(\"%d\", x);?",
+      "risposta_corretta": "8",
+      "spiegazione": "p punta a x: scrivere in *p cambia x.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0084-b",
+          "testo": "5",
+          "perche": "*p non è una copia: è proprio x."
+        },
+        {
+          "optionId": "prog-0084-c",
+          "testo": "L'indirizzo di x",
+          "perche": "Si stampa x, non p."
+        },
+        {
+          "optionId": "prog-0084-d",
+          "testo": "Errore di compilazione",
+          "perche": "Il codice è valido."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0085",
+      "rating": 1200,
+      "domanda": "In Java, cos'è l'overloading di un metodo?",
+      "risposta_corretta": "Più metodi con lo stesso nome e parametri diversi",
+      "spiegazione": "Il compilatore sceglie quello giusto in base ai tipi degli argomenti.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0085-b",
+          "testo": "Ridefinire un metodo in una sottoclasse",
+          "perche": "Questo è l'overriding."
+        },
+        {
+          "optionId": "prog-0085-c",
+          "testo": "Chiamare un metodo troppe volte",
+          "perche": "Non c'entra con il numero di chiamate."
+        },
+        {
+          "optionId": "prog-0085-d",
+          "testo": "Un metodo con troppi parametri",
+          "perche": "Conta che i parametri siano diversi, non quanti sono."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0012",
       "rating": 1250,
       "domanda": "In C, cosa succede se si legge oltre la fine di un array?",
@@ -891,6 +1891,56 @@
       ]
     },
     {
+      "id": "prog-0086",
+      "rating": 1250,
+      "domanda": "In C, qual è il problema di restituire l'indirizzo di una variabile locale?",
+      "risposta_corretta": "La variabile non esiste più dopo il ritorno",
+      "spiegazione": "La memoria sullo stack viene riusata: il puntatore restituito non è valido.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0086-b",
+          "testo": "Nessun problema",
+          "perche": "Il puntatore punta a memoria non più valida."
+        },
+        {
+          "optionId": "prog-0086-c",
+          "testo": "Errore di compilazione sempre",
+          "perche": "Di solito è solo un avviso: l'errore si vede a run-time."
+        },
+        {
+          "optionId": "prog-0086-d",
+          "testo": "La variabile diventa globale",
+          "perche": "Le variabili locali non diventano globali."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0087",
+      "rating": 1250,
+      "domanda": "In Java, cosa stampa: int[] a = {1, 2}; int[] b = a; b[0] = 9; System.out.println(a[0]);?",
+      "risposta_corretta": "9",
+      "spiegazione": "b = a copia il riferimento: a e b sono lo stesso array.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0087-b",
+          "testo": "1",
+          "perche": "L'assegnamento non copia l'array, solo il riferimento."
+        },
+        {
+          "optionId": "prog-0087-c",
+          "testo": "0",
+          "perche": "Nessun elemento vale 0."
+        },
+        {
+          "optionId": "prog-0087-d",
+          "testo": "Errore di compilazione",
+          "perche": "Il codice è valido."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0041",
       "rating": 1300,
       "domanda": "In Java, cosa significa che String è immutabile?",
@@ -913,6 +1963,56 @@
           "perche": "Gli oggetti Java, String compresa, stanno nello heap."
         }
       ]
+    },
+    {
+      "id": "prog-0088",
+      "rating": 1300,
+      "domanda": "In C, cosa indica const int *p?",
+      "risposta_corretta": "Un puntatore a un intero che non si può modificare tramite p",
+      "spiegazione": "*p = 5 è vietato, ma p può puntare altrove.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0088-b",
+          "testo": "Un puntatore che non può cambiare indirizzo",
+          "perche": "Questo sarebbe int * const p."
+        },
+        {
+          "optionId": "prog-0088-c",
+          "testo": "Un intero costante",
+          "perche": "p è un puntatore."
+        },
+        {
+          "optionId": "prog-0088-d",
+          "testo": "Un puntatore che vale sempre NULL",
+          "perche": "const non vuol dire NULL."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0089",
+      "rating": 1300,
+      "domanda": "In Java, cos'è il garbage collector?",
+      "risposta_corretta": "Il meccanismo che libera la memoria degli oggetti non più raggiungibili",
+      "spiegazione": "Il programmatore non chiama free: la JVM recupera da sola la memoria inutilizzata.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0089-b",
+          "testo": "Una funzione da chiamare per liberare memoria",
+          "perche": "Non c'è da chiamarlo (System.gc() è solo un suggerimento)."
+        },
+        {
+          "optionId": "prog-0089-c",
+          "testo": "Un compilatore",
+          "perche": "Non compila codice."
+        },
+        {
+          "optionId": "prog-0089-d",
+          "testo": "Un antivirus della JVM",
+          "perche": "Non c'entra con la sicurezza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0013",
@@ -963,6 +2063,56 @@
       ]
     },
     {
+      "id": "prog-0090",
+      "rating": 1350,
+      "domanda": "In C, cosa stampa: int a[] = {10, 20, 30}; int *p = a; printf(\"%d\", *(p + 2));?",
+      "risposta_corretta": "30",
+      "spiegazione": "p + 2 punta ad a[2], quindi *(p + 2) vale 30.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0090-b",
+          "testo": "12",
+          "perche": "Si sommano posizioni, non valori: *p + 2 sarebbe 12."
+        },
+        {
+          "optionId": "prog-0090-c",
+          "testo": "20",
+          "perche": "p + 2 è il terzo elemento, non il secondo."
+        },
+        {
+          "optionId": "prog-0090-d",
+          "testo": "L'indirizzo di a[2]",
+          "perche": "L'asterisco legge il valore."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0091",
+      "rating": 1350,
+      "domanda": "In Java, cosa garantisce un metodo dichiarato synchronized?",
+      "risposta_corretta": "Che un solo thread alla volta lo esegua sullo stesso oggetto",
+      "spiegazione": "Il thread prende il lock dell'oggetto prima di entrare nel metodo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0091-b",
+          "testo": "Che sia eseguito più velocemente",
+          "perche": "Anzi, la sincronizzazione costa un po' di tempo."
+        },
+        {
+          "optionId": "prog-0091-c",
+          "testo": "Che venga eseguito su tutti i thread insieme",
+          "perche": "Garantisce l'esclusione reciproca."
+        },
+        {
+          "optionId": "prog-0091-d",
+          "testo": "Che non lanci eccezioni",
+          "perche": "Non c'entra con le eccezioni."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0043",
       "rating": 1400,
       "domanda": "In Java, cos'è il binding dinamico dei metodi?",
@@ -985,6 +2135,56 @@
           "perche": "Quello è il casting (o promozione) dei tipi primitivi."
         }
       ]
+    },
+    {
+      "id": "prog-0092",
+      "rating": 1400,
+      "domanda": "In C, perché in un header si usano #ifndef / #define / #endif?",
+      "risposta_corretta": "Per evitare che l'header sia incluso due volte",
+      "spiegazione": "È la include guard: alla seconda inclusione il simbolo è già definito e il contenuto viene saltato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0092-b",
+          "testo": "Per rendere l'header più veloce da compilare",
+          "perche": "Il motivo è evitare definizioni doppie."
+        },
+        {
+          "optionId": "prog-0092-c",
+          "testo": "Per definire costanti",
+          "perche": "#define da solo definisce costanti, ma qui serve come guardia."
+        },
+        {
+          "optionId": "prog-0092-d",
+          "testo": "Per commentare il codice",
+          "perche": "Non sono commenti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0093",
+      "rating": 1400,
+      "domanda": "In Java, cosa stampa: Integer a = 1000, b = 1000; System.out.println(a == b);?",
+      "risposta_corretta": "false (di solito)",
+      "spiegazione": "== confronta i riferimenti: la cache di Integer copre solo i valori tra −128 e 127.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0093-b",
+          "testo": "true",
+          "perche": "Per i valori serve a.equals(b)."
+        },
+        {
+          "optionId": "prog-0093-c",
+          "testo": "Errore di compilazione",
+          "perche": "Il codice è valido."
+        },
+        {
+          "optionId": "prog-0093-d",
+          "testo": "1000",
+          "perche": "Si stampa il risultato del confronto."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0014",
@@ -1011,6 +2211,56 @@
       ]
     },
     {
+      "id": "prog-0094",
+      "rating": 1450,
+      "domanda": "In C, cosa fa l'operatore << applicato a interi (es. 1 << 3)?",
+      "risposta_corretta": "Sposta i bit a sinistra: 1 << 3 vale 8",
+      "spiegazione": "Spostare a sinistra di k posizioni moltiplica per 2ᵏ.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0094-b",
+          "testo": "Confronta due numeri",
+          "perche": "Il confronto è <."
+        },
+        {
+          "optionId": "prog-0094-c",
+          "testo": "Stampa il valore",
+          "perche": "Come stampa si usa in C++ con cout, non in C."
+        },
+        {
+          "optionId": "prog-0094-d",
+          "testo": "Vale 3",
+          "perche": "1 << 3 = 2³ = 8."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0095",
+      "rating": 1450,
+      "domanda": "In Java, cosa sono i generics (es. List<String>)?",
+      "risposta_corretta": "Tipi parametrici controllati dal compilatore",
+      "spiegazione": "Permettono di scrivere classi generiche e di avere errori di tipo già in compilazione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0095-b",
+          "testo": "Classi senza tipo",
+          "perche": "Servono proprio a specificare il tipo degli elementi."
+        },
+        {
+          "optionId": "prog-0095-c",
+          "testo": "Metodi statici",
+          "perche": "Non c'entrano con static."
+        },
+        {
+          "optionId": "prog-0095-d",
+          "testo": "Template ricompilati per ogni tipo come in C++",
+          "perche": "In Java i generics usano la type erasure: una sola versione del codice."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0044",
       "rating": 1500,
       "domanda": "In C, cosa fa static davanti a una variabile locale?",
@@ -1033,6 +2283,31 @@
           "perche": "Sta nella memoria statica del programma, non nello heap."
         }
       ]
+    },
+    {
+      "id": "prog-0096",
+      "rating": 1500,
+      "domanda": "In C, perché è pericolosa gets(buffer)?",
+      "risposta_corretta": "Non controlla la dimensione del buffer",
+      "spiegazione": "Un input troppo lungo scrive oltre il buffer (buffer overflow); è stata tolta dallo standard C11.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0096-b",
+          "testo": "È troppo lenta",
+          "perche": "Il problema è la sicurezza."
+        },
+        {
+          "optionId": "prog-0096-c",
+          "testo": "Non legge gli spazi",
+          "perche": "Questo vale per scanf con %s."
+        },
+        {
+          "optionId": "prog-0096-d",
+          "testo": "Legge solo numeri",
+          "perche": "Legge una riga di testo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "prog-0015",
@@ -1059,6 +2334,31 @@
       ]
     },
     {
+      "id": "prog-0097",
+      "rating": 1550,
+      "domanda": "In C, quale parola chiave dice al compilatore che una variabile può cambiare fuori dal controllo del programma?",
+      "risposta_corretta": "volatile",
+      "spiegazione": "Il compilatore non tiene il valore in un registro e lo rilegge ogni volta (es. registri di periferiche).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0097-b",
+          "testo": "static",
+          "perche": "static riguarda durata e visibilità."
+        },
+        {
+          "optionId": "prog-0097-c",
+          "testo": "const",
+          "perche": "const vieta di modificarla."
+        },
+        {
+          "optionId": "prog-0097-d",
+          "testo": "register",
+          "perche": "register suggerisce di tenerla in un registro: il contrario."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "prog-0045",
       "rating": 1600,
       "domanda": "In Java, cosa stampa System.out.println(0.1 + 0.2 == 0.3);?",
@@ -1081,6 +2381,81 @@
           "perche": "Il codice è valido: confrontare due double compila."
         }
       ]
+    },
+    {
+      "id": "prog-0098",
+      "rating": 1600,
+      "domanda": "In Java, cosa garantisce volatile su un attributo condiviso tra thread?",
+      "risposta_corretta": "Che ogni thread veda subito l'ultimo valore scritto",
+      "spiegazione": "Garantisce la visibilità, non l'atomicità: x++ resta non atomico.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0098-b",
+          "testo": "Che x++ sia atomico",
+          "perche": "volatile non rende atomiche le operazioni composte."
+        },
+        {
+          "optionId": "prog-0098-c",
+          "testo": "Che l'attributo non cambi",
+          "perche": "Questo lo fa final."
+        },
+        {
+          "optionId": "prog-0098-d",
+          "testo": "Che un solo thread lo usi",
+          "perche": "L'esclusione reciproca la dà synchronized."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0099",
+      "rating": 1650,
+      "domanda": "In C, cosa stampa: printf(\"%zu\", sizeof(\"abc\"));?",
+      "risposta_corretta": "4",
+      "spiegazione": "Un letterale stringa è un array di char con il '\\0' finale: 3 + 1 = 4.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0099-b",
+          "testo": "3",
+          "perche": "sizeof conta anche il '\\0'."
+        },
+        {
+          "optionId": "prog-0099-c",
+          "testo": "8",
+          "perche": "Sarebbe la dimensione di un puntatore a 64 bit."
+        },
+        {
+          "optionId": "prog-0099-d",
+          "testo": "1",
+          "perche": "Non è la dimensione di un solo char."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "prog-0100",
+      "rating": 1700,
+      "domanda": "In C, cosa succede con un int con segno che supera il valore massimo (overflow)?",
+      "risposta_corretta": "Il comportamento è indefinito",
+      "spiegazione": "Lo standard non definisce l'overflow con segno: il compilatore può assumere che non accada.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "prog-0100-b",
+          "testo": "Riparte sempre da INT_MIN",
+          "perche": "Il giro modulare è garantito solo per gli unsigned."
+        },
+        {
+          "optionId": "prog-0100-c",
+          "testo": "Viene lanciata un'eccezione",
+          "perche": "Il C non ha eccezioni."
+        },
+        {
+          "optionId": "prog-0100-d",
+          "testo": "Il valore resta INT_MAX",
+          "perche": "Non c'è saturazione automatica."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     }
   ]
 }

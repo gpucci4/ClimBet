@@ -24,7 +24,7 @@ export default async function sessionRoutes(app, { game }) {
   // Il body è facoltativo: lo validiamo a mano invece che con lo schema di Fastify.
   app.post('/sessions', async (req, reply) => {
     const body = req.body ?? {};
-    const { playerId, nickname } = body;
+    const { playerId, nickname, category } = body;
     if (typeof body !== 'object' || Array.isArray(body)) {
       throw new GameError(400, 'VALIDATION_ERROR', 'Il body deve essere un oggetto');
     }
@@ -34,9 +34,15 @@ export default async function sessionRoutes(app, { game }) {
     if (nickname !== undefined && (typeof nickname !== 'string' || nickname.length < 1 || nickname.length > 30)) {
       throw new GameError(400, 'VALIDATION_ERROR', 'nickname deve avere 1–30 caratteri');
     }
+    if (category !== undefined && category !== null && (typeof category !== 'string' || !category)) {
+      throw new GameError(400, 'VALIDATION_ERROR', 'category non valida');
+    }
     reply.code(201);
-    return game.createSession({ playerId, nickname });
+    return game.createSession({ playerId, nickname, category });
   });
+
+  // Materie tra cui scegliere la modalità a materia singola.
+  app.get('/categories', () => game.listCategories());
 
   app.get('/sessions/:sessionId', { schema: { params: sessionParams } }, (req) =>
     game.getSession(req.params.sessionId));

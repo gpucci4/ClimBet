@@ -34,12 +34,14 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
 - **Banca domande:** `backend/src/db/questions.seed.json`, caricata a ogni avvio del backend. Il file è
   l'elenco ufficiale: aggiunge le domande nuove (senza toccare i rating già aggiornati dall'engine) e
   **toglie dal database quelle non più presenti** (lo storico delle risposte resta).
-  Contenuto: **360 domande sulle materie dei corsi DEI del Politecnico di Bari**, livello triennale
-  (dal I anno, rating ~500, al III anno, rating ~1600), 45 per categoria (un terzo sotto 750):
+  Contenuto: **800 domande sulle materie dei corsi DEI del Politecnico di Bari**, livello triennale
+  (dal I anno, rating ~500, al III anno, rating ~1700), **100 per categoria** (circa un quarto sotto 750; le
+  55 aggiunte il 31 dic per materia, da `…-0046` in poi, sono da ricontrollare, vedi `docs/spiegazioni/README.md`):
   Analisi matematica (`an-`), Fisica (`fis-`), Programmazione (`prog-`), Algoritmi e strutture dati (`asd-`),
   Basi di dati (`db-`), Reti di calcolatori (`net-`), Sistemi operativi (`os-`), Calcolatori elettronici (`arch-`).
-  Per aggiungerne: nuovo `_id` (es. `net-0046`), risposta giusta con optionId `…-a`, 3 distrattori
-  `…-b/-c/-d` (con `errorType` facoltativo), `relatedCategories` per le domande incrociate.
+  Per aggiungerne: nuovo `_id` (es. `net-0101`), risposta giusta con optionId `…-a`, 3 distrattori
+  `…-b/-c/-d` (con `errorType` facoltativo), `relatedCategories` per le domande incrociate. Per aggiungerne molte
+  insieme, con le spiegazioni: `python3 scripts/add-questions.py <file>` (formato nel commento dello script).
   `backend/test/seed.test.js` controlla che il file sia valido.
 - **Regole** (saldo, calibrazione, puntata minima, timer): tutte in `backend/src/game/rules.js`.
   Puntate: **multipli di 100, minimo 100** (100, 200, 300… fino al saldo); saldo iniziale 1000 (ancora proposta).
@@ -74,8 +76,13 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   ritorni nella stessa partita**; nella partita dopo tornano al massimo 6 domande sbagliate prima e mai azzeccate,
   circa una ogni 5 domande, e le domande già viste (soprattutto quelle azzeccate) non vengono riproposte finché ce
   ne sono altre alla sua altezza (anche nel fallback del backend: prima le mai viste).
-- **% di risposte giuste:** `accuracy` nel risultato conta solo le risposte **di partita** (il tutorial non fa
-  punteggio); `questionsAnswered` conta tutte le risposte.
+- **Modalità a materia singola (31 dic):** prima della partita si sceglie tra la modalità **classica** (tutte le
+  materie) e una delle 8 materie (`GET /api/categories`, poi `POST /api/sessions` con `category`). Con una materia
+  tutte le domande, tutorial compreso, sono di quella materia (anche nel fallback del backend); la partita dura da
+  **10 a 25 domande** dopo il tutorial e finisce prima se il livello è stabilito; il risultato ha `category`, niente
+  `categories`, e la campana confronta solo con le partite della stessa materia (le classiche solo con le classiche).
+- **% di risposte giuste:** `accuracy` nel risultato conta tutte le risposte, **tutorial compreso**,
+  come `questionsAnswered`.
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia
   della partita; `GET /result` lo restituisce in `categories` con un'etichetta (`backend/src/game/categories.js`):
   `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è sopra / sotto la **mediana dei rating

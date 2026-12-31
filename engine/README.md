@@ -54,6 +54,10 @@ Servizio Python che ascolta gli eventi di gioco e decide la prossima domanda.
      `climbetter_engine/convergence.py`): quando il livello è stabilito, cioè almeno 15 domande di partita, ogni
      materia con almeno 4 risposte e rating fermo (ultime 8 stime in una fascia di 80 punti); al massimo dopo 50
      domande di partita. Con 200 partite simulate per profilo una partita dura in mediana 42–55 domande in tutto.
+   - **modalità a materia singola** (31 dic, `AnswerSubmitted.sessionCategory`): la banca vista dalla partita è solo
+     quella materia (`Engine._catalogo`), niente domande incrociate né limite di 2 di fila (`CategoryState.unica`),
+     tornano solo le sbagliate passate di quella materia; fine tra **10 e 25** domande di partita
+     (`MIN/MAX_PLAYING_MATERIA`), con lo stesso criterio di rating fermo.
    - la scelta della materia in partita è una **rotazione bilanciata** con un po' di caso (le materie rimaste
      indietro recuperano); una domanda della "vendetta" aspetta se sarebbe la 3ª di fila della stessa materia.
    - **stato del giocatore** (pattern State, `climbetter_engine/stato_giocatore.py`, nomi del documento):

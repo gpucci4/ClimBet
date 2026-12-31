@@ -12,6 +12,7 @@ export function createMongoStore(db) {
       await answers.createIndex({ playerId: 1 });
       await sessions.createIndex({ phase: 1, finalRating: 1 });
       await sessions.createIndex({ phase: 1, endedAt: -1 });
+      await questions.createIndex({ category: 1 });
     },
 
     // Inserisce solo le domande che mancano (non sovrascrive i rating aggiornati dall'engine).
@@ -32,11 +33,17 @@ export function createMongoStore(db) {
       return res.deletedCount;
     },
 
-    async randomQuestion(excludeIds = []) {
-      const [q] = await questions
-        .aggregate([{ $match: { _id: { $nin: excludeIds } } }, { $sample: { size: 1 } }])
-        .toArray();
+    // category: solo domande di quella materia (modalità a materia singola); null = tutta la banca.
+    async randomQuestion(excludeIds = [], category = null) {
+      const match = { _id: { $nin: excludeIds }, ...(category ? { category } : {}) };
+      const [q] = await questions.aggregate([{ $match: match }, { $sample: { size: 1 } }]).toArray();
       return q ?? null;
+    },
+
+    // Materie della banca con il numero di domande, in ordine alfabetico.
+    async listCategories() {
+      const docs = await questions.aggregate([{ $group: { _id: '$category', questions: { $sum: 1 } } }, { $sort: { _id: 1 } }]).toArray();
+      return docs.map((d) => ({ category: d._id, questions: d.questions }));
     },
 
     getQuestion: (id) => questions.findOne({ _id: id }),
@@ -69,9 +76,13 @@ export function createMongoStore(db) {
       answers.distinct('questionId', { playerId, sessionId: { $ne: sessionId }, ...(correctOnly ? { correct: true } : {}) }),
 
     // Rating della popolazione per il grafico finale: solo partite "vere" (almeno minAnswers risposte),
-    // una per giocatore (l'ultima finita), escluso il giocatore stesso.
-    async endedRatings({ minAnswers = 0, excludePlayerId = null } = {}) {
-      const match = { phase: 'ended', rated: { $ne: false }, finalRating: { $ne: null }, questionsAnswered: { $gte: minAnswers } };
+    // una per giocatore (l'ultima finita), escluso il giocatore stesso, e della stessa modalità
+    // (category null = classica: anche le partite senza il campo, di prima del 31 dic).
+    async endedRatings({ minAnswers = 0, excludePlayerId = null, category = null } = {}) {
+      const match = {
+        phase: 'ended', rated: { $ne: false }, finalRating: { $ne: null }, questionsAnswered: { $gte: minAnswers },
+        category: category ?? null,
+      };
       if (excludePlayerId) match.playerId = { $ne: excludePlayerId };
       const docs = await sessions
         .aggregate([

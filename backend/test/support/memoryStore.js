@@ -26,9 +26,14 @@ export function createMemoryStore({ questions = [] } = {}) {
       for (const id of [...qs.keys()]) if (!ids.includes(id)) { qs.delete(id); n++; }
       return n;
     },
-    async randomQuestion(excludeIds = []) {
-      const pool = [...qs.values()].filter((q) => !excludeIds.includes(q._id));
+    async randomQuestion(excludeIds = [], category = null) {
+      const pool = [...qs.values()].filter((q) => !excludeIds.includes(q._id) && (!category || q.category === category));
       return pool.length ? clone(pool[0]) : null; // deterministico
+    },
+    async listCategories() {
+      const n = new Map();
+      for (const q of qs.values()) n.set(q.category, (n.get(q.category) ?? 0) + 1);
+      return [...n].sort(([a], [b]) => a.localeCompare(b)).map(([category, questions]) => ({ category, questions }));
     },
     async getQuestion(id) { return qs.has(id) ? clone(qs.get(id)) : null; },
     async getPlayer(id) { return players.has(id) ? clone(players.get(id)) : null; },
@@ -58,11 +63,11 @@ export function createMemoryStore({ questions = [] } = {}) {
     async listAnswers(sessionId) {
       return answers.filter((a) => a.sessionId === sessionId).sort((a, b) => a.index - b.index).map(clone);
     },
-    async endedRatings({ minAnswers = 0, excludePlayerId = null } = {}) {
+    async endedRatings({ minAnswers = 0, excludePlayerId = null, category = null } = {}) {
       const latest = new Map(); // playerId → ultima sessione finita
       for (const s of sessions.values()) {
         if (s.phase !== 'ended' || s.rated === false || s.finalRating == null || s.questionsAnswered < minAnswers) continue;
-        if (s.playerId === excludePlayerId) continue;
+        if (s.playerId === excludePlayerId || (s.category ?? null) !== (category ?? null)) continue;
         const prev = latest.get(s.playerId);
         if (!prev || s.endedAt > prev.endedAt) latest.set(s.playerId, s);
       }
