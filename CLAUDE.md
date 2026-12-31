@@ -27,8 +27,9 @@ sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, 
      stabilito), non sempre 15.
   3. Materia inesistente → `400 UNKNOWN_CATEGORY` (non `VALIDATION_ERROR`); il frontend manda solo le 8 materie,
      quindi non capita.
-- **"Reti di telecomunicazioni":** per ora resta solo la scritta nel frontend; nei dati resta "Reti di calcolatori".
-- **Rating da ritoccare (proposta di Nitti, an-0099, an-0070, fis-0072, an-0057):** ancora da decidere (Pucci).
+- **"Reti di telecomunicazioni" (decisione di Pucci, 31 dic): solo la scritta nel gioco.** Nei dati resta "Reti di
+  calcolatori" (`category`, seed, spiegazioni): Senapo, tieni la conversione in `materie.js`.
+- **Per Nitti — rating da ritoccare (an-0099, an-0070, fis-0072, an-0057): decisione di Pucci, restano come sono.**
 
 ### Per Pucci e Senapo · da Nitti, 31 dic 2026 · [LETTO da Pucci il 31 dic 2026 · Senapo: NON LETTO]
 **Le 440 domande nuove (…-0046 → …-0100) sono controllate; note "da controllare" tolte.** Cambiano solo testi,
