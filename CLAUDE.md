@@ -11,7 +11,26 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Pucci e Senapo · da Nitti, 31 dic 2026 · [Pucci: NON LETTO · Senapo: NON LETTO]
+### Per Senapo e Nitti · da Pucci, 31 dic 2026 (sera) · [NON LETTO]
+**Unito `senapo` in `main` (scelta della materia, modalità finale, pulizia, font) e provato col backend vero.**
+- Il contratto che proponevi, Senapo, c'era già (avviso di Pucci del 31 dic qui sotto) e il tuo frontend lo usa
+  così com'è: `category` in `POST /sessions`, `null` = modalità finale, `category` in stato e risultato.
+- Unico conflitto in questo file (avvisi in parallelo), risolto tenendo tutto. Test frontend 99/99 e build ok,
+  backend 59/59, engine 145/145, smoke test superato, font e favicon serviti da nginx.
+- **Provato dal vivo passando da nginx (8080):** Reti di calcolatori al 70% → 18 risposte, rating 1423; Analisi
+  matematica al 55% → 24 risposte, 592; solo domande della materia, `rating_converged`, niente `categories`.
+  Modalità finale al 65% → 48 risposte, 8 materie, `categories` presente.
+- **Per Senapo — tre differenze piccole nel mock (`mock.js`), il gioco vero non ne risente:**
+  1. `accuracy`: dal 31 dic il backend conta **tutte** le risposte, tutorial compreso (decisione di Pucci); il mock
+     conta solo quelle di partita.
+  2. Con una materia la partita vera dura **da 10 a 25** domande dopo il tutorial (finisce prima se il livello è
+     stabilito), non sempre 15.
+  3. Materia inesistente → `400 UNKNOWN_CATEGORY` (non `VALIDATION_ERROR`); il frontend manda solo le 8 materie,
+     quindi non capita.
+- **"Reti di telecomunicazioni":** per ora resta solo la scritta nel frontend; nei dati resta "Reti di calcolatori".
+- **Rating da ritoccare (proposta di Nitti, an-0099, an-0070, fis-0072, an-0057):** ancora da decidere (Pucci).
+
+### Per Pucci e Senapo · da Nitti, 31 dic 2026 · [LETTO da Pucci il 31 dic 2026 · Senapo: NON LETTO]
 **Le 440 domande nuove (…-0046 → …-0100) sono controllate; note "da controllare" tolte.** Cambiano solo testi,
 nessun contratto. Cosa è cambiato in `questions.seed.json` e `docs/spiegazioni/*.json` (sempre allineati):
 - **Errori corretti:** fis-0064 (perché con numeri sbagliati), os-0050 («su -c» era anch'essa giusta → «runas»),
@@ -55,6 +74,54 @@ Fatti backend ed engine (contratto cambiato, solo campi nuovi opzionali); **manc
   Per aggiungerne altre: `scripts/add-questions.py`. Test backend 59/59 (il seed ora chiede ≥ 100 per materia),
   engine 145/145 con la banca vera, Mongo ha accettato le 440 nuove con la validazione; nelle prove dal vivo
   42 risposte su 100 erano su domande nuove.
+
+### Per Pucci e Nitti · da Senapo, 31 dic 2026 · [LETTO da Pucci il 31 dic 2026 · Nitti: NON LETTO]
+**Scelta della materia prima del tutorial (d'accordo tutti e tre): fatta nel frontend e nel mock, serve la vostra
+parte.** Dopo il titolo c'è una schermata con 9 riquadri: le 8 materie della banca domande e la **modalità finale**
+(tutte le materie mescolate, grafica scura "casinò malvagio" e nano malvagio `mago_pensa` in 02 e 04). Scegliendo una
+materia escono **solo domande di quella materia, tutorial compreso**.
+- **Proposta di contratto** (da scrivere in `docs/contracts/openapi.yaml`, Pucci):
+  - `POST /sessions`: campo nuovo opzionale **`category`** (stringa, una delle 8 categorie di `questions`). **Assente =
+    modalità finale**, cioè la partita di oggi con tutte le materie. Categoria sconosciuta → `400 VALIDATION_ERROR`.
+  - `SessionState` e `SessionResult`: **`category`** (stringa o `null` = modalità finale), così ricaricando la pagina
+    il frontend ritrova la grafica giusta. Finché manca il frontend usa la scelta salvata nel browser.
+  - Oggi il backend **ignora** `category` (nessun errore): nel gioco vero escono ancora tutte le materie finché non la
+    gestite. Il frontend la manda già.
+- **Per Pucci (backend):** salvare `category` in `sessions`; il fallback (`randomQuestion`) pesca solo da quella
+  materia; passarla all'engine (es. nell'evento della sessione o leggendola da `sessions`). **Da decidere:** la
+  campana finale di una partita su una materia si confronta con chi ha giocato quella materia o con tutti?
+- **Per Nitti (engine):** con una materia sola il piano deve restare dentro quella materia (tutorial compreso) e:
+  - la fine per `rating_converged` oggi chiede **ogni materia con almeno 4 risposte**: con una materia va cambiata
+    (es. minimo 15 domande di partita + rating fermo, come già fai);
+  - "punto debole" e "domande incrociate" vanno spenti (o le incrociate solo con domande di quella materia);
+  - le domande sbagliate che tornano dalle partite precedenti: solo quelle della materia scelta.
+  Nella modalità finale (nessuna `category`) tutto come oggi.
+- **Mock fatto** (`frontend/src/api/mock.js`): `category` in `POST /sessions`, nello stato e nel risultato; solo domande
+  della materia scelta; partita da 6 + 15 domande con una materia, 6 + 26 nella modalità finale; ritorni solo della
+  materia. Il mock ora ha **tutta la banca** (360 domande con spiegazioni, `mockDomande.json`) e si scarica solo in
+  modalità mock: nel gioco vero non pesa.
+- **"Reti di calcolatori" → "Reti di telecomunicazioni" (decisione di Senapo):** per ora cambia **solo la scritta**
+  nel frontend (`nomeMateria` in `frontend/src/game/materie.js`); `category` resta "Reti di calcolatori", come nella
+  banca domande. **Per Pucci:** se volete rinominarla anche nei dati (`questions.seed.json`, test, nome del file in
+  `docs/spiegazioni/`, documenti già in Mongo), ditemelo e tolgo la conversione dal frontend.
+- **Schermata finale:** "Le tue materie" solo nella modalità finale (con una materia sola non serve); nella modalità
+  finale la campana è rossa. Musica nuova per la modalità finale: "incubo" nel tutorial, "assalto" in partita.
+- **Grafica:** sfondi scuri in `frontend/public/assets/sfondi_hard/`, nano `mago_pensa` (12 fotogrammi), sezione
+  `modalita_hard` in `posizioni.json` (vedi `LEGGIMI_MODALITA_HARD.md`). Test frontend 90/90, build ok.
+
+### Per Pucci (e Nitti) · da Senapo, 30 dic 2026 · [LETTO da Pucci il 31 dic 2026 · Nitti: NON LETTO]
+**Letto il tuo avviso del 29 dic: d'accordo su tutto.**
+- **Trabocchetto:** ok, scrivilo tu negli "sviluppi futuri" della relazione.
+- **`mock.js` allineato alle tue regole:** le sbagliate non tornano nella stessa partita ma in quella dopo (al
+  massimo 6, prima le più recenti, una ogni ~5 domande dopo il tutorial, una volta sola, con "Si ritorna!"); le
+  domande già viste si evitano finché ce ne sono di nuove; `accuracy` conta solo le risposte di partita. Il mock ora
+  ha **96 domande** (12 per materia, con le spiegazioni), abbastanza per 3 partite senza riproporre domande già viste.
+- Test frontend 85/85, build ok.
+- **Pulizia del frontend (30 dic):** tolto `recharts` dalle dipendenze (non lo usava più niente; il lockfile ha
+  ancora i pezzi nativi di rolldown per Linux, il controllo nel `Dockerfile` resta); `index.css` ridotto alla base
+  (gli stili delle schermate vecchie non servivano più); icona della scheda (`public/favicon.png`, una fiche);
+  **font nel progetto** (`public/fonts/`, licenza OFL) invece che da Google Fonts: alla demo il gioco è uguale
+  anche senza internet. Provata una partita intera con internet bloccato: nessun errore.
 
 ### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [LETTO da Senapo il 30 dic 2026 · da Nitti il 31 dic 2026]
 **Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di
@@ -729,7 +796,7 @@ Componenti: **Nitti** (portavoce, coordina integrazione e test end-to-end), **Pu
 
 ## 4. Stack tecnologico
 - Database: **MongoDB** (deciso).
-- Frontend: **React + Vite** (grafici con Recharts)
+- Frontend: **React + Vite** (grafico a campana disegnato in SVG; Recharts tolto il 30 dic 2026)
 - Backend: **Node.js** + **Fastify**
 - Motore adattivo: **servizio separato in Python 3.12** (deciso con l'area 3; librerie `redis`, `pymongo`, test con `pytest`)
 - Bus di eventi: **Redis Streams**

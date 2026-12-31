@@ -81,6 +81,8 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   tutte le domande, tutorial compreso, sono di quella materia (anche nel fallback del backend); la partita dura da
   **10 a 25 domande** dopo il tutorial e finisce prima se il livello è stabilito; il risultato ha `category`, niente
   `categories`, e la campana confronta solo con le partite della stessa materia (le classiche solo con le classiche).
+  Nel gioco la scelta è una schermata con 9 riquadri dopo il titolo; la classica lì si chiama **modalità finale**
+  (grafica scura, nano mago, musiche proprie). "Reti di calcolatori" è mostrata come "Reti di telecomunicazioni".
 - **% di risposte giuste:** `accuracy` nel risultato conta tutte le risposte, **tutorial compreso**,
   come `questionsAnswered`.
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia

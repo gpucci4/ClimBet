@@ -31,15 +31,17 @@ export const savedPlayer = {
 
 // Avvia una partita con il giocatore salvato; se il backend non lo conosce più (404 PLAYER_NOT_FOUND, es. database
 // svuotato) lo dimentica e riparte con un giocatore nuovo.
-export async function createSessionForPlayer(api, nickname) {
+// category: materia scelta (game/materie.js), null/undefined = modalità finale (tutte le materie).
+export async function createSessionForPlayer(api, nickname, category) {
   const playerId = savedPlayer.get();
+  const scelta = { nickname: nickname || undefined, category: category || undefined };
   let session;
   try {
-    session = await api.createSession({ playerId: playerId || undefined, nickname: nickname || undefined });
+    session = await api.createSession({ playerId: playerId || undefined, ...scelta });
   } catch (e) {
     if (!playerId || !(e.status === 404 || e.code === 'PLAYER_NOT_FOUND')) throw e;
     savedPlayer.clear();
-    session = await api.createSession({ nickname: nickname || undefined });
+    session = await api.createSession(scelta);
   }
   if (session.playerId) savedPlayer.save(session.playerId);
   return session;

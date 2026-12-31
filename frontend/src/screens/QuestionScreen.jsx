@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import posizioni from '../assets/posizioni.json';
-import Scena, { BottoneTesto, DialogoScena, NanoAnimato, box, sfondo, sprite, spriteBox } from '../scena/Scena.jsx';
+import Scena, { BottoneTesto, DialogoScena, NanoAnimato, TemaFinale, box, sfondo, sprite, spriteBox, spriteDelTema } from '../scena/Scena.jsx';
 import TestoAdattato from '../scena/TestoAdattato.jsx';
 import Clessidra from '../scena/Clessidra.jsx';
 import Puntata from '../scena/Puntata.jsx';
@@ -9,6 +9,7 @@ import { explanationBox } from '../game/explanation.js';
 import dimensioni from '../assets/sprite-dimensioni.json';
 import { livelloPuntata, puntata, suona } from '../title/sfx.js';
 import { vintoMolto } from '../game/vincita.js';
+import { nomeMateria } from '../game/materie.js';
 
 // Nel tutorial (fase calibration) non si punta: fiche infinite.
 // Il contratto vuole comunque stake >= 1: si invia 1 e il backend non tocca il saldo (deciso).
@@ -35,6 +36,7 @@ const RITORNO = [90, 480, 960, 170];
 // answer = null mentre si risponde; dopo è lastAnswer ({ chosenOptionId, ...AnswerResult }).
 export default function QuestionScreen({ question, answer, balance, onSubmit, onNext, onEnd, loading, error }) {
   const isTutorial = question.phase === 'calibration';
+  const finale = useContext(TemaFinale);
   const schermata = isTutorial ? '02_tutorial_domanda' : '04_domanda_puntata';
   const P = isTutorial ? P02 : P04;
   const risposto = answer != null;
@@ -122,7 +124,7 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
       {!isTutorial && (
         <>
           <TestoAdattato rect={P04.categoria} max={50} min={28} className="domanda-categoria">
-            {question.category}
+            {nomeMateria(question.category)}
           </TestoAdattato>
           <Clessidra
             key={question.servedId}
@@ -159,8 +161,8 @@ export default function QuestionScreen({ question, answer, balance, onSubmit, on
               className={`risposta risposta--${s}`}
               style={{
                 ...spriteBox(nomeRisposta(i, 'normale'), pos.x, pos.y),
-                backgroundImage: `url(${sprite(nomeRisposta(i, s))})`,
-                '--hover': `url(${sprite(nomeRisposta(i, 'hover'))})`,
+                backgroundImage: `url(${spriteDelTema(nomeRisposta(i, s), finale)})`,
+                '--hover': `url(${spriteDelTema(nomeRisposta(i, 'hover'), finale)})`,
               }}
               onClick={() => {
                 if (o.optionId !== optionId) suona('seleziona');
