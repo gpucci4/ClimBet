@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+% Relazione finale ClimBetter. Compilare con: lualatex main.tex (due volte, per indice e riferimenti)
+\usepackage{fontspec}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\emergencystretch}{3em}
+\definecolor{vino}{HTML}{8A1C1C}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+% richiesti dal codice generato da pandoc
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\makeatother
+\newcommand{\passthrough}[1]{#1}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{5cm}
+  {\fontsize{40}{48}\selectfont\bfseries\color{vino} ClimBetter\par}
+  \vspace{0.6cm}
+  {\Large Un quiz adattivo che cerca la zona di flow del giocatore\par}
+  \vspace{1.5cm}
+  {\large Relazione finale --- Architettura del Software, a.a.\ 2026/27\par}
+  \vspace{0.8cm}
+  Gruppo: Nitti (portavoce), Pucci, Senapo\par
+  \vspace{0.3cm}
+  Repository: \url{https://github.com/gpucci4/ClimBet}\par
+  \vfill
+  Dicembre 2026
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{corpo}
+
+\end{document}
