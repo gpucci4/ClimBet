@@ -1,17 +1,23 @@
+// Genera la presentazione con pptxgenjs. Le immagini (img/) sono gli sprite di frontend/public/assets: fotogrammi dei nani
+// ritagliati dai fogli in nani/ e ingranditi 4x senza sfocatura, fiche e icone ingrandite allo stesso modo.
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require("./apply_theme.js");
 
+// Tutto su fondo vino scuro (come prima e ultima slide della versione precedente), oro come accento,
+// i nani del gioco come "presentatori" con un fumetto color pergamena, le fiche come numeri.
 const THEME = {
-  name: "ClimBetter",
+  name: "ClimBetter Casinò",
   headFontFace: "Cambria",
   bodyFontFace: "Calibri",
   colors: {
-    dk1: "1E1A1B", lt1: "FFFFFF", dk2: "4A1019", lt2: "F3ECEE",
-    accent1: "9E1B2E", accent2: "D9A21B", accent3: "2E6B4F", accent4: "33476B",
-    accent5: "6E6466", accent6: "7A4EC4", hlink: "9E1B2E", folHlink: "4A1019",
+    dk1: "1E1A1B", lt1: "FFFFFF", dk2: "4A1019", lt2: "F6E2B8",
+    accent1: "E8B23A", accent2: "D9493E", accent3: "4CB873", accent4: "5B8DEF",
+    accent5: "C9AEB5", accent6: "A274E8", hlink: "E8B23A", folHlink: "C9AEB5",
   },
 };
-const HEX = THEME.colors;
+const H = THEME.colors;
+const CARTA = "5E1A26";      // carte un tono più chiare del fondo
+const CARTA2 = "6E2331";
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
@@ -20,282 +26,313 @@ pres.title = "ClimBetter — presentazione finale";
 pres.author = "Gruppo ClimBetter (Nitti, Pucci, Senapo)";
 const C = pres.SchemeColor;
 
-// ---------- Layout ----------
 pres.defineSlideMaster({
-  title: "TITOLO_SCURO",
+  title: "COPERTINA",
   background: { color: C.text2 },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 2.2, w: 6.4, h: 1.4, fontSize: 54, bold: true, color: C.background1, fontFace: "Cambria", valign: "bottom", align: "left", margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.75, w: 6.2, h: 2.4, fontSize: 18, color: C.background2, valign: "top", margin: 0 }, text: "" } },
-  ],
+  objects: [],
 });
 pres.defineSlideMaster({
-  title: "CONTENUTO",
-  background: { color: C.background1 },
-  margin: [0.5, 0.6, 0.6, 0.6],
+  title: "CASINO",
+  background: { color: C.text2 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.9, fontSize: 34, bold: true, color: C.text2, fontFace: "Cambria", valign: "middle", align: "left", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 9.5, h: 0.9, fontSize: 34, bold: true, color: C.accent1, fontFace: "Cambria", valign: "middle", align: "left", margin: 0 }, text: "" } },
   ],
-  slideNumber: { x: 12.3, y: 7.0, w: 0.6, h: 0.3, fontSize: 11, color: C.accent5, align: "right" },
+  slideNumber: { x: 12.4, y: 7.0, w: 0.5, h: 0.3, fontSize: 11, color: C.accent5, align: "right" },
 });
 
 // ---------- helper ----------
 let n = 0;
-const nome = (s) => `${s}-${++n}`;
-const card = (slide, x, y, w, h, fill = C.background2) =>
-  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: fill }, line: { color: fill }, objectName: nome("card") });
-const cerchio = (slide, x, y, d, fill, testo, size = 20) =>
-  slide.addText(testo, { shape: pres.shapes.OVAL, x, y, w: d, h: d, fill: { color: fill }, color: C.background1, fontSize: size, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: nome("cerchio") });
-const testo = (slide, t, o) => slide.addText(t, { isTextBox: true, margin: 0, color: C.text1, fontSize: 16, valign: "top", objectName: nome("testo"), ...o });
+const id = (s) => `${s}-${++n}`;
+const T = (slide, t, o) => slide.addText(t, { isTextBox: true, margin: 0, color: C.background1, fontSize: 16, valign: "top", objectName: id("testo"), ...o });
+const carta = (slide, x, y, w, h, fill = CARTA) =>
+  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: fill }, line: { color: fill }, objectName: id("carta") });
+const NANI = { rosso_spiega: 182, rosso_fermo: 182, verde_pensa: 150, blu_esulta: 166, mago_pensa: 149 };
+const nano = (slide, nome, frame, x, y, h, flip = false) =>
+  slide.addImage({ path: `img/${nome}_${frame}.png`, x, y, h, w: h * NANI[nome] / 212, flipH: flip, objectName: id("nano"), altText: `Nano del gioco (${nome.replace("_", " ")})` });
+const fiche = (slide, colore, x, y, d, testo, size = 20) => {
+  slide.addImage({ path: `img/x_effetto_fiche_${colore}.png`, x, y, w: d, h: d, objectName: id("fiche"), altText: "Fiche" });
+  if (testo) T(slide, testo, { x, y, w: d, h: d, align: "center", valign: "middle", fontSize: size, bold: true, color: C.background1, fontFace: "Cambria" });
+};
+// fumetto color pergamena, con la punta verso il nano (callout di PowerPoint)
+const fumetto = (slide, t, x, y, w, h, size = 16) =>
+  slide.addText(t, { shape: pres.shapes.ROUNDED_RECTANGULAR_CALLOUT, x, y, w, h, fill: { color: C.background2 }, line: { color: H.dk1, width: 2 }, color: C.text1, fontSize: size, bold: true, italic: true, align: "center", valign: "middle", margin: 8, isTextBox: true, objectName: id("fumetto") });
+const bottone = (slide, t, x, y, w, size = 22) => {
+  const h = w * 192 / 960;
+  slide.addImage({ path: "img/x_bottone_vuoto.png", x, y, w, h, objectName: id("bottone"), altText: "Pulsante del gioco" });
+  T(slide, t, { x, y, w, h, align: "center", valign: "middle", fontSize: size, bold: true, color: C.text2, fontFace: "Cambria" });
+};
 
 // =====================================================================
-// 1. Titolo
+// 1. Copertina
 pres.addSection({ title: "Apertura" });
-let s = pres.addSlide({ masterName: "TITOLO_SCURO", sectionTitle: "Apertura" });
-s.addText("ClimBetter", { placeholder: "title" });
-s.addText([
-  { text: "Un quiz adattivo che cerca la zona di flow del giocatore", options: { breakLine: true, fontSize: 22, bold: true, color: C.background1 } },
-  { text: " ", options: { breakLine: true, fontSize: 10 } },
+let s = pres.addSlide({ masterName: "COPERTINA", sectionTitle: "Apertura" });
+s.addImage({ path: "img/04_domanda_puntata.jpg", x: 7.0, y: 0, w: 6.33, h: 3.56, transparency: 55, objectName: "sfondo-gioco", altText: "Grafica del gioco" });
+T(s, "ClimBetter", { x: 0.7, y: 1.25, w: 7, h: 1.3, fontSize: 66, bold: true, color: C.accent1, fontFace: "Cambria" });
+T(s, "Un quiz che non ti classifica:\nti trova la sfida giusta.", { x: 0.7, y: 2.6, w: 6.5, h: 1.2, fontSize: 26, color: C.background1, fontFace: "Cambria", italic: true });
+T(s, [
   { text: "Architettura del Software · Proposta 1: Event-Driven Self-Adaptive Architecture for Gamified ITS", options: { breakLine: true } },
-  { text: "Nitti (portavoce) · Pucci · Senapo", options: { breakLine: true } },
-  { text: "github.com/gpucci4/ClimBet", options: { color: C.accent2 } },
-], { placeholder: "body" });
-s.addImage({ path: "04_domanda_puntata.jpg", x: 7.3, y: 0.9, w: 5.6, h: 3.15, objectName: "schermata-domanda", altText: "Schermata del gioco: domanda e puntata" });
-s.addImage({ path: "05_fine_partita.jpg", x: 7.3, y: 4.25, w: 4.0, h: 2.25, objectName: "schermata-fine", altText: "Schermata del gioco: fine partita" });
-s.addNotes("Presentiamo ClimBetter, un quiz sulle materie del DEI del Politecnico di Bari. Non premia chi risponde a più domande: cerca la sfida giusta per ogni giocatore, ne stima il livello e lo confronta con gli altri. Le immagini sono la grafica del gioco, in pixel art.");
+  { text: "Nitti (portavoce) · Pucci · Senapo", options: { breakLine: true, bold: true } },
+  { text: "github.com/gpucci4/ClimBet", options: { color: C.accent1 } },
+], { x: 0.7, y: 4.15, w: 6.2, h: 1.3, fontSize: 15, color: C.accent5, paraSpaceAfter: 4 });
+nano(s, "rosso_spiega", 0, 7.0, 3.6, 3.6);
+nano(s, "verde_pensa", 0, 9.35, 3.75, 3.45);
+nano(s, "blu_esulta", 3, 11.1, 3.6, 3.6, true);
+fiche(s, "rossa", 0.7, 6.0, 0.7); fiche(s, "blu", 1.25, 6.25, 0.55); fiche(s, "verde", 1.75, 5.95, 0.6); fiche(s, "nera", 2.3, 6.3, 0.45);
+s.addNotes("Presentiamo ClimBetter, un quiz sulle materie del DEI del Politecnico di Bari. Non premia chi risponde a più domande: cerca per ogni giocatore la sfida giusta, ne stima il livello e lo confronta con gli altri. I tre nani sono i personaggi del gioco: ci accompagnano anche in questa presentazione.");
 
 // =====================================================================
-// 2. L'idea
+// 2. Il problema: noia / flow / frustrazione
 pres.addSection({ title: "Idea" });
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Idea" });
-s.addText("Non una classifica: la sfida giusta", { placeholder: "title" });
-const idee = [
-  ["1", "Zona di flow", "Né troppo facile (noia) né troppo difficile (frustrazione): domande al ~70% di successo atteso, adattate a ogni risposta.", C.accent1],
-  ["2", "Livello stimato", "Rating Glicko (Elo con incertezza) del giocatore e delle domande; la partita finisce quando il livello è stabilito.", C.accent4],
-  ["3", "Tu e gli altri", "Livello, rating e posizione sul grafico a campana degli altri giocatori, più punti forti e deboli per materia.", C.accent3],
-];
-idee.forEach(([num, tit, desc, col], i) => {
-  const x = 0.6 + i * 4.1;
-  card(s, x, 1.6, 3.8, 3.6);
-  cerchio(s, x + 0.35, 1.9, 0.8, col, num, 24);
-  testo(s, tit, { x: x + 0.35, y: 2.95, w: 3.1, h: 0.5, fontSize: 22, bold: true, color: C.text2, fontFace: "Cambria" });
-  testo(s, desc, { x: x + 0.35, y: 3.5, w: 3.1, h: 1.6, fontSize: 15 });
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Idea" });
+s.addText("Né troppo facile, né troppo difficile", { placeholder: "title" });
+nano(s, "verde_pensa", 3, 0.5, 1.6, 3.0);
+fumetto(s, "Troppo facile mi annoio,\ntroppo difficile mollo…", 2.85, 1.55, 4.2, 1.1, 16);
+// barra della difficoltà in tre zone
+const zone = [["NOIA", "domande troppo facili", H.accent4, 0.6], ["FLOW", "~70% di successo atteso", H.accent1, 4.75], ["FRUSTRAZIONE", "domande troppo difficili", H.accent2, 8.9]];
+zone.forEach(([t, d, col, x]) => {
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 4.95, w: 3.85, h: 0.95, rectRadius: 0.1, fill: { color: col, transparency: t === "FLOW" ? 0 : 45 }, line: { color: col }, objectName: id("zona") });
+  T(s, [{ text: t, options: { bold: true, breakLine: true, fontSize: 20 } }, { text: d, options: { fontSize: 14 } }], { x, y: 4.95, w: 3.85, h: 0.95, align: "center", valign: "middle", color: t === "FLOW" ? C.text2 : C.background1 });
 });
-card(s, 0.6, 5.55, 12.1, 1.15, C.text2);
-testo(s, [
-  { text: "Le puntate sono anche un sensore: ", options: { bold: true, color: C.accent2 } },
-  { text: "giusta con puntata bassa = insicurezza; sbagliata con puntata alta = misconcezione. Dopo ogni risposta, il \"Perché?\" spiega la risposta giusta e l'errore.", options: { color: C.background1 } },
-], { x: 0.9, y: 5.7, w: 11.5, h: 0.85, fontSize: 16, valign: "middle" });
-s.addNotes("Tre obiettivi: tenere il giocatore nella zona di flow, stimarne il livello in poche decine di domande e posizionarlo rispetto agli altri, senza classifica. Le fiche puntate non sono solo un elemento di gioco: dicono al sistema quanto il giocatore è sicuro.");
+s.addImage({ path: "img/x_tu.png", x: 6.54, y: 3.9, w: 0.27, h: 1.0, objectName: "indicatore-tu", altText: "Indicatore Tu" });
+T(s, "difficoltà →", { x: 0.6, y: 6.0, w: 12.1, h: 0.35, fontSize: 13, color: C.accent5, align: "right" });
+carta(s, 7.6, 1.5, 5.1, 2.9);
+T(s, [
+  { text: "Cosa fa ClimBetter", options: { bold: true, breakLine: true, fontSize: 19, color: C.accent1 } },
+  { text: "tiene il giocatore nella zona di flow", options: { bullet: true, breakLine: true } },
+  { text: "stima il suo livello (rating Glicko)", options: { bullet: true, breakLine: true } },
+  { text: "lo posiziona tra gli altri, senza classifica", options: { bullet: true, breakLine: true } },
+  { text: "spiega ogni risposta: si gioca per imparare", options: { bullet: true } },
+], { x: 7.9, y: 1.7, w: 4.6, h: 2.6, fontSize: 16, paraSpaceAfter: 6 });
+s.addNotes("L'idea parte dalla teoria del flow: se la sfida è troppo bassa ci si annoia, se è troppo alta ci si arrende. ClimBetter cerca la zona in mezzo, domande con circa il 70% di probabilità di risposta giusta, e intanto stima il livello del giocatore e lo confronta con gli altri, senza classifica.");
 
 // =====================================================================
-// 3. La partita
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Idea" });
-s.addText("Una partita in cinque passi", { placeholder: "title" });
+// 3. La partita con le fiche
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Idea" });
+s.addText("Una partita, cinque fiche", { placeholder: "title" });
 const passi = [
-  ["Scelta", "Una delle 8 materie DEI o la modalità finale con tutte"],
-  ["Tutorial", "5–8 domande senza timer né fiche: stima del livello iniziale"],
-  ["Partita", "1000 fiche, puntate da 100 a tutto il saldo; timer 20–40 s"],
-  ["Perché?", "Esito e spiegazione dopo ogni risposta; le sbagliate tornano la volta dopo"],
-  ["Fine", "Livello stabilito, fiche finite o uscita: livello, campana, materie"],
+  ["rossa", "Scegli", "una delle 8 materie DEI o la modalità finale"],
+  ["blu", "Tutorial", "5–8 domande senza fiche: stima del livello"],
+  ["verde", "Punta", "1000 fiche, da 100 a tutto il saldo, timer 20–40 s"],
+  ["nera", "Perché?", "esito e spiegazione dopo ogni risposta"],
+  ["rossa", "Fine", "quando il livello è stabilito: rating e campana"],
 ];
-passi.forEach(([t, d], i) => {
-  const x = 0.6 + i * 2.48;
-  cerchio(s, x + 0.75, 1.65, 0.8, i === 4 ? C.accent3 : C.accent1, String(i + 1), 24);
-  if (i < 4) s.addShape(pres.shapes.LINE, { x: x + 1.65, y: 2.05, w: 1.5, h: 0, line: { color: HEX.accent5, width: 1.5, endArrowType: "triangle" }, objectName: nome("freccia") });
-  testo(s, t, { x, y: 2.65, w: 2.3, h: 0.45, fontSize: 20, bold: true, align: "center", color: C.text2, fontFace: "Cambria" });
-  testo(s, d, { x: x + 0.05, y: 3.15, w: 2.2, h: 1.3, fontSize: 14, align: "center" });
+passi.forEach(([col, t, d], i) => {
+  const x = 0.6 + i * 2.5, y = 1.75 + (i % 2) * 0.55;
+  fiche(s, col, x + 0.55, y, 1.15, String(i + 1), 28);
+  if (i < 4) s.addShape(pres.shapes.LINE, { x: x + 1.8, y: y + (i % 2 ? 0.15 : 0.45), w: 1.15, h: 0.5, flipV: i % 2 === 1, line: { color: H.accent1, width: 2, dashType: "dash", endArrowType: "triangle" }, objectName: id("freccia") });
+  T(s, t, { x, y: y + 1.25, w: 2.25, h: 0.45, fontSize: 21, bold: true, align: "center", color: C.accent1, fontFace: "Cambria" });
+  T(s, d, { x: x + 0.05, y: y + 1.7, w: 2.15, h: 0.9, fontSize: 14, align: "center" });
 });
-s.addImage({ path: "02_tutorial_domanda.jpg", x: 0.6, y: 4.6, w: 3.9, h: 2.19, objectName: "schermata-tutorial", altText: "Schermata del tutorial" });
-card(s, 4.8, 4.6, 7.9, 2.19);
-testo(s, [
-  { text: "Numeri della banca domande", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
-  { text: "800 domande, 100 per materia, rating da 500 a 2000", options: { bullet: true, breakLine: true } },
-  { text: "ogni distrattore ha un tipo di errore e la spiegazione del perché è sbagliato", options: { bullet: true, breakLine: true } },
-  { text: "preparate in parte con un assistente AI e ricontrollate dal gruppo", options: { bullet: true } },
-], { x: 5.1, y: 4.8, w: 7.4, h: 1.85, fontSize: 15, paraSpaceAfter: 4 });
-s.addNotes("Prima si sceglie la modalità. Il tutorial stima il livello di partenza e dura da 5 a 8 domande: lo decide il motore quando l'incertezza è abbastanza bassa. In partita si puntano fiche. Dopo ogni risposta c'è la spiegazione. La partita finisce quando il rating è stabile.");
+carta(s, 0.6, 5.15, 8.6, 1.6);
+T(s, [
+  { text: "La puntata è un sensore", options: { bold: true, breakLine: true, color: C.accent1, fontSize: 18 } },
+  { text: "Giusta con puntata bassa = insicurezza. Sbagliata con puntata alta = misconcezione. Il motore usa anche questo per capire lo stato del giocatore.", options: {} },
+], { x: 0.9, y: 5.3, w: 8.1, h: 1.35, fontSize: 15 });
+nano(s, "blu_esulta", 0, 10.95, 4.4, 2.75);
+fumetto(s, "Tutto su questa!", 9.45, 4.75, 1.75, 0.8, 14);
+s.addNotes("Una partita: si sceglie la materia, il tutorial stima il livello senza rischiare fiche, poi si punta su ogni domanda. Dopo ogni risposta il gioco spiega perché. La partita finisce quando il livello è stabilito. Le puntate non sono solo gioco: dicono al sistema quanto il giocatore è sicuro.");
 
 // =====================================================================
-// 4. Architettura
+// 4. Il gruppo: tre nani, tre aree
+pres.addSection({ title: "Metodo" });
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Metodo" });
+s.addText("Tre persone, un contratto", { placeholder: "title" });
+const aree = [
+  ["rosso_fermo", 0, "Senapo", "Frontend", "React + Vite, grafica pixel art, musica, puntate e schermate"],
+  ["verde_pensa", 6, "Pucci", "Backend e dati", "Node.js + Fastify, MongoDB, Redis, Docker, CI, banca domande"],
+  ["mago_pensa", 0, "Nitti", "Motore adattivo", "Python: Glicko, flow, stati, tattiche, bandit, simulatore"],
+];
+aree.forEach(([nm, fr, chi, area, cosa], i) => {
+  const x = 0.6 + i * 4.1;
+  carta(s, x, 1.55, 3.85, 3.9);
+  nano(s, nm, fr, x + 0.2, 1.7, 2.3);
+  T(s, chi, { x: x + 2.15, y: 1.9, w: 1.6, h: 0.5, fontSize: 22, bold: true, color: C.accent1, fontFace: "Cambria" });
+  T(s, area, { x: x + 2.15, y: 2.45, w: 1.6, h: 0.8, fontSize: 15, bold: true });
+  T(s, cosa, { x: x + 0.3, y: 4.15, w: 3.3, h: 1.5, fontSize: 14 });
+});
+bottone(s, "Contratti prima del codice", 0.6, 5.75, 6.0, 20);
+T(s, "OpenAPI per le API, JSON Schema per eventi e documenti. Un branch a testa, CI a ogni push.", { x: 7.0, y: 5.85, w: 5.7, h: 1.0, fontSize: 15, color: C.accent5, italic: true });
+s.addNotes("Ci siamo divisi in tre aree, una per persona, con linguaggi diversi. Per lavorare in parallelo abbiamo scritto prima i contratti: OpenAPI per le API, JSON Schema per eventi e documenti. Ognuno lavorava con dati finti finché gli altri non erano pronti. Un branch a testa, CI su ogni push, e un file di avvisi per coordinare i cambi.");
+
+// =====================================================================
+// 5. Architettura
 pres.addSection({ title: "Architettura" });
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Architettura" });
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Architettura" });
 s.addText("Architettura event-driven", { placeholder: "title" });
-const box = (x, y, w, h, fill, linea, tit, sub) => {
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.1, fill: { color: fill }, line: { color: linea, width: 1.5 }, objectName: nome("servizio") });
-  testo(s, [
-    { text: tit, options: { bold: true, breakLine: true, fontSize: 16, color: C.text1 } },
-    { text: sub, options: { fontSize: 13, color: C.text1 } },
-  ], { x: x + 0.1, y: y + 0.05, w: w - 0.2, h: h - 0.1, align: "center", valign: "middle" });
+const box = (x, y, w, h, col, tit, sub) => {
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.1, fill: { color: CARTA }, line: { color: col, width: 2.25 }, objectName: id("servizio") });
+  T(s, [{ text: tit, options: { bold: true, breakLine: true, fontSize: 17, color: col } }, { text: sub, options: { fontSize: 13 } }], { x: x + 0.1, y: y + 0.05, w: w - 0.2, h: h - 0.1, align: "center", valign: "middle" });
 };
-const freccia = (x, y, w, h, etichetta, ex, ey, doppia = false) => {
-  s.addShape(pres.shapes.LINE, { x, y, w, h, line: { color: HEX.dk1, width: 1.25, endArrowType: "triangle", ...(doppia ? { beginArrowType: "triangle" } : {}) }, objectName: nome("freccia") });
-  if (etichetta) testo(s, etichetta, { x: ex, y: ey, w: 1.9, h: 0.3, fontSize: 11, align: "center", color: C.accent5 });
-};
-box(0.6, 1.6, 2.0, 1.3, "EEF4FF", "3B6FD8", "Frontend", "React + Vite\nnginx :8080");
-box(3.3, 1.6, 2.6, 1.3, "EEFAF0", "2E9A4A", "Backend", "Node.js + Fastify\nsessioni, puntate");
-box(7.5, 1.6, 2.3, 1.3, "FDEEEE", "C43C3C", "Redis Streams", "eventi di gioco\ne piani");
-box(3.3, 4.4, 2.6, 1.3, "FFF8E6", "C98A00", "MongoDB", "players · sessions\nanswers · questions");
-box(7.5, 4.4, 2.3, 1.3, "F3EEFC", "7A4EC4", "Engine adattivo", "Python 3.12\nGlicko, flow, tattiche");
-s.addShape(pres.shapes.LINE, { x: 2.6, y: 2.25, w: 0.7, h: 0, line: { color: HEX.dk1, width: 1.25, endArrowType: "triangle", beginArrowType: "triangle" }, objectName: nome("freccia") });
-testo(s, "REST", { x: 2.6, y: 1.9, w: 0.7, h: 0.3, fontSize: 11, align: "center", color: C.accent5 });
-s.addShape(pres.shapes.LINE, { x: 5.9, y: 2.0, w: 1.6, h: 0, line: { color: HEX.dk1, width: 1.25, endArrowType: "triangle" }, objectName: nome("freccia") });
-testo(s, "AnswerSubmitted", { x: 5.9, y: 1.65, w: 1.6, h: 0.3, fontSize: 11, align: "center", color: C.accent5 });
-s.addShape(pres.shapes.LINE, { x: 5.9, y: 2.55, w: 1.6, h: 0, line: { color: HEX.dk1, width: 1.25, beginArrowType: "triangle" }, objectName: nome("freccia") });
-testo(s, "QuestionPlanned", { x: 5.9, y: 2.6, w: 1.6, h: 0.3, fontSize: 11, align: "center", color: C.accent5 });
-s.addShape(pres.shapes.LINE, { x: 4.6, y: 2.9, w: 0, h: 1.5, line: { color: HEX.dk1, width: 1.25, endArrowType: "triangle", beginArrowType: "triangle" }, objectName: nome("freccia") });
-s.addShape(pres.shapes.LINE, { x: 8.65, y: 2.9, w: 0, h: 1.5, line: { color: HEX.dk1, width: 1.25, endArrowType: "triangle", beginArrowType: "triangle" }, objectName: nome("freccia") });
-s.addShape(pres.shapes.LINE, { x: 5.9, y: 5.05, w: 1.6, h: 0, line: { color: HEX.dk1, width: 1.25, endArrowType: "triangle", beginArrowType: "triangle" }, objectName: nome("freccia") });
-testo(s, "rating, storico", { x: 5.9, y: 5.15, w: 1.6, h: 0.3, fontSize: 11, align: "center", color: C.accent5 });
-// colonna destra
-card(s, 10.1, 1.6, 2.6, 4.1);
-testo(s, [
-  { text: "Perché così", options: { bold: true, breakLine: true, fontSize: 18, color: C.text2 } },
-  { text: "backend ed engine non si chiamano mai: solo eventi", options: { bullet: true, breakLine: true } },
-  { text: "se l'engine tace 400 ms il gioco continua (fallback)", options: { bullet: true, breakLine: true } },
-  { text: "contratti OpenAPI e JSON Schema, validati anche da MongoDB", options: { bullet: true } },
-], { x: 10.3, y: 1.8, w: 2.25, h: 3.8, fontSize: 14, paraSpaceAfter: 6 });
-testo(s, "Avvio con un solo comando: docker compose up — verificato da un clone pulito e in CI a ogni push.", { x: 0.6, y: 6.1, w: 12.1, h: 0.5, fontSize: 15, italic: true, color: C.text2 });
-s.addNotes("Cinque container. Il frontend parla solo col backend via REST. Backend ed engine comunicano solo con eventi su Redis Streams: il backend pubblica AnswerSubmitted, l'engine risponde con QuestionPlanned. MongoDB è la knowledge base. Se l'engine non risponde in 400 millisecondi il backend sceglie da solo: il gioco non si blocca mai. Rispetto al documento abbiamo sostituito RabbitMQ con Redis Streams e Elo con Glicko.");
+const linea = (x, y, w, h, doppia, col = H.lt2) => s.addShape(pres.shapes.LINE, { x, y, w, h, line: { color: col, width: 1.5, endArrowType: "triangle", ...(doppia ? { beginArrowType: "triangle" } : {}) }, objectName: id("freccia") });
+const eti = (t, x, y, w) => T(s, t, { x, y, w, h: 0.3, fontSize: 12, align: "center", color: C.accent5 });
+box(0.6, 1.6, 2.1, 1.3, H.accent4, "Frontend", "React + Vite\nnginx :8080");
+box(3.4, 1.6, 2.6, 1.3, H.accent3, "Backend", "Node.js + Fastify\nsessioni, puntate");
+box(7.6, 1.6, 2.4, 1.3, H.accent2, "Redis Streams", "eventi di gioco\ne piani");
+box(3.4, 4.5, 2.6, 1.3, H.accent1, "MongoDB", "players · sessions\nanswers · questions");
+box(7.6, 4.5, 2.4, 1.3, H.accent6, "Engine", "Python 3.12\nil motore adattivo");
+linea(2.7, 2.25, 0.7, 0, true); eti("REST", 2.7, 1.9, 0.7);
+linea(6.0, 2.0, 1.6, 0, false); eti("AnswerSubmitted", 6.0, 1.65, 1.6);
+s.addShape(pres.shapes.LINE, { x: 6.0, y: 2.55, w: 1.6, h: 0, line: { color: H.lt2, width: 1.5, beginArrowType: "triangle" }, objectName: id("freccia") });
+eti("QuestionPlanned", 6.0, 2.6, 1.6);
+linea(4.7, 2.9, 0, 1.6, true); linea(8.8, 2.9, 0, 1.6, true);
+linea(6.0, 5.15, 1.6, 0, true); eti("rating, storico", 6.0, 5.25, 1.6);
+nano(s, "mago_pensa", 6, 10.35, 3.7, 3.1);
+fumetto(s, "Senza di me il gioco va avanti lo stesso. Con me, si adatta.", 10.1, 1.55, 2.85, 1.7, 14);
+T(s, "Backend ed engine non si chiamano mai: solo eventi. Se il piano non arriva in 400 ms, il backend sceglie da solo.", { x: 0.6, y: 6.15, w: 9.5, h: 0.7, fontSize: 15, italic: true, color: C.background2 });
+s.addNotes("Cinque container. Il frontend parla col backend via REST. Backend ed engine comunicano solo con eventi su Redis Streams: il backend pubblica AnswerSubmitted, l'engine risponde con QuestionPlanned. MongoDB è la knowledge base. Se l'engine non risponde in 400 millisecondi il backend sceglie da solo: il gioco non si blocca mai. Rispetto al documento: Redis al posto di RabbitMQ, Glicko al posto di Elo. Tutto parte con docker compose up.");
 
 // =====================================================================
-// 5. MAPE-K
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Architettura" });
-s.addText("Il ciclo self-adaptive MAPE-K", { placeholder: "title" });
+// 6. MAPE-K come una ruota
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Architettura" });
+s.addText("Il ciclo MAPE-K, a ogni risposta", { placeholder: "title" });
+const cx = 4.2, cy = 4.15, R = 1.95;
+s.addShape(pres.shapes.OVAL, { x: cx - R, y: cy - R, w: 2 * R, h: 2 * R, fill: { color: H.dk2 }, line: { color: H.accent1, width: 2, dashType: "dash" }, objectName: "ruota" });
 const fasi = [
-  ["M", "Monitor", "AnswerSubmitted: esito, tempo, puntata, saldo", C.accent4],
-  ["A", "Analyze", "Glicko + scarto per materia, indice di flow, stato del giocatore", C.accent1],
-  ["P", "Plan", "Il bandit sceglie la tattica, la tattica la domanda; fine tutorial e partita", C.accent3],
-  ["E", "Execute", "QuestionPlanned applicato dal backend alla domanda successiva", C.accent6],
+  ["M", "Monitor", "AnswerSubmitted: esito, tempo, puntata", "blu", -90],
+  ["A", "Analyze", "Glicko, scarto per materia, flow, stato", "rossa", 0],
+  ["P", "Plan", "bandit → tattica → domanda; fine partita", "verde", 90],
+  ["E", "Execute", "il backend applica QuestionPlanned", "nera", 180],
 ];
-const pos = [[0.6, 1.6], [7.3, 1.6], [7.3, 4.3], [0.6, 4.3]];
-fasi.forEach(([l, t, d, col], i) => {
-  const [x, y] = pos[i];
-  card(s, x, y, 5.4, 2.3);
-  cerchio(s, x + 0.3, y + 0.35, 1.0, col, l, 30);
-  testo(s, t, { x: x + 1.55, y: y + 0.35, w: 3.6, h: 0.5, fontSize: 22, bold: true, color: C.text2, fontFace: "Cambria" });
-  testo(s, d, { x: x + 1.55, y: y + 0.9, w: 3.6, h: 1.2, fontSize: 15 });
+fasi.forEach(([l, t, d, col, ang]) => {
+  const a = ang * Math.PI / 180, fx = cx + R * Math.cos(a) - 0.55, fy = cy + R * Math.sin(a) - 0.55;
+  fiche(s, col, fx, fy, 1.1, l, 28);
 });
-s.addText("K", { shape: pres.shapes.OVAL, x: 6.1, y: 3.35, w: 1.15, h: 1.15, fill: { color: C.accent2 }, line: { color: HEX.lt1, width: 4 }, color: C.text1, fontSize: 30, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "knowledge" });
-s.addNotes("Il giocatore è l'ambiente da monitorare. Monitor: l'evento della risposta. Analyze: rating Glicko, flow e stato del giocatore. Plan: un bandit sceglie la tattica e la tattica sceglie la domanda; qui si decide anche quando finisce il tutorial e quando il livello è stabilito. Execute: il backend applica il piano. La knowledge è MongoDB, con lo storico delle risposte.");
+s.addText("K\nMongoDB", { shape: pres.shapes.OVAL, x: cx - 0.8, y: cy - 0.8, w: 1.6, h: 1.6, fill: { color: C.accent1 }, line: { color: H.accent1 }, color: C.text2, fontSize: 16, bold: true, align: "center", valign: "middle", isTextBox: true, objectName: "knowledge" });
+fasi.forEach(([l, t, d], i) => {
+  const y = 1.55 + i * 1.12;
+  carta(s, 7.0, y, 5.7, 0.95);
+  T(s, [{ text: `${l} · ${t}   `, options: { bold: true, color: C.accent1, fontSize: 17 } }, { text: d, options: { fontSize: 15 } }], { x: 7.25, y, w: 5.3, h: 0.95, valign: "middle" });
+});
+T(s, "Il giocatore è l'ambiente da osservare: ogni sua risposta fa girare la ruota una volta.", { x: 7.0, y: 6.15, w: 5.7, h: 0.7, fontSize: 15, italic: true, color: C.background2 });
+s.addNotes("Il ciclo self-adaptive gira a ogni risposta. Monitor: l'evento della risposta. Analyze: rating Glicko, flow e stato del giocatore. Plan: un bandit sceglie la tattica e la tattica la domanda; qui si decide anche la fine del tutorial e della partita. Execute: il backend applica il piano. La knowledge è MongoDB.");
 
 // =====================================================================
-// 6. Motore adattivo
+// 7. Il motore: stati + tattiche come carte da gioco
 pres.addSection({ title: "Motore adattivo" });
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Motore adattivo" });
-s.addText("Stati del giocatore e tattiche", { placeholder: "title" });
-testo(s, "State: successo atteso per stato", { x: 0.6, y: 1.5, w: 5.8, h: 0.4, fontSize: 18, bold: true, color: C.text2 });
-const stati = [["Calibrazione", 50], ["Flow", 70], ["Noia", 55], ["Frustrazione", 80], ["Disattenzione", 70]];
-stati.forEach(([st, p], i) => {
-  const y = 2.05 + i * 0.78;
-  testo(s, st, { x: 0.6, y, w: 1.9, h: 0.55, fontSize: 15, bold: true, valign: "middle" });
-  s.addShape(pres.shapes.RECTANGLE, { x: 2.55, y: y + 0.1, w: 3.5, h: 0.35, fill: { color: C.background2 }, line: { color: HEX.lt2 }, objectName: nome("barra-fondo") });
-  s.addShape(pres.shapes.RECTANGLE, { x: 2.55, y: y + 0.1, w: 3.5 * p / 100, h: 0.35, fill: { color: st === "Flow" ? C.accent3 : C.accent1 }, line: { color: st === "Flow" ? HEX.accent3 : HEX.accent1 }, objectName: nome("barra") });
-  testo(s, `${p}%`, { x: 6.1, y, w: 0.6, h: 0.55, fontSize: 14, valign: "middle", color: C.accent5 });
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Motore adattivo" });
+s.addText("Il motore gioca le sue carte", { placeholder: "title" });
+T(s, "State: successo atteso per stato", { x: 0.6, y: 1.45, w: 5.2, h: 0.4, fontSize: 16, bold: true, color: C.accent1 });
+const stati = [["Calibrazione", 50, H.accent5], ["Flow", 70, H.accent3], ["Noia", 55, H.accent4], ["Frustrazione", 80, H.accent2], ["Disattenzione", 70, H.accent6]];
+stati.forEach(([st, p, col], i) => {
+  const y = 1.95 + i * 0.62;
+  T(s, st, { x: 0.6, y, w: 1.8, h: 0.45, fontSize: 15, bold: true, valign: "middle" });
+  s.addShape(pres.shapes.RECTANGLE, { x: 2.45, y: y + 0.08, w: 2.8, h: 0.3, fill: { color: CARTA2 }, line: { color: CARTA2 }, objectName: id("barra-fondo") });
+  s.addShape(pres.shapes.RECTANGLE, { x: 2.45, y: y + 0.08, w: 2.8 * p / 100, h: 0.3, fill: { color: col }, line: { color: col }, objectName: id("barra") });
+  T(s, `${p}%`, { x: 5.3, y, w: 0.6, h: 0.45, fontSize: 14, valign: "middle", color: C.accent5 });
 });
-card(s, 7.0, 1.5, 5.7, 4.6);
-testo(s, "Strategy + bandit (Thompson)", { x: 7.3, y: 1.7, w: 5.2, h: 0.4, fontSize: 18, bold: true, color: C.text2 });
-testo(s, [
-  { text: "Pressione sulla materia — ", options: { bold: true } }, { text: "la più debole esce più spesso", options: { breakLine: true } },
-  { text: "Punto debole — ", options: { bold: true } }, { text: "alla difficoltà delle domande sbagliate", options: { breakLine: true } },
-  { text: "Domande incrociate — ", options: { bold: true } }, { text: "collegano più materie", options: { breakLine: true } },
-  { text: "Ripetizione spaziata — ", options: { bold: true } }, { text: "le sbagliate tornano la partita dopo", options: { breakLine: true } },
-  { text: "Domanda di prova — ", options: { bold: true } }, { text: "ogni 4–5, più difficile (35%)", options: {} },
-], { x: 7.3, y: 2.25, w: 5.2, h: 2.75, fontSize: 14, paraSpaceAfter: 4 });
-testo(s, "Ricompensa del bandit: 1 se dopo la risposta il giocatore è in Flow, non se risponde giusto (renderebbe il gioco sempre più facile).", { x: 7.3, y: 5.1, w: 5.2, h: 0.9, fontSize: 13, italic: true, color: C.text2 });
-testo(s, "Fine partita: ultime 8 stime del rating in una fascia di 80 punti, almeno 15 domande e 4 per materia; con una materia sola 10–25 domande.", { x: 0.6, y: 6.15, w: 12.1, h: 0.6, fontSize: 15, color: C.text2 });
-s.addNotes("Il motore riconosce cinque stati dai segnali di correttezza, tempo e puntata: per esempio quattro risposte giuste e velocissime di fila indicano noia, e la difficoltà sale. Ogni stato fissa il successo atteso delle domande. Le tattiche sono classi intercambiabili; quando più di una è applicabile, un bandit con Thompson sampling sceglie, e viene premiato se il giocatore resta in flow.");
+// tattiche come carte da gioco
+const carte = [["♠", "Pressione", "materia debole più spesso"], ["♥", "Punto debole", "dove sbagli di più"], ["♦", "Incrociate", "più materie insieme"], ["♣", "Ripetizione", "le sbagliate tornano"], ["★", "Prova", "una più difficile"]];
+carte.forEach(([seme, t, d], i) => {
+  const x = 6.35 + i * 1.29, y = 1.55 + (i % 2) * 0.25, rot = -6 + i * 3;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.2, h: 2.4, rectRadius: 0.1, rotate: rot, fill: { color: "FFFFFF" }, line: { color: H.dk1, width: 1 }, shadow: { type: "outer", color: "000000", opacity: 0.35, blur: 4, offset: 2, angle: 45 }, objectName: id("carta-gioco") });
+  T(s, [{ text: seme, options: { fontSize: 26, breakLine: true, color: i % 2 ? C.accent2 : C.text1 } }, { text: t, options: { fontSize: 11, bold: true, breakLine: true, color: C.text1 } }, { text: d, options: { fontSize: 10, color: C.text1 } }], { x: x + 0.08, y: y + 0.15, w: 1.04, h: 2.1, align: "center", rotate: rot });
+});
+carta(s, 6.35, 4.45, 6.35, 1.35);
+T(s, [
+  { text: "Chi sceglie la carta? Un bandit (Thompson sampling). ", options: { bold: true, color: C.accent1 } },
+  { text: "Premio = il giocatore resta in Flow, non \"risponde giusto\": altrimenti il gioco diventerebbe sempre più facile.", options: {} },
+], { x: 6.6, y: 4.6, w: 5.9, h: 1.1, fontSize: 15, valign: "middle" });
+nano(s, "rosso_spiega", 3, 0.6, 5.2, 1.85);
+T(s, "Fine partita: ultime 8 stime del rating entro 80 punti, almeno 15 domande e 4 per materia (con una materia: 10–25).", { x: 2.3, y: 5.55, w: 3.75, h: 1.4, fontSize: 13, color: C.background2, italic: true });
+s.addNotes("Il motore riconosce cinque stati da correttezza, tempo e puntata, e ogni stato fissa la difficoltà bersaglio: per esempio quattro risposte giuste e velocissime di fila indicano noia. Le tattiche sono come carte: classi intercambiabili, pattern Strategy. Quando più di una è giocabile, un bandit con Thompson sampling sceglie, e viene premiato se il giocatore resta in flow. La partita finisce quando il rating smette di muoversi.");
 
 // =====================================================================
-// 7. Design pattern
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Motore adattivo" });
-s.addText("Design pattern nel codice", { placeholder: "title" });
+// 8. Design pattern su fiche
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Motore adattivo" });
+s.addText("Otto design pattern nel codice", { placeholder: "title" });
 const pattern = [
-  ["Observer", "Bus degli eventi: ogni fase riceve i tipi a cui è iscritta"],
-  ["Template Method", "Ciclo fisso: duplicati → osserva → decidi → salva → pubblica"],
-  ["Strategy", "Una classe per tattica; aggiungerne una non tocca il resto"],
-  ["State", "Cinque stati decidono difficoltà, tattiche e transizioni"],
-  ["Adapter", "Glicko ed Elo dietro la stessa interfaccia"],
-  ["Factory Method", "Domanda standard o incrociata, con le materie da aggiornare"],
-  ["Repository", "Accesso a MongoDB in un posto; in memoria per test e simulatore"],
-  ["Idempotent Receiver", "Un evento riconsegnato non conta due volte nel rating"],
+  ["rossa", "Observer", "bus degli eventi"], ["blu", "Template Method", "ciclo fisso: osserva → decidi → salva → pubblica"],
+  ["verde", "Strategy", "una classe per tattica"], ["nera", "State", "cinque stati del giocatore"],
+  ["blu", "Adapter", "Glicko ed Elo, stessa interfaccia"], ["rossa", "Factory Method", "domanda standard o incrociata"],
+  ["nera", "Repository", "MongoDB o memoria (test, simulatore)"], ["verde", "Idempotent Receiver", "un evento ripetuto conta una volta"],
 ];
-pattern.forEach(([t, d], i) => {
-  const col = i % 4, riga = Math.floor(i / 4);
-  const x = 0.6 + col * 3.07, y = 1.6 + riga * 2.55;
-  card(s, x, y, 2.85, 2.3);
-  testo(s, t, { x: x + 0.25, y: y + 0.2, w: 2.4, h: 0.75, fontSize: 18, valign: "top", bold: true, color: i < 4 ? C.accent1 : C.accent4, fontFace: "Cambria" });
-  testo(s, d, { x: x + 0.25, y: y + 1.0, w: 2.4, h: 1.2, fontSize: 14 });
+pattern.forEach(([col, t, d], i) => {
+  const c = i % 2, r = Math.floor(i / 2);
+  const x = 0.6 + c * 4.75, y = 1.5 + r * 1.32;
+  fiche(s, col, x, y + 0.05, 0.95);
+  T(s, t, { x: x + 1.15, y: y + 0.05, w: 3.45, h: 0.45, fontSize: 19, bold: true, color: C.accent1, fontFace: "Cambria" });
+  T(s, d, { x: x + 1.15, y: y + 0.5, w: 3.45, h: 0.6, fontSize: 14 });
 });
-s.addNotes("I pattern previsti nel documento di design sono tutti nel codice dell'engine. Il Template Method garantisce anche un ordine importante: il rating viene salvato prima di pubblicare il piano, perché il backend usa l'arrivo del piano per chiudere la partita col rating giusto. L'Idempotent Receiver protegge dalle riconsegne di Redis.");
+nano(s, "verde_pensa", 9, 10.4, 3.4, 3.4);
+fumetto(s, "Aggiungere una tattica? Una classe e una riga.", 10.0, 1.55, 2.9, 1.4, 14);
+s.addNotes("Tutti i pattern del documento di design sono nel codice. Il Template Method garantisce anche un ordine importante: il rating viene salvato prima di pubblicare il piano. L'Idempotent Receiver protegge dalle riconsegne di Redis. Grazie a Strategy, aggiungere una tattica vuol dire scrivere una classe e registrarla.");
 
 // =====================================================================
-// 8. Validazione
+// 9. Validazione
 pres.addSection({ title: "Validazione" });
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Validazione" });
-s.addText("Validazione", { placeholder: "title" });
-const stat = [["303", "test automatici in CI\n(59 backend · 145 engine · 99 frontend)"], ["~37", "domande per stabilire il livello\n(mediana nel simulatore)"], ["70–134", "punti di errore medio del rating\n(una fascia di livello = 200)"]];
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Validazione" });
+s.addText("Funziona? Messo alla prova", { placeholder: "title" });
+const stat = [["303", "test automatici in CI"], ["~37", "domande per stabilire il livello"], ["70–134", "punti di errore medio (fascia = 200)"]];
 stat.forEach(([v, l], i) => {
-  const y = 1.55 + i * 1.75;
-  testo(s, v, { x: 0.6, y, w: 4.2, h: 0.85, fontSize: 48, bold: true, color: C.accent1, fontFace: "Cambria" });
-  testo(s, l, { x: 0.6, y: y + 0.85, w: 4.2, h: 0.75, fontSize: 14, color: C.accent5 });
+  const x = 0.6 + i * 2.55;
+  carta(s, x, 1.5, 2.35, 1.75);
+  T(s, v, { x, y: 1.6, w: 2.35, h: 0.9, fontSize: 40, bold: true, color: C.accent1, fontFace: "Cambria", align: "center" });
+  T(s, l, { x: x + 0.15, y: 2.5, w: 2.05, h: 0.7, fontSize: 13, align: "center", color: C.accent5 });
 });
-s.addChart([
-  { type: pres.charts.BAR, data: [{ name: "Risposte giuste in partita", labels: ["Esperto", "Distratto", "Troppo sicuro", "Debole in Fisica"], values: [74, 60, 58, 64] }], options: { chartColors: [HEX.accent1], barGapWidthPct: 60 } },
-], {
-  x: 5.2, y: 1.5, w: 7.5, h: 4.6, objectName: "grafico-simulatore",
-  showTitle: true, title: "Simulatore: % di risposte giuste in partita (bersaglio 70%, 200 partite per profilo)", titleFontSize: 14, titleColor: HEX.dk2, titleFontFace: "+mn-lt",
-  showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
-  valAxisMinVal: 0, valAxisMaxVal: 100, valAxisLabelColor: HEX.accent5, catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 13, valAxisLabelFontSize: 11,
-  catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
-  valGridLine: { color: HEX.lt2, size: 1 }, catGridLine: { style: "none" },
-  showLegend: false,
+s.addChart(pres.charts.BAR, [{ name: "Risposte giuste in partita (%)", labels: ["Esperto", "Distratto", "Troppo sicuro", "Debole in Fisica"], values: [74, 60, 58, 64] }], {
+  x: 0.6, y: 3.45, w: 7.5, h: 3.5, objectName: "grafico-simulatore",
+  chartColors: [H.accent1], barGapWidthPct: 55,
+  showTitle: true, title: "Simulatore: % di risposte giuste per profilo (bersaglio 70%)", titleFontSize: 14, titleColor: H.lt1, titleFontFace: "+mn-lt",
+  showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: H.lt1, dataLabelFontFace: "+mn-lt",
+  valAxisMinVal: 0, valAxisMaxVal: 100, valAxisLabelColor: H.accent5, catAxisLabelColor: H.lt1, catAxisLabelFontSize: 13, valAxisLabelFontSize: 11,
+  catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", catAxisLineShow: false,
+  valGridLine: { color: CARTA2, size: 1 }, catGridLine: { style: "none" }, showLegend: false,
 });
-testo(s, "Stati riconosciuti: distratto 11% in Disattenzione, troppo sicuro 46% in Noia. Dal vivo, da un clone pulito: partite chiuse a livello stabilito, con una materia o tutte e 8.", { x: 5.2, y: 6.2, w: 7.5, h: 0.7, fontSize: 14, color: C.text2 });
-s.addNotes("Tre livelli di prova. I test automatici girano in CI a ogni push, insieme a una partita di prova con docker compose. Il simulatore gioca 200 partite per ognuno dei quattro profili del documento contro l'engine vero: le risposte giuste restano vicine al bersaglio del 70%, tranne il giocatore troppo sicuro, che sbaglia perché risponde in fretta e punta molto; il sistema lo riconosce come annoiato. Con Elo l'errore è un po' più basso, ma senza incertezza non si possono dare le etichette per materia: per questo Glicko.");
+carta(s, 8.5, 1.5, 4.2, 3.0);
+s.addImage({ path: "img/x_curva.png", x: 8.7, y: 2.35, w: 3.8, h: 1.09, objectName: "campana", altText: "Curva dei giocatori del gioco" });
+s.addImage({ path: "img/x_tu.png", x: 10.95, y: 1.75, w: 0.27, h: 1.0, objectName: "tu", altText: "Indicatore Tu" });
+T(s, "Stati riconosciuti: il distratto finisce in Disattenzione, il troppo sicuro in Noia.", { x: 8.75, y: 3.55, w: 3.75, h: 0.85, fontSize: 14 });
+nano(s, "blu_esulta", 6, 8.7, 4.6, 2.55);
+fumetto(s, "Da un clone pulito: docker compose up e via!", 10.9, 4.75, 2.0, 1.45, 13);
+s.addNotes("Tre livelli di prova. 303 test automatici girano in CI a ogni push, insieme a una partita completa con docker compose. Il simulatore gioca 200 partite per ognuno dei quattro profili del documento contro l'engine vero: le risposte giuste stanno vicino al 70% e i profili vengono riconosciuti. Infine il 31 dicembre abbiamo rifatto tutto da un clone pulito di GitHub: si avvia e le partite si chiudono a livello stabilito.");
 
 // =====================================================================
-// 9. Lezioni dalle prove
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Validazione" });
-s.addText("Cosa abbiamo cambiato dopo le prove", { placeholder: "title" });
-const lezioni = [
-  ["Domande sbagliate ripetute nella stessa partita", "Sembravano un errore: ora tornano nella partita dopo, con \"Si ritorna!\""],
-  ["Rating anche a chi usciva subito", "Senza tutorial finito niente rating, e la partita non entra nella campana"],
-  ["Livello bloccato dopo un tutorial andato male", "Domanda di prova più difficile ogni 4–5: errore 198 → 156 punti"],
-  ["Materie \"forti\" per caso con risposte a caso", "Scarti per materia a media zero e confronto con la mediana: 39% → 7%"],
+// 10. Lezioni dalle prove
+s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Validazione" });
+s.addText("Giocandoci, abbiamo cambiato idea", { placeholder: "title" });
+const lez = [
+  ["Domande sbagliate che tornavano nella stessa partita: sembravano un bug", "Tornano la partita dopo, con \"Si ritorna!\""],
+  ["Rating mostrato a chi usciva dopo una risposta", "Niente rating senza tutorial finito"],
+  ["Livello bloccato dopo un tutorial sfortunato", "Domanda di prova ogni 4–5: errore 198 → 156"],
+  ["Materie \"forti\" per caso, rispondendo a caso", "Scarti a media zero + mediana: 39% → 7%"],
 ];
-testo(s, "Problema", { x: 0.6, y: 1.45, w: 5.6, h: 0.4, fontSize: 16, bold: true, color: C.accent5 });
-testo(s, "Correzione", { x: 7.1, y: 1.45, w: 5.6, h: 0.4, fontSize: 16, bold: true, color: C.accent5 });
-lezioni.forEach(([p, c], i) => {
-  const y = 1.95 + i * 1.2;
-  card(s, 0.6, y, 5.6, 1.0);
-  testo(s, p, { x: 0.85, y: y + 0.1, w: 5.2, h: 0.8, fontSize: 15, bold: true, valign: "middle", color: C.text2 });
-  s.addShape(pres.shapes.LINE, { x: 6.35, y: y + 0.5, w: 0.6, h: 0, line: { color: HEX.accent3, width: 2, endArrowType: "triangle" }, objectName: nome("freccia") });
-  card(s, 7.1, y, 5.6, 1.0, "E6F0EA");
-  testo(s, c, { x: 7.35, y: y + 0.1, w: 5.2, h: 0.8, fontSize: 15, valign: "middle" });
+lez.forEach(([p, c], i) => {
+  const y = 1.5 + i * 1.3;
+  carta(s, 0.6, y, 5.25, 1.1);
+  s.addImage({ path: "img/x_icona_croce.png", x: 0.8, y: y + 0.25, w: 0.6, h: 0.6, objectName: id("croce"), altText: "Croce" });
+  T(s, p, { x: 1.6, y, w: 4.1, h: 1.1, fontSize: 15, valign: "middle" });
+  carta(s, 6.15, y, 4.4, 1.1, "2F4A35");
+  s.addImage({ path: "img/x_icona_spunta.png", x: 6.35, y: y + 0.25, w: 0.6, h: 0.6, objectName: id("spunta"), altText: "Spunta" });
+  T(s, c, { x: 7.15, y, w: 3.25, h: 1.1, fontSize: 15, valign: "middle", bold: true });
 });
-s.addNotes("Giocare davvero ha cambiato il progetto. Quattro esempi: ripetizioni ravvicinate percepite come bug, un rating mostrato su una sola risposta, il livello che non risaliva dopo un tutorial sfortunato, e materie segnate come forti per caso. Ognuna è stata corretta e misurata col simulatore.");
+nano(s, "rosso_fermo", 6, 10.75, 3.3, 3.0);
+fumetto(s, "Il gioco vero insegna più del simulatore.", 10.6, 1.55, 2.3, 1.4, 14);
+s.addNotes("Giocarci davvero ha cambiato il progetto. Quattro esempi: ripetizioni ravvicinate percepite come errori, un rating mostrato dopo una sola risposta, il livello che non risaliva dopo un tutorial sfortunato, materie segnate come forti per caso. Ognuna è stata corretta e misurata col simulatore.");
 
 // =====================================================================
-// 10. Conclusioni
+// 11. Conclusioni + demo
 pres.addSection({ title: "Chiusura" });
-s = pres.addSlide({ masterName: "TITOLO_SCURO", sectionTitle: "Chiusura" });
-s.addText("Conclusioni", { placeholder: "title" });
-s.addText([
-  { text: "Gioco completo, adattivo e tollerante ai guasti: senza engine si gioca lo stesso", options: { bullet: true, breakLine: true } },
+s = pres.addSlide({ masterName: "COPERTINA", sectionTitle: "Chiusura" });
+s.addImage({ path: "img/05_hard.jpg", x: 7.0, y: 0, w: 6.33, h: 3.56, transparency: 60, objectName: "sfondo-finale", altText: "Grafica della modalità finale" });
+T(s, "In sintesi", { x: 0.7, y: 0.6, w: 6, h: 0.9, fontSize: 40, bold: true, color: C.accent1, fontFace: "Cambria" });
+T(s, [
+  { text: "Gioco completo, adattivo e tollerante ai guasti", options: { bullet: true, breakLine: true } },
   { text: "Tre persone, tre linguaggi, legate solo da contratti ed eventi", options: { bullet: true, breakLine: true } },
   { text: "Limiti: stato dell'engine in memoria, rating delle domande fissi, prove solo nel gruppo", options: { bullet: true } },
-], { placeholder: "body", paraSpaceAfter: 8 });
-card(s, 7.4, 1.2, 5.3, 4.2, "5E1A26");
-testo(s, "Sviluppi futuri", { x: 7.75, y: 1.45, w: 4.7, h: 0.5, fontSize: 22, bold: true, color: C.accent2, fontFace: "Cambria" });
-testo(s, [
-  { text: "Domanda \"trabocchetto\": la stessa domanda cambiata di poco", options: { bullet: true, breakLine: true } },
-  { text: "Distrattori su misura dai tipi di errore del giocatore", options: { bullet: true, breakLine: true } },
-  { text: "Rating delle domande ricalcolato dalle risposte vere", options: { bullet: true, breakLine: true } },
-  { text: "Studio con studenti esterni: adattivo contro casuale", options: { bullet: true } },
-], { x: 7.75, y: 2.05, w: 4.7, h: 3.2, fontSize: 16, color: C.background1, paraSpaceAfter: 8 });
-s.addText("Ora la demo", { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.15, x: 7.4, y: 5.75, w: 5.3, h: 0.8, fill: { color: C.accent2 }, color: C.text1, fontSize: 22, bold: true, align: "center", valign: "middle", isTextBox: true, objectName: "demo" });
-s.addNotes("In sintesi: il gioco è completo e si avvia con un comando; l'architettura a eventi ci ha permesso di lavorare in parallelo e rende il sistema robusto. I limiti principali sono lo stato dell'engine in memoria e i rating delle domande assegnati a mano. Come sviluppi futuri: la domanda trabocchetto, i distrattori su misura, la taratura delle domande dai dati e uno studio con utenti esterni. Passiamo alla demo.");
+], { x: 0.7, y: 1.65, w: 6.0, h: 2.1, fontSize: 17, paraSpaceAfter: 8 });
+carta(s, 0.7, 3.95, 6.0, 2.65);
+T(s, "Prossime mani", { x: 1.0, y: 4.1, w: 5.4, h: 0.45, fontSize: 20, bold: true, color: C.accent1, fontFace: "Cambria" });
+T(s, [
+  { text: "Domanda \"trabocchetto\": la stessa, cambiata di poco", options: { bullet: true, breakLine: true } },
+  { text: "Distrattori su misura dagli errori del giocatore", options: { bullet: true, breakLine: true } },
+  { text: "Rating delle domande ricalcolato dai dati veri", options: { bullet: true, breakLine: true } },
+  { text: "Studio con studenti: adattivo contro casuale", options: { bullet: true } },
+], { x: 1.0, y: 4.6, w: 5.5, h: 1.9, fontSize: 15, paraSpaceAfter: 4 });
+nano(s, "mago_pensa", 3, 7.3, 3.5, 2.9);
+nano(s, "blu_esulta", 3, 9.4, 3.35, 3.05);
+fiche(s, "rossa", 11.75, 3.8, 0.75); fiche(s, "verde", 12.2, 4.45, 0.6); fiche(s, "blu", 11.55, 4.75, 0.55);
+bottone(s, "Ora la demo!", 8.3, 6.45, 4.2, 24);
+s.addNotes("In sintesi: il gioco è completo, si avvia con un comando e continua a funzionare anche senza motore adattivo. L'architettura a eventi ci ha permesso di lavorare in parallelo. I limiti principali: stato dell'engine in memoria e rating delle domande assegnati a mano. Come sviluppi futuri: la domanda trabocchetto, i distrattori su misura, la taratura delle domande dai dati e uno studio con studenti. E ora, la demo.");
 
 (async () => {
   await pres.writeFile({ fileName: "ClimBetter-presentazione.pptx" });
