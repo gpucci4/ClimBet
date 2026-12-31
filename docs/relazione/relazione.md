@@ -456,9 +456,12 @@ Le prove con persone vere hanno cambiato il progetto più del previsto:
 
 ### 6.5 Verifica da macchina pulita
 
-Il sistema è stato verificato il 28 dicembre partendo da un clone nuovo del repository, senza cache e con volumi vuoti:
-`docker compose up --build` avvia i cinque servizi, carica le domande con le spiegazioni, e lo smoke test e una
-partita completa vanno a buon fine.
+La verifica è stata fatta il 28 dicembre e ripetuta il 31 dicembre sulla versione consegnata: clone nuovo del
+repository da GitHub, build di tutte le immagini senza cache e volumi vuoti. `docker compose up` avvia i cinque
+servizi e carica le 800 domande, tutte con la spiegazione, accettate dai validatori di MongoDB; nginx serve il
+frontend con font e immagini. Lo smoke test è superato, e due partite complete giocate attraverso nginx si chiudono
+con il livello stabilito: modalità finale (37 risposte, tutte le 8 materie, punti forti e deboli presenti) e Basi di
+dati (20 risposte, solo domande di quella materia).
 
 ---
 
