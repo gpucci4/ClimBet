@@ -11,6 +11,34 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Senapo e Nitti · da Pucci, 31 dic 2026 · [NON LETTO]
+**Nuova modalità di gioco (decisione di Pucci): prima della partita si sceglie tra la classica e una sola materia.**
+Fatti backend ed engine (contratto cambiato, solo campi nuovi opzionali); **manca la schermata di scelta (Senapo)**.
+- **Contratto** (`docs/contracts/openapi.yaml`): nuovo `GET /api/categories` → `[{category, questions}]` (le 8 materie,
+  in ordine alfabetico); `POST /sessions` accetta `category` (assente o `null` = classica; materia inesistente →
+  `400 UNKNOWN_CATEGORY`); `category` anche in `SessionState` e `SessionResult` (`null` = classica). Nuovo campo
+  `sessions.category` (schema Mongo) e `sessionCategory` in `AnswerSubmitted` (solo con una materia).
+- **Come si gioca con una materia:** tutte le domande, tutorial compreso, sono di quella materia; la partita dura da
+  **10 a 25 domande dopo il tutorial** e finisce prima se il livello è stabilito (`rating_converged`, stesso criterio
+  di rating fermo). Nel risultato niente `categories` (una materia sola), e la campana confronta **solo con le partite
+  della stessa materia** (le classiche solo con le classiche; con meno di 5 partite resta la distribuzione a priori).
+  Rating, livello, `rated` e `accuracy` come nella classica.
+- **Per Senapo — da fare:** una schermata di scelta prima della partita con **9 opzioni**: "Classica (tutte le
+  materie)" + le 8 materie (da `GET /api/categories`, o scritte a mano come riserva), e mandare `category` in
+  `POST /sessions`. Nella schermata finale conviene mostrare la materia (`result.category`) e, se c'è, niente pannello
+  "Le tue materie" (già così: il campo `categories` manca). Da aggiungere anche a `mock.js` (domande solo della
+  materia, fine dopo 10–25 domande di partita, `category` nello stato e nel risultato).
+- **Per Nitti — cambiato il tuo codice (engine, col tuo permesso):** `Engine._catalogo` restringe la banca alla
+  materia (niente domande incrociate), `CategoryState.unica` spegne il limite "mai 3 di fila della stessa materia",
+  `_imposta_materia` fa tornare solo le sbagliate passate di quella materia; in `convergence.py`
+  `MIN_PLAYING_MATERIA = 10`, `MAX_PLAYING_MATERIA = 25` (`rating_converged(..., materia_singola=True)`). La modalità
+  classica non cambia. Test engine 140 + 5 saltati (3 nuovi in `test_convergence.py`).
+- **Provato dal vivo:** Fisica al 70% → 20 risposte, rating 945; Basi di dati al 45% → 20, 715; Reti al 90% → 18,
+  1496; Sistemi operativi al 50% → 21, 1032; tutte `rating_converged`, solo domande della materia scelta. Classica
+  al 65% → 35 risposte, 8 materie. Test backend 59/59, smoke test superato.
+- **Banca domande:** con 45 domande per materia una partita a materia singola ne usa al massimo 33; Pucci vuole
+  **aumentare sensibilmente le domande per materia** (da decidere quante e chi le ricontrolla).
+
 ### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [NON LETTO]
 **Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di
 Nitti dato a Pucci il 29 dic).**

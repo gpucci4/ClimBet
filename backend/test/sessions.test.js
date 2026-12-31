@@ -629,3 +629,49 @@ test('risultato: accuracy conta tutte le risposte, tutorial compreso', async () 
   const b = (await call('POST', '/sessions')).body;
   assert.equal((await call('POST', `/sessions/${b.sessionId}/end`)).body.accuracy, 0);
 });
+
+test('modalità a materia singola: GET /categories, domande solo di quella materia, evento con sessionCategory', async () => {
+  const ctx = await setup();
+  const { call, store, events } = ctx;
+  const cats = (await call('GET', '/categories')).body;
+  assert.equal(cats.length, 8);
+  assert.ok(cats.every((c) => c.questions >= 45));
+  const fisica = cats.find((c) => c.category === 'Fisica').category;
+
+  assert.equal((await call('POST', '/sessions', { category: 'Storia' })).body.error, 'UNKNOWN_CATEGORY');
+  assert.equal((await call('POST', '/sessions', { category: 3 })).status, 400);
+  assert.equal((await call('POST', '/sessions')).body.category, null); // classica
+
+  const s = (await call('POST', '/sessions', { category: fisica })).body;
+  assert.equal(s.category, fisica);
+  assert.equal((await call('GET', `/sessions/${s.sessionId}`)).body.category, fisica);
+  for (let i = 0; i < RULES.calibrationTotal + 3; i++) await answer(ctx, s.sessionId, { right: i % 2 === 0, stake: 100 });
+  const asked = store.sessions.get(s.sessionId).askedQuestionIds;
+  assert.ok(asked.every((id) => store.qs.get(id).category === fisica));
+  const sent = events.published.filter((e) => e.type === 'AnswerSubmitted' && e.sessionId === s.sessionId);
+  assert.ok(sent.length && sent.every((e) => e.payload.sessionCategory === fisica));
+  const res = (await call('POST', `/sessions/${s.sessionId}/end`)).body;
+  assert.equal(res.category, fisica);
+  assert.equal(res.categories, undefined); // niente "Le tue materie" con una materia sola
+});
+
+test('modalità a materia singola: la campana confronta solo con le partite della stessa modalità', async () => {
+  const ctx = await setup();
+  const { call, store } = ctx;
+  const ended = (playerId, finalRating, category) => {
+    const _id = `s-${playerId}`;
+    store.sessions.set(_id, { _id, playerId, phase: 'ended', finalRating, questionsAnswered: 20, endedAt: new Date(2026, 11, 30), ...(category !== undefined ? { category } : {}) });
+  };
+  for (let i = 0; i < 5; i++) {
+    ended(`classico${i}`, 1000);         // classiche di prima (senza campo)
+    ended(`fis${i}`, 1400, 'Fisica');
+    ended(`an${i}`, 600, 'Analisi matematica');
+  }
+  const play = async (body) => {
+    const { sessionId } = (await call('POST', '/sessions', body)).body;
+    for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, sessionId, { right: true, stake: 1 });
+    return (await call('POST', `/sessions/${sessionId}/end`)).body.population.mean;
+  };
+  assert.equal(await play({ category: 'Fisica' }), 1400);
+  assert.equal(await play({}), 1000);
+});

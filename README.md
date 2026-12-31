@@ -74,6 +74,11 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   ritorni nella stessa partita**; nella partita dopo tornano al massimo 6 domande sbagliate prima e mai azzeccate,
   circa una ogni 5 domande, e le domande già viste (soprattutto quelle azzeccate) non vengono riproposte finché ce
   ne sono altre alla sua altezza (anche nel fallback del backend: prima le mai viste).
+- **Modalità a materia singola (31 dic):** prima della partita si sceglie tra la modalità **classica** (tutte le
+  materie) e una delle 8 materie (`GET /api/categories`, poi `POST /api/sessions` con `category`). Con una materia
+  tutte le domande, tutorial compreso, sono di quella materia (anche nel fallback del backend); la partita dura da
+  **10 a 25 domande** dopo il tutorial e finisce prima se il livello è stabilito; il risultato ha `category`, niente
+  `categories`, e la campana confronta solo con le partite della stessa materia (le classiche solo con le classiche).
 - **% di risposte giuste:** `accuracy` nel risultato conta tutte le risposte, **tutorial compreso**,
   come `questionsAnswered`.
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia

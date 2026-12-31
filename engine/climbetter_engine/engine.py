@@ -48,6 +48,9 @@ class SessionState:
     # domande sbagliate in passato e mai azzeccate: tornano solo con la ripetizione spaziata (al massimo MAX_PASSATE
     # per partita), non scelte per caso dalle altre tattiche
     gia_sbagliate: set[str] = field(default_factory=set)
+    sbagliate_recenti: list[str] = field(default_factory=list)  # gia_sbagliate, dalla sbagliata più di recente
+    # modalità a materia singola (AnswerSubmitted.sessionCategory): domande solo di questa materia; None = classica
+    materia: str | None = None
 
     def evita(self) -> set[str]:
         """Domande da non scegliere con le tattiche normali: già viste in una partita precedente (azzeccate o
@@ -126,8 +129,26 @@ class Engine:
             # tornano le sbagliate mai azzeccate, prima quelle sbagliate più di recente
             sbagliate = sorted((q for q in ultimo_errore if q not in azzeccate), key=lambda q: -ultimo_errore[q])
             state.gia_sbagliate = set(sbagliate)
+            state.sbagliate_recenti = sbagliate
             state.repetition.carica_passate(sbagliate)
         return state
+
+    def _imposta_materia(self, state: SessionState, materia: str) -> None:
+        """Modalità a materia singola (arriva con la prima AnswerSubmitted): tornano solo le sbagliate di quella materia."""
+        state.materia = materia
+        state.categories.unica = True
+        if state.playing_answers == 0:  # prima della partita: le domande passate da far tornare si scelgono ora
+            categories = self.categories()
+            state.repetition = RepetitionState()
+            state.repetition.carica_passate([q for q in state.sbagliate_recenti if categories.get(q) == materia])
+
+    def _catalogo(self, state: SessionState) -> tuple[dict[str, float], dict[str, str], dict[str, list[str]]]:
+        """Banca vista dalla partita: tutta, oppure solo la materia scelta (niente domande incrociate)."""
+        questions, categories = self.questions(), self.categories()
+        if state.materia is None:
+            return questions, categories, self.related()
+        return ({q: r for q, r in questions.items() if categories.get(q) == state.materia},
+                {q: c for q, c in categories.items() if c == state.materia}, {})
 
     def pianifica(self, env: dict, contesto: dict) -> list[dict]:
         """Plan + Execute: sceglie la prossima domanda (o la fine partita) e restituisce il QuestionPlanned."""
@@ -146,6 +167,9 @@ class Engine:
         return round(state.rating)
 
     def _analizza(self, env: dict, state: SessionState, payload: dict) -> dict | None:
+        materia = payload.get("sessionCategory")
+        if materia and state.materia != materia:
+            self._imposta_materia(state, materia)
         questions = self.questions()
         phase = payload.get("phase", "playing")
         correct = bool(payload.get("correct"))
@@ -175,7 +199,7 @@ class Engine:
         counts = not (lucky and not state.profilo.stato.premia_risposte_fortunate())
         if not is_repeat and counts:
             # Factory Method: la domanda (standard o incrociata) sa quali rating per materia aggiorna
-            catalogo = Catalogo(questions, categories, self.related())
+            catalogo = Catalogo(questions, categories, self._catalogo(state)[2])
             domanda = creatore_per(catalogo, question_id).prepara(catalogo, question_id)
             for agg in domanda.aggiornamenti():
                 state.categories.update(agg.categoria, state.rating, agg.domanda, correct, conta=agg.conta)
@@ -204,18 +228,18 @@ class Engine:
         return {"phase": phase, "index": index, "next_phase": next_phase}
 
     def _pianifica(self, env: dict, state: SessionState, phase: str, index: int, next_phase: str) -> list[dict]:
-        questions = self.questions()
-        categories = self.categories()
+        questions, categories, related = self._catalogo(state)
         bank_categories = {categories[q] for q in questions if q in categories}
         if phase == "playing" and rating_converged(state.playing_answers, state.playing_history,
-                                                   state.categories.answers, bank_categories):
+                                                   state.categories.answers, bank_categories,
+                                                   materia_singola=state.materia is not None):
             # livello stabilito: niente prossima domanda, il backend chiude la partita con il nostro finalRating
             return [envelope("QuestionPlanned", env, {
                 "afterIndex": index, "playerRating": round(state.rating, 1), "phase": "playing",
                 "ratingConverged": True, "reason": "rating_converged"})]
 
         # Plan: il pianificatore (Strategy) fa scegliere al bandit una tattica tra quelle ammesse e applicabili
-        contesto = Contesto(state, Catalogo(questions, categories, self.related()), index + 1, next_phase, self.rng)
+        contesto = Contesto(state, Catalogo(questions, categories, related), index + 1, next_phase, self.rng)
         tattica, domanda = state.pianificatore.pianifica(contesto)
         next_id = domanda.id if domanda else None
         state.repetition.planned(tattica == RIPETIZIONE_SPAZIATA)

@@ -47,6 +47,12 @@ Execute = `QuestionPlanned` applicato dal backend; Knowledge = MongoDB (`players
   `endReason: "rating_converged"`: la risposta a `POST /answers` ha già `phase: "ended"` ed `endReason`, e
   `GET /result` riporta `endReason`. In calibrazione il segnale è ignorato. Con `ratingConverged` il `questionId`
   può mancare. Il criterio di convergenza è dell'engine.
+- **Modalità a materia singola (31 dic):** `POST /sessions` con `category` (una di `GET /categories`; altrimenti
+  `400 UNKNOWN_CATEGORY`). Il backend la salva in `sessions.category`, serve solo domande di quella materia nel
+  fallback e la passa all'engine in ogni `AnswerSubmitted` (`sessionCategory`); l'engine pianifica solo in quella
+  materia (niente domande incrociate né limite di domande di fila della stessa materia) e chiude con
+  `ratingConverged` tra 10 e 25 domande di partita. `SessionState.category` e `SessionResult.category` (null =
+  classica); nel risultato niente `categories` e `population` solo dalle partite della stessa modalità.
 - **Partite abbandonate:** ogni minuto il backend chiude le partite senza attività (inizio, domanda servita o risposta)
   da `INACTIVITY_TIMEOUT_MIN` minuti (default 30) con `endReason: "timeout_inactivity"` e pubblica `SessionEnded`.
   Chi torna riceve `409 SESSION_ENDED` su next-question/answers e può leggere `GET /result`.

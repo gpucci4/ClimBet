@@ -38,6 +38,7 @@ class CategoryState:
     recent: list[str] = field(default_factory=list)                 # categorie delle ultime domande servite
     # categoria -> risposte date: (rating domanda, RD domanda, 1 giusta / 0 sbagliata)
     history: dict[str, list[tuple[float, float, float]]] = field(default_factory=dict)
+    unica: bool = False  # modalità a materia singola: niente limite di domande di fila della stessa materia
 
     def estimate(self, category: str, overall: float) -> float:
         """Rating del giocatore in una categoria: rating generale + scarto (0 se non l'ha mai vista)."""
@@ -75,8 +76,10 @@ class CategoryState:
         self.offsets = {c: Valutazione(v.rating - mean, v.rd) for c, v in self.offsets.items()}
 
     def would_repeat_too_much(self, category: str | None) -> bool:
-        """True se servire questa categoria la farebbe uscire più di MAX_IN_A_ROW volte di fila."""
-        return (category is not None and len(self.recent) == MAX_IN_A_ROW
+        """True se servire questa categoria la farebbe uscire più di MAX_IN_A_ROW volte di fila.
+
+        Mai nella modalità a materia singola (unica): lì tutte le domande sono della stessa materia."""
+        return (not self.unica and category is not None and len(self.recent) == MAX_IN_A_ROW
                 and all(c == category for c in self.recent))
 
     def served_question(self, category: str) -> None:

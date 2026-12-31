@@ -146,6 +146,10 @@
         "null"
       ]
     },
+    "category": {
+      "type": ["string", "null"],
+      "description": "Modalità: la materia scelta (tutte le domande di quella materia), null = classica. Assente nelle partite di prima del 31 dic 2026 (classiche)"
+    },
     "rated": {
       "type": "boolean",
       "description": "Scritto dal backend a fine partita: true se il tutorial era finito (partita arrivata in fase playing). Se false il risultato non ha rating né livello e la partita non entra nella popolazione del grafico. Assente nelle partite chiuse prima del 28 dic 2026"
