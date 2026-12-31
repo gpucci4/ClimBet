@@ -133,19 +133,20 @@ fumetto(s, "Tutto su questa!", 9.45, 4.75, 1.75, 0.8, 14);
 s.addNotes("Una partita: si sceglie la materia, il tutorial stima il livello senza rischiare fiche, poi si punta su ogni domanda. Dopo ogni risposta il gioco spiega perché. La partita finisce quando il livello è stabilito. Le puntate non sono solo gioco: dicono al sistema quanto il giocatore è sicuro.");
 
 // =====================================================================
-// 4. Il gruppo: tre nani, tre aree
+// 4. Il gruppo: tre persone, tre aree, ognuno col suo personaggio (personaggi/, 690 px di altezza; scelta di Senapo,
+// 31 dic: Senapo il bardo, Pucci lo stregone, Nitti la guerriera)
 pres.addSection({ title: "Metodo" });
 s = pres.addSlide({ masterName: "CASINO", sectionTitle: "Metodo" });
 s.addText("Tre persone, un contratto", { placeholder: "title" });
 const aree = [
-  ["rosso_fermo", 0, "Senapo", "Frontend", "React + Vite, grafica pixel art, musica, puntate e schermate"],
-  ["verde_pensa", 6, "Pucci", "Backend e dati", "Node.js + Fastify, MongoDB, Redis, Docker, CI, banca domande"],
-  ["mago_pensa", 0, "Nitti", "Motore adattivo", "Python: Glicko, flow, stati, tattiche, bandit, simulatore"],
+  ["bardo_senapo", 559, "il bardo", "Senapo", "Frontend", "React + Vite, grafica pixel art, musica, puntate e schermate"],
+  ["stregone_pucci", 485, "lo stregone", "Pucci", "Backend e dati", "Node.js + Fastify, MongoDB, Redis, Docker, CI, banca domande"],
+  ["guerriera_nitti", 467, "la guerriera", "Nitti", "Motore adattivo", "Python: Glicko, flow, stati, tattiche, bandit, simulatore"],
 ];
-aree.forEach(([nm, fr, chi, area, cosa], i) => {
+aree.forEach(([img, larg, ruolo, chi, area, cosa], i) => {
   const x = 0.6 + i * 4.1;
   carta(s, x, 1.55, 3.85, 3.9);
-  nano(s, nm, fr, x + 0.2, 1.7, 2.3);
+  s.addImage({ path: `personaggi/${img}.png`, x: x + 0.2, y: 1.7, h: 2.3, w: 2.3 * larg / 690, objectName: id("nano"), altText: `${chi}, ${ruolo} (${area.toLowerCase()})` });
   T(s, chi, { x: x + 2.15, y: 1.9, w: 1.6, h: 0.5, fontSize: 22, bold: true, color: C.accent1, fontFace: "Cambria" });
   T(s, area, { x: x + 2.15, y: 2.45, w: 1.6, h: 0.8, fontSize: 15, bold: true });
   T(s, cosa, { x: x + 0.3, y: 4.15, w: 3.3, h: 1.5, fontSize: 14 });
