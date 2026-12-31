@@ -1,6 +1,6 @@
 {
   "categoria": "Algoritmi e strutture dati",
-  "stato": "BOZZA controllata da Nitti il 27 dic 2026; preparata con Claude, vedi README.md",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026; domande 0046-0100 controllate da Nitti il 31 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "asd-0016",
@@ -72,8 +72,7 @@
           "testo": "Uno a caso",
           "perche": "L'ordine è sempre fissato: LIFO."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0047",
@@ -97,8 +96,7 @@
           "testo": "Nodo interno",
           "perche": "Un nodo interno ha almeno un figlio, ma può avere un padre."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0018",
@@ -170,8 +168,7 @@
           "testo": "peek",
           "perche": "peek legge l'elemento senza toglierlo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0049",
@@ -195,8 +192,7 @@
           "testo": "log n",
           "perche": "log n riguarda la ricerca binaria."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0020",
@@ -292,8 +288,7 @@
           "testo": "Il numero di righe di codice dell'algoritmo",
           "perche": "Programmi brevi possono essere molto costosi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0051",
@@ -317,8 +312,7 @@
           "testo": "Da 1 a n − 1",
           "perche": "Mancherebbe il primo elemento."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0052",
@@ -342,8 +336,7 @@
           "testo": "Un albero con due radici",
           "perche": "Un albero ha una sola radice."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0023",
@@ -439,8 +432,7 @@
           "testo": "Gli archi hanno un peso",
           "perche": "Questo è un grafo pesato."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0054",
@@ -464,8 +456,7 @@
           "testo": "O(n²)",
           "perche": "Un singolo inserimento non costa così tanto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0055",
@@ -489,8 +480,7 @@
           "testo": "BFS",
           "perche": "BFS visita un grafo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0001",
@@ -586,8 +576,7 @@
           "testo": "O(n²)",
           "perche": "Basta uno scorrimento."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0057",
@@ -611,8 +600,7 @@
           "testo": "3",
           "perche": "3 è il massimo per altezza 1."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0058",
@@ -636,8 +624,7 @@
           "testo": "L'arco più lungo",
           "perche": "Un cammino può essere fatto di più archi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0002",
@@ -709,8 +696,7 @@
           "testo": "O(log n)",
           "perche": "Ordinare richiede almeno di guardare tutti gli elementi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0060",
@@ -734,8 +720,7 @@
           "testo": "Un grafo con tutti gli archi possibili",
           "perche": "Questo è un grafo completo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0099",
@@ -759,8 +744,7 @@
           "testo": "Conta gli elementi",
           "perche": "Non conta niente: calcola una posizione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0003",
@@ -832,8 +816,7 @@
           "testo": "O(n log n)",
           "perche": "Non serve riordinare tutto l'array."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0062",
@@ -857,8 +840,7 @@
           "testo": "Le foglie sono tutte allo stesso livello",
           "perche": "Questo vale per gli alberi perfetti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0063",
@@ -882,8 +864,7 @@
           "testo": "O(n²)",
           "perche": "Basta un solo passaggio."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0004",
@@ -955,8 +936,7 @@
           "testo": "Un algoritmo che ripete lo stesso input",
           "perche": "Ogni chiamata lavora su un problema più piccolo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0065",
@@ -980,8 +960,7 @@
           "testo": "32",
           "perche": "32 è √1024."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0066",
@@ -1005,8 +984,7 @@
           "testo": "Una tabella n × 2",
           "perche": "Servono n righe e n colonne."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0005",
@@ -1102,8 +1080,7 @@
           "testo": "O(E)",
           "perche": "Lo spazio non dipende da quanti archi ci sono."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0068",
@@ -1127,8 +1104,7 @@
           "testo": "Cerca il minimo e lo porta in testa",
           "perche": "Non cerca il minimo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0069",
@@ -1152,8 +1128,7 @@
           "testo": "Dipende dal valore inserito",
           "perche": "Il costo non dipende dal valore."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0006",
@@ -1225,8 +1200,7 @@
           "testo": "O(n log n)",
           "perche": "O(n log n) è il costo dell'heapsort completo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0071",
@@ -1250,8 +1224,7 @@
           "testo": "Visita solo le foglie",
           "perche": "Visita tutti i nodi raggiungibili."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0007",
@@ -1347,8 +1320,7 @@
           "testo": "O(E log V)",
           "perche": "Questa è la complessità di Dijkstra con heap."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0073",
@@ -1372,8 +1344,7 @@
           "testo": "O(log n)",
           "perche": "O(log n) è una singola estrazione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0074",
@@ -1397,8 +1368,7 @@
           "testo": "Un ordine valido anche con i cicli",
           "perche": "Con un ciclo nessun ordine soddisfa tutti gli archi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0008",
@@ -1470,8 +1440,7 @@
           "testo": "O(k²)",
           "perche": "Non c'è un doppio ciclo su k."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0076",
@@ -1495,8 +1464,7 @@
           "testo": "Si raddoppia sempre la tabella",
           "perche": "Il ridimensionamento dipende dal fattore di carico, non da ogni collisione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0009",
@@ -1568,8 +1536,7 @@
           "testo": "O(n)",
           "perche": "O(n) è il caso peggiore, con tutti gli elementi in una sola cella."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0078",
@@ -1593,8 +1560,7 @@
           "testo": "L'ordinamento topologico",
           "perche": "Questo si fa con una DFS."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0100",
@@ -1618,8 +1584,7 @@
           "testo": "O(log V)",
           "perche": "Bisogna visitare tutti i nodi raggiungibili."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0010",
@@ -1691,8 +1656,7 @@
           "testo": "BFS",
           "perche": "La BFS trova cammini minimi solo con archi tutti di peso uguale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0080",
@@ -1716,8 +1680,7 @@
           "testo": "O(V³)",
           "perche": "O(V³) è Floyd-Warshall."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0011",
@@ -1789,8 +1752,7 @@
           "testo": "Un albero ricoprente minimo",
           "perche": "Per l'albero ricoprente servono Kruskal o Prim."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0082",
@@ -1814,8 +1776,7 @@
           "testo": "Backtracking: prova e annulla le scelte di archi",
           "perche": "Non torna mai indietro sulle scelte."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0012",
@@ -1887,8 +1848,7 @@
           "testo": "Un array di due elementi",
           "perche": "Con due elementi il costo è minimo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0084",
@@ -1912,8 +1872,7 @@
           "testo": "Non termina",
           "perche": "Termina, ma dopo un tempo esponenziale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0013",
@@ -1985,8 +1944,7 @@
           "testo": "O(V³)",
           "perche": "O(V³) è Floyd-Warshall."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0086",
@@ -2010,8 +1968,7 @@
           "testo": "Trova il cammino minimo verso x",
           "perche": "Non riguarda i cammini."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0042",
@@ -2059,8 +2016,7 @@
           "testo": "O(1)",
           "perche": "Ogni livello costa O(1) e ci sono log n livelli."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0088",
@@ -2084,8 +2040,7 @@
           "testo": "O(√n)",
           "perche": "Il bilanciamento dà un'altezza logaritmica."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0043",
@@ -2133,8 +2088,7 @@
           "testo": "O(n² log n)",
           "perche": "Il log compare solo quando i due termini sono uguali."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0090",
@@ -2158,8 +2112,7 @@
           "testo": "O(n²)",
           "perche": "Il costo totale di n inserimenti è O(n)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0014",
@@ -2207,8 +2160,7 @@
           "testo": "Le componenti fortemente connesse",
           "perche": "Per le componenti fortemente connesse servono Tarjan o Kosaraju."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0092",
@@ -2232,8 +2184,7 @@
           "testo": "Flusso e taglio non sono legati",
           "perche": "Sono uguali: è un caso di dualità."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0044",
@@ -2281,8 +2232,7 @@
           "testo": "Floyd-Warshall",
           "perche": "Floyd-Warshall costa O(V³) e calcola distanze."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0094",
@@ -2306,8 +2256,7 @@
           "testo": "O(1)",
           "perche": "Servono tanti accessi quanti sono i livelli."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0015",
@@ -2355,8 +2304,7 @@
           "testo": "In realtà è polinomiale",
           "perche": "Conta la dimensione dell'input in bit."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0045",
@@ -2404,8 +2352,7 @@
           "testo": "È più difficile di tutti i problemi decidibili",
           "perche": "Esistono problemi decidibili molto più difficili."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0097",
@@ -2429,8 +2376,7 @@
           "testo": "Il problema della fermata",
           "perche": "È indecidibile, non sta in NP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "asd-0098",
@@ -2454,8 +2400,7 @@
           "testo": "Si decide in tempo esponenziale",
           "perche": "Non è decidibile in nessun tempo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     }
   ]
 }

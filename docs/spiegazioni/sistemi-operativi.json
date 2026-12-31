@@ -1,6 +1,6 @@
 {
   "categoria": "Sistemi operativi",
-  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); domande 0046-0100 controllate da Nitti il 31 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "os-0016",
@@ -72,8 +72,7 @@
           "testo": "rename_file",
           "perche": "Non è un comando standard."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0047",
@@ -97,8 +96,7 @@
           "testo": "open",
           "perche": "open non è il comando standard per stampare un file su Linux."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0018",
@@ -170,8 +168,7 @@
           "testo": "del",
           "perche": "del è un comando di Windows."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0049",
@@ -195,8 +192,7 @@
           "testo": "Crea un utente ls",
           "perche": "Non crea utenti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0020",
@@ -292,8 +288,7 @@
           "testo": "chmod",
           "perche": "chmod cambia i permessi di un file."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0051",
@@ -317,8 +312,7 @@
           "testo": "La cartella superiore",
           "perche": "La cartella superiore è .."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0052",
@@ -342,8 +336,7 @@
           "testo": "Ctrl + S",
           "perche": "Nel terminale Ctrl + S blocca l'output, non il programma."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0023",
@@ -439,8 +432,7 @@
           "testo": "search",
           "perche": "search non è un comando standard."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0054",
@@ -464,8 +456,7 @@
           "testo": "Un file cancellato",
           "perche": "I file cancellati non restano con il punto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0055",
@@ -489,8 +480,7 @@
           "testo": "/home",
           "perche": "/home contiene le cartelle degli utenti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0001",
@@ -586,8 +576,7 @@
           "testo": "Manda l'output a un altro comando",
           "perche": "Questo lo fa la pipe |."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0057",
@@ -611,8 +600,7 @@
           "testo": "Rappresenta l'OR logico",
           "perche": "Nella shell l'OR logico è ||."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0058",
@@ -636,8 +624,7 @@
           "testo": "Mostra i processi",
           "perche": "Per mostrare i processi si usa ps."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0002",
@@ -709,8 +696,7 @@
           "testo": "Una porta di rete",
           "perche": "Le porte sono un concetto delle reti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0060",
@@ -734,8 +720,7 @@
           "testo": "Nessun permesso",
           "perche": "Nessun permesso sarebbe 000."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0061",
@@ -759,8 +744,7 @@
           "testo": "ps (che elenca i processi)",
           "perche": "ps è un comando qualunque."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0003",
@@ -832,8 +816,7 @@
           "testo": "Processi con priorità massima",
           "perche": "La priorità non cambia."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0063",
@@ -857,8 +840,7 @@
           "testo": "Comprime i file per occupare meno spazio",
           "perche": "Il journaling non comprime."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0064",
@@ -882,8 +864,7 @@
           "testo": "Aggiorna i driver all'accensione",
           "perche": "Non aggiorna i driver."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0004",
@@ -955,8 +936,7 @@
           "testo": "Solo il programma ha un PID",
           "perche": "Il PID ce l'ha il processo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0066",
@@ -980,8 +960,7 @@
           "testo": "L'elenco degli utenti collegati",
           "perche": "Gli utenti non stanno nel PCB."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0067",
@@ -1005,8 +984,7 @@
           "testo": "Sono la stessa cosa",
           "perche": "La distinzione protegge il sistema."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0005",
@@ -1102,8 +1080,7 @@
           "testo": "Parte dall'inizio di main",
           "perche": "Riparte dall'istruzione dopo fork()."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0069",
@@ -1127,8 +1104,7 @@
           "testo": "Crea un nuovo processo",
           "perche": "Per creare un processo si usa fork."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0070",
@@ -1152,8 +1128,7 @@
           "testo": "Un processo bloccato in I/O",
           "perche": "Questo è lo stato bloccato."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0006",
@@ -1225,8 +1200,7 @@
           "testo": "Non termina mai i processi",
           "perche": "Ogni processo prima o poi viene servito."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0072",
@@ -1250,8 +1224,7 @@
           "testo": "I processi non finiscono mai",
           "perche": "Finiscono, solo con meno alternanza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0073",
@@ -1275,8 +1248,7 @@
           "testo": "Il tempo di CPU usato",
           "perche": "Questo è il tempo di esecuzione (burst)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0007",
@@ -1372,8 +1344,7 @@
           "testo": "Registri e cache",
           "perche": "Registri e cache sono hardware, non segmenti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0075",
@@ -1397,8 +1368,7 @@
           "testo": "Non c'è differenza: sono due nomi diversi",
           "perche": "È la differenza principale tra le politiche."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0076",
@@ -1422,8 +1392,7 @@
           "testo": "I settori del disco usati dai file",
           "perche": "I settori li gestisce il file system."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0008",
@@ -1495,8 +1464,7 @@
           "testo": "Pagina 1",
           "perche": "La pagina 1 arriva fino a 8191."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0078",
@@ -1520,8 +1488,7 @@
           "testo": "Un processo diviso in thread",
           "perche": "Non c'entra con i thread."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0009",
@@ -1593,8 +1560,7 @@
           "testo": "Toglie una pagina a caso",
           "perche": "Questa è la sostituzione casuale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0080",
@@ -1618,8 +1584,7 @@
           "testo": "Un processo che va troppo veloce rispetto agli altri",
           "perche": "Non dipende dalla velocità del singolo processo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0010",
@@ -1691,8 +1656,7 @@
           "testo": "Manda un segnale Unix a un processo",
           "perche": "Non c'entra con i segnali come SIGINT."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0082",
@@ -1716,8 +1680,7 @@
           "testo": "Nessun uso di variabili condivise",
           "perche": "Le variabili condivise sono il motivo del problema."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0011",
@@ -1789,8 +1752,7 @@
           "testo": "Il problema produttore-consumatore",
           "perche": "Quello riguarda un buffer condiviso."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0084",
@@ -1814,8 +1776,7 @@
           "testo": "Lasciando che ogni processo prenda le risorse come vuole",
           "perche": "Così l'attesa circolare resta possibile."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0012",
@@ -1887,8 +1848,7 @@
           "testo": "Non servono: basta un mutex",
           "perche": "Senza contatori il produttore riempirebbe un buffer già pieno."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0086",
@@ -1912,8 +1872,7 @@
           "testo": "Un tipo di semaforo binario",
           "perche": "È un costrutto di livello più alto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0041",
@@ -1961,8 +1920,7 @@
           "testo": "L'insieme dei thread",
           "perche": "Riguarda le pagine, non i thread."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0088",
@@ -1986,8 +1944,7 @@
           "testo": "Round Robin",
           "perche": "Round Robin è uno scheduling della CPU."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0013",
@@ -2059,8 +2016,7 @@
           "testo": "Le pagine del figlio diventano di sola lettura per sempre",
           "perche": "Le pagine sono in sola lettura solo fino alla prima scrittura."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0090",
@@ -2084,8 +2040,7 @@
           "testo": "La memoria è divisa in segmenti di lunghezza variabile",
           "perche": "Questa è la segmentazione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0043",
@@ -2133,8 +2088,7 @@
           "testo": "91 ns",
           "perche": "Bisogna sempre leggere anche il dato."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0092",
@@ -2158,8 +2112,7 @@
           "testo": "Un deadlock",
           "perche": "È una tecnica di lock, non un blocco."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0014",
@@ -2207,8 +2160,7 @@
           "testo": "Round Robin semplice",
           "perche": "Il Round Robin usa una sola coda."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0094",
@@ -2232,8 +2184,7 @@
           "testo": "Non esiste tra thread dello stesso processo",
           "perche": "Anche i thread si alternano sulla CPU."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0044",
@@ -2281,8 +2232,7 @@
           "testo": "Si sposta il file",
           "perche": "Il file resta dov'è."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0096",
@@ -2306,8 +2256,7 @@
           "testo": "Libera la memoria allocata prima con malloc",
           "perche": "Per liberarla si usa munmap."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0015",
@@ -2355,8 +2304,7 @@
           "testo": "I processi in attesa formano un ciclo",
           "perche": "Questa è l'attesa circolare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0045",
@@ -2404,8 +2352,7 @@
           "testo": "Dà la CPU sempre allo stesso processo",
           "perche": "Cerca proprio di essere equo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0099",
@@ -2429,8 +2376,7 @@
           "testo": "Non usa mai le system call",
           "perche": "Il kernel si chiama comunque."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "os-0100",
@@ -2454,8 +2400,7 @@
           "testo": "Ordina un array",
           "perche": "Non ordina niente."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     }
   ]
 }

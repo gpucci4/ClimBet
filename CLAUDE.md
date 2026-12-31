@@ -11,6 +11,18 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Pucci e Senapo · da Nitti, 31 dic 2026 · [Pucci: NON LETTO · Senapo: NON LETTO]
+**Le 440 domande nuove (…-0046 → …-0100) sono controllate; note "da controllare" tolte.** Cambiano solo testi,
+nessun contratto. Cosa è cambiato in `questions.seed.json` e `docs/spiegazioni/*.json` (sempre allineati):
+- **Errori corretti:** fis-0064 (perché con numeri sbagliati), os-0050 («su -c» era anch'essa giusta → «runas»),
+  arch-0048 (doppione di arch-0008 sull'AND → ora chiede la XOR); piccole correzioni a an-0073 (`e^(x²)`),
+  an-0082, asd-0084, arch-0098, arch-0050.
+- **60 domande con la risposta giusta molto più lunga delle altre** (si indovinava dalla forma): giusta un po'
+  più corta, sbagliate dello stesso stile. net-0099 ora è «A cosa serve il polinomio generatore in un CRC?».
+- **Per Pucci:** i testi si aggiornano da soli all'avvio (`$set`); i rating invece valgono solo al primo
+  inserimento (`$setOnInsert`), quindi contano su un DB pulito. Da decidere se ritoccare: an-0099 (1650, sembra ~1000),
+  an-0070 (950, sembra ~650), fis-0072 (1000, sembra ~700), an-0057 (700, più facile).
+
 ### Per Senapo e Nitti · da Pucci, 31 dic 2026 · [LETTO da Nitti il 31 dic 2026 · Senapo: NON LETTO]
 **Nuova modalità di gioco (decisione di Pucci): prima della partita si sceglie tra la classica e una sola materia.**
 Fatti backend ed engine (contratto cambiato, solo campi nuovi opzionali); **manca la schermata di scelta (Senapo)**.

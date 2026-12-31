@@ -1,6 +1,6 @@
 {
   "categoria": "Reti di calcolatori",
-  "stato": "BOZZA controllata da Nitti il 27 dic 2026; preparata con Claude, vedi README.md",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026; domande 0046-0100 controllate da Nitti il 31 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "net-0016",
@@ -72,8 +72,7 @@
           "testo": "Wired Access Network",
           "perche": "Non è il significato della sigla."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0047",
@@ -97,8 +96,7 @@
           "testo": "Un protocollo di posta elettronica",
           "perche": "Non c'entra con la posta."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0018",
@@ -170,8 +168,7 @@
           "testo": "80",
           "perche": "80 è HTTP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0049",
@@ -195,8 +192,7 @@
           "testo": "Il disco rigido",
           "perche": "Il disco non si collega alla rete."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0020",
@@ -292,8 +288,7 @@
           "testo": "Il nome del server fisico che ospita il sito",
           "perche": "Più server possono stare dietro lo stesso nome."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0051",
@@ -317,8 +312,7 @@
           "testo": "Assegna gli indirizzi IP",
           "perche": "Questo lo fa un server DHCP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0052",
@@ -342,8 +336,7 @@
           "testo": "ARP",
           "perche": "ARP trova l'indirizzo MAC di un IP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0023",
@@ -439,8 +432,7 @@
           "testo": "Bit",
           "perche": "Il bit è l'unità del livello fisico."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0054",
@@ -464,8 +456,7 @@
           "testo": "La percentuale di pacchetti persi",
           "perche": "Questa è la perdita di pacchetti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0055",
@@ -489,8 +480,7 @@
           "testo": "FTP",
           "perche": "FTP trasferisce file."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0001",
@@ -586,8 +576,7 @@
           "testo": "110",
           "perche": "110 è POP3."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0057",
@@ -611,8 +600,7 @@
           "testo": "Un indirizzo usato solo dai computer Apple",
           "perche": "MAC significa Media Access Control."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0058",
@@ -636,8 +624,7 @@
           "testo": "TRACE",
           "perche": "TRACE serve alla diagnostica."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0002",
@@ -709,8 +696,7 @@
           "testo": "301",
           "perche": "301 è un reindirizzamento permanente."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0060",
@@ -734,8 +720,7 @@
           "testo": "Tutti i nodi su un unico cavo",
           "perche": "Questa è una topologia a bus."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0003",
@@ -807,8 +792,7 @@
           "testo": "Collegamento (livello 2)",
           "perche": "Il livello di collegamento lavora tra nodi vicini."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0062",
@@ -832,8 +816,7 @@
           "testo": "Mostra le porte aperte",
           "perche": "Questo lo fa un port scanner."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0063",
@@ -857,8 +840,7 @@
           "testo": "Modem",
           "perche": "Il modem converte il segnale per la linea."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0004",
@@ -930,8 +912,7 @@
           "testo": "30",
           "perche": "30 indirizzi utilizzabili li ha una /27."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0065",
@@ -955,8 +936,7 @@
           "testo": "10.1.2.1",
           "perche": "Spesso .1 è il gateway, non l'indirizzo di rete."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0066",
@@ -980,8 +960,7 @@
           "testo": "Il broadcast",
           "perche": "Il broadcast si fa con UDP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0005",
@@ -1077,8 +1056,7 @@
           "testo": "L'indirizzo di broadcast della rete locale",
           "perche": "Il broadcast raggiunge tutti gli host della rete."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0068",
@@ -1102,8 +1080,7 @@
           "testo": "Il numero di sequenza",
           "perche": "Il numero di sequenza ordina i byte di TCP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0069",
@@ -1127,8 +1104,7 @@
           "testo": "Una rete locale molto più veloce",
           "perche": "V sta per Virtual, non per veloce."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0006",
@@ -1200,8 +1176,7 @@
           "testo": "Blocca tutti i virus",
           "perche": "Non è un antivirus."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0071",
@@ -1225,8 +1200,7 @@
           "testo": "AAAA",
           "perche": "AAAA è per gli indirizzi IPv6."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0072",
@@ -1250,8 +1224,7 @@
           "testo": "255.255.0.0",
           "perche": "255.255.0.0 è la maschera della /16."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0007",
@@ -1347,8 +1320,7 @@
           "testo": "200",
           "perche": "200 vuol dire tutto bene."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0074",
@@ -1372,8 +1344,7 @@
           "testo": "126",
           "perche": "126 host li ha una /25."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0075",
@@ -1397,8 +1368,7 @@
           "testo": "Non può essere usato per trasferire file",
           "perche": "Trasferisce qualsiasi tipo di contenuto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0008",
@@ -1470,8 +1440,7 @@
           "testo": "A comprimere le pagine prima dell'invio",
           "perche": "La compressione è un'altra intestazione (Content-Encoding)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0077",
@@ -1495,8 +1464,7 @@
           "testo": "PTR",
           "perche": "PTR serve alla risoluzione inversa (da IP a nome)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0100",
@@ -1520,8 +1488,7 @@
           "testo": "255.255.255.26",
           "perche": "Il prefisso conta i bit a 1, non va scritto come numero nell'ottetto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0009",
@@ -1593,8 +1560,7 @@
           "testo": "Non si chiude: scade da sola dopo un po'",
           "perche": "TCP prevede una chiusura esplicita."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0079",
@@ -1618,8 +1584,7 @@
           "testo": "TDMA puro",
           "perche": "Il TDMA divide il tempo in slot, come nel GSM."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0010",
@@ -1691,8 +1656,7 @@
           "testo": "Le password di accesso al router",
           "perche": "Non contiene credenziali."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0081",
@@ -1716,8 +1680,7 @@
           "testo": "Una riga scelta a caso tra quelle valide",
           "perche": "La scelta è deterministica."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0011",
@@ -1789,8 +1752,7 @@
           "testo": "ARP",
           "perche": "ARP non è un protocollo di routing."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0083",
@@ -1814,8 +1776,7 @@
           "testo": "Il TTL riparte da 64 e il viaggio continua",
           "perche": "Il TTL non si ricarica."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0012",
@@ -1887,8 +1848,7 @@
           "testo": "A cifrare i dati",
           "perche": "Non c'entra con la cifratura."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0085",
@@ -1912,8 +1872,7 @@
           "testo": "Indovinare una password",
           "perche": "Questo è un attacco a forza bruta."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0013",
@@ -1985,8 +1944,7 @@
           "testo": "Che l'utente sia autenticato",
           "perche": "Di solito autentica il server, non l'utente."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0087",
@@ -2010,8 +1968,7 @@
           "testo": "RIP (protocollo di instradamento)",
           "perche": "RIP è un protocollo di routing."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0042",
@@ -2059,8 +2016,7 @@
           "testo": "Ritrasmette i segmenti persi",
           "perche": "La ritrasmissione è un meccanismo diverso."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0089",
@@ -2084,8 +2040,7 @@
           "testo": "Non cambia",
           "perche": "La perdita fa sempre ridurre la finestra."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0014",
@@ -2157,8 +2112,7 @@
           "testo": "Three-way handshake",
           "perche": "Il three-way handshake apre le connessioni TCP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0091",
@@ -2182,8 +2136,7 @@
           "testo": "Cifra i pacchetti durante il viaggio",
           "perche": "La cifratura a livello IP la fa IPsec."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0092",
@@ -2207,8 +2160,7 @@
           "testo": "50%",
           "perche": "Il massimo è più basso."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0093",
@@ -2232,8 +2184,7 @@
           "testo": "10 kbit",
           "perche": "È cento volte troppo poco."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0015",
@@ -2305,8 +2256,7 @@
           "testo": "Verso il destinatario più vicino del gruppo",
           "perche": "Questo è l'anycast."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0095",
@@ -2330,8 +2280,7 @@
           "testo": "Protocol, che indica il livello superiore",
           "perche": "Protocol dice se il contenuto è TCP, UDP…"
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0096",
@@ -2355,8 +2304,7 @@
           "testo": "È un protocollo per la posta elettronica",
           "perche": "Non c'entra con la posta."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0045",
@@ -2404,8 +2352,7 @@
           "testo": "I frame diventano troppo grandi da trasmettere",
           "perche": "Frame più grandi aiuterebbero, non sono la causa."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0098",
@@ -2429,8 +2376,7 @@
           "testo": "Che i messaggi arrivino nell'ordine giusto",
           "perche": "L'ordine lo garantisce TCP."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "net-0099",
@@ -2454,8 +2400,7 @@
           "testo": "A comprimere il frame prima dell'invio",
           "perche": "Il CRC aggiunge bit, non comprime."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     }
   ]
 }

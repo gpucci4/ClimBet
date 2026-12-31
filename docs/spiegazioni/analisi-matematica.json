@@ -1,6 +1,6 @@
 {
   "categoria": "Analisi matematica",
-  "stato": "BOZZA da controllare (preparata con Claude il 26 dic 2026, vedi README.md)",
+  "stato": "BOZZA da controllare (preparata con Claude il 26 dic 2026, vedi README.md); domande 0046-0100 controllate da Nitti il 31 dic 2026 (correzioni applicate)",
   "domande": [
     {
       "id": "an-0016",
@@ -72,8 +72,7 @@
           "testo": "5",
           "perche": "Hai sommato base ed esponente (2 + 3)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0047",
@@ -97,8 +96,7 @@
           "testo": "1/7",
           "perche": "Questo è il reciproco di 7, non il valore assoluto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0018",
@@ -170,8 +168,7 @@
           "testo": "4",
           "perche": "1000 ha 4 cifre, ma 10⁴ = 10000."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0049",
@@ -195,8 +192,7 @@
           "testo": "Non è definito",
           "perche": "È definito: solo 0⁰ crea problemi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0020",
@@ -292,8 +288,7 @@
           "testo": "√3",
           "perche": "√3 è tan(π/3)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0051",
@@ -317,8 +312,7 @@
           "testo": "2",
           "perche": "La costante sparisce derivando; resta il 3."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0023",
@@ -414,8 +408,7 @@
           "testo": "1",
           "perche": "ln(e) vale 1, ma qui c'è e²."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0053",
@@ -439,8 +432,7 @@
           "testo": "x²",
           "perche": "La derivata di x² è 2x: integrando l'esponente sale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0054",
@@ -464,8 +456,7 @@
           "testo": "x ≠ 0",
           "perche": "Questo è il dominio di 1/x."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0001",
@@ -561,8 +552,7 @@
           "testo": "x⁶/6",
           "perche": "Questa è una primitiva, non la derivata."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0056",
@@ -586,8 +576,7 @@
           "testo": "+∞",
           "perche": "Il limite è infinito solo per x → ∞."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0057",
@@ -611,8 +600,7 @@
           "testo": "Non è definito",
           "perche": "Il seno è definito per ogni angolo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0002",
@@ -684,8 +672,7 @@
           "testo": "tan(x)",
           "perche": "La tangente non c'entra con la derivata del coseno."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0059",
@@ -709,8 +696,7 @@
           "testo": "ln(x) + c",
           "perche": "ln(x) è l'inversa di eˣ, non una primitiva."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0003",
@@ -782,8 +768,7 @@
           "testo": "−1/x",
           "perche": "L'esponente scende da −1 a −2."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0061",
@@ -807,8 +792,7 @@
           "testo": "1",
           "perche": "Dopo la semplificazione resta x + 1, non x."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0062",
@@ -832,8 +816,7 @@
           "testo": "√x/2",
           "perche": "L'esponente scende da 1/2 a −1/2."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0004",
@@ -905,8 +888,7 @@
           "testo": "eˣ·x²/2",
           "perche": "Hai integrato x invece di derivarla."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0064",
@@ -930,8 +912,7 @@
           "testo": "3",
           "perche": "Il risultato è (3³)/3 = 9."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0065",
@@ -955,8 +936,7 @@
           "testo": "y = −1/3",
           "perche": "Hai calcolato f(0): l'asintoto riguarda x → ∞."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0005",
@@ -1052,8 +1032,7 @@
           "testo": "ln(3)/x",
           "perche": "ln 3 è una costante additiva e sparisce derivando."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0067",
@@ -1077,8 +1056,7 @@
           "testo": "−2·cos(2x)",
           "perche": "Il segno meno appare derivando il coseno, non il seno."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0068",
@@ -1102,8 +1080,7 @@
           "testo": "Una retta",
           "perche": "Una retta ha f″ = 0."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0006",
@@ -1175,8 +1152,7 @@
           "testo": "+∞",
           "perche": "Numeratore e denominatore vanno a zero con la stessa velocità."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0070",
@@ -1200,8 +1176,7 @@
           "testo": "Infiniti",
           "perche": "Un polinomio di grado 2 ha al massimo 2 zeri."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0071",
@@ -1225,8 +1200,7 @@
           "testo": "1",
           "perche": "La derivata di un prodotto non è il prodotto delle derivate."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0007",
@@ -1322,8 +1296,7 @@
           "testo": "arcsin(x) + c",
           "perche": "La derivata di arcsin(x) è 1/√(1 − x²)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0073",
@@ -1347,8 +1320,7 @@
           "testo": "2·e^(x²)",
           "perche": "La derivata di x² è 2x, non 2."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0074",
@@ -1372,8 +1344,7 @@
           "testo": "+∞",
           "perche": "La crescita della potenza è compensata dalla base che tende a 1."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0008",
@@ -1445,8 +1416,7 @@
           "testo": "x − x²",
           "perche": "Il coefficiente è f″(0)/2! = −1/2."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0076",
@@ -1470,8 +1440,7 @@
           "testo": "−sin(x²) + c",
           "perche": "La primitiva del coseno è il seno, col segno più."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0077",
@@ -1495,8 +1464,7 @@
           "testo": "È indeterminata (oscilla)",
           "perche": "I termini sono tutti positivi: non può oscillare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0009",
@@ -1568,8 +1536,7 @@
           "testo": "Non esiste",
           "perche": "∞/∞ è indeterminata, ma il limite esiste."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0079",
@@ -1593,8 +1560,7 @@
           "testo": "(ln x)²/2 + c",
           "perche": "Questa è una primitiva di ln(x)/x."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0080",
@@ -1618,8 +1584,7 @@
           "testo": "f ha massimo e minimo in [a, b]",
           "perche": "Questa è la tesi del teorema di Weierstrass."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0010",
@@ -1691,8 +1656,7 @@
           "testo": "f sia crescente",
           "perche": "Una funzione crescente non ha mai f(a) = f(b)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0082",
@@ -1716,8 +1680,7 @@
           "testo": "e",
           "perche": "e non compare nel risultato: la primitiva in 0 vale −e⁰ = −1."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0011",
@@ -1789,8 +1752,7 @@
           "testo": "Oscilla senza convergere",
           "perche": "Le somme parziali si avvicinano a un limite (ln 2)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0084",
@@ -1814,8 +1776,7 @@
           "testo": "0",
           "perche": "Numeratore e denominatore vanno a zero insieme."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0040",
@@ -1863,8 +1824,7 @@
           "testo": "Un punto di discontinuità",
           "perche": "x³ è continua ovunque."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0086",
@@ -1888,8 +1848,7 @@
           "testo": "−1/(x² − 1) + c",
           "perche": "Derivando −1/(x² − 1) non si torna alla funzione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0012",
@@ -1961,8 +1920,7 @@
           "testo": "Se aₙ₊₁/aₙ < 1 per ogni n la serie converge",
           "perche": "Serve il limite L < 1: per Σ 1/n il rapporto è < 1 ma la serie diverge."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0088",
@@ -1986,8 +1944,7 @@
           "testo": "+∞",
           "perche": "La base tende a 1 e compensa l'esponente."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0013",
@@ -2059,8 +2016,7 @@
           "testo": "y = 3x²",
           "perche": "y′ = 2y è un'equazione lineare: la soluzione è esponenziale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0090",
@@ -2084,8 +2040,7 @@
           "testo": "2",
           "perche": "2 è l'integrale di sin(x) tra 0 e π."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0043",
@@ -2133,8 +2088,7 @@
           "testo": "−1/(1 + x²)",
           "perche": "Con il segno meno è la derivata di arccot(x)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0092",
@@ -2158,8 +2112,7 @@
           "testo": "e",
           "perche": "e è la somma per x = 1, non il raggio."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0014",
@@ -2207,8 +2160,7 @@
           "testo": "y = A·x + B",
           "perche": "Questa è la soluzione di y″ = 0."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0094",
@@ -2232,8 +2184,7 @@
           "testo": "Per ogni p > 0",
           "perche": "Per p ≥ 1 l'integrale diverge."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0044",
@@ -2281,8 +2232,7 @@
           "testo": "5",
           "perche": "Il gradiente è un vettore, non un numero."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0096",
@@ -2306,8 +2256,7 @@
           "testo": "1 − x² + x⁴",
           "perche": "Mancano i fattoriali 2! e 4!."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0015",
@@ -2355,8 +2304,7 @@
           "testo": "Niente si può dire",
           "perche": "Il test non decide solo con determinante nullo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0045",
@@ -2404,8 +2352,7 @@
           "testo": "2",
           "perche": "Gli integrali si moltiplicano, non si sommano."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0099",
@@ -2429,8 +2376,7 @@
           "testo": "Né continua né derivabile",
           "perche": "È continua: lo spigolo impedisce solo la derivabilità."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "an-0100",
@@ -2454,8 +2400,7 @@
           "testo": "+∞",
           "perche": "e^(−x²) decresce molto in fretta: l'integrale è finito."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     }
   ]
 }

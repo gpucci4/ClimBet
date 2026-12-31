@@ -1,6 +1,6 @@
 {
   "categoria": "Calcolatori elettronici",
-  "stato": "BOZZA controllata da Nitti il 27 dic 2026; preparata con Claude, vedi README.md",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026; domande 0046-0100 controllate da Nitti il 31 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "arch-0016",
@@ -72,8 +72,7 @@
           "testo": "3",
           "perche": "3 in binario si scrive 11."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0047",
@@ -97,8 +96,7 @@
           "testo": "Le casse audio",
           "perche": "Le casse sono un dispositivo di output."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0018",
@@ -170,8 +168,7 @@
           "testo": "XNOR",
           "perche": "Lo XNOR fa il contrario: dà 1 se gli ingressi sono uguali."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0049",
@@ -195,8 +192,7 @@
           "testo": "100",
           "perche": "Non è una potenza di 2."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0020",
@@ -292,8 +288,7 @@
           "testo": "1111",
           "perche": "Va letto in base 2."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0051",
@@ -317,8 +312,7 @@
           "testo": "10000",
           "perche": "10000 vale 16."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0052",
@@ -342,8 +336,7 @@
           "testo": "La ROM",
           "perche": "La ROM conserva i dati anche spenta."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0023",
@@ -439,8 +432,7 @@
           "testo": "XOR",
           "perche": "XOR dà 1 se gli ingressi sono diversi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0054",
@@ -464,8 +456,7 @@
           "testo": "14",
           "perche": "14 è la cifra E."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0055",
@@ -489,8 +480,7 @@
           "testo": "La cache della CPU",
           "perche": "La cache sta dentro la CPU."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0001",
@@ -586,8 +576,7 @@
           "testo": "0101",
           "perche": "0101 vale 5, ma 6 + 3 = 9."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0057",
@@ -611,8 +600,7 @@
           "testo": "L'alimentazione dei componenti",
           "perche": "Il bus non porta l'alimentazione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0058",
@@ -636,8 +624,7 @@
           "testo": "9",
           "perche": "Hai fatto 3²."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0002",
@@ -709,8 +696,7 @@
           "testo": "255",
           "perche": "In esadecimale 255 vale 597."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0060",
@@ -734,8 +720,7 @@
           "testo": "Porta un ingresso su una tra più uscite",
           "perche": "Questo lo fa un demultiplexer."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0003",
@@ -807,8 +792,7 @@
           "testo": "1",
           "perche": "La cifra è dopo la virgola."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0062",
@@ -832,8 +816,7 @@
           "testo": "Cifra i dati che riceve in ingresso",
           "perche": "Decoder qui non vuol dire decifrare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0063",
@@ -857,8 +840,7 @@
           "testo": "128",
           "perche": "128 bit sono due parole."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0004",
@@ -930,8 +912,7 @@
           "testo": "0101",
           "perche": "0101 è +5."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0065",
@@ -955,8 +936,7 @@
           "testo": "Memorizza mezzo byte",
           "perche": "Non memorizza niente."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0066",
@@ -980,8 +960,7 @@
           "testo": "Quattro uscite",
           "perche": "Le uscite sono due."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0005",
@@ -1077,8 +1056,7 @@
           "testo": "16",
           "perche": "16 è il numero dei bit."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0068",
@@ -1102,8 +1080,7 @@
           "testo": "NOT(A AND B) = A OR B",
           "perche": "Vanno negati anche A e B."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0069",
@@ -1127,8 +1104,7 @@
           "testo": "L'indirizzo della cima dello stack",
           "perche": "Questo è lo Stack Pointer."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0006",
@@ -1200,8 +1176,7 @@
           "testo": "Boot, load, shutdown",
           "perche": "Queste sono fasi della vita del sistema."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0071",
@@ -1225,8 +1200,7 @@
           "testo": "Disegna il percorso dei dati nella CPU",
           "perche": "Questo è lo schema del datapath."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0072",
@@ -1250,8 +1224,7 @@
           "testo": "Che c'è stato overflow",
           "perche": "L'overflow lo indica il flag V (o O)."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0007",
@@ -1347,8 +1320,7 @@
           "testo": "26",
           "perche": "26 è 0x1A."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0074",
@@ -1372,8 +1344,7 @@
           "testo": "Non c'è differenza",
           "perche": "Il clock fa la differenza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0075",
@@ -1397,8 +1368,7 @@
           "testo": "A indicare il livello di privilegio",
           "perche": "Il privilegio sta nel registro di stato."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0008",
@@ -1470,8 +1440,7 @@
           "testo": "Resta uguale",
           "perche": "Il valore cambia."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0077",
@@ -1495,8 +1464,7 @@
           "testo": "Un tipo di memoria",
           "perche": "È un tipo di insieme di istruzioni."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0009",
@@ -1568,8 +1536,7 @@
           "testo": "La memoria si può usare solo in lettura",
           "perche": "Store scrive in memoria."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0079",
@@ -1593,8 +1560,7 @@
           "testo": "L'operando è in cima allo stack",
           "perche": "Questo è un indirizzamento a stack."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0100",
@@ -1618,8 +1584,7 @@
           "testo": "Niente: è un salto normale",
           "perche": "Senza indirizzo di ritorno la funzione non saprebbe dove tornare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0010",
@@ -1691,8 +1656,7 @@
           "testo": "L'insieme dei permessi sulla memoria",
           "perche": "Non riguarda i permessi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0081",
@@ -1716,8 +1680,7 @@
           "testo": "Nessuna",
           "perche": "È proprio il caso tipico di località temporale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0011",
@@ -1789,8 +1752,7 @@
           "testo": "Funziona solo con istruzioni sui vettori numerici",
           "perche": "Vettorizzata si riferisce alla tabella dei vettori di interruzione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0083",
@@ -1814,8 +1776,7 @@
           "testo": "Il voto tra più CPU",
           "perche": "Qui polling vuol dire interrogazione continua."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0012",
@@ -1887,8 +1848,7 @@
           "testo": "L1, L2, L3",
           "perche": "Questi sono i livelli di cache."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0085",
@@ -1912,8 +1872,7 @@
           "testo": "Un guasto del processore",
           "perche": "Non è un guasto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0041",
@@ -1961,8 +1920,7 @@
           "testo": "5",
           "perche": "2⁵ = 32 byte."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0087",
@@ -1986,8 +1944,7 @@
           "testo": "Scrive solo sul disco",
           "perche": "Il disco non c'entra."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0013",
@@ -2059,8 +2016,7 @@
           "testo": "Una cache in cui ogni blocco va in un'unica posizione",
           "perche": "Questa è la cache a indirizzamento diretto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0089",
@@ -2084,8 +2040,7 @@
           "testo": "1",
           "perche": "La pipeline sovrappone le istruzioni."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0043",
@@ -2133,8 +2088,7 @@
           "testo": "La CPU salta le istruzioni più lente da eseguire",
           "perche": "Tutte le istruzioni vengono eseguite."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0091",
@@ -2158,8 +2112,7 @@
           "testo": "100 ns",
           "perche": "Senza cache si andrebbe sempre in memoria."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0014",
@@ -2207,8 +2160,7 @@
           "testo": "Esegue un'istruzione per ciclo",
           "perche": "Questo è un processore scalare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0093",
@@ -2232,8 +2184,7 @@
           "testo": "Segno 0 bit, esponente 12, mantissa 52",
           "perche": "Il bit di segno c'è sempre."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0044",
@@ -2281,8 +2232,7 @@
           "testo": "Un'area del disco che sostituisce la RAM",
           "perche": "Lo swap è solo una parte del meccanismo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0095",
@@ -2306,8 +2256,7 @@
           "testo": "Usare una cache sola per tutte le CPU",
           "perche": "Le cache private restano, e vanno tenute coerenti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0015",
@@ -2355,8 +2304,7 @@
           "testo": "I (Invalid)",
           "perche": "I vuol dire che la copia non è valida."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0045",
@@ -2404,8 +2352,7 @@
           "testo": "Non costa nulla: la pipeline continua comunque",
           "perche": "Costa diversi cicli."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0098",
@@ -2429,8 +2376,7 @@
           "testo": "0",
           "perche": "Senza bias servirebbe un bit di segno per l'esponente."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "arch-0099",
@@ -2454,8 +2400,7 @@
           "testo": "Il consumo di energia della CPU",
           "perche": "Non riguarda i consumi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     }
   ]
 }

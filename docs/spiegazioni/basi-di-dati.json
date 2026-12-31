@@ -1,6 +1,6 @@
 {
   "categoria": "Basi di dati",
-  "stato": "BOZZA controllata da Nitti il 27 dic 2026; preparata con Claude, vedi README.md",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026; domande 0046-0100 controllate da Nitti il 31 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "db-0016",
@@ -72,8 +72,7 @@
           "testo": "Indice",
           "perche": "L'indice serve a cercare più in fretta nei dati."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0047",
@@ -97,8 +96,7 @@
           "testo": "TABLE",
           "perche": "TABLE compare in CREATE o DROP TABLE, non in SELECT."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0018",
@@ -170,8 +168,7 @@
           "testo": "HIGH",
           "perche": "HIGH non è una funzione SQL."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0049",
@@ -195,8 +192,7 @@
           "testo": "TOTAL",
           "perche": "TOTAL non è una funzione standard."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0020",
@@ -292,8 +288,7 @@
           "testo": "RANGE",
           "perche": "RANGE non è un operatore di confronto SQL."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0051",
@@ -317,8 +312,7 @@
           "testo": "ANY",
           "perche": "ANY confronta con il risultato di una sottoquery."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0052",
@@ -342,8 +336,7 @@
           "testo": "attributo = ''",
           "perche": "La stringa vuota è un valore."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0023",
@@ -439,8 +432,7 @@
           "testo": "LABEL",
           "perche": "LABEL non esiste in SQL standard."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0054",
@@ -464,8 +456,7 @@
           "testo": "REVERSE",
           "perche": "REVERSE non si usa in ORDER BY."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0055",
@@ -489,8 +480,7 @@
           "testo": "Campo",
           "perche": "Un campo corrisponde a una colonna."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0001",
@@ -586,8 +576,7 @@
           "testo": "Una chiave",
           "perche": "Le chiavi si indicano sottolineando o annerendo gli attributi."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0057",
@@ -611,8 +600,7 @@
           "testo": "MODIFY",
           "perche": "MODIFY da solo non è un comando SQL."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0058",
@@ -636,8 +624,7 @@
           "testo": "get",
           "perche": "get non è un metodo delle collezioni MongoDB."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0002",
@@ -709,8 +696,7 @@
           "testo": "La città più frequente",
           "perche": "Non c'è nessun ordinamento per frequenza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0060",
@@ -734,8 +720,7 @@
           "testo": "DISTINCT",
           "perche": "DISTINCT toglie i duplicati senza aggregare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0100",
@@ -759,8 +744,7 @@
           "testo": "Restituisce 5 colonne",
           "perche": "LIMIT riguarda le righe, non le colonne."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0003",
@@ -832,8 +816,7 @@
           "testo": "La chiave viene cambiata da sola",
           "perche": "Il DBMS non cambia le chiavi da solo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0062",
@@ -857,8 +840,7 @@
           "testo": "Un utente con permessi di sola lettura",
           "perche": "I permessi si gestiscono con GRANT."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0063",
@@ -882,8 +864,7 @@
           "testo": "Nessuna partecipazione mai",
           "perche": "Il massimo 1 permette una partecipazione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0004",
@@ -955,8 +936,7 @@
           "testo": "DEFAULT",
           "perche": "DEFAULT dà un valore predefinito."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0065",
@@ -980,8 +960,7 @@
           "testo": "Elimina tutta la tabella",
           "perche": "Sono eliminate solo le righe collegate."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0066",
@@ -1005,8 +984,7 @@
           "testo": "Seleziona i valori minori di quello dato",
           "perche": "Minore di è $lt."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0005",
@@ -1102,8 +1080,7 @@
           "testo": "3 righe",
           "perche": "Non è un LEFT JOIN."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0068",
@@ -1127,8 +1104,7 @@
           "testo": "Non è permessa in SQL",
           "perche": "Le sottoquery nel WHERE sono SQL standard."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0069",
@@ -1152,8 +1128,7 @@
           "testo": "Deduplicazione: nessun dato duplicato",
           "perche": "Non riguarda i duplicati."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0006",
@@ -1225,8 +1200,7 @@
           "testo": "Copie: le repliche sono sempre uguali",
           "perche": "Questa è la consistenza del teorema CAP, un concetto diverso."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0071",
@@ -1250,8 +1224,7 @@
           "testo": "Ripete da capo la transazione",
           "perche": "Non la ripete: la annulla."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0072",
@@ -1275,8 +1248,7 @@
           "testo": "Tutte le righe di entrambe",
           "perche": "Questo è il FULL OUTER JOIN."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0007",
@@ -1372,8 +1344,7 @@
           "testo": "NULL",
           "perche": "COUNT non restituisce mai NULL."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0074",
@@ -1397,8 +1368,7 @@
           "testo": "Unione (∪)",
           "perche": "L'unione mette insieme due relazioni compatibili."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0075",
@@ -1422,8 +1392,7 @@
           "testo": "Tiene anche i duplicati",
           "perche": "Questo lo fa UNION ALL."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0008",
@@ -1495,8 +1464,7 @@
           "testo": "È vero se la sottoquery restituisce NULL",
           "perche": "Non guarda i valori, solo se ci sono righe."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0077",
@@ -1520,8 +1488,7 @@
           "testo": "Unendo le due tabelle in una",
           "perche": "Creerebbe ridondanza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0009",
@@ -1593,8 +1560,7 @@
           "testo": "Nessun indice",
           "perche": "Gli indici servono proprio a questo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0079",
@@ -1618,8 +1584,7 @@
           "testo": "Deve avere sempre un valore (obbligatorio)",
           "perche": "Multivalore non vuol dire obbligatorio."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0010",
@@ -1691,8 +1656,7 @@
           "testo": "Leggere dati rovinati da un guasto del disco",
           "perche": "Il problema riguarda la concorrenza, non il disco."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0081",
@@ -1716,8 +1680,7 @@
           "testo": "Nessuna garanzia",
           "perche": "È il livello più forte."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0039",
@@ -1765,8 +1728,7 @@
           "testo": "Un attributo senza duplicati per caso",
           "perche": "Conta il vincolo dello schema, non i dati di un momento."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0083",
@@ -1790,8 +1752,7 @@
           "testo": "La media di tutti i corsi",
           "perche": "HAVING toglie i gruppi che non rispettano la condizione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0011",
@@ -1863,8 +1824,7 @@
           "testo": "Con un solo attributo chiave",
           "perche": "Una chiave semplice basta per la 2NF, ma non è la definizione."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0085",
@@ -1888,8 +1848,7 @@
           "testo": "Le tuple con valori uguali su X",
           "perche": "La chiusura si calcola sullo schema, non sui dati."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0012",
@@ -1961,8 +1920,7 @@
           "testo": "Trova le tuple di R non presenti in S",
           "perche": "Questa è la differenza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0087",
@@ -1986,8 +1944,7 @@
           "testo": "Deadlock",
           "perche": "Il deadlock è un'attesa circolare tra transazioni."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0013",
@@ -2059,8 +2016,7 @@
           "testo": "Una lettura di dati non ancora confermati",
           "perche": "La lettura sporca è un'anomalia diversa."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0089",
@@ -2084,8 +2040,7 @@
           "testo": "Si usa solo in MongoDB",
           "perche": "Esiste in quasi tutti i DBMS relazionali."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0043",
@@ -2133,8 +2088,7 @@
           "testo": "Solo gli errori avvenuti durante le query",
           "perche": "Registra le modifiche, non solo gli errori."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0091",
@@ -2158,8 +2112,7 @@
           "testo": "Vale solo per i database come MongoDB",
           "perche": "Vale per ogni sistema distribuito."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0014",
@@ -2207,8 +2160,7 @@
           "testo": "Sharding",
           "perche": "Lo sharding distribuisce i dati tra server."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0093",
@@ -2232,8 +2184,7 @@
           "testo": "La divisione di una tabella in colonne",
           "perche": "Questa è una partizione verticale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0044",
@@ -2281,8 +2232,7 @@
           "testo": "Crea un indice sulla collezione",
           "perche": "Gli indici si creano con createIndex."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0095",
@@ -2306,8 +2256,7 @@
           "testo": "Nessuna",
           "perche": "La 3NF lo garantisce."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0015",
@@ -2355,8 +2304,7 @@
           "testo": "Conferma la transazione un nodo alla volta",
           "perche": "La decisione è unica per tutti."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0045",
@@ -2404,8 +2352,7 @@
           "testo": "Se X → Y allora XZ → YZ",
           "perche": "Questo è l'aumento."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0098",
@@ -2429,8 +2376,7 @@
           "testo": "Che i dati siano replicati",
           "perche": "Le versioni stanno sullo stesso server."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "db-0099",
@@ -2454,8 +2400,7 @@
           "testo": "Non fa differenza",
           "perche": "Può cambiare il costo di ordini di grandezza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     }
   ]
 }

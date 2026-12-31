@@ -1,6 +1,6 @@
 {
   "categoria": "Fisica",
-  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
+  "stato": "BOZZA controllata da Nitti il 27 dic 2026 (correzioni applicate); domande 0046-0100 controllate da Nitti il 31 dic 2026 (correzioni applicate); preparata con Claude, vedi README.md",
   "domande": [
     {
       "id": "fis-0016",
@@ -72,8 +72,7 @@
           "testo": "Watt",
           "perche": "Il watt misura la potenza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0047",
@@ -97,8 +96,7 @@
           "testo": "Grado Fahrenheit",
           "perche": "Il Fahrenheit non fa parte del Sistema internazionale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0018",
@@ -170,8 +168,7 @@
           "testo": "120 m/s",
           "perche": "Hai sommato spazio e tempo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0049",
@@ -195,8 +192,7 @@
           "testo": "Litro",
           "perche": "Il litro misura un volume."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0020",
@@ -292,8 +288,7 @@
           "testo": "½·F·s",
           "perche": "Il fattore ½ non c'entra: compare nell'energia cinetica."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0051",
@@ -317,8 +312,7 @@
           "testo": "Quadruplica",
           "perche": "Quadruplica la potenza (V²/R), non la corrente."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0052",
@@ -342,8 +336,7 @@
           "testo": "L'energia",
           "perche": "L'energia è uno scalare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0023",
@@ -439,8 +432,7 @@
           "testo": "Senza forze un corpo si ferma",
           "perche": "Si ferma solo per l'attrito, che è una forza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0054",
@@ -464,8 +456,7 @@
           "testo": "La potenza",
           "perche": "La potenza la misura il wattmetro."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0055",
@@ -489,8 +480,7 @@
           "testo": "12 m/s²",
           "perche": "Hai sommato forza e massa."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0001",
@@ -586,8 +576,7 @@
           "testo": "1500 m/s",
           "perche": "Circa 1500 m/s è la velocità del suono nell'acqua."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0057",
@@ -611,8 +600,7 @@
           "testo": "Spinta di Archimede",
           "perche": "La spinta di Archimede agisce sui corpi immersi in un fluido."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0058",
@@ -636,8 +624,7 @@
           "testo": "100 Wh",
           "perche": "Le ore sono 2: l'energia raddoppia."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0002",
@@ -709,8 +696,7 @@
           "testo": "36 Ω",
           "perche": "Hai moltiplicato le resistenze senza dividere per la somma."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0060",
@@ -734,8 +720,7 @@
           "testo": "Le due forze si annullano sullo stesso corpo",
           "perche": "Azione e reazione agiscono su corpi diversi: non si annullano."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0100",
@@ -759,8 +744,7 @@
           "testo": "Si annulla",
           "perche": "Il circuito resta chiuso: la corrente continua a passare."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0003",
@@ -832,8 +816,7 @@
           "testo": "15 m",
           "perche": "Il tempo va al quadrato."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0062",
@@ -857,8 +840,7 @@
           "testo": "La pressione cresce con la profondità",
           "perche": "Questa è la legge di Stevino."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0063",
@@ -882,8 +864,7 @@
           "testo": "C²",
           "perche": "Le capacità non si moltiplicano."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0004",
@@ -955,8 +936,7 @@
           "testo": "1 × 10⁷ Pa",
           "perche": "È cento volte troppo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0065",
@@ -980,8 +960,7 @@
           "testo": "m·a",
           "perche": "m·a è la forza stessa."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0066",
@@ -1005,8 +984,7 @@
           "testo": "k·x²",
           "perche": "La forza è lineare in x."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0005",
@@ -1102,8 +1080,7 @@
           "testo": "½·k·x",
           "perche": "L'allungamento va al quadrato."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0068",
@@ -1127,8 +1104,7 @@
           "testo": "p·V = costante sempre",
           "perche": "Boyle vale solo a temperatura costante."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0069",
@@ -1152,8 +1128,7 @@
           "testo": "103 m/s",
           "perche": "Hai sommato i valori."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0006",
@@ -1225,8 +1200,7 @@
           "testo": "Uniforme in una direzione",
           "perche": "Il campo uniforme è quello tra le armature di un condensatore piano."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0071",
@@ -1250,8 +1224,7 @@
           "testo": "Diretta verso l'esterno",
           "perche": "La forza centrifuga è apparente: l'accelerazione è centripeta."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0007",
@@ -1347,8 +1320,7 @@
           "testo": "3 J",
           "perche": "Hai calcolato ½·m·v invece di ½·m·v²."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0073",
@@ -1372,8 +1344,7 @@
           "testo": "Resta uguale",
           "perche": "La forza dipende dalla distanza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0074",
@@ -1397,8 +1368,7 @@
           "testo": "I/R",
           "perche": "Questa espressione non ha le dimensioni di una potenza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0008",
@@ -1470,8 +1440,7 @@
           "testo": "0",
           "perche": "Il lavoro è zero solo a volume costante."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0076",
@@ -1495,8 +1464,7 @@
           "testo": "σ·ε₀",
           "perche": "ε₀ va al denominatore."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0077",
@@ -1520,8 +1488,7 @@
           "testo": "Nessuna delle due",
           "perche": "In un sistema isolato la quantità di moto si conserva sempre."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0009",
@@ -1593,8 +1560,7 @@
           "testo": "m/r²",
           "perche": "Più la massa è lontana, più il momento d'inerzia cresce."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0079",
@@ -1618,8 +1584,7 @@
           "testo": "τ = I·ω",
           "perche": "Serve l'accelerazione angolare α, non la velocità ω."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0010",
@@ -1691,8 +1656,7 @@
           "testo": "μ₀·I·r",
           "perche": "Allontanandosi dal filo il campo diminuisce."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0081",
@@ -1716,8 +1680,7 @@
           "testo": "μ₀·I/n",
           "perche": "Più spire per metro danno un campo più intenso."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0011",
@@ -1789,8 +1752,7 @@
           "testo": "Il flusso di B attraverso una superficie chiusa è nullo",
           "perche": "Questa è la legge di Gauss per il campo magnetico."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0083",
@@ -1814,8 +1776,7 @@
           "testo": "Sempre positiva",
           "perche": "Senza cambio di temperatura l'energia interna resta uguale."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0040",
@@ -1863,8 +1824,7 @@
           "testo": "La f.e.m. indotta è −dΦ/dt",
           "perche": "Questa è la legge di Faraday-Neumann."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0085",
@@ -1888,8 +1848,7 @@
           "testo": "√(m/k)",
           "perche": "Manca il fattore 2π."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0012",
@@ -1961,8 +1920,7 @@
           "testo": "La quantità di moto è uguale all'impulso della forza",
           "perche": "Il teorema dell'impulso dice che l'impulso è uguale alla variazione della quantità di moto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0087",
@@ -1986,8 +1944,7 @@
           "testo": "Diventa zero",
           "perche": "L'entropia tende a zero solo vicino allo zero assoluto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0013",
@@ -2059,8 +2016,7 @@
           "testo": "C",
           "perche": "L'impedenza dipende dalla frequenza."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0089",
@@ -2084,8 +2040,7 @@
           "testo": "√(L·C)",
           "perche": "√(LC) compare nella frequenza del circuito LC."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0043",
@@ -2133,8 +2088,7 @@
           "testo": "½·C·V²",
           "perche": "Questa è l'energia di un condensatore."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0091",
@@ -2158,8 +2112,7 @@
           "testo": "La corrente nei conduttori",
           "perche": "La corrente di spostamento esiste anche nel vuoto, senza cariche in moto."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0014",
@@ -2207,8 +2160,7 @@
           "testo": "33%",
           "perche": "Con le temperature date è 1 − 1/2."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0093",
@@ -2232,8 +2184,7 @@
           "testo": "μ₀/ε₀",
           "perche": "√(μ₀/ε₀) è l'impedenza del vuoto, non la velocità."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0044",
@@ -2281,8 +2232,7 @@
           "testo": "L'energia cinetica",
           "perche": "Si conserva l'energia totale, non quella cinetica."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0095",
@@ -2306,8 +2256,7 @@
           "testo": "1/(2π·√(L·C))",
           "perche": "Questa è la frequenza di risonanza di un circuito LC."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0015",
@@ -2355,8 +2304,7 @@
           "testo": "Fermarsi",
           "perche": "Si fermerebbe solo al limite della velocità della luce."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0045",
@@ -2404,8 +2352,7 @@
           "testo": "Uguale a ω·L",
           "perche": "La reattanza di L è compensata da quella di C."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0098",
@@ -2429,8 +2376,7 @@
           "testo": "E = m·c²",
           "perche": "Questa è l'equivalenza massa-energia."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     },
     {
       "id": "fis-0099",
@@ -2454,8 +2400,7 @@
           "testo": "Δx·Δp ≤ ħ/2",
           "perche": "ħ/2 è il minimo, non il massimo."
         }
-      ],
-      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+      ]
     }
   ]
 }

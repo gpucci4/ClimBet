@@ -17,6 +17,8 @@ sbagliato, **perché la sua scelta è sbagliata**. Rispondere giusto per caso di
   (da `…-0046` a `…-0100`, 440 in tutto), con spiegazione e perché, preparate con Claude e aggiunte con
   `scripts/add-questions.py`. **Da controllare:** ogni voce nuova ha `"nota": "aggiunta il 31 dic 2026 con Claude:
   da controllare"`; dopo il controllo di chi ha la materia si toglie la nota (il backend la ignora).
+  **Controllate da Nitti il 31 dic 2026:** corretti gli errori (fis-0064, os-0050, arch-0048 che era un doppione
+  di arch-0008, più piccole correzioni), rese di lunghezza simile le risposte di 60 domande; note tolte.
 
 ## Formato (una voce per domanda, ordinate per difficoltà)
 ```json
