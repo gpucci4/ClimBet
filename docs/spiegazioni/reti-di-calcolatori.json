@@ -274,22 +274,22 @@
       "id": "net-0050",
       "rating": 600,
       "domanda": "Cos'è un nome di dominio (es. poliba.it)?",
-      "risposta_corretta": "Un nome leggibile che il DNS traduce in un indirizzo IP",
+      "risposta_corretta": "Un nome leggibile che il DNS traduce in IP",
       "spiegazione": "È più facile da ricordare di un indirizzo numerico.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0050-b",
-          "testo": "Un indirizzo MAC",
+          "testo": "L'indirizzo MAC della scheda di rete del server",
           "perche": "L'indirizzo MAC identifica la scheda di rete."
         },
         {
           "optionId": "net-0050-c",
-          "testo": "Una password del sito",
+          "testo": "Una password per accedere al sito",
           "perche": "Non c'entra con l'autenticazione."
         },
         {
           "optionId": "net-0050-d",
-          "testo": "Il nome del server fisico",
+          "testo": "Il nome del server fisico che ospita il sito",
           "perche": "Più server possono stare dietro lo stesso nome."
         }
       ],
@@ -593,22 +593,22 @@
       "id": "net-0057",
       "rating": 700,
       "domanda": "Che cos'è un indirizzo MAC?",
-      "risposta_corretta": "L'identificativo di una scheda di rete al livello di collegamento",
+      "risposta_corretta": "L'identificativo di una scheda di rete (livello 2)",
       "spiegazione": "È di 48 bit e serve a consegnare i frame dentro la stessa rete locale.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0057-b",
-          "testo": "L'indirizzo IP del computer",
+          "testo": "L'indirizzo IP assegnato al computer",
           "perche": "L'IP è del livello di rete e cambia da rete a rete."
         },
         {
           "optionId": "net-0057-c",
-          "testo": "Il nome del computer",
+          "testo": "Il nome del computer nella rete locale",
           "perche": "Il nome si chiama hostname."
         },
         {
           "optionId": "net-0057-d",
-          "testo": "Un indirizzo dei soli computer Apple",
+          "testo": "Un indirizzo usato solo dai computer Apple",
           "perche": "MAC significa Media Access Control."
         }
       ],
@@ -1059,22 +1059,22 @@
       "id": "net-0067",
       "rating": 900,
       "domanda": "Cos'è il gateway predefinito di un host?",
-      "risposta_corretta": "Il router a cui l'host manda i pacchetti per le altre reti",
+      "risposta_corretta": "Il router che inoltra i pacchetti verso altre reti",
       "spiegazione": "Se la destinazione non è nella rete locale, il pacchetto va al gateway.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0067-b",
-          "testo": "Il server DNS",
+          "testo": "Il server DNS che traduce i nomi in indirizzi",
           "perche": "Il DNS traduce i nomi, non inoltra i pacchetti."
         },
         {
           "optionId": "net-0067-c",
-          "testo": "Lo switch a cui è collegato",
+          "testo": "Lo switch della rete locale a cui è collegato",
           "perche": "Lo switch lavora dentro la rete locale."
         },
         {
           "optionId": "net-0067-d",
-          "testo": "L'indirizzo di broadcast",
+          "testo": "L'indirizzo di broadcast della rete locale",
           "perche": "Il broadcast raggiunge tutti gli host della rete."
         }
       ],
@@ -1114,17 +1114,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "net-0069-b",
-          "testo": "Una VPN su Internet",
+          "testo": "Una VPN cifrata attraverso Internet",
           "perche": "La VPN collega reti lontane attraverso Internet."
         },
         {
           "optionId": "net-0069-c",
-          "testo": "Una rete Wi-Fi",
+          "testo": "Una rete locale senza fili (Wi-Fi)",
           "perche": "Le VLAN si usano anche con i cavi."
         },
         {
           "optionId": "net-0069-d",
-          "testo": "Una rete molto veloce",
+          "testo": "Una rete locale molto più veloce",
           "perche": "V sta per Virtual, non per veloce."
         }
       ],
@@ -1384,17 +1384,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "net-0075-b",
-          "testo": "Non usa TCP",
+          "testo": "Non usa TCP per trasportare i dati",
           "perche": "HTTP di solito usa TCP."
         },
         {
           "optionId": "net-0075-c",
-          "testo": "Non ha codici di stato",
+          "testo": "Le risposte non hanno codici di stato",
           "perche": "Ha i codici di stato (200, 404…): stateless è un'altra cosa."
         },
         {
           "optionId": "net-0075-d",
-          "testo": "Non può trasferire file",
+          "testo": "Non può essere usato per trasferire file",
           "perche": "Trasferisce qualsiasi tipo di contenuto."
         }
       ],
@@ -1452,22 +1452,22 @@
       "id": "net-0076",
       "rating": 1050,
       "domanda": "A cosa servono i cookie in HTTP?",
-      "risposta_corretta": "A far ricordare al server informazioni sul client tra le richieste",
+      "risposta_corretta": "A far ricordare al server dati sul client tra le richieste",
       "spiegazione": "Il server manda Set-Cookie e il browser lo rimanda nelle richieste successive.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0076-b",
-          "testo": "A cifrare la connessione",
+          "testo": "A cifrare la connessione tra client e server",
           "perche": "La cifratura la fa TLS."
         },
         {
           "optionId": "net-0076-c",
-          "testo": "A velocizzare il DNS",
+          "testo": "A rendere più veloci le risposte del DNS",
           "perche": "Non c'entrano con il DNS."
         },
         {
           "optionId": "net-0076-d",
-          "testo": "A comprimere le pagine",
+          "testo": "A comprimere le pagine prima dell'invio",
           "perche": "La compressione è un'altra intestazione (Content-Encoding)."
         }
       ],
@@ -1575,22 +1575,22 @@
       "id": "net-0078",
       "rating": 1100,
       "domanda": "Come si chiude in modo ordinato una connessione TCP?",
-      "risposta_corretta": "Con lo scambio di segmenti FIN e ACK da entrambe le parti",
+      "risposta_corretta": "Con segmenti FIN e ACK da entrambe le parti",
       "spiegazione": "Ogni lato chiude il proprio verso con FIN e riceve l'ACK dall'altro.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0078-b",
-          "testo": "Con SYN, SYN-ACK, ACK",
+          "testo": "Con lo scambio SYN, SYN-ACK, ACK",
           "perche": "Questo è l'apertura (three-way handshake)."
         },
         {
           "optionId": "net-0078-c",
-          "testo": "Con un solo RST",
+          "testo": "Con un solo segmento RST",
           "perche": "RST chiude bruscamente, non in modo ordinato."
         },
         {
           "optionId": "net-0078-d",
-          "testo": "Non si chiude: scade da sola",
+          "testo": "Non si chiude: scade da sola dopo un po'",
           "perche": "TCP prevede una chiusura esplicita."
         }
       ],
@@ -1673,22 +1673,22 @@
       "id": "net-0080",
       "rating": 1150,
       "domanda": "Che cosa contiene la tabella di instradamento di un router?",
-      "risposta_corretta": "Per ogni rete di destinazione, l'interfaccia o il prossimo router",
+      "risposta_corretta": "Per ogni rete, l'interfaccia o il prossimo router",
       "spiegazione": "Il router sceglie la riga con il prefisso più lungo che corrisponde all'indirizzo.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0080-b",
-          "testo": "Gli indirizzi MAC delle porte",
+          "testo": "Gli indirizzi MAC di ogni sua porta",
           "perche": "La tabella degli indirizzi MAC è dello switch."
         },
         {
           "optionId": "net-0080-c",
-          "testo": "I nomi di dominio",
+          "testo": "I nomi di dominio delle reti collegate",
           "perche": "I nomi li gestisce il DNS."
         },
         {
           "optionId": "net-0080-d",
-          "testo": "Le password di accesso",
+          "testo": "Le password di accesso al router",
           "perche": "Non contiene credenziali."
         }
       ],
@@ -1703,17 +1703,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "net-0081-b",
-          "testo": "Il prefisso più corto",
+          "testo": "Il prefisso più corto (shortest prefix match)",
           "perche": "Il più corto è il meno specifico."
         },
         {
           "optionId": "net-0081-c",
-          "testo": "La prima riga inserita",
+          "testo": "La prima riga inserita nella tabella",
           "perche": "L'ordine di inserimento non conta."
         },
         {
           "optionId": "net-0081-d",
-          "testo": "Una a caso",
+          "testo": "Una riga scelta a caso tra quelle valide",
           "perche": "La scelta è deterministica."
         }
       ],
@@ -1796,22 +1796,22 @@
       "id": "net-0083",
       "rating": 1200,
       "domanda": "Cosa succede a un pacchetto IP quando il TTL arriva a 0?",
-      "risposta_corretta": "Viene scartato e il router manda un messaggio ICMP al mittente",
+      "risposta_corretta": "Viene scartato e il mittente riceve un ICMP",
       "spiegazione": "Così un pacchetto non gira per sempre in un ciclo di instradamento.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0083-b",
-          "testo": "Viene ritrasmesso",
+          "testo": "Viene ritrasmesso dal router precedente",
           "perche": "La ritrasmissione è un compito di TCP, non del router."
         },
         {
           "optionId": "net-0083-c",
-          "testo": "Viene consegnato comunque",
+          "testo": "Viene consegnato comunque al destinatario",
           "perche": "Il TTL serve proprio a fermarlo."
         },
         {
           "optionId": "net-0083-d",
-          "testo": "Il TTL riparte da 64",
+          "testo": "Il TTL riparte da 64 e il viaggio continua",
           "perche": "Il TTL non si ricarica."
         }
       ],
@@ -1997,17 +1997,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "net-0087-b",
-          "testo": "NAT",
+          "testo": "NAT (traduzione degli indirizzi)",
           "perche": "Il NAT traduce indirizzi, soprattutto in IPv4."
         },
         {
           "optionId": "net-0087-c",
-          "testo": "ARP",
+          "testo": "ARP (risoluzione degli indirizzi)",
           "perche": "In IPv6 ARP è sostituito da Neighbor Discovery."
         },
         {
           "optionId": "net-0087-d",
-          "testo": "RIP",
+          "testo": "RIP (protocollo di instradamento)",
           "perche": "RIP è un protocollo di routing."
         }
       ],
@@ -2164,22 +2164,22 @@
       "id": "net-0091",
       "rating": 1400,
       "domanda": "Cosa fa il protocollo ICMP?",
-      "risposta_corretta": "Trasporta messaggi di errore e di controllo del livello di rete",
+      "risposta_corretta": "Trasporta messaggi di errore e controllo della rete",
       "spiegazione": "Per esempio \"destinazione irraggiungibile\", \"TTL scaduto\" ed echo (ping).",
       "risposte_sbagliate": [
         {
           "optionId": "net-0091-b",
-          "testo": "Trasferisce file",
+          "testo": "Trasferisce file tra due host",
           "perche": "Questo lo fa FTP."
         },
         {
           "optionId": "net-0091-c",
-          "testo": "Assegna indirizzi IP",
+          "testo": "Assegna gli indirizzi IP agli host",
           "perche": "Questo lo fa DHCP."
         },
         {
           "optionId": "net-0091-d",
-          "testo": "Cifra i pacchetti",
+          "testo": "Cifra i pacchetti durante il viaggio",
           "perche": "La cifratura a livello IP la fa IPsec."
         }
       ],
@@ -2312,22 +2312,22 @@
       "id": "net-0095",
       "rating": 1500,
       "domanda": "Quale campo dell'intestazione IPv4 permette di ricomporre un pacchetto frammentato?",
-      "risposta_corretta": "Identification, insieme a flag e offset",
+      "risposta_corretta": "Identification, con flag e offset",
       "spiegazione": "I frammenti con lo stesso identificativo si rimettono insieme in base all'offset.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0095-b",
-          "testo": "TTL",
+          "testo": "TTL, che conta i salti fatti",
           "perche": "Il TTL limita i salti."
         },
         {
           "optionId": "net-0095-c",
-          "testo": "Checksum",
+          "testo": "Checksum, che controlla l'intestazione",
           "perche": "La checksum controlla gli errori dell'intestazione."
         },
         {
           "optionId": "net-0095-d",
-          "testo": "Protocol",
+          "testo": "Protocol, che indica il livello superiore",
           "perche": "Protocol dice se il contenuto è TCP, UDP…"
         }
       ],
@@ -2342,17 +2342,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "net-0096-b",
-          "testo": "Sostituisce IP",
+          "testo": "Sostituisce IP al livello di rete",
           "perche": "QUIC lavora sopra IP, al livello di trasporto."
         },
         {
           "optionId": "net-0096-c",
-          "testo": "Funziona solo su TCP",
+          "testo": "Migliora TCP e funziona solo sopra TCP",
           "perche": "QUIC usa UDP, non TCP."
         },
         {
           "optionId": "net-0096-d",
-          "testo": "È un protocollo di posta",
+          "testo": "È un protocollo per la posta elettronica",
           "perche": "Non c'entra con la posta."
         }
       ],
@@ -2386,22 +2386,22 @@
       "id": "net-0097",
       "rating": 1600,
       "domanda": "Perché in un protocollo stop-and-wait l'efficienza crolla su collegamenti lunghi e veloci?",
-      "risposta_corretta": "Il mittente resta fermo ad aspettare l'ACK per tutto il tempo di andata e ritorno",
+      "risposta_corretta": "Il mittente aspetta l'ACK per un intero RTT",
       "spiegazione": "Si manda un solo frame per RTT: con banda × ritardo grande quasi tutto il tempo è attesa.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0097-b",
-          "testo": "Perché i frame si perdono di più",
+          "testo": "I frame si perdono più spesso sui collegamenti lunghi",
           "perche": "Il problema c'è anche senza errori."
         },
         {
           "optionId": "net-0097-c",
-          "testo": "Perché la banda non basta",
+          "testo": "La banda del collegamento non basta a trasmettere",
           "perche": "La banda c'è, ma resta inutilizzata."
         },
         {
           "optionId": "net-0097-d",
-          "testo": "Perché i frame sono troppo grandi",
+          "testo": "I frame diventano troppo grandi da trasmettere",
           "perche": "Frame più grandi aiuterebbero, non sono la causa."
         }
       ],
@@ -2411,22 +2411,22 @@
       "id": "net-0098",
       "rating": 1650,
       "domanda": "Cosa garantisce lo scambio di chiavi Diffie-Hellman?",
-      "risposta_corretta": "Che due parti si accordino su una chiave segreta su un canale pubblico",
+      "risposta_corretta": "Che due parti concordino una chiave segreta su un canale pubblico",
       "spiegazione": "Chi intercetta i messaggi non riesce a ricavare la chiave (problema del logaritmo discreto).",
       "risposte_sbagliate": [
         {
           "optionId": "net-0098-b",
-          "testo": "Che il server sia autentico",
+          "testo": "Che il server sia davvero chi dice di essere",
           "perche": "Da solo non autentica: servono certificati o firme."
         },
         {
           "optionId": "net-0098-c",
-          "testo": "Che i dati siano compressi",
+          "testo": "Che i dati scambiati siano compressi",
           "perche": "Non comprime niente."
         },
         {
           "optionId": "net-0098-d",
-          "testo": "Che i messaggi arrivino in ordine",
+          "testo": "Che i messaggi arrivino nell'ordine giusto",
           "perche": "L'ordine lo garantisce TCP."
         }
       ],
@@ -2435,23 +2435,23 @@
     {
       "id": "net-0099",
       "rating": 1700,
-      "domanda": "In un CRC, cosa permette di rilevare il polinomio generatore?",
-      "risposta_corretta": "Gli errori di trasmissione, comprese tutte le raffiche corte",
+      "domanda": "A cosa serve il polinomio generatore in un CRC?",
+      "risposta_corretta": "A rilevare gli errori, comprese tutte le raffiche corte",
       "spiegazione": "Il resto della divisione polinomiale cambia se i bit sono stati alterati.",
       "risposte_sbagliate": [
         {
           "optionId": "net-0099-b",
-          "testo": "Correggere ogni errore",
+          "testo": "A correggere ogni errore di trasmissione",
           "perche": "Il CRC rileva gli errori, non li corregge."
         },
         {
           "optionId": "net-0099-c",
-          "testo": "Cifrare i dati",
+          "testo": "A cifrare i dati del frame",
           "perche": "Il CRC non è cifratura."
         },
         {
           "optionId": "net-0099-d",
-          "testo": "Comprimere il frame",
+          "testo": "A comprimere il frame prima dell'invio",
           "perche": "Il CRC aggiunge bit, non comprime."
         }
       ],

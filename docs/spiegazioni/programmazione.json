@@ -1507,17 +1507,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "prog-0078-b",
-          "testo": "Non c'è differenza",
+          "testo": "Non c'è differenza: sono la stessa cosa",
           "perche": "Si estende una sola classe, ma si implementano più interfacce."
         },
         {
           "optionId": "prog-0078-c",
-          "testo": "L'interfaccia si può istanziare",
+          "testo": "L'interfaccia si può istanziare con new",
           "perche": "Nessuna delle due si istanzia direttamente."
         },
         {
           "optionId": "prog-0078-d",
-          "testo": "La classe astratta non ha metodi",
+          "testo": "La classe astratta non può avere metodi",
           "perche": "Una classe astratta può avere metodi concreti."
         }
       ],
@@ -1673,22 +1673,22 @@
       "id": "prog-0081",
       "rating": 1150,
       "domanda": "In C, cosa fa typedef struct { int x, y; } Punto;?",
-      "risposta_corretta": "Definisce il tipo Punto per una struttura con x e y",
+      "risposta_corretta": "Definisce il tipo Punto per una struct con x e y",
       "spiegazione": "Dopo si può scrivere Punto p; invece di struct … p;.",
       "risposte_sbagliate": [
         {
           "optionId": "prog-0081-b",
-          "testo": "Crea una variabile Punto",
+          "testo": "Crea una variabile di nome Punto",
           "perche": "Con typedef Punto è un tipo, non una variabile."
         },
         {
           "optionId": "prog-0081-c",
-          "testo": "Alloca memoria per Punto",
+          "testo": "Alloca in memoria spazio per Punto",
           "perche": "typedef non alloca niente."
         },
         {
           "optionId": "prog-0081-d",
-          "testo": "Definisce una funzione Punto",
+          "testo": "Definisce una funzione di nome Punto",
           "perche": "Non c'è nessuna funzione."
         }
       ],
@@ -2214,22 +2214,22 @@
       "id": "prog-0094",
       "rating": 1450,
       "domanda": "In C, cosa fa l'operatore << applicato a interi (es. 1 << 3)?",
-      "risposta_corretta": "Sposta i bit a sinistra: 1 << 3 vale 8",
+      "risposta_corretta": "Sposta i bit a sinistra: vale 8",
       "spiegazione": "Spostare a sinistra di k posizioni moltiplica per 2ᵏ.",
       "risposte_sbagliate": [
         {
           "optionId": "prog-0094-b",
-          "testo": "Confronta due numeri",
+          "testo": "Confronta i due numeri (minore di)",
           "perche": "Il confronto è <."
         },
         {
           "optionId": "prog-0094-c",
-          "testo": "Stampa il valore",
+          "testo": "Stampa il valore sullo schermo",
           "perche": "Come stampa si usa in C++ con cout, non in C."
         },
         {
           "optionId": "prog-0094-d",
-          "testo": "Vale 3",
+          "testo": "Vale 3, cioè il secondo operando",
           "perche": "1 << 3 = 2³ = 8."
         }
       ],
@@ -2293,17 +2293,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "prog-0096-b",
-          "testo": "È troppo lenta",
+          "testo": "È molto lenta su input lunghi",
           "perche": "Il problema è la sicurezza."
         },
         {
           "optionId": "prog-0096-c",
-          "testo": "Non legge gli spazi",
+          "testo": "Si ferma al primo spazio",
           "perche": "Questo vale per scanf con %s."
         },
         {
           "optionId": "prog-0096-d",
-          "testo": "Legge solo numeri",
+          "testo": "Può leggere solo numeri",
           "perche": "Legge una riga di testo."
         }
       ],
@@ -2391,17 +2391,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "prog-0098-b",
-          "testo": "Che x++ sia atomico",
+          "testo": "Che un'operazione come x++ sia atomica",
           "perche": "volatile non rende atomiche le operazioni composte."
         },
         {
           "optionId": "prog-0098-c",
-          "testo": "Che l'attributo non cambi",
+          "testo": "Che il valore dell'attributo non cambi mai",
           "perche": "Questo lo fa final."
         },
         {
           "optionId": "prog-0098-d",
-          "testo": "Che un solo thread lo usi",
+          "testo": "Che un solo thread alla volta lo usi",
           "perche": "L'esclusione reciproca la dà synchronized."
         }
       ],

@@ -1943,22 +1943,22 @@
       "id": "fis-0086",
       "rating": 1300,
       "domanda": "Cosa dice il teorema dell'energia cinetica?",
-      "risposta_corretta": "Il lavoro totale delle forze è uguale alla variazione dell'energia cinetica",
+      "risposta_corretta": "Il lavoro totale è uguale alla variazione di energia cinetica",
       "spiegazione": "Vale sempre, con forze conservative e non.",
       "risposte_sbagliate": [
         {
           "optionId": "fis-0086-b",
-          "testo": "L'energia cinetica si conserva sempre",
+          "testo": "L'energia cinetica di un corpo si conserva sempre",
           "perche": "Si conserva l'energia totale, e solo con forze conservative."
         },
         {
           "optionId": "fis-0086-c",
-          "testo": "Il lavoro è uguale all'energia potenziale",
+          "testo": "Il lavoro è uguale all'energia potenziale del corpo",
           "perche": "Il lavoro delle forze conservative è −ΔU, ma il teorema parla di energia cinetica."
         },
         {
           "optionId": "fis-0086-d",
-          "testo": "La quantità di moto è uguale all'impulso",
+          "testo": "La quantità di moto è uguale all'impulso della forza",
           "perche": "Il teorema dell'impulso dice che l'impulso è uguale alla variazione della quantità di moto."
         }
       ],

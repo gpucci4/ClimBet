@@ -746,17 +746,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "os-0061-b",
-          "testo": "bash",
+          "testo": "bash (la shell di login)",
           "perche": "La shell parte molto dopo."
         },
         {
           "optionId": "os-0061-c",
-          "testo": "Il kernel",
+          "testo": "Il kernel (che parte per primo)",
           "perche": "Il kernel non è un processo con PID 1."
         },
         {
           "optionId": "os-0061-d",
-          "testo": "ps",
+          "testo": "ps (che elenca i processi)",
           "perche": "ps è un comando qualunque."
         }
       ],
@@ -839,22 +839,22 @@
       "id": "os-0063",
       "rating": 800,
       "domanda": "Che cos'è un file system journaling (es. ext4)?",
-      "risposta_corretta": "Un file system che registra le modifiche in un giornale prima di farle",
+      "risposta_corretta": "Registra le modifiche in un giornale prima di farle",
       "spiegazione": "Dopo uno spegnimento improvviso si ripristina la coerenza in fretta.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0063-b",
-          "testo": "Un file system che cifra i file",
+          "testo": "Cifra i file prima di scriverli",
           "perche": "Il journaling non cifra."
         },
         {
           "optionId": "os-0063-c",
-          "testo": "Un file system solo per testi",
+          "testo": "Può contenere solo file di testo",
           "perche": "Contiene qualsiasi tipo di file."
         },
         {
           "optionId": "os-0063-d",
-          "testo": "Un file system che comprime i file",
+          "testo": "Comprime i file per occupare meno spazio",
           "perche": "Il journaling non comprime."
         }
       ],
@@ -869,17 +869,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "os-0064-b",
-          "testo": "Formatta il disco",
+          "testo": "Formatta il disco prima dell'avvio",
           "perche": "Non formatta niente."
         },
         {
           "optionId": "os-0064-c",
-          "testo": "Gestisce i processi",
+          "testo": "Gestisce i processi in esecuzione",
           "perche": "I processi li gestisce il kernel."
         },
         {
           "optionId": "os-0064-d",
-          "testo": "Aggiorna i driver",
+          "testo": "Aggiorna i driver all'accensione",
           "perche": "Non aggiorna i driver."
         }
       ],
@@ -937,22 +937,22 @@
       "id": "os-0065",
       "rating": 850,
       "domanda": "Cosa distingue un processo da un programma?",
-      "risposta_corretta": "Il processo è un programma in esecuzione, con il suo stato",
+      "risposta_corretta": "Il processo è un programma in esecuzione",
       "spiegazione": "Lo stesso programma può dare vita a più processi, ognuno con memoria e registri suoi.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0065-b",
-          "testo": "Sono la stessa cosa",
+          "testo": "Sono due nomi per la stessa cosa",
           "perche": "Il programma è il file; il processo è l'esecuzione."
         },
         {
           "optionId": "os-0065-c",
-          "testo": "Il processo è il file sul disco",
+          "testo": "Il processo è il file salvato sul disco",
           "perche": "Il file sul disco è il programma."
         },
         {
           "optionId": "os-0065-d",
-          "testo": "Il programma ha un PID",
+          "testo": "Solo il programma ha un PID",
           "perche": "Il PID ce l'ha il processo."
         }
       ],
@@ -962,7 +962,7 @@
       "id": "os-0066",
       "rating": 850,
       "domanda": "Che cosa contiene il PCB (Process Control Block)?",
-      "risposta_corretta": "Le informazioni del processo: stato, registri, memoria, file aperti",
+      "risposta_corretta": "Stato, registri, memoria e file aperti",
       "spiegazione": "Il kernel lo usa per sospendere e riprendere il processo.",
       "risposte_sbagliate": [
         {
@@ -972,12 +972,12 @@
         },
         {
           "optionId": "os-0066-c",
-          "testo": "Solo il PID",
+          "testo": "Solo il PID e il nome del processo",
           "perche": "Contiene molto di più del PID."
         },
         {
           "optionId": "os-0066-d",
-          "testo": "La lista degli utenti",
+          "testo": "L'elenco degli utenti collegati",
           "perche": "Gli utenti non stanno nel PCB."
         }
       ],
@@ -1379,22 +1379,22 @@
       "id": "os-0075",
       "rating": 1000,
       "domanda": "Che differenza c'è tra preemptive e non preemptive nello scheduling?",
-      "risposta_corretta": "Nel preemptive il sistema può togliere la CPU a un processo in esecuzione",
+      "risposta_corretta": "Nel preemptive il sistema può togliere la CPU a un processo",
       "spiegazione": "Nel non preemptive il processo la tiene finché non si blocca o termina.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0075-b",
-          "testo": "Il preemptive non usa priorità",
+          "testo": "Nel preemptive non si usano le priorità",
           "perche": "Entrambi possono usare priorità."
         },
         {
           "optionId": "os-0075-c",
-          "testo": "Il non preemptive usa il quanto di tempo",
+          "testo": "Nel non preemptive si usa il quanto di tempo",
           "perche": "Il quanto di tempo serve proprio a togliere la CPU."
         },
         {
           "optionId": "os-0075-d",
-          "testo": "Non c'è differenza",
+          "testo": "Non c'è differenza: sono due nomi diversi",
           "perche": "È la differenza principale tra le politiche."
         }
       ],
@@ -1409,17 +1409,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "os-0076-b",
-          "testo": "L'elenco dei processi",
+          "testo": "L'elenco dei processi in esecuzione",
           "perche": "Questa è la tabella dei processi."
         },
         {
           "optionId": "os-0076-c",
-          "testo": "I file aperti",
+          "testo": "I file aperti da ogni processo",
           "perche": "I file aperti stanno nella tabella dei file."
         },
         {
           "optionId": "os-0076-d",
-          "testo": "I settori del disco",
+          "testo": "I settori del disco usati dai file",
           "perche": "I settori li gestisce il file system."
         }
       ],
@@ -1600,22 +1600,22 @@
       "id": "os-0080",
       "rating": 1100,
       "domanda": "Cos'è una race condition?",
-      "risposta_corretta": "Un risultato che dipende dall'ordine in cui i thread accedono a dati condivisi",
+      "risposta_corretta": "Un risultato che dipende dall'ordine di accesso ai dati condivisi",
       "spiegazione": "Si evita proteggendo le sezioni critiche con mutex o semafori.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0080-b",
-          "testo": "Una gara tra processi per la CPU",
+          "testo": "Una gara tra processi per ottenere per primi la CPU",
           "perche": "Contendersi la CPU è normale: lo gestisce lo scheduler."
         },
         {
           "optionId": "os-0080-c",
-          "testo": "Un deadlock",
+          "testo": "Un blocco reciproco tra processi che si aspettano (deadlock)",
           "perche": "Nel deadlock i processi si bloccano; qui il risultato è sbagliato."
         },
         {
           "optionId": "os-0080-d",
-          "testo": "Un processo troppo veloce",
+          "testo": "Un processo che va troppo veloce rispetto agli altri",
           "perche": "Non dipende dalla velocità del singolo processo."
         }
       ],
@@ -1673,22 +1673,22 @@
       "id": "os-0081",
       "rating": 1150,
       "domanda": "Cosa fa l'operazione signal (V) su un semaforo?",
-      "risposta_corretta": "Lo incrementa e risveglia un processo in attesa, se c'è",
+      "risposta_corretta": "Lo incrementa e sveglia un processo in attesa",
       "spiegazione": "È l'operazione opposta di wait (P).",
       "risposte_sbagliate": [
         {
           "optionId": "os-0081-b",
-          "testo": "Lo decrementa",
+          "testo": "Lo decrementa e blocca se è zero",
           "perche": "Decrementare è il compito di wait (P)."
         },
         {
           "optionId": "os-0081-c",
-          "testo": "Blocca il processo",
+          "testo": "Blocca sempre il processo che la chiama",
           "perche": "Bloccare il processo è il compito di wait."
         },
         {
           "optionId": "os-0081-d",
-          "testo": "Manda un segnale Unix",
+          "testo": "Manda un segnale Unix a un processo",
           "perche": "Non c'entra con i segnali come SIGINT."
         }
       ],
@@ -2041,22 +2041,22 @@
       "id": "os-0089",
       "rating": 1350,
       "domanda": "Che cos'è il copy-on-write dopo una fork()?",
-      "risposta_corretta": "Padre e figlio condividono le pagine finché uno dei due non le modifica",
+      "risposta_corretta": "Padre e figlio condividono le pagine finché una non viene modificata",
       "spiegazione": "Si copia una pagina solo quando qualcuno ci scrive: fork diventa molto più veloce.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0089-b",
-          "testo": "La copia di tutta la memoria subito",
+          "testo": "Tutta la memoria del padre viene copiata subito",
           "perche": "È proprio quello che il copy-on-write evita."
         },
         {
           "optionId": "os-0089-c",
-          "testo": "Una copia di backup su disco",
+          "testo": "Una copia di backup della memoria su disco",
           "perche": "Non c'entra con i backup."
         },
         {
           "optionId": "os-0089-d",
-          "testo": "La scrittura in sola lettura",
+          "testo": "Le pagine del figlio diventano di sola lettura per sempre",
           "perche": "Le pagine sono in sola lettura solo fino alla prima scrittura."
         }
       ],
@@ -2066,22 +2066,22 @@
       "id": "os-0090",
       "rating": 1350,
       "domanda": "Cosa succede nella paginazione a più livelli?",
-      "risposta_corretta": "La tabella delle pagine è divisa in più tabelle più piccole",
+      "risposta_corretta": "La tabella delle pagine è divisa in tabelle più piccole",
       "spiegazione": "Si allocano solo le parti di tabella che servono, risparmiando memoria.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0090-b",
-          "testo": "Ogni pagina ha più dimensioni",
+          "testo": "Ogni pagina può avere più dimensioni",
           "perche": "Le pagine hanno sempre la stessa dimensione."
         },
         {
           "optionId": "os-0090-c",
-          "testo": "Ci sono più TLB",
+          "testo": "Ci sono più TLB, una per livello",
           "perche": "Il numero di TLB non c'entra."
         },
         {
           "optionId": "os-0090-d",
-          "testo": "La memoria è divisa in segmenti",
+          "testo": "La memoria è divisa in segmenti di lunghezza variabile",
           "perche": "Questa è la segmentazione."
         }
       ],
@@ -2219,17 +2219,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "os-0094-b",
-          "testo": "Più pesante",
+          "testo": "Più pesante: bisogna cambiare più registri",
           "perche": "Tra processi c'è più stato da cambiare."
         },
         {
           "optionId": "os-0094-c",
-          "testo": "Uguale",
+          "testo": "Uguale: si salva lo stesso stato",
           "perche": "Tra processi bisogna cambiare anche la memoria."
         },
         {
           "optionId": "os-0094-d",
-          "testo": "Non esiste",
+          "testo": "Non esiste tra thread dello stesso processo",
           "perche": "Anche i thread si alternano sulla CPU."
         }
       ],
@@ -2288,22 +2288,22 @@
       "id": "os-0096",
       "rating": 1500,
       "domanda": "Cosa fa la chiamata mmap?",
-      "risposta_corretta": "Mappa un file o una zona di memoria nello spazio di indirizzi del processo",
+      "risposta_corretta": "Mappa un file (o memoria) nello spazio del processo",
       "spiegazione": "Il file si legge e si scrive come se fosse memoria; le pagine si caricano quando servono.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0096-b",
-          "testo": "Crea un nuovo processo",
+          "testo": "Crea un nuovo processo figlio del chiamante",
           "perche": "Per creare un processo si usa fork."
         },
         {
           "optionId": "os-0096-c",
-          "testo": "Mostra la mappa della memoria",
+          "testo": "Mostra a video la mappa della memoria usata",
           "perche": "Non mostra niente."
         },
         {
           "optionId": "os-0096-d",
-          "testo": "Libera la memoria",
+          "testo": "Libera la memoria allocata prima con malloc",
           "perche": "Per liberarla si usa munmap."
         }
       ],
@@ -2337,22 +2337,22 @@
       "id": "os-0097",
       "rating": 1550,
       "domanda": "Cos'è la condizione di Coffman di \"possesso e attesa\" (hold and wait)?",
-      "risposta_corretta": "Un processo tiene alcune risorse mentre ne aspetta altre",
+      "risposta_corretta": "Un processo tiene alcune risorse e ne aspetta altre",
       "spiegazione": "Si nega chiedendo tutte le risorse insieme, prima di cominciare.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0097-b",
-          "testo": "Un processo aspetta la CPU",
+          "testo": "Un processo aspetta di avere la CPU",
           "perche": "Riguarda le risorse, non la CPU."
         },
         {
           "optionId": "os-0097-c",
-          "testo": "Le risorse si possono togliere",
+          "testo": "Le risorse si possono togliere ai processi",
           "perche": "Questo nega un'altra condizione (nessuna prelazione)."
         },
         {
           "optionId": "os-0097-d",
-          "testo": "I processi formano un ciclo",
+          "testo": "I processi in attesa formano un ciclo",
           "perche": "Questa è l'attesa circolare."
         }
       ],
@@ -2411,22 +2411,22 @@
       "id": "os-0099",
       "rating": 1650,
       "domanda": "Qual è il vantaggio di un microkernel rispetto a un kernel monolitico?",
-      "risposta_corretta": "Servizi fuori dal kernel: più robustezza e isolamento",
+      "risposta_corretta": "Servizi fuori dal kernel: più robustezza",
       "spiegazione": "Driver e file system girano come processi utente: se si guastano, il kernel resta in piedi.",
       "risposte_sbagliate": [
         {
           "optionId": "os-0099-b",
-          "testo": "È sempre più veloce",
+          "testo": "È sempre più veloce del monolitico",
           "perche": "Di solito è più lento, per i messaggi tra processi."
         },
         {
           "optionId": "os-0099-c",
-          "testo": "Ha più codice nel kernel",
+          "testo": "Mette più codice dentro il kernel",
           "perche": "Il kernel è più piccolo."
         },
         {
           "optionId": "os-0099-d",
-          "testo": "Non usa le system call",
+          "testo": "Non usa mai le system call",
           "perche": "Il kernel si chiama comunque."
         }
       ],

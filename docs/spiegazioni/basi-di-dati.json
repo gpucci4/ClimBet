@@ -992,17 +992,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "db-0066-b",
-          "testo": "Maggiore o uguale",
+          "testo": "Seleziona i valori maggiori o uguali",
           "perche": "Maggiore o uguale è $gte."
         },
         {
           "optionId": "db-0066-c",
-          "testo": "Raggruppa i documenti",
+          "testo": "Raggruppa i documenti per valore",
           "perche": "Raggruppare è $group nella pipeline."
         },
         {
           "optionId": "db-0066-d",
-          "testo": "Minore di",
+          "testo": "Seleziona i valori minori di quello dato",
           "perche": "Minore di è $lt."
         }
       ],
@@ -1134,22 +1134,22 @@
       "id": "db-0069",
       "rating": 900,
       "domanda": "Cosa garantisce la \"D\" dell'acronimo ACID?",
-      "risposta_corretta": "Durabilità: le modifiche confermate non si perdono",
+      "risposta_corretta": "Durabilità: i dati confermati non si perdono",
       "spiegazione": "Dopo il COMMIT i dati sopravvivono anche a un guasto (grazie al log).",
       "risposte_sbagliate": [
         {
           "optionId": "db-0069-b",
-          "testo": "Distribuzione dei dati",
+          "testo": "Distribuzione: i dati sono su più server",
           "perche": "ACID non parla di distribuzione."
         },
         {
           "optionId": "db-0069-c",
-          "testo": "Disponibilità continua",
+          "testo": "Disponibilità: il sistema risponde sempre",
           "perche": "La disponibilità è un concetto del teorema CAP."
         },
         {
           "optionId": "db-0069-d",
-          "testo": "Dati senza duplicati",
+          "testo": "Deduplicazione: nessun dato duplicato",
           "perche": "Non riguarda i duplicati."
         }
       ],
@@ -1207,22 +1207,22 @@
       "id": "db-0070",
       "rating": 950,
       "domanda": "Cosa garantisce la \"C\" dell'acronimo ACID?",
-      "risposta_corretta": "Consistenza: la transazione porta la base di dati da uno stato valido a un altro",
+      "risposta_corretta": "Consistenza: si passa da uno stato valido a un altro",
       "spiegazione": "Alla fine della transazione tutti i vincoli di integrità sono rispettati.",
       "risposte_sbagliate": [
         {
           "optionId": "db-0070-b",
-          "testo": "Concorrenza",
+          "testo": "Concorrenza: più transazioni insieme",
           "perche": "La concorrenza la gestisce l'isolamento."
         },
         {
           "optionId": "db-0070-c",
-          "testo": "Compressione dei dati",
+          "testo": "Compressione: i dati occupano meno spazio",
           "perche": "Non riguarda la compressione."
         },
         {
           "optionId": "db-0070-d",
-          "testo": "Che le copie siano sempre uguali",
+          "testo": "Copie: le repliche sono sempre uguali",
           "perche": "Questa è la consistenza del teorema CAP, un concetto diverso."
         }
       ],
@@ -1232,22 +1232,22 @@
       "id": "db-0071",
       "rating": 950,
       "domanda": "Cosa fa ROLLBACK in una transazione?",
-      "risposta_corretta": "Annulla le modifiche non ancora confermate",
+      "risposta_corretta": "Annulla le modifiche non confermate",
       "spiegazione": "La base di dati torna allo stato di inizio transazione (o all'ultimo savepoint).",
       "risposte_sbagliate": [
         {
           "optionId": "db-0071-b",
-          "testo": "Conferma le modifiche",
+          "testo": "Conferma le modifiche fatte finora",
           "perche": "Questo lo fa COMMIT."
         },
         {
           "optionId": "db-0071-c",
-          "testo": "Elimina la tabella",
+          "testo": "Elimina la tabella usata",
           "perche": "Questo lo fa DROP TABLE."
         },
         {
           "optionId": "db-0071-d",
-          "testo": "Ripete la transazione",
+          "testo": "Ripete da capo la transazione",
           "perche": "Non la ripete: la annulla."
         }
       ],
@@ -1600,22 +1600,22 @@
       "id": "db-0079",
       "rating": 1100,
       "domanda": "Cosa indica un attributo multivalore nel modello ER (es. più numeri di telefono)?",
-      "risposta_corretta": "Un attributo che può avere più valori per la stessa entità",
+      "risposta_corretta": "Può avere più valori per la stessa entità",
       "spiegazione": "Nel modello relazionale diventa una tabella a parte, per rispettare la prima forma normale.",
       "risposte_sbagliate": [
         {
           "optionId": "db-0079-b",
-          "testo": "Un attributo chiave",
+          "testo": "Identifica l'entità in modo univoco (chiave)",
           "perche": "Una chiave identifica l'entità."
         },
         {
           "optionId": "db-0079-c",
-          "testo": "Un attributo calcolato",
+          "testo": "Si calcola a partire da altri attributi",
           "perche": "Un attributo calcolato è un attributo derivato."
         },
         {
           "optionId": "db-0079-d",
-          "testo": "Un attributo obbligatorio",
+          "testo": "Deve avere sempre un valore (obbligatorio)",
           "perche": "Multivalore non vuol dire obbligatorio."
         }
       ],
@@ -1673,22 +1673,22 @@
       "id": "db-0080",
       "rating": 1150,
       "domanda": "Cosa si intende per lettura sporca (dirty read)?",
-      "risposta_corretta": "Leggere dati scritti da una transazione non ancora confermata",
+      "risposta_corretta": "Leggere dati di una transazione non confermata",
       "spiegazione": "Se quella transazione fa ROLLBACK, si è letto un valore che non è mai esistito.",
       "risposte_sbagliate": [
         {
           "optionId": "db-0080-b",
-          "testo": "Leggere due volte valori diversi",
+          "testo": "Leggere due volte lo stesso dato con valori diversi",
           "perche": "Questa è la lettura non ripetibile."
         },
         {
           "optionId": "db-0080-c",
-          "testo": "Vedere comparire righe nuove",
+          "testo": "Veder comparire righe nuove in una seconda lettura",
           "perche": "Questo è il fenomeno delle righe fantasma."
         },
         {
           "optionId": "db-0080-d",
-          "testo": "Leggere dati corrotti sul disco",
+          "testo": "Leggere dati rovinati da un guasto del disco",
           "perche": "Il problema riguarda la concorrenza, non il disco."
         }
       ],
@@ -2041,22 +2041,22 @@
       "id": "db-0088",
       "rating": 1350,
       "domanda": "Cos'è un deadlock tra transazioni?",
-      "risposta_corretta": "Due o più transazioni che aspettano a vicenda un lock",
+      "risposta_corretta": "Transazioni che aspettano a vicenda un lock",
       "spiegazione": "Nessuna può proseguire: il DBMS ne annulla una per sbloccare le altre.",
       "risposte_sbagliate": [
         {
           "optionId": "db-0088-b",
-          "testo": "Una transazione troppo lunga",
+          "testo": "Una transazione che dura troppo a lungo",
           "perche": "Una transazione lunga non è per forza bloccata."
         },
         {
           "optionId": "db-0088-c",
-          "testo": "Un errore di sintassi SQL",
+          "testo": "Un errore di sintassi in una query SQL",
           "perche": "Il deadlock non c'entra con la sintassi."
         },
         {
           "optionId": "db-0088-d",
-          "testo": "Una lettura sporca",
+          "testo": "Una lettura di dati non ancora confermati",
           "perche": "La lettura sporca è un'anomalia diversa."
         }
       ],
@@ -2115,22 +2115,22 @@
       "id": "db-0090",
       "rating": 1400,
       "domanda": "Cosa registra il write-ahead log (WAL) di un DBMS?",
-      "risposta_corretta": "Le modifiche prima che siano scritte nei file dei dati",
+      "risposta_corretta": "Le modifiche, prima di scriverle nei file dei dati",
       "spiegazione": "Dopo un guasto il log permette di rifare le transazioni confermate e annullare le altre.",
       "risposte_sbagliate": [
         {
           "optionId": "db-0090-b",
-          "testo": "Le query più lente",
+          "testo": "Le query più lente eseguite dal DBMS",
           "perche": "Le query lente le registra lo slow query log."
         },
         {
           "optionId": "db-0090-c",
-          "testo": "I login degli utenti",
+          "testo": "Gli accessi degli utenti al database",
           "perche": "Questo è un log di accesso."
         },
         {
           "optionId": "db-0090-d",
-          "testo": "Solo gli errori",
+          "testo": "Solo gli errori avvenuti durante le query",
           "perche": "Registra le modifiche, non solo gli errori."
         }
       ],
@@ -2140,22 +2140,22 @@
       "id": "db-0091",
       "rating": 1400,
       "domanda": "Cosa afferma il teorema CAP per i sistemi distribuiti?",
-      "risposta_corretta": "Con una partizione di rete non si hanno insieme consistenza e disponibilità",
+      "risposta_corretta": "Con una partizione non si hanno consistenza e disponibilità insieme",
       "spiegazione": "Durante una partizione bisogna scegliere tra C (consistenza) e A (disponibilità).",
       "risposte_sbagliate": [
         {
           "optionId": "db-0091-b",
-          "testo": "Si possono garantire sempre tutte e tre",
+          "testo": "Si possono garantire sempre tutte e tre le proprietà",
           "perche": "Il teorema dice proprio che non si può."
         },
         {
           "optionId": "db-0091-c",
-          "testo": "Riguarda le transazioni ACID",
+          "testo": "Riguarda solo le proprietà delle transazioni ACID",
           "perche": "La C del CAP è diversa dalla C di ACID."
         },
         {
           "optionId": "db-0091-d",
-          "testo": "Vale solo per MongoDB",
+          "testo": "Vale solo per i database come MongoDB",
           "perche": "Vale per ogni sistema distribuito."
         }
       ],
@@ -2263,22 +2263,22 @@
       "id": "db-0094",
       "rating": 1500,
       "domanda": "In MongoDB, cosa fa la fase $lookup di una pipeline di aggregazione?",
-      "risposta_corretta": "Unisce documenti di un'altra collezione (simile a un left join)",
+      "risposta_corretta": "Unisce documenti di un'altra collezione, come un join",
       "spiegazione": "Aggiunge un array con i documenti dell'altra collezione che corrispondono.",
       "risposte_sbagliate": [
         {
           "optionId": "db-0094-b",
-          "testo": "Filtra i documenti",
+          "testo": "Filtra i documenti con una condizione",
           "perche": "Per filtrare si usa $match."
         },
         {
           "optionId": "db-0094-c",
-          "testo": "Raggruppa i documenti",
+          "testo": "Raggruppa i documenti per un campo",
           "perche": "Per raggruppare si usa $group."
         },
         {
           "optionId": "db-0094-d",
-          "testo": "Crea un indice",
+          "testo": "Crea un indice sulla collezione",
           "perche": "Gli indici si creano con createIndex."
         }
       ],
@@ -2337,22 +2337,22 @@
       "id": "db-0096",
       "rating": 1550,
       "domanda": "Cosa fa il protocollo two-phase commit (2PC) in una transazione distribuita?",
-      "risposta_corretta": "Fa confermare o annullare la transazione a tutti i nodi insieme",
+      "risposta_corretta": "Fa confermare o annullare la transazione a tutti i nodi",
       "spiegazione": "Il coordinatore chiede a tutti se sono pronti e poi decide per tutti.",
       "risposte_sbagliate": [
         {
           "optionId": "db-0096-b",
-          "testo": "Divide i lock in due fasi",
+          "testo": "Divide l'acquisizione dei lock in due fasi",
           "perche": "Questo è il two-phase locking."
         },
         {
           "optionId": "db-0096-c",
-          "testo": "Fa due copie dei dati",
+          "testo": "Fa due copie dei dati su nodi diversi",
           "perche": "Non c'entra con la replica."
         },
         {
           "optionId": "db-0096-d",
-          "testo": "Conferma i nodi uno alla volta",
+          "testo": "Conferma la transazione un nodo alla volta",
           "perche": "La decisione è unica per tutti."
         }
       ],

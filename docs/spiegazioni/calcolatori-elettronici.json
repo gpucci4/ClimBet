@@ -593,22 +593,22 @@
       "id": "arch-0057",
       "rating": 700,
       "domanda": "Cosa trasporta il bus dati?",
-      "risposta_corretta": "I dati scambiati tra CPU, memoria e periferiche",
+      "risposta_corretta": "I dati tra CPU, memoria e periferiche",
       "spiegazione": "Il bus indirizzi dice dove leggere o scrivere, il bus dati porta i valori.",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0057-b",
-          "testo": "Solo gli indirizzi",
+          "testo": "Gli indirizzi delle celle di memoria",
           "perche": "Gli indirizzi viaggiano sul bus indirizzi."
         },
         {
           "optionId": "arch-0057-c",
-          "testo": "Solo i segnali di clock",
+          "testo": "I segnali di clock del processore",
           "perche": "Clock e comandi stanno sul bus di controllo."
         },
         {
           "optionId": "arch-0057-d",
-          "testo": "L'alimentazione",
+          "testo": "L'alimentazione dei componenti",
           "perche": "Il bus non porta l'alimentazione."
         }
       ],
@@ -814,22 +814,22 @@
       "id": "arch-0062",
       "rating": 800,
       "domanda": "Cosa fa un decoder con n ingressi?",
-      "risposta_corretta": "Attiva una sola delle 2ⁿ uscite, quella indicata dagli ingressi",
+      "risposta_corretta": "Attiva l'unica delle 2ⁿ uscite indicata dagli ingressi",
       "spiegazione": "Si usa, per esempio, per selezionare una cella di memoria dal suo indirizzo.",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0062-b",
-          "testo": "Comprime n bit in uno",
+          "testo": "Comprime gli n bit di ingresso in un solo bit",
           "perche": "Non comprime niente."
         },
         {
           "optionId": "arch-0062-c",
-          "testo": "Sceglie uno tra 2ⁿ ingressi",
+          "testo": "Sceglie uno tra 2ⁿ ingressi e lo porta in uscita",
           "perche": "Questo lo fa un multiplexer."
         },
         {
           "optionId": "arch-0062-d",
-          "testo": "Cifra i dati",
+          "testo": "Cifra i dati che riceve in ingresso",
           "perche": "Decoder qui non vuol dire decifrare."
         }
       ],
@@ -1550,22 +1550,22 @@
       "id": "arch-0078",
       "rating": 1100,
       "domanda": "Cosa significa un'architettura load/store?",
-      "risposta_corretta": "Solo load e store accedono alla memoria; le altre istruzioni usano i registri",
+      "risposta_corretta": "Solo load e store accedono alla memoria, le altre usano registri",
       "spiegazione": "Tipico delle RISC come MIPS, ARM e RISC-V.",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0078-b",
-          "testo": "Tutte le istruzioni accedono alla memoria",
+          "testo": "Tutte le istruzioni possono accedere alla memoria",
           "perche": "Questo assomiglia di più alle CISC."
         },
         {
           "optionId": "arch-0078-c",
-          "testo": "Non ci sono registri",
+          "testo": "Le istruzioni lavorano senza usare registri",
           "perche": "Ce ne sono molti."
         },
         {
           "optionId": "arch-0078-d",
-          "testo": "La memoria è solo in lettura",
+          "testo": "La memoria si può usare solo in lettura",
           "perche": "Store scrive in memoria."
         }
       ],
@@ -1771,22 +1771,22 @@
       "id": "arch-0082",
       "rating": 1200,
       "domanda": "Cosa fa un'interruzione vettorizzata?",
-      "risposta_corretta": "Usa un numero dell'interruzione per trovare l'indirizzo del gestore in una tabella",
+      "risposta_corretta": "Usa il numero dell'interruzione per trovare il gestore in una tabella",
       "spiegazione": "La CPU salta direttamente alla routine giusta, senza interrogare tutti i dispositivi.",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0082-b",
-          "testo": "Interroga a turno tutti i dispositivi",
+          "testo": "Interroga a turno i dispositivi per trovare chi l'ha chiesta",
           "perche": "Questo è il polling."
         },
         {
           "optionId": "arch-0082-c",
-          "testo": "Disattiva tutte le interruzioni",
+          "testo": "Disattiva tutte le altre interruzioni finché non finisce",
           "perche": "Non disattiva niente."
         },
         {
           "optionId": "arch-0082-d",
-          "testo": "Lavora solo con i vettori numerici",
+          "testo": "Funziona solo con istruzioni sui vettori numerici",
           "perche": "Vettorizzata si riferisce alla tabella dei vettori di interruzione."
         }
       ],
@@ -2115,22 +2115,22 @@
       "id": "arch-0090",
       "rating": 1400,
       "domanda": "Cos'è l'esecuzione fuori ordine (out-of-order)?",
-      "risposta_corretta": "La CPU esegue le istruzioni appena sono pronti i loro operandi, non nell'ordine del programma",
+      "risposta_corretta": "Esegue ogni istruzione appena ha gli operandi, non nell'ordine del programma",
       "spiegazione": "I risultati vengono poi confermati in ordine (con il reorder buffer).",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0090-b",
-          "testo": "La CPU esegue le istruzioni in ordine casuale",
+          "testo": "Esegue le istruzioni in un ordine casuale scelto dalla CPU",
           "perche": "L'ordine dipende dalle dipendenze, non dal caso."
         },
         {
           "optionId": "arch-0090-c",
-          "testo": "Il compilatore riordina sempre tutto",
+          "testo": "Il compilatore riordina sempre tutte le istruzioni prima",
           "perche": "Qui è l'hardware a riordinare."
         },
         {
           "optionId": "arch-0090-d",
-          "testo": "La CPU salta le istruzioni lente",
+          "testo": "La CPU salta le istruzioni più lente da eseguire",
           "perche": "Tutte le istruzioni vengono eseguite."
         }
       ],
@@ -2214,22 +2214,22 @@
       "id": "arch-0093",
       "rating": 1450,
       "domanda": "Quale formato usa un numero IEEE 754 in doppia precisione?",
-      "risposta_corretta": "1 bit di segno, 11 di esponente, 52 di mantissa",
+      "risposta_corretta": "Segno 1 bit, esponente 11, mantissa 52",
       "spiegazione": "In tutto 64 bit; l'esponente ha un bias di 1023.",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0093-b",
-          "testo": "1, 8, 23",
+          "testo": "Segno 1 bit, esponente 8, mantissa 23",
           "perche": "Questo è il formato in singola precisione."
         },
         {
           "optionId": "arch-0093-c",
-          "testo": "1, 15, 48",
+          "testo": "Segno 1 bit, esponente 15, mantissa 48",
           "perche": "Non è il formato standard."
         },
         {
           "optionId": "arch-0093-d",
-          "testo": "0, 12, 52",
+          "testo": "Segno 0 bit, esponente 12, mantissa 52",
           "perche": "Il bit di segno c'è sempre."
         }
       ],
@@ -2268,17 +2268,17 @@
       "risposte_sbagliate": [
         {
           "optionId": "arch-0094-b",
-          "testo": "Una RAM più veloce",
+          "testo": "Una RAM più veloce montata accanto alla CPU",
           "perche": "Non è un tipo di RAM."
         },
         {
           "optionId": "arch-0094-c",
-          "testo": "Una parte della cache",
+          "testo": "Una parte della cache gestita dalla MMU",
           "perche": "La MMU non è una cache, anche se usa la TLB."
         },
         {
           "optionId": "arch-0094-d",
-          "testo": "Un disco usato al posto della RAM",
+          "testo": "Un'area del disco che sostituisce la RAM",
           "perche": "Lo swap è solo una parte del meccanismo."
         }
       ],
@@ -2386,22 +2386,22 @@
       "id": "arch-0097",
       "rating": 1600,
       "domanda": "Perché un errore di predizione dei salti costa caro in una pipeline profonda?",
-      "risposta_corretta": "Bisogna buttare le istruzioni già avviate sul percorso sbagliato",
+      "risposta_corretta": "Vanno scartate le istruzioni già avviate sul percorso sbagliato",
       "spiegazione": "Più stadi ci sono, più cicli si perdono a svuotare e riempire la pipeline.",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0097-b",
-          "testo": "Perché la cache si svuota",
+          "testo": "La cache si svuota a ogni salto sbagliato",
           "perche": "La cache non si svuota."
         },
         {
           "optionId": "arch-0097-c",
-          "testo": "Perché il programma termina",
+          "testo": "Il programma termina con un errore",
           "perche": "Il programma continua normalmente."
         },
         {
           "optionId": "arch-0097-d",
-          "testo": "Non costa niente",
+          "testo": "Non costa nulla: la pipeline continua comunque",
           "perche": "Costa diversi cicli."
         }
       ],

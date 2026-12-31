@@ -274,22 +274,22 @@
       "id": "asd-0050",
       "rating": 600,
       "domanda": "Cosa rappresenta la complessità temporale di un algoritmo?",
-      "risposta_corretta": "Come cresce il numero di operazioni al crescere dell'input",
+      "risposta_corretta": "Come crescono le operazioni al crescere dell'input",
       "spiegazione": "Si studia come cambia il costo quando l'input diventa grande, non il tempo esatto in secondi.",
       "risposte_sbagliate": [
         {
           "optionId": "asd-0050-b",
-          "testo": "Il tempo esatto in secondi",
+          "testo": "Il tempo esatto in secondi su un dato computer",
           "perche": "Il tempo reale dipende dalla macchina; la complessità no."
         },
         {
           "optionId": "asd-0050-c",
-          "testo": "La memoria occupata",
+          "testo": "La quantità di memoria che l'algoritmo occupa",
           "perche": "Questa è la complessità spaziale."
         },
         {
           "optionId": "asd-0050-d",
-          "testo": "Il numero di righe di codice",
+          "testo": "Il numero di righe di codice dell'algoritmo",
           "perche": "Programmi brevi possono essere molto costosi."
         }
       ],
@@ -1109,22 +1109,22 @@
       "id": "asd-0068",
       "rating": 900,
       "domanda": "Cosa fa l'algoritmo di partizione del quicksort?",
-      "risposta_corretta": "Divide l'array in elementi minori e maggiori del pivot",
+      "risposta_corretta": "Divide l'array in minori e maggiori del pivot",
       "spiegazione": "Dopo la partizione il pivot è al suo posto definitivo.",
       "risposte_sbagliate": [
         {
           "optionId": "asd-0068-b",
-          "testo": "Divide l'array a metà esatta",
+          "testo": "Divide l'array in due metà esattamente uguali",
           "perche": "Il merge sort divide a metà; il quicksort divide attorno al pivot."
         },
         {
           "optionId": "asd-0068-c",
-          "testo": "Fonde due array ordinati",
+          "testo": "Fonde due sotto-array già ordinati",
           "perche": "Fondere due array ordinati è il passo di merge."
         },
         {
           "optionId": "asd-0068-d",
-          "testo": "Trova il minimo",
+          "testo": "Cerca il minimo e lo porta in testa",
           "perche": "Non cerca il minimo."
         }
       ],
@@ -1796,22 +1796,22 @@
       "id": "asd-0082",
       "rating": 1200,
       "domanda": "Quale strategia usa l'algoritmo di Kruskal?",
-      "risposta_corretta": "Greedy: aggiunge gli archi dal più leggero, se non formano cicli",
+      "risposta_corretta": "Greedy: sceglie gli archi più leggeri che non formano cicli",
       "spiegazione": "Usa una struttura union-find per controllare in fretta i cicli.",
       "risposte_sbagliate": [
         {
           "optionId": "asd-0082-b",
-          "testo": "Divide et impera",
+          "testo": "Divide et impera: spezza il grafo in due metà",
           "perche": "Kruskal non divide il problema in sottoproblemi."
         },
         {
           "optionId": "asd-0082-c",
-          "testo": "Programmazione dinamica",
+          "testo": "Programmazione dinamica su sottoinsiemi di archi",
           "perche": "Non salva soluzioni di sottoproblemi."
         },
         {
           "optionId": "asd-0082-d",
-          "testo": "Backtracking",
+          "testo": "Backtracking: prova e annulla le scelte di archi",
           "perche": "Non torna mai indietro sulle scelte."
         }
       ],
