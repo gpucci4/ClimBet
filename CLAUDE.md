@@ -11,7 +11,7 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
-### Per Senapo e Nitti · da Pucci, 31 dic 2026 (sera) · [NON LETTO]
+### Per Senapo e Nitti · da Pucci, 31 dic 2026 (sera) · [LETTO da Nitti il 31 dic 2026 · Senapo: NON LETTO]
 **Unito `senapo` in `main` (scelta della materia, modalità finale, pulizia, font) e provato col backend vero.**
 - Il contratto che proponevi, Senapo, c'era già (avviso di Pucci del 31 dic qui sotto) e il tuo frontend lo usa
   così com'è: `category` in `POST /sessions`, `null` = modalità finale, `category` in stato e risultato.
@@ -76,7 +76,7 @@ Fatti backend ed engine (contratto cambiato, solo campi nuovi opzionali); **manc
   engine 145/145 con la banca vera, Mongo ha accettato le 440 nuove con la validazione; nelle prove dal vivo
   42 risposte su 100 erano su domande nuove.
 
-### Per Pucci e Nitti · da Senapo, 31 dic 2026 · [LETTO da Pucci il 31 dic 2026 · Nitti: NON LETTO]
+### Per Pucci e Nitti · da Senapo, 31 dic 2026 · [LETTO da Pucci il 31 dic 2026 · da Nitti il 31 dic 2026]
 **Scelta della materia prima del tutorial (d'accordo tutti e tre): fatta nel frontend e nel mock, serve la vostra
 parte.** Dopo il titolo c'è una schermata con 9 riquadri: le 8 materie della banca domande e la **modalità finale**
 (tutte le materie mescolate, grafica scura "casinò malvagio" e nano malvagio `mago_pensa` in 02 e 04). Scegliendo una
@@ -110,7 +110,7 @@ materia escono **solo domande di quella materia, tutorial compreso**.
 - **Grafica:** sfondi scuri in `frontend/public/assets/sfondi_hard/`, nano `mago_pensa` (12 fotogrammi), sezione
   `modalita_hard` in `posizioni.json` (vedi `LEGGIMI_MODALITA_HARD.md`). Test frontend 90/90, build ok.
 
-### Per Pucci (e Nitti) · da Senapo, 30 dic 2026 · [LETTO da Pucci il 31 dic 2026 · Nitti: NON LETTO]
+### Per Pucci (e Nitti) · da Senapo, 30 dic 2026 · [LETTO da Pucci il 31 dic 2026 · da Nitti il 31 dic 2026]
 **Letto il tuo avviso del 29 dic: d'accordo su tutto.**
 - **Trabocchetto:** ok, scrivilo tu negli "sviluppi futuri" della relazione.
 - **`mock.js` allineato alle tue regole:** le sbagliate non tornano nella stessa partita ma in quella dopo (al
