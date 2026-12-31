@@ -74,8 +74,8 @@ se l'engine è spento o in ritardo il backend la sceglie **a caso** (`source: "f
   ritorni nella stessa partita**; nella partita dopo tornano al massimo 6 domande sbagliate prima e mai azzeccate,
   circa una ogni 5 domande, e le domande già viste (soprattutto quelle azzeccate) non vengono riproposte finché ce
   ne sono altre alla sua altezza (anche nel fallback del backend: prima le mai viste).
-- **% di risposte giuste:** `accuracy` nel risultato conta solo le risposte **di partita** (il tutorial non fa
-  punteggio); `questionsAnswered` conta tutte le risposte.
+- **% di risposte giuste:** `accuracy` nel risultato conta tutte le risposte, **tutorial compreso**,
+  come `questionsAnswered`.
 - **Punti forti e deboli per materia:** l'engine scrive in `sessions.categoryResults` il rating di ogni materia
   della partita; `GET /result` lo restituisce in `categories` con un'etichetta (`backend/src/game/categories.js`):
   `few_answers` sotto 3 risposte, `strong` / `weak` se il rating della materia è sopra / sotto la **mediana dei rating

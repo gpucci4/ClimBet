@@ -37,11 +37,11 @@ Nitti dato a Pucci il 29 dic).**
     azzeccata prima torna perché alla sua altezza non ce ne sono altre.
 - **Backend (Pucci):** il fallback sceglie prima una domanda **mai vista** dal giocatore, poi una non azzeccata
   prima (tornerebbe con "Si ritorna!"), poi una non vista in questa partita (`store.seenInOtherSessions`).
-  **`accuracy` in `SessionResult` ora conta solo le risposte di partita** (decisione di Pucci, proposta di Senapo):
-  0 se non ce ne sono; `questionsAnswered` conta ancora tutte le risposte. Descrizione in `openapi.yaml`, tipo
-  invariato. Test backend 57/57, smoke test superato.
-- **Per Senapo:** in `mock.js` `accuracy` conta ancora anche il tutorial (`s.answers`): se vuoi lo stesso
-  comportamento, filtra le risposte di partita. Il trabocchetto lo lascerei come idea per la relazione (siamo oltre
+  ~~`accuracy` solo di partita~~ — **cambiato di nuovo il 31 dic (decisione di Pucci): `accuracy` in
+  `SessionResult` conta tutte le risposte, tutorial compreso** (come prima del 29 dic e come `questionsAnswered`;
+  0 se nessuna risposta). Descrizione in `openapi.yaml`, tipo invariato. Test backend 57/57, smoke test superato.
+- **Per Senapo:** in `mock.js` `accuracy` conta già anche il tutorial (`s.answers`), come il backend dal 31 dic:
+  **non serve cambiarlo**. Il trabocchetto lo lascerei come idea per la relazione (siamo oltre
   il blocco delle funzionalità): se siete d'accordo lo scrivo io nella parte "sviluppi futuri".
 
 ### Per Nitti e Pucci · da Senapo, 29 dic 2026 · [LETTO da Pucci il 29 dic 2026 · Nitti: NON LETTO]

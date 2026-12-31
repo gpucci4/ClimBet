@@ -612,7 +612,7 @@ test('fallback: prima le domande mai viste dal giocatore, poi le sbagliate, mai 
   assert.equal((await call('POST', `/sessions/${other.sessionId}/next-question`)).body.questionId, first.questionId);
 });
 
-test('risultato: accuracy conta solo le risposte di partita, questionsAnswered tutte', async () => {
+test('risultato: accuracy conta tutte le risposte, tutorial compreso', async () => {
   const ctx = await setup();
   const { call } = ctx;
   const { sessionId } = (await call('POST', '/sessions')).body;
@@ -623,10 +623,9 @@ test('risultato: accuracy conta solo le risposte di partita, questionsAnswered t
   await answer(ctx, sessionId, { right: true, stake: 100 });
   const res = (await call('POST', `/sessions/${sessionId}/end`)).body;
   assert.equal(res.questionsAnswered, RULES.calibrationTotal + 4);
-  assert.equal(res.accuracy, 0.5); // il tutorial (tutto giusto) non conta
+  assert.equal(res.accuracy, (RULES.calibrationTotal + 2) / (RULES.calibrationTotal + 4)); // tutorial compreso
 
-  // Tutorial finito ma nessuna risposta di partita: 0, non le risposte del tutorial.
+  // Nessuna risposta: 0.
   const b = (await call('POST', '/sessions')).body;
-  for (let i = 0; i < RULES.calibrationTotal; i++) await answer(ctx, b.sessionId, { right: true, stake: 1 });
   assert.equal((await call('POST', `/sessions/${b.sessionId}/end`)).body.accuracy, 0);
 });

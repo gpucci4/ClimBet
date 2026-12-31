@@ -103,8 +103,6 @@ export function createGameService({
     const categories = rated ? categoryStrengths(s.categoryResults, rating) : [];
     const ratings = await store.endedRatings({ minAnswers: rules.calibrationMin, excludePlayerId: s.playerId });
     const population = populationStats(ratings, rating ?? rules.startRating);
-    // Il tutorial non fa punteggio: la % di risposte giuste conta solo le risposte di partita (0 se non ce ne sono).
-    const playing = (await store.listAnswers(s._id)).filter((a) => a.phase === 'playing');
     return {
       sessionId: s._id,
       playerId: s.playerId,
@@ -112,7 +110,8 @@ export function createGameService({
       rating,
       level: rated ? levelLabel(rating) : null,
       questionsAnswered: s.questionsAnswered,
-      accuracy: playing.length ? playing.filter((a) => a.correct).length / playing.length : 0,
+      // % di risposte giuste su tutte le risposte, tutorial compreso (decisione di Pucci, 31 dic).
+      accuracy: s.questionsAnswered ? s.correctCount / s.questionsAnswered : 0,
       finalBalance: s.balance,
       endReason: s.endReason ?? null,
       ...(categories.length ? { categories } : {}),

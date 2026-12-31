@@ -250,9 +250,8 @@ components:
           minimum: 0
           maximum: 1
           description: >
-            Quota di risposte giuste **solo nella partita** (dopo il tutorial, che non fa punteggio); 0 se il
-            giocatore non ha risposto a nessuna domanda di partita. questionsAnswered invece conta tutte le risposte,
-            tutorial compreso.
+            Quota di risposte giuste su tutte le risposte date, **tutorial compreso** (stesse risposte contate da
+            questionsAnswered); 0 se il giocatore non ha risposto a nessuna domanda.
         finalBalance: { type: integer }
         endReason: { $ref: "#/components/schemas/EndReason" }
         categories:
