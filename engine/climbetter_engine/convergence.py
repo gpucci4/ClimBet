@@ -7,7 +7,7 @@ L'engine manda ratingConverged: true nel QuestionPlanned e il backend chiude la 
 MIN_PLAYING = 15        # almeno 15 domande dopo il tutorial: una partita troppo corta non convince
 MAX_PLAYING = 50        # al massimo 50: chi oscilla sempre viene comunque chiuso (una partita troppo lunga annoia)
 MIN_PER_CATEGORY = 4    # ogni materia almeno 4 risposte (deciso il 23 dic: 3 sono troppo poche per un rating affidabile)
-# Modalità a materia singola (decisione di Pucci, 31 dic): una materia ha 45 domande, quindi partite più corte.
+# Modalità a materia singola (decisione di Pucci, 31 dic): partite più corte, su una sola materia (100 domande).
 MIN_PLAYING_MATERIA = 10
 MAX_PLAYING_MATERIA = 25
 STABLE_WINDOW = 8       # il rating è stabile se nelle ultime 8 risposte…

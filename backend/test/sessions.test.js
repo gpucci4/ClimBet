@@ -635,7 +635,7 @@ test('modalità a materia singola: GET /categories, domande solo di quella mater
   const { call, store, events } = ctx;
   const cats = (await call('GET', '/categories')).body;
   assert.equal(cats.length, 8);
-  assert.ok(cats.every((c) => c.questions >= 45));
+  assert.ok(cats.every((c) => c.questions >= 100));
   const fisica = cats.find((c) => c.category === 'Fisica').category;
 
   assert.equal((await call('POST', '/sessions', { category: 'Storia' })).body.error, 'UNKNOWN_CATEGORY');

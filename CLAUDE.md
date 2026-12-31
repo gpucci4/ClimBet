@@ -36,8 +36,13 @@ Fatti backend ed engine (contratto cambiato, solo campi nuovi opzionali); **manc
 - **Provato dal vivo:** Fisica al 70% → 20 risposte, rating 945; Basi di dati al 45% → 20, 715; Reti al 90% → 18,
   1496; Sistemi operativi al 50% → 21, 1032; tutte `rating_converged`, solo domande della materia scelta. Classica
   al 65% → 35 risposte, 8 materie. Test backend 59/59, smoke test superato.
-- **Banca domande:** con 45 domande per materia una partita a materia singola ne usa al massimo 33; Pucci vuole
-  **aumentare sensibilmente le domande per materia** (da decidere quante e chi le ricontrolla).
+- **Banca domande portata a 100 per materia (800 in tutto, decisione di Pucci):** 55 domande nuove per materia
+  (`…-0046`…`…-0100`), dal I al III anno (rating 500–1700, circa un quarto sotto 750), ognuna con spiegazione e
+  perché delle risposte sbagliate in `docs/spiegazioni/`. **Preparate con Claude: vanno ricontrollate** come le
+  spiegazioni del 27 dic (le voci nuove hanno `"nota": "… da controllare"`; dopo il controllo si toglie la nota).
+  Per aggiungerne altre: `scripts/add-questions.py`. Test backend 59/59 (il seed ora chiede ≥ 100 per materia),
+  engine 145/145 con la banca vera, Mongo ha accettato le 440 nuove con la validazione; nelle prove dal vivo
+  42 risposte su 100 erano su domande nuove.
 
 ### Per Nitti e Senapo · da Pucci, 29 dic 2026 · [NON LETTO]
 **Unito `senapo` in `main` e fatte le ripetizioni tra una partita e l'altra (anche nell'engine, con il permesso di

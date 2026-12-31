@@ -51,6 +51,56 @@
       ]
     },
     {
+      "id": "os-0046",
+      "rating": 500,
+      "domanda": "Quale comando Linux sposta o rinomina un file?",
+      "risposta_corretta": "mv",
+      "spiegazione": "mv sposta un file in un'altra cartella o, nella stessa cartella, gli cambia nome.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0046-b",
+          "testo": "cp",
+          "perche": "cp copia: l'originale resta."
+        },
+        {
+          "optionId": "os-0046-c",
+          "testo": "rm",
+          "perche": "rm elimina il file."
+        },
+        {
+          "optionId": "os-0046-d",
+          "testo": "rename_file",
+          "perche": "Non è un comando standard."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0047",
+      "rating": 500,
+      "domanda": "Quale comando Linux mostra il contenuto di un file di testo?",
+      "risposta_corretta": "cat",
+      "spiegazione": "cat stampa il contenuto del file sul terminale.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0047-b",
+          "testo": "ls",
+          "perche": "ls elenca i file di una cartella."
+        },
+        {
+          "optionId": "os-0047-c",
+          "testo": "cd",
+          "perche": "cd cambia cartella."
+        },
+        {
+          "optionId": "os-0047-d",
+          "testo": "open",
+          "perche": "open non è il comando standard per stampare un file su Linux."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0018",
       "rating": 550,
       "domanda": "Quale comando Linux cambia la cartella corrente?",
@@ -97,6 +147,56 @@
           "perche": "I file si spostano con mv."
         }
       ]
+    },
+    {
+      "id": "os-0048",
+      "rating": 550,
+      "domanda": "Quale comando Linux elimina una cartella vuota?",
+      "risposta_corretta": "rmdir",
+      "spiegazione": "rmdir elimina solo cartelle vuote; per quelle piene serve rm -r.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0048-b",
+          "testo": "mkdir",
+          "perche": "mkdir crea una cartella."
+        },
+        {
+          "optionId": "os-0048-c",
+          "testo": "cd ..",
+          "perche": "cd .. sale alla cartella superiore."
+        },
+        {
+          "optionId": "os-0048-d",
+          "testo": "del",
+          "perche": "del è un comando di Windows."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0049",
+      "rating": 550,
+      "domanda": "Cosa fa il comando Linux man ls?",
+      "risposta_corretta": "Mostra il manuale del comando ls",
+      "spiegazione": "man apre la pagina di manuale con la descrizione e le opzioni del comando.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0049-b",
+          "testo": "Esegue ls come amministratore",
+          "perche": "Per eseguire come amministratore si usa sudo."
+        },
+        {
+          "optionId": "os-0049-c",
+          "testo": "Elenca i file nascosti",
+          "perche": "Questo lo fa ls -a."
+        },
+        {
+          "optionId": "os-0049-d",
+          "testo": "Crea un utente ls",
+          "perche": "Non crea utenti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0020",
@@ -171,6 +271,81 @@
       ]
     },
     {
+      "id": "os-0050",
+      "rating": 600,
+      "domanda": "Quale comando Linux esegue un altro comando con i privilegi di amministratore?",
+      "risposta_corretta": "sudo",
+      "spiegazione": "sudo esegue il comando come root, dopo aver chiesto la password.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0050-b",
+          "testo": "su -c",
+          "perche": "su cambia utente; sudo è il comando pensato per un singolo comando."
+        },
+        {
+          "optionId": "os-0050-c",
+          "testo": "admin",
+          "perche": "admin non è un comando standard."
+        },
+        {
+          "optionId": "os-0050-d",
+          "testo": "chmod",
+          "perche": "chmod cambia i permessi di un file."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0051",
+      "rating": 600,
+      "domanda": "Cosa rappresenta il simbolo ~ nella shell di Linux?",
+      "risposta_corretta": "La cartella home dell'utente",
+      "spiegazione": "cd ~ porta nella propria cartella personale, per esempio /home/mario.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0051-b",
+          "testo": "La cartella radice",
+          "perche": "La radice è /."
+        },
+        {
+          "optionId": "os-0051-c",
+          "testo": "La cartella corrente",
+          "perche": "La cartella corrente è ."
+        },
+        {
+          "optionId": "os-0051-d",
+          "testo": "La cartella superiore",
+          "perche": "La cartella superiore è .."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0052",
+      "rating": 600,
+      "domanda": "Quale tasto o comando interrompe il programma in esecuzione nel terminale?",
+      "risposta_corretta": "Ctrl + C",
+      "spiegazione": "Ctrl + C manda il segnale SIGINT al processo in primo piano.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0052-b",
+          "testo": "Ctrl + Z",
+          "perche": "Ctrl + Z sospende il processo, senza terminarlo."
+        },
+        {
+          "optionId": "os-0052-c",
+          "testo": "Ctrl + D",
+          "perche": "Ctrl + D manda la fine dell'input (EOF)."
+        },
+        {
+          "optionId": "os-0052-d",
+          "testo": "Ctrl + S",
+          "perche": "Nel terminale Ctrl + S blocca l'output, non il programma."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0023",
       "rating": 650,
       "domanda": "Quale comando Linux elimina un file?",
@@ -241,6 +416,81 @@
           "perche": "La RAM la gestisce il gestore della memoria."
         }
       ]
+    },
+    {
+      "id": "os-0053",
+      "rating": 650,
+      "domanda": "Quale comando Linux cerca una parola dentro i file?",
+      "risposta_corretta": "grep",
+      "spiegazione": "grep stampa le righe che contengono il testo cercato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0053-b",
+          "testo": "find",
+          "perche": "find cerca file per nome o attributi, non dentro il contenuto."
+        },
+        {
+          "optionId": "os-0053-c",
+          "testo": "ls",
+          "perche": "ls elenca i file."
+        },
+        {
+          "optionId": "os-0053-d",
+          "testo": "search",
+          "perche": "search non è un comando standard."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0054",
+      "rating": 650,
+      "domanda": "In Linux, cosa indica un file il cui nome inizia con un punto (es. .bashrc)?",
+      "risposta_corretta": "Un file nascosto",
+      "spiegazione": "ls non lo mostra, a meno di usare ls -a.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0054-b",
+          "testo": "Un file eseguibile",
+          "perche": "L'eseguibilità dipende dai permessi."
+        },
+        {
+          "optionId": "os-0054-c",
+          "testo": "Un file di sistema protetto",
+          "perche": "La protezione dipende dai permessi, non dal nome."
+        },
+        {
+          "optionId": "os-0054-d",
+          "testo": "Un file cancellato",
+          "perche": "I file cancellati non restano con il punto."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0055",
+      "rating": 650,
+      "domanda": "Qual è la cartella radice del file system in Linux?",
+      "risposta_corretta": "/",
+      "spiegazione": "Tutte le cartelle partono da /, anche i dischi aggiuntivi montati.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0055-b",
+          "testo": "C:\\",
+          "perche": "C:\\ è la radice di un disco in Windows."
+        },
+        {
+          "optionId": "os-0055-c",
+          "testo": "/root",
+          "perche": "/root è la cartella home dell'utente root."
+        },
+        {
+          "optionId": "os-0055-d",
+          "testo": "/home",
+          "perche": "/home contiene le cartelle degli utenti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0001",
@@ -315,6 +565,81 @@
       ]
     },
     {
+      "id": "os-0056",
+      "rating": 700,
+      "domanda": "Cosa fa il simbolo > in un comando della shell (es. ls > elenco.txt)?",
+      "risposta_corretta": "Manda l'output del comando in un file, sovrascrivendolo",
+      "spiegazione": ">> invece aggiunge in fondo al file.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0056-b",
+          "testo": "Confronta due numeri",
+          "perche": "Nella shell > è una redirezione."
+        },
+        {
+          "optionId": "os-0056-c",
+          "testo": "Aggiunge in fondo al file",
+          "perche": "Questo lo fa >>."
+        },
+        {
+          "optionId": "os-0056-d",
+          "testo": "Manda l'output a un altro comando",
+          "perche": "Questo lo fa la pipe |."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0057",
+      "rating": 700,
+      "domanda": "Cosa fa il simbolo | (pipe) nella shell?",
+      "risposta_corretta": "Manda l'output di un comando come input del successivo",
+      "spiegazione": "Per esempio ls | grep txt filtra l'elenco dei file.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0057-b",
+          "testo": "Esegue due comandi in parallelo senza collegarli",
+          "perche": "Con & si esegue in background, senza collegare."
+        },
+        {
+          "optionId": "os-0057-c",
+          "testo": "Scrive l'output in un file",
+          "perche": "Questo lo fa >."
+        },
+        {
+          "optionId": "os-0057-d",
+          "testo": "Rappresenta l'OR logico",
+          "perche": "Nella shell l'OR logico è ||."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0058",
+      "rating": 700,
+      "domanda": "Cosa fa il comando Linux kill seguito da un PID?",
+      "risposta_corretta": "Manda un segnale al processo (di default SIGTERM)",
+      "spiegazione": "Di solito chiede al processo di terminare; kill -9 lo termina in modo forzato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0058-b",
+          "testo": "Cancella il file del programma",
+          "perche": "Non tocca i file."
+        },
+        {
+          "optionId": "os-0058-c",
+          "testo": "Spegne il computer",
+          "perche": "Per spegnere si usa shutdown."
+        },
+        {
+          "optionId": "os-0058-d",
+          "testo": "Mostra i processi",
+          "perche": "Per mostrare i processi si usa ps."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0002",
       "rating": 750,
       "domanda": "Che cos'è un processo?",
@@ -361,6 +686,81 @@
           "perche": "La cartella si cambia con cd."
         }
       ]
+    },
+    {
+      "id": "os-0059",
+      "rating": 750,
+      "domanda": "Cosa identifica il PID?",
+      "risposta_corretta": "Un processo",
+      "spiegazione": "Process IDentifier: il numero che il kernel assegna a ogni processo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0059-b",
+          "testo": "Un utente",
+          "perche": "Gli utenti hanno un UID."
+        },
+        {
+          "optionId": "os-0059-c",
+          "testo": "Un file",
+          "perche": "I file sono identificati dal numero di i-node."
+        },
+        {
+          "optionId": "os-0059-d",
+          "testo": "Una porta di rete",
+          "perche": "Le porte sono un concetto delle reti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0060",
+      "rating": 750,
+      "domanda": "Cosa significa chmod 755 file?",
+      "risposta_corretta": "Proprietario rwx, gruppo e altri r-x",
+      "spiegazione": "Ogni cifra è la somma di r = 4, w = 2, x = 1: 7 = rwx e 5 = r-x.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0060-b",
+          "testo": "Tutti rwx",
+          "perche": "Tutti rwx sarebbe 777."
+        },
+        {
+          "optionId": "os-0060-c",
+          "testo": "Proprietario r-x, gli altri rwx",
+          "perche": "La prima cifra è il proprietario."
+        },
+        {
+          "optionId": "os-0060-d",
+          "testo": "Nessun permesso",
+          "perche": "Nessun permesso sarebbe 000."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0061",
+      "rating": 750,
+      "domanda": "Quale processo ha PID 1 nei sistemi Linux?",
+      "risposta_corretta": "init (oggi spesso systemd)",
+      "spiegazione": "È il primo processo creato dal kernel e il progenitore degli altri.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0061-b",
+          "testo": "bash",
+          "perche": "La shell parte molto dopo."
+        },
+        {
+          "optionId": "os-0061-c",
+          "testo": "Il kernel",
+          "perche": "Il kernel non è un processo con PID 1."
+        },
+        {
+          "optionId": "os-0061-d",
+          "testo": "ps",
+          "perche": "ps è un comando qualunque."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0003",
@@ -411,6 +811,81 @@
       ]
     },
     {
+      "id": "os-0062",
+      "rating": 800,
+      "domanda": "Che cosa sono i processi in background nella shell (comando seguito da &)?",
+      "risposta_corretta": "Processi che girano senza occupare il terminale",
+      "spiegazione": "La shell restituisce subito il prompt mentre il comando continua.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0062-b",
+          "testo": "Processi del kernel",
+          "perche": "Sono normali processi utente."
+        },
+        {
+          "optionId": "os-0062-c",
+          "testo": "Processi sospesi",
+          "perche": "Un processo sospeso non gira."
+        },
+        {
+          "optionId": "os-0062-d",
+          "testo": "Processi con priorità massima",
+          "perche": "La priorità non cambia."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0063",
+      "rating": 800,
+      "domanda": "Che cos'è un file system journaling (es. ext4)?",
+      "risposta_corretta": "Un file system che registra le modifiche in un giornale prima di farle",
+      "spiegazione": "Dopo uno spegnimento improvviso si ripristina la coerenza in fretta.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0063-b",
+          "testo": "Un file system che cifra i file",
+          "perche": "Il journaling non cifra."
+        },
+        {
+          "optionId": "os-0063-c",
+          "testo": "Un file system solo per testi",
+          "perche": "Contiene qualsiasi tipo di file."
+        },
+        {
+          "optionId": "os-0063-d",
+          "testo": "Un file system che comprime i file",
+          "perche": "Il journaling non comprime."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0064",
+      "rating": 800,
+      "domanda": "Che cosa fa il bootloader (es. GRUB)?",
+      "risposta_corretta": "Carica il kernel in memoria all'avvio",
+      "spiegazione": "Il firmware avvia il bootloader, che carica e avvia il sistema operativo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0064-b",
+          "testo": "Formatta il disco",
+          "perche": "Non formatta niente."
+        },
+        {
+          "optionId": "os-0064-c",
+          "testo": "Gestisce i processi",
+          "perche": "I processi li gestisce il kernel."
+        },
+        {
+          "optionId": "os-0064-d",
+          "testo": "Aggiorna i driver",
+          "perche": "Non aggiorna i driver."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0004",
       "rating": 850,
       "domanda": "Cosa distingue i thread di uno stesso processo?",
@@ -457,6 +932,81 @@
           "perche": "Spegnere è solo uno dei tanti servizi: una system call in generale chiede un servizio al kernel."
         }
       ]
+    },
+    {
+      "id": "os-0065",
+      "rating": 850,
+      "domanda": "Cosa distingue un processo da un programma?",
+      "risposta_corretta": "Il processo è un programma in esecuzione, con il suo stato",
+      "spiegazione": "Lo stesso programma può dare vita a più processi, ognuno con memoria e registri suoi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0065-b",
+          "testo": "Sono la stessa cosa",
+          "perche": "Il programma è il file; il processo è l'esecuzione."
+        },
+        {
+          "optionId": "os-0065-c",
+          "testo": "Il processo è il file sul disco",
+          "perche": "Il file sul disco è il programma."
+        },
+        {
+          "optionId": "os-0065-d",
+          "testo": "Il programma ha un PID",
+          "perche": "Il PID ce l'ha il processo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0066",
+      "rating": 850,
+      "domanda": "Che cosa contiene il PCB (Process Control Block)?",
+      "risposta_corretta": "Le informazioni del processo: stato, registri, memoria, file aperti",
+      "spiegazione": "Il kernel lo usa per sospendere e riprendere il processo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0066-b",
+          "testo": "Il codice sorgente del programma",
+          "perche": "Il sorgente non serve per eseguire."
+        },
+        {
+          "optionId": "os-0066-c",
+          "testo": "Solo il PID",
+          "perche": "Contiene molto di più del PID."
+        },
+        {
+          "optionId": "os-0066-d",
+          "testo": "La lista degli utenti",
+          "perche": "Gli utenti non stanno nel PCB."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0067",
+      "rating": 850,
+      "domanda": "Cosa distingue la modalità kernel dalla modalità utente della CPU?",
+      "risposta_corretta": "In modalità kernel si possono eseguire istruzioni privilegiate",
+      "spiegazione": "I programmi utente passano al kernel con le chiamate di sistema.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0067-b",
+          "testo": "La modalità kernel è più lenta",
+          "perche": "Non è questione di velocità."
+        },
+        {
+          "optionId": "os-0067-c",
+          "testo": "In modalità utente si accede a tutto l'hardware",
+          "perche": "In modalità utente l'accesso è limitato."
+        },
+        {
+          "optionId": "os-0067-d",
+          "testo": "Sono la stessa cosa",
+          "perche": "La distinzione protegge il sistema."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0005",
@@ -531,6 +1081,81 @@
       ]
     },
     {
+      "id": "os-0068",
+      "rating": 900,
+      "domanda": "Cosa succede al processo figlio subito dopo fork() in Unix?",
+      "risposta_corretta": "È una copia del padre e riparte dallo stesso punto",
+      "spiegazione": "fork() restituisce 0 nel figlio e il PID del figlio nel padre.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0068-b",
+          "testo": "Esegue un programma nuovo",
+          "perche": "Per eseguire un programma nuovo serve exec."
+        },
+        {
+          "optionId": "os-0068-c",
+          "testo": "Condivide le variabili del padre",
+          "perche": "I processi hanno memorie separate, mentre i thread la condividono."
+        },
+        {
+          "optionId": "os-0068-d",
+          "testo": "Parte dall'inizio di main",
+          "perche": "Riparte dall'istruzione dopo fork()."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0069",
+      "rating": 900,
+      "domanda": "Cosa fa la chiamata wait() in Unix?",
+      "risposta_corretta": "Fa aspettare al padre la fine di un figlio",
+      "spiegazione": "Raccoglie anche lo stato di uscita del figlio, che così non resta zombie.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0069-b",
+          "testo": "Mette in pausa il processo per un tempo fisso",
+          "perche": "Una pausa a tempo la fa sleep."
+        },
+        {
+          "optionId": "os-0069-c",
+          "testo": "Termina il figlio",
+          "perche": "Per terminarlo si manda un segnale con kill."
+        },
+        {
+          "optionId": "os-0069-d",
+          "testo": "Crea un nuovo processo",
+          "perche": "Per creare un processo si usa fork."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0070",
+      "rating": 900,
+      "domanda": "Cos'è un processo orfano in Unix?",
+      "risposta_corretta": "Un processo il cui padre è terminato",
+      "spiegazione": "Viene adottato da init (o systemd), che poi ne raccoglie lo stato.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0070-b",
+          "testo": "Un processo terminato ma non raccolto",
+          "perche": "Questo è un processo zombie."
+        },
+        {
+          "optionId": "os-0070-c",
+          "testo": "Un processo senza memoria",
+          "perche": "Un orfano ha la sua memoria."
+        },
+        {
+          "optionId": "os-0070-d",
+          "testo": "Un processo bloccato in I/O",
+          "perche": "Questo è lo stato bloccato."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0006",
       "rating": 950,
       "domanda": "Su cosa si basa lo scheduling Round Robin?",
@@ -577,6 +1202,81 @@
           "perche": "Zombie è uno stato dei processi, non un virus."
         }
       ]
+    },
+    {
+      "id": "os-0071",
+      "rating": 950,
+      "domanda": "Qual è lo svantaggio principale dello scheduling FCFS?",
+      "risposta_corretta": "L'effetto convoglio: un processo lungo fa aspettare quelli brevi",
+      "spiegazione": "I processi brevi arrivati dopo restano in coda dietro a quello lungo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0071-b",
+          "testo": "Richiede di conoscere la durata dei processi",
+          "perche": "Questo è il problema di SJF."
+        },
+        {
+          "optionId": "os-0071-c",
+          "testo": "Usa troppi cambi di contesto",
+          "perche": "Con un quanto piccolo questo succede nel Round Robin."
+        },
+        {
+          "optionId": "os-0071-d",
+          "testo": "Non termina mai i processi",
+          "perche": "Ogni processo prima o poi viene servito."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0072",
+      "rating": 950,
+      "domanda": "Cosa succede nel Round Robin se il quanto di tempo è molto grande?",
+      "risposta_corretta": "Si comporta come FCFS",
+      "spiegazione": "Ogni processo finisce prima che il quanto scada, quindi si servono in ordine di arrivo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0072-b",
+          "testo": "Si comporta come SJF",
+          "perche": "Non sceglie in base alla durata."
+        },
+        {
+          "optionId": "os-0072-c",
+          "testo": "Aumentano i cambi di contesto",
+          "perche": "I cambi di contesto aumentano con un quanto piccolo."
+        },
+        {
+          "optionId": "os-0072-d",
+          "testo": "I processi non finiscono mai",
+          "perche": "Finiscono, solo con meno alternanza."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0073",
+      "rating": 950,
+      "domanda": "Che cos'è il tempo di turnaround di un processo?",
+      "risposta_corretta": "Il tempo dall'arrivo al completamento",
+      "spiegazione": "Comprende attesa, esecuzione e I/O.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0073-b",
+          "testo": "Il tempo passato in coda ready",
+          "perche": "Questo è il tempo di attesa."
+        },
+        {
+          "optionId": "os-0073-c",
+          "testo": "Il tempo fino alla prima risposta",
+          "perche": "Questo è il tempo di risposta."
+        },
+        {
+          "optionId": "os-0073-d",
+          "testo": "Il tempo di CPU usato",
+          "perche": "Questo è il tempo di esecuzione (burst)."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0007",
@@ -651,6 +1351,81 @@
       ]
     },
     {
+      "id": "os-0074",
+      "rating": 1000,
+      "domanda": "Quali segmenti ha tipicamente lo spazio di indirizzi di un processo?",
+      "risposta_corretta": "Codice, dati, heap e stack",
+      "spiegazione": "L'heap cresce con le allocazioni dinamiche, lo stack con le chiamate di funzione.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0074-b",
+          "testo": "Solo codice e stack",
+          "perche": "Mancano dati e heap."
+        },
+        {
+          "optionId": "os-0074-c",
+          "testo": "Kernel, utente e disco",
+          "perche": "Il disco non fa parte dello spazio di indirizzi."
+        },
+        {
+          "optionId": "os-0074-d",
+          "testo": "Registri e cache",
+          "perche": "Registri e cache sono hardware, non segmenti."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0075",
+      "rating": 1000,
+      "domanda": "Che differenza c'è tra preemptive e non preemptive nello scheduling?",
+      "risposta_corretta": "Nel preemptive il sistema può togliere la CPU a un processo in esecuzione",
+      "spiegazione": "Nel non preemptive il processo la tiene finché non si blocca o termina.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0075-b",
+          "testo": "Il preemptive non usa priorità",
+          "perche": "Entrambi possono usare priorità."
+        },
+        {
+          "optionId": "os-0075-c",
+          "testo": "Il non preemptive usa il quanto di tempo",
+          "perche": "Il quanto di tempo serve proprio a togliere la CPU."
+        },
+        {
+          "optionId": "os-0075-d",
+          "testo": "Non c'è differenza",
+          "perche": "È la differenza principale tra le politiche."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0076",
+      "rating": 1000,
+      "domanda": "Cosa contiene una tabella delle pagine?",
+      "risposta_corretta": "La corrispondenza tra pagine logiche e frame fisici",
+      "spiegazione": "Ogni voce dice in quale frame della RAM si trova la pagina (o se non è in memoria).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0076-b",
+          "testo": "L'elenco dei processi",
+          "perche": "Questa è la tabella dei processi."
+        },
+        {
+          "optionId": "os-0076-c",
+          "testo": "I file aperti",
+          "perche": "I file aperti stanno nella tabella dei file."
+        },
+        {
+          "optionId": "os-0076-d",
+          "testo": "I settori del disco",
+          "perche": "I settori li gestisce il file system."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0008",
       "rating": 1050,
       "domanda": "Che cos'è la memoria virtuale?",
@@ -697,6 +1472,56 @@
           "perche": "La paginazione non comprime i dati."
         }
       ]
+    },
+    {
+      "id": "os-0077",
+      "rating": 1050,
+      "domanda": "Con pagine da 4 KB, in quale pagina cade l'indirizzo logico 8200?",
+      "risposta_corretta": "Pagina 2 (offset 8)",
+      "spiegazione": "8200 / 4096 = 2 con resto 8: le pagine si contano da 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0077-b",
+          "testo": "Pagina 8",
+          "perche": "8 è l'offset dentro la pagina."
+        },
+        {
+          "optionId": "os-0077-c",
+          "testo": "Pagina 3",
+          "perche": "Le pagine si numerano da 0."
+        },
+        {
+          "optionId": "os-0077-d",
+          "testo": "Pagina 1",
+          "perche": "La pagina 1 arriva fino a 8191."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0078",
+      "rating": 1050,
+      "domanda": "Cos'è la frammentazione interna?",
+      "risposta_corretta": "Spazio sprecato dentro un blocco assegnato più grande del necessario",
+      "spiegazione": "Succede con la paginazione: l'ultima pagina di un processo è spesso piena solo in parte.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0078-b",
+          "testo": "Spazio libero sparso in pezzi troppo piccoli",
+          "perche": "Questa è la frammentazione esterna."
+        },
+        {
+          "optionId": "os-0078-c",
+          "testo": "Un file diviso su più settori",
+          "perche": "Questa è la frammentazione dei file su disco."
+        },
+        {
+          "optionId": "os-0078-d",
+          "testo": "Un processo diviso in thread",
+          "perche": "Non c'entra con i thread."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0009",
@@ -747,6 +1572,56 @@
       ]
     },
     {
+      "id": "os-0079",
+      "rating": 1100,
+      "domanda": "Cosa fa la sostituzione delle pagine LRU?",
+      "risposta_corretta": "Toglie la pagina usata meno di recente",
+      "spiegazione": "Usa il passato recente per indovinare il futuro e si avvicina all'algoritmo ottimo.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0079-b",
+          "testo": "Toglie la pagina caricata per prima",
+          "perche": "Questo è FIFO."
+        },
+        {
+          "optionId": "os-0079-c",
+          "testo": "Toglie la pagina che servirà più tardi",
+          "perche": "Questo è OPT, l'algoritmo ottimo teorico."
+        },
+        {
+          "optionId": "os-0079-d",
+          "testo": "Toglie una pagina a caso",
+          "perche": "Questa è la sostituzione casuale."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0080",
+      "rating": 1100,
+      "domanda": "Cos'è una race condition?",
+      "risposta_corretta": "Un risultato che dipende dall'ordine in cui i thread accedono a dati condivisi",
+      "spiegazione": "Si evita proteggendo le sezioni critiche con mutex o semafori.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0080-b",
+          "testo": "Una gara tra processi per la CPU",
+          "perche": "Contendersi la CPU è normale: lo gestisce lo scheduler."
+        },
+        {
+          "optionId": "os-0080-c",
+          "testo": "Un deadlock",
+          "perche": "Nel deadlock i processi si bloccano; qui il risultato è sbagliato."
+        },
+        {
+          "optionId": "os-0080-d",
+          "testo": "Un processo troppo veloce",
+          "perche": "Non dipende dalla velocità del singolo processo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0010",
       "rating": 1150,
       "domanda": "Che cos'è una sezione critica?",
@@ -793,6 +1668,56 @@
           "perche": "Tanti page fault portano al thrashing."
         }
       ]
+    },
+    {
+      "id": "os-0081",
+      "rating": 1150,
+      "domanda": "Cosa fa l'operazione signal (V) su un semaforo?",
+      "risposta_corretta": "Lo incrementa e risveglia un processo in attesa, se c'è",
+      "spiegazione": "È l'operazione opposta di wait (P).",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0081-b",
+          "testo": "Lo decrementa",
+          "perche": "Decrementare è il compito di wait (P)."
+        },
+        {
+          "optionId": "os-0081-c",
+          "testo": "Blocca il processo",
+          "perche": "Bloccare il processo è il compito di wait."
+        },
+        {
+          "optionId": "os-0081-d",
+          "testo": "Manda un segnale Unix",
+          "perche": "Non c'entra con i segnali come SIGINT."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0082",
+      "rating": 1150,
+      "domanda": "Quale requisito deve rispettare una soluzione al problema della sezione critica, oltre alla mutua esclusione?",
+      "risposta_corretta": "Progresso e attesa limitata",
+      "spiegazione": "Chi vuole entrare non deve aspettare per sempre, e la decisione non deve dipendere da chi è fuori.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0082-b",
+          "testo": "Velocità massima",
+          "perche": "La velocità non è un requisito."
+        },
+        {
+          "optionId": "os-0082-c",
+          "testo": "Un solo processo nel sistema",
+          "perche": "Il problema riguarda proprio più processi."
+        },
+        {
+          "optionId": "os-0082-d",
+          "testo": "Nessun uso di variabili condivise",
+          "perche": "Le variabili condivise sono il motivo del problema."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0011",
@@ -843,6 +1768,56 @@
       ]
     },
     {
+      "id": "os-0083",
+      "rating": 1200,
+      "domanda": "Cosa descrive il problema dei filosofi a cena?",
+      "risposta_corretta": "Il rischio di deadlock e starvation con risorse condivise",
+      "spiegazione": "Se ognuno prende la forchetta di sinistra e aspetta quella di destra, nessuno mangia.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0083-b",
+          "testo": "Lo scheduling Round Robin",
+          "perche": "Non riguarda la scelta del processo da eseguire."
+        },
+        {
+          "optionId": "os-0083-c",
+          "testo": "La paginazione",
+          "perche": "Non c'entra con la memoria."
+        },
+        {
+          "optionId": "os-0083-d",
+          "testo": "Il problema produttore-consumatore",
+          "perche": "Quello riguarda un buffer condiviso."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0084",
+      "rating": 1200,
+      "domanda": "Come si può evitare il deadlock negando l'attesa circolare?",
+      "risposta_corretta": "Imponendo un ordine fisso nell'acquisizione delle risorse",
+      "spiegazione": "Se tutti chiedono le risorse in ordine crescente, nessun ciclo di attese può formarsi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0084-b",
+          "testo": "Usando un quanto di tempo più breve",
+          "perche": "Il quanto non c'entra con le risorse."
+        },
+        {
+          "optionId": "os-0084-c",
+          "testo": "Aggiungendo memoria",
+          "perche": "Il problema non è la quantità di memoria."
+        },
+        {
+          "optionId": "os-0084-d",
+          "testo": "Lasciando che ogni processo prenda le risorse come vuole",
+          "perche": "Così l'attesa circolare resta possibile."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0012",
       "rating": 1250,
       "domanda": "Quale operazione su un semaforo lo decrementa e può bloccare il processo?",
@@ -891,6 +1866,56 @@
       ]
     },
     {
+      "id": "os-0085",
+      "rating": 1250,
+      "domanda": "Nel problema produttore-consumatore con buffer di N posti, a cosa servono i due semafori pieni e vuoti?",
+      "risposta_corretta": "A contare i posti occupati e i posti liberi",
+      "spiegazione": "Il produttore aspetta su vuoti, il consumatore su pieni; un mutex protegge il buffer.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0085-b",
+          "testo": "A contare produttori e consumatori",
+          "perche": "Contano i posti, non i processi."
+        },
+        {
+          "optionId": "os-0085-c",
+          "testo": "A garantire la mutua esclusione",
+          "perche": "La mutua esclusione la dà il terzo semaforo (mutex)."
+        },
+        {
+          "optionId": "os-0085-d",
+          "testo": "Non servono: basta un mutex",
+          "perche": "Senza contatori il produttore riempirebbe un buffer già pieno."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0086",
+      "rating": 1250,
+      "domanda": "Che cos'è un monitor (nella sincronizzazione)?",
+      "risposta_corretta": "Un costrutto con dati e procedure eseguite in mutua esclusione",
+      "spiegazione": "Le variabili condizione permettono di aspettare dentro il monitor.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0086-b",
+          "testo": "Lo schermo del computer",
+          "perche": "Qui monitor è un costrutto di sincronizzazione."
+        },
+        {
+          "optionId": "os-0086-c",
+          "testo": "Un programma che mostra l'uso della CPU",
+          "perche": "Questo è un monitor di sistema."
+        },
+        {
+          "optionId": "os-0086-d",
+          "testo": "Un tipo di semaforo binario",
+          "perche": "È un costrutto di livello più alto."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0041",
       "rating": 1300,
       "domanda": "Cos'è la frammentazione esterna della memoria?",
@@ -913,6 +1938,56 @@
           "perche": "La frammentazione non perde dati, spreca spazio."
         }
       ]
+    },
+    {
+      "id": "os-0087",
+      "rating": 1300,
+      "domanda": "Che cos'è il working set di un processo?",
+      "risposta_corretta": "L'insieme delle pagine usate di recente",
+      "spiegazione": "Se la memoria non basta per i working set di tutti i processi, inizia il thrashing.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0087-b",
+          "testo": "Tutte le pagine del processo",
+          "perche": "Sono solo quelle usate nell'ultimo intervallo."
+        },
+        {
+          "optionId": "os-0087-c",
+          "testo": "Le pagine su disco",
+          "perche": "Sono quelle che servono in memoria."
+        },
+        {
+          "optionId": "os-0087-d",
+          "testo": "L'insieme dei thread",
+          "perche": "Riguarda le pagine, non i thread."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0088",
+      "rating": 1300,
+      "domanda": "Quale algoritmo di scheduling del disco serve le richieste muovendo la testina come un ascensore?",
+      "risposta_corretta": "SCAN",
+      "spiegazione": "La testina va in una direzione servendo le richieste, poi torna indietro.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0088-b",
+          "testo": "FCFS",
+          "perche": "FCFS serve le richieste in ordine di arrivo."
+        },
+        {
+          "optionId": "os-0088-c",
+          "testo": "SSTF",
+          "perche": "SSTF sceglie la richiesta più vicina, e può causare starvation."
+        },
+        {
+          "optionId": "os-0088-d",
+          "testo": "Round Robin",
+          "perche": "Round Robin è uno scheduling della CPU."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0013",
@@ -963,6 +2038,56 @@
       ]
     },
     {
+      "id": "os-0089",
+      "rating": 1350,
+      "domanda": "Che cos'è il copy-on-write dopo una fork()?",
+      "risposta_corretta": "Padre e figlio condividono le pagine finché uno dei due non le modifica",
+      "spiegazione": "Si copia una pagina solo quando qualcuno ci scrive: fork diventa molto più veloce.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0089-b",
+          "testo": "La copia di tutta la memoria subito",
+          "perche": "È proprio quello che il copy-on-write evita."
+        },
+        {
+          "optionId": "os-0089-c",
+          "testo": "Una copia di backup su disco",
+          "perche": "Non c'entra con i backup."
+        },
+        {
+          "optionId": "os-0089-d",
+          "testo": "La scrittura in sola lettura",
+          "perche": "Le pagine sono in sola lettura solo fino alla prima scrittura."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0090",
+      "rating": 1350,
+      "domanda": "Cosa succede nella paginazione a più livelli?",
+      "risposta_corretta": "La tabella delle pagine è divisa in più tabelle più piccole",
+      "spiegazione": "Si allocano solo le parti di tabella che servono, risparmiando memoria.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0090-b",
+          "testo": "Ogni pagina ha più dimensioni",
+          "perche": "Le pagine hanno sempre la stessa dimensione."
+        },
+        {
+          "optionId": "os-0090-c",
+          "testo": "Ci sono più TLB",
+          "perche": "Il numero di TLB non c'entra."
+        },
+        {
+          "optionId": "os-0090-d",
+          "testo": "La memoria è divisa in segmenti",
+          "perche": "Questa è la segmentazione."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0043",
       "rating": 1400,
       "domanda": "Con indirizzi logici a 32 bit e pagine da 4 KB, quanti bit formano l'offset nella pagina?",
@@ -985,6 +2110,56 @@
           "perche": "32 sono i bit di tutto l'indirizzo."
         }
       ]
+    },
+    {
+      "id": "os-0091",
+      "rating": 1400,
+      "domanda": "Con una TLB con hit rate del 90%, accesso alla TLB 1 ns e alla memoria 100 ns, qual è il tempo effettivo di accesso (tabella a un livello)?",
+      "risposta_corretta": "111 ns",
+      "spiegazione": "0,9 · (1 + 100) + 0,1 · (1 + 100 + 100) = 90,9 + 20,1 = 111 ns.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0091-b",
+          "testo": "101 ns",
+          "perche": "Con un miss serve un accesso in più alla tabella."
+        },
+        {
+          "optionId": "os-0091-c",
+          "testo": "200 ns",
+          "perche": "Senza TLB servirebbero sempre due accessi."
+        },
+        {
+          "optionId": "os-0091-d",
+          "testo": "91 ns",
+          "perche": "Bisogna sempre leggere anche il dato."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0092",
+      "rating": 1400,
+      "domanda": "Cos'è uno spinlock?",
+      "risposta_corretta": "Un lock in cui il thread aspetta ciclando attivamente",
+      "spiegazione": "Conviene solo per attese molto brevi, soprattutto su più processori.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0092-b",
+          "testo": "Un lock che addormenta il thread",
+          "perche": "Questo è un lock bloccante."
+        },
+        {
+          "optionId": "os-0092-c",
+          "testo": "Un disco che gira",
+          "perche": "Non c'entra con i dischi."
+        },
+        {
+          "optionId": "os-0092-d",
+          "testo": "Un deadlock",
+          "perche": "È una tecnica di lock, non un blocco."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0014",
@@ -1011,6 +2186,56 @@
       ]
     },
     {
+      "id": "os-0093",
+      "rating": 1450,
+      "domanda": "Quale politica di scheduling usa più code con priorità diverse e sposta i processi tra le code?",
+      "risposta_corretta": "Multilevel feedback queue",
+      "spiegazione": "I processi che usano molta CPU scendono di priorità, quelli interattivi restano in alto.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0093-b",
+          "testo": "FCFS",
+          "perche": "FCFS ha una sola coda."
+        },
+        {
+          "optionId": "os-0093-c",
+          "testo": "SJF",
+          "perche": "SJF ordina per durata."
+        },
+        {
+          "optionId": "os-0093-d",
+          "testo": "Round Robin semplice",
+          "perche": "Il Round Robin usa una sola coda."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0094",
+      "rating": 1450,
+      "domanda": "Cos'è un context switch tra thread dello stesso processo rispetto a uno tra processi?",
+      "risposta_corretta": "Più leggero: lo spazio di indirizzi non cambia",
+      "spiegazione": "Non si cambia tabella delle pagine e la TLB resta valida.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0094-b",
+          "testo": "Più pesante",
+          "perche": "Tra processi c'è più stato da cambiare."
+        },
+        {
+          "optionId": "os-0094-c",
+          "testo": "Uguale",
+          "perche": "Tra processi bisogna cambiare anche la memoria."
+        },
+        {
+          "optionId": "os-0094-d",
+          "testo": "Non esiste",
+          "perche": "Anche i thread si alternano sulla CPU."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0044",
       "rating": 1500,
       "domanda": "Cos'è l'inversione di priorità?",
@@ -1033,6 +2258,56 @@
           "perche": "Non è un deadlock: la risorsa prima o poi si libera, ma senza rimedi (es. ereditarietà della priorità) il ritardo può essere molto lungo."
         }
       ]
+    },
+    {
+      "id": "os-0095",
+      "rating": 1500,
+      "domanda": "In un file system Unix, cosa succede creando un hard link a un file?",
+      "risposta_corretta": "Un nuovo nome punta allo stesso i-node",
+      "spiegazione": "Il file viene cancellato solo quando il numero di link scende a 0.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0095-b",
+          "testo": "Si crea una copia del file",
+          "perche": "I dati non si copiano."
+        },
+        {
+          "optionId": "os-0095-c",
+          "testo": "Si crea un file che contiene il percorso",
+          "perche": "Questo è un link simbolico."
+        },
+        {
+          "optionId": "os-0095-d",
+          "testo": "Si sposta il file",
+          "perche": "Il file resta dov'è."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0096",
+      "rating": 1500,
+      "domanda": "Cosa fa la chiamata mmap?",
+      "risposta_corretta": "Mappa un file o una zona di memoria nello spazio di indirizzi del processo",
+      "spiegazione": "Il file si legge e si scrive come se fosse memoria; le pagine si caricano quando servono.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0096-b",
+          "testo": "Crea un nuovo processo",
+          "perche": "Per creare un processo si usa fork."
+        },
+        {
+          "optionId": "os-0096-c",
+          "testo": "Mostra la mappa della memoria",
+          "perche": "Non mostra niente."
+        },
+        {
+          "optionId": "os-0096-d",
+          "testo": "Libera la memoria",
+          "perche": "Per liberarla si usa munmap."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     },
     {
       "id": "os-0015",
@@ -1059,6 +2334,31 @@
       ]
     },
     {
+      "id": "os-0097",
+      "rating": 1550,
+      "domanda": "Cos'è la condizione di Coffman di \"possesso e attesa\" (hold and wait)?",
+      "risposta_corretta": "Un processo tiene alcune risorse mentre ne aspetta altre",
+      "spiegazione": "Si nega chiedendo tutte le risorse insieme, prima di cominciare.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0097-b",
+          "testo": "Un processo aspetta la CPU",
+          "perche": "Riguarda le risorse, non la CPU."
+        },
+        {
+          "optionId": "os-0097-c",
+          "testo": "Le risorse si possono togliere",
+          "perche": "Questo nega un'altra condizione (nessuna prelazione)."
+        },
+        {
+          "optionId": "os-0097-d",
+          "testo": "I processi formano un ciclo",
+          "perche": "Questa è l'attesa circolare."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
       "id": "os-0045",
       "rating": 1600,
       "domanda": "Cos'è un i-node nei file system Unix?",
@@ -1081,6 +2381,81 @@
           "perche": "L'i-node è una struttura dati su disco, non un processo."
         }
       ]
+    },
+    {
+      "id": "os-0098",
+      "rating": 1600,
+      "domanda": "Cosa fa lo scheduler CFS (Completely Fair Scheduler) di Linux?",
+      "risposta_corretta": "Sceglie il processo con il minor tempo virtuale di esecuzione",
+      "spiegazione": "Tiene i processi in un albero rosso-nero ordinato per vruntime.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0098-b",
+          "testo": "Usa code FIFO fisse",
+          "perche": "Non usa code FIFO."
+        },
+        {
+          "optionId": "os-0098-c",
+          "testo": "Sceglie sempre il processo più breve",
+          "perche": "Non conosce la durata dei processi."
+        },
+        {
+          "optionId": "os-0098-d",
+          "testo": "Dà la CPU sempre allo stesso processo",
+          "perche": "Cerca proprio di essere equo."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0099",
+      "rating": 1650,
+      "domanda": "Qual è il vantaggio di un microkernel rispetto a un kernel monolitico?",
+      "risposta_corretta": "Servizi fuori dal kernel: più robustezza e isolamento",
+      "spiegazione": "Driver e file system girano come processi utente: se si guastano, il kernel resta in piedi.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0099-b",
+          "testo": "È sempre più veloce",
+          "perche": "Di solito è più lento, per i messaggi tra processi."
+        },
+        {
+          "optionId": "os-0099-c",
+          "testo": "Ha più codice nel kernel",
+          "perche": "Il kernel è più piccolo."
+        },
+        {
+          "optionId": "os-0099-d",
+          "testo": "Non usa le system call",
+          "perche": "Il kernel si chiama comunque."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
+    },
+    {
+      "id": "os-0100",
+      "rating": 1700,
+      "domanda": "Cosa garantisce un'istruzione atomica compare-and-swap?",
+      "risposta_corretta": "Confronta e scambia un valore in memoria senza interruzioni",
+      "spiegazione": "Scrive il nuovo valore solo se quello vecchio è ancora quello atteso: base dei lock e delle strutture lock-free.",
+      "risposte_sbagliate": [
+        {
+          "optionId": "os-0100-b",
+          "testo": "Scambia due registri della CPU",
+          "perche": "Lavora su una cella di memoria."
+        },
+        {
+          "optionId": "os-0100-c",
+          "testo": "Disattiva le interruzioni per tutto il programma",
+          "perche": "È una sola istruzione indivisibile."
+        },
+        {
+          "optionId": "os-0100-d",
+          "testo": "Ordina un array",
+          "perche": "Non ordina niente."
+        }
+      ],
+      "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
     }
   ]
 }

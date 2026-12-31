@@ -13,6 +13,10 @@ sbagliato, **perché la sua scelta è sbagliata**. Rispondere giusto per caso di
 - `sistemi-operativi.json`: **bozza** (45 domande), controllata da Nitti il 27 dic (correzioni applicate).
 - `calcolatori-elettronici.json`: **bozza** (45 domande), controllata da Nitti il 27 dic.
 - Proposta approvata (Pucci 27 dic): le altre materie si preparano una alla volta, ognuna va controllata.
+- **31 dic 2026 — banca portata a 100 domande per materia (decisione di Pucci):** 55 domande nuove per materia
+  (da `…-0046` a `…-0100`, 440 in tutto), con spiegazione e perché, preparate con Claude e aggiunte con
+  `scripts/add-questions.py`. **Da controllare:** ogni voce nuova ha `"nota": "aggiunta il 31 dic 2026 con Claude:
+  da controllare"`; dopo il controllo di chi ha la materia si toglie la nota (il backend la ignora).
 
 ## Formato (una voce per domanda, ordinate per difficoltà)
 ```json
