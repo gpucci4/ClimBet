@@ -1328,23 +1328,23 @@
     {
       "id": "an-0073",
       "rating": 1000,
-      "domanda": "Qual è la derivata di eˣ²?",
-      "risposta_corretta": "2x·eˣ²",
-      "spiegazione": "Regola della catena: eˣ² per la derivata dell'esponente x², cioè 2x.",
+      "domanda": "Qual è la derivata di e^(x²)?",
+      "risposta_corretta": "2x·e^(x²)",
+      "spiegazione": "Regola della catena: e^(x²) per la derivata dell'esponente x², cioè 2x.",
       "risposte_sbagliate": [
         {
           "optionId": "an-0073-b",
-          "testo": "eˣ²",
+          "testo": "e^(x²)",
           "perche": "Manca la derivata dell'esponente, 2x."
         },
         {
           "optionId": "an-0073-c",
-          "testo": "x²·eˣ²⁻¹",
+          "testo": "x²·e^(x² − 1)",
           "perche": "La regola delle potenze non vale per l'esponenziale."
         },
         {
           "optionId": "an-0073-d",
-          "testo": "2·eˣ²",
+          "testo": "2·e^(x²)",
           "perche": "La derivata di x² è 2x, non 2."
         }
       ],
@@ -1709,12 +1709,12 @@
         {
           "optionId": "an-0082-c",
           "testo": "0",
-          "perche": "Hai invertito gli estremi o perso il segno."
+          "perche": "Hai calcolato solo il limite all'infinito (0): va tolto il valore in 0, cioè −1."
         },
         {
           "optionId": "an-0082-d",
           "testo": "e",
-          "perche": "Il valore viene da e⁰ = 1."
+          "perche": "e non compare nel risultato: la primitiva in 0 vale −e⁰ = −1."
         }
       ],
       "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"

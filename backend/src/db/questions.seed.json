@@ -433,12 +433,12 @@
       { "optionId": "an-0072-b", "text": "ln(1 + x²) + c", "errorType": "integra_come_logaritmo" },
       { "optionId": "an-0072-c", "text": "x + x³/3 + c", "errorType": "integra_il_denominatore" },
       { "optionId": "an-0072-d", "text": "arcsin(x) + c", "errorType": "confonde_arcoseno" } ] },
-  { "_id": "an-0073", "category": "Analisi matematica", "rating": 1000, "text": "Qual è la derivata di eˣ²?",
-    "correct": { "optionId": "an-0073-a", "text": "2x·eˣ²" },
+  { "_id": "an-0073", "category": "Analisi matematica", "rating": 1000, "text": "Qual è la derivata di e^(x²)?",
+    "correct": { "optionId": "an-0073-a", "text": "2x·e^(x²)" },
     "distractors": [
-      { "optionId": "an-0073-b", "text": "eˣ²", "errorType": "dimentica_derivata_interna" },
-      { "optionId": "an-0073-c", "text": "x²·eˣ²⁻¹", "errorType": "regola_potenze_su_esponenziale" },
-      { "optionId": "an-0073-d", "text": "2·eˣ²", "errorType": "deriva_male_interna" } ] },
+      { "optionId": "an-0073-b", "text": "e^(x²)", "errorType": "dimentica_derivata_interna" },
+      { "optionId": "an-0073-c", "text": "x²·e^(x² − 1)", "errorType": "regola_potenze_su_esponenziale" },
+      { "optionId": "an-0073-d", "text": "2·e^(x²)", "errorType": "deriva_male_interna" } ] },
   { "_id": "an-0074", "category": "Analisi matematica", "rating": 1000, "text": "Il limite di (1 + 2/n)ⁿ per n → ∞ vale:",
     "correct": { "optionId": "an-0074-a", "text": "e²" },
     "distractors": [
@@ -2311,7 +2311,7 @@
       { "optionId": "asd-0083-c", "text": "Un array con tutti gli elementi diversi", "errorType": "valore_inventato" },
       { "optionId": "asd-0083-d", "text": "Un array di due elementi", "errorType": "valore_inventato" } ] },
   { "_id": "asd-0084", "category": "Algoritmi e strutture dati", "rating": 1250, "text": "Quale problema risolve la programmazione dinamica nel calcolo di Fibonacci ricorsivo?",
-    "correct": { "optionId": "asd-0084-a", "text": "Ricalcola gli stessi valori molte volte" },
+    "correct": { "optionId": "asd-0084-a", "text": "Il ricalcolo degli stessi valori molte volte" },
     "distractors": [
       { "optionId": "asd-0084-b", "text": "Usa troppa memoria", "errorType": "inverte_problema" },
       { "optionId": "asd-0084-c", "text": "Dà risultati sbagliati", "errorType": "crede_errato" },
@@ -3919,7 +3919,7 @@
   { "_id": "os-0050", "category": "Sistemi operativi", "rating": 600, "text": "Quale comando Linux esegue un altro comando con i privilegi di amministratore?",
     "correct": { "optionId": "os-0050-a", "text": "sudo" },
     "distractors": [
-      { "optionId": "os-0050-b", "text": "su -c", "errorType": "confonde_su" },
+      { "optionId": "os-0050-b", "text": "runas", "errorType": "confonde_windows" },
       { "optionId": "os-0050-c", "text": "admin", "errorType": "valore_inventato" },
       { "optionId": "os-0050-d", "text": "chmod", "errorType": "confonde_chmod" } ] },
   { "_id": "os-0051", "category": "Sistemi operativi", "rating": 600, "text": "Cosa rappresenta il simbolo ~ nella shell di Linux?",
@@ -4509,12 +4509,12 @@
       { "optionId": "arch-0047-b", "text": "Il monitor", "errorType": "confonde_output" },
       { "optionId": "arch-0047-c", "text": "La stampante", "errorType": "confonde_output" },
       { "optionId": "arch-0047-d", "text": "Le casse audio", "errorType": "confonde_output" } ] },
-  { "_id": "arch-0048", "category": "Calcolatori elettronici", "rating": 550, "text": "Quale porta logica dà 1 solo se tutti gli ingressi valgono 1?",
-    "correct": { "optionId": "arch-0048-a", "text": "AND" },
+  { "_id": "arch-0048", "category": "Calcolatori elettronici", "rating": 550, "text": "Quale porta logica a due ingressi dà 1 solo se i due ingressi sono diversi?",
+    "correct": { "optionId": "arch-0048-a", "text": "XOR" },
     "distractors": [
       { "optionId": "arch-0048-b", "text": "OR", "errorType": "confonde_or" },
-      { "optionId": "arch-0048-c", "text": "XOR", "errorType": "confonde_xor" },
-      { "optionId": "arch-0048-d", "text": "NOT", "errorType": "confonde_not" } ] },
+      { "optionId": "arch-0048-c", "text": "AND", "errorType": "confonde_and" },
+      { "optionId": "arch-0048-d", "text": "XNOR", "errorType": "confonde_xnor" } ] },
   { "_id": "arch-0049", "category": "Calcolatori elettronici", "rating": 550, "text": "Quanti byte ci sono in un kilobyte (nel senso binario, KiB)?",
     "correct": { "optionId": "arch-0049-a", "text": "1024" },
     "distractors": [
@@ -4809,7 +4809,7 @@
       { "optionId": "arch-0097-b", "text": "Perché la cache si svuota", "errorType": "confonde_cache" },
       { "optionId": "arch-0097-c", "text": "Perché il programma termina", "errorType": "valore_inventato" },
       { "optionId": "arch-0097-d", "text": "Non costa niente", "errorType": "valore_inventato" } ] },
-  { "_id": "arch-0098", "category": "Calcolatori elettronici", "rating": 1650, "text": "Cos'è il bias dell'esponente in IEEE 754 a singola precisione?",
+  { "_id": "arch-0098", "category": "Calcolatori elettronici", "rating": 1650, "text": "Quanto vale il bias dell'esponente in IEEE 754 a singola precisione?",
     "correct": { "optionId": "arch-0098-a", "text": "127" },
     "distractors": [
       { "optionId": "arch-0098-b", "text": "128", "errorType": "sbaglia_di_uno" },

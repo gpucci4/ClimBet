@@ -943,12 +943,12 @@
         {
           "optionId": "fis-0064-b",
           "testo": "1 × 10³ Pa",
-          "perche": "Manca il fattore g ≈ 10."
+          "perche": "Hai usato solo la densità (1000): vanno moltiplicati anche g ≈ 10 e h = 10 m."
         },
         {
           "optionId": "fis-0064-c",
           "testo": "10 Pa",
-          "perche": "La densità dell'acqua è 1000 kg/m³."
+          "perche": "È diecimila volte troppo poco: ρ·g·h ≈ 1000 · 10 · 10."
         },
         {
           "optionId": "fis-0064-d",

@@ -151,24 +151,24 @@
     {
       "id": "arch-0048",
       "rating": 550,
-      "domanda": "Quale porta logica dà 1 solo se tutti gli ingressi valgono 1?",
-      "risposta_corretta": "AND",
-      "spiegazione": "L'AND è vero solo quando tutti gli ingressi sono veri.",
+      "domanda": "Quale porta logica a due ingressi dà 1 solo se i due ingressi sono diversi?",
+      "risposta_corretta": "XOR",
+      "spiegazione": "Lo XOR (OR esclusivo) dà 1 quando un ingresso vale 1 e l'altro 0.",
       "risposte_sbagliate": [
         {
           "optionId": "arch-0048-b",
           "testo": "OR",
-          "perche": "L'OR dà 1 se almeno un ingresso vale 1."
+          "perche": "L'OR dà 1 anche quando tutti e due gli ingressi valgono 1."
         },
         {
           "optionId": "arch-0048-c",
-          "testo": "XOR",
-          "perche": "L'XOR dà 1 se gli ingressi sono diversi."
+          "testo": "AND",
+          "perche": "L'AND dà 1 solo se tutti e due gli ingressi valgono 1."
         },
         {
           "optionId": "arch-0048-d",
-          "testo": "NOT",
-          "perche": "Il NOT ha un solo ingresso e lo inverte."
+          "testo": "XNOR",
+          "perche": "Lo XNOR fa il contrario: dà 1 se gli ingressi sono uguali."
         }
       ],
       "nota": "aggiunta il 31 dic 2026 con Claude: da controllare"
@@ -280,7 +280,7 @@
         {
           "optionId": "arch-0050-b",
           "testo": "16",
-          "perche": "16 = 2⁴ serve un quinto bit (10000)."
+          "perche": "Per scrivere 16 = 2⁴ serve un quinto bit (10000)."
         },
         {
           "optionId": "arch-0050-c",
@@ -2410,7 +2410,7 @@
     {
       "id": "arch-0098",
       "rating": 1650,
-      "domanda": "Cos'è il bias dell'esponente in IEEE 754 a singola precisione?",
+      "domanda": "Quanto vale il bias dell'esponente in IEEE 754 a singola precisione?",
       "risposta_corretta": "127",
       "spiegazione": "L'esponente vero è quello memorizzato meno 127, così si rappresentano anche esponenti negativi.",
       "risposte_sbagliate": [

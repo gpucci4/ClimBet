@@ -1894,7 +1894,7 @@
       "id": "asd-0084",
       "rating": 1250,
       "domanda": "Quale problema risolve la programmazione dinamica nel calcolo di Fibonacci ricorsivo?",
-      "risposta_corretta": "Ricalcola gli stessi valori molte volte",
+      "risposta_corretta": "Il ricalcolo degli stessi valori molte volte",
       "spiegazione": "Memorizzando i risultati il costo passa da esponenziale a O(n).",
       "risposte_sbagliate": [
         {

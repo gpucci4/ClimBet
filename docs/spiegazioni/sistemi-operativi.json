@@ -279,8 +279,8 @@
       "risposte_sbagliate": [
         {
           "optionId": "os-0050-b",
-          "testo": "su -c",
-          "perche": "su cambia utente; sudo è il comando pensato per un singolo comando."
+          "testo": "runas",
+          "perche": "runas è un comando di Windows, non di Linux."
         },
         {
           "optionId": "os-0050-c",
