@@ -198,6 +198,70 @@ const fineAlto = {
   ],
 };
 
+// Modalità finale (grafica scura, nano malvagio), tutorial 01–02: cattiva e lenta. Re minore a 72 bpm, battito di
+// cuore nella cassa, carillon stonato in alto e una melodia che scivola sul tritono (Sol# sul Re minore) e sul Mi
+// bemolle napoletano
+const incubo = {
+  bpm: 72,
+  chords: {
+    Dm: ['D2', 'D3', 'F3', 'A3'], Bb: ['Bb1', 'Bb2', 'D3', 'F3'], Gm: ['G1', 'G2', 'Bb2', 'D3'],
+    A: ['A1', 'A2', 'C#3', 'E3'], Eb: ['Eb2', 'Eb3', 'G3', 'Bb3'],
+  },
+  pad: { wave: 'sawtooth', vol: 0.022, attack: 0.8 },
+  bass: { pattern: 'R.......R.......', wave: 'triangle', len: 8, vol: 0.3 },
+  arp: { pattern: '3..2..1..2..3...', wave: 'triangle', oct: 4, len: 2.5, vol: 0.03 },
+  lead: [
+    { wave: 'square', vol: 0.045, attack: 0.04 },
+    { wave: 'sawtooth', vol: 0.018, mult: 0.5, attack: 0.04 },
+  ],
+  drums: { kick: 'x..x............', kickVol: 0.45 },
+  bars: [
+    ['Dm', [['D5', 6], ['F5', 2], ['E5', 4], ['C#5', 4]]],
+    ['Bb', [['D5', 4], ['A4', 4], ['Bb4', 6], [null, 2]]],
+    ['Gm', [['G4', 4], ['Bb4', 2], ['D5', 2], ['C#5', 4], ['Bb4', 4]]],
+    ['A', [['A4', 8], ['C#5', 4], ['E5', 4]]],
+    ['Dm', [['F5', 4], ['E5', 2], ['F5', 2], ['G#5', 6], [null, 2]]],
+    ['Eb', [['G5', 4], ['F5', 2], ['Eb5', 2], ['D5', 8]]],
+    ['Gm', [['Bb4', 4], ['A4', 2], ['G4', 2], ['F4', 4], ['E4', 4]]],
+    ['A', [['C#5', 4], ['D5', 2], ['E5', 2], ['A4', 6], [null, 2]], { drums: { kick: 'x..x....x..x....' } }],
+  ],
+};
+
+// Modalità finale, partita 03–04: cattiva ma movimentata. Mi minore armonico a 168 bpm, basso al galoppo, doppia cassa,
+// charleston a sedicesimi e un riff tagliente (Fa = secondo grado abbassato, Si maggiore con il Re# che "punge")
+const assalto = {
+  bpm: 168,
+  chords: {
+    Em: ['E2', 'E3', 'G3', 'B3'], F: ['F2', 'F3', 'A3', 'C4'], C: ['C2', 'C3', 'E3', 'G3'],
+    B: ['B1', 'B2', 'D#3', 'F#3'], Am: ['A1', 'A2', 'C3', 'E3'], D: ['D2', 'D3', 'F#3', 'A3'],
+  },
+  bass: { pattern: 'R.RRO.RRR.RRO.RR', wave: 'sawtooth', len: 0.8, vol: 0.13 },
+  arp: { pattern: '3.2.1.2.3.2.1.2.', wave: 'square', oct: 2, len: 0.9, vol: 0.022 },
+  lead: [
+    { wave: 'sawtooth', vol: 0.05 },
+    { wave: 'square', vol: 0.028, mult: 0.5 },
+  ],
+  drums: {
+    kick: 'x.x.x.x.x.x.x.x.', kickVol: 0.45,
+    snare: '....x.......x...', snareVol: 0.24,
+    hat: 'xxxxxxxxxxxxxxxx', hatVol: 0.04,
+  },
+  bars: [
+    ['Em', [['E5', 2], ['F5', 2], ['E5', 2], ['B4', 2], ['E5', 2], ['G5', 2], ['F#5', 2], ['E5', 2]], { crash: true }],
+    ['F', [['F5', 2], ['A5', 2], ['G5', 2], ['F5', 2], ['E5', 4], ['C5', 4]]],
+    ['Em', [['B4', 2], ['E5', 2], ['G5', 2], ['B5', 2], ['A5', 2], ['G5', 2], ['F#5', 2], ['G5', 2]]],
+    ['B', [['D#5', 4], ['F#5', 4], ['B5', 6], [null, 2]]],
+    ['C', [['G5', 2], ['E5', 2], ['C5', 2], ['E5', 2], ['G5', 4], ['C6', 4]]],
+    ['Am', [['A5', 2], ['C6', 2], ['B5', 2], ['A5', 2], ['E5', 4], ['C5', 4]]],
+    ['F', [['F5', 4], ['E5', 2], ['F5', 2], ['A5', 4], ['G5', 4]]],
+    ['B', [['F#5', 2], ['D#5', 2], ['B4', 2], ['D#5', 2], ['F#5', 2], ['A5', 2], ['B5', 4]], { drums: { snare: '....x...x.x.xxxx' } }],
+    ['Em', [['E6', 4], ['D#6', 2], ['E6', 2], ['B5', 4], ['G5', 4]], { crash: true }],
+    ['F', [['A5', 4], ['G5', 2], ['F5', 2], ['E5', 4], ['F5', 4]]],
+    ['D', [['F#5', 2], ['A5', 2], ['D6', 4], ['C6', 2], ['A5', 2], ['F#5', 4]]],
+    ['B', [['B5', 4], ['A5', 2], ['G5', 2], ['F#5', 2], ['D#5', 2], ['B4', 4]], { drums: { snare: 'x.x.x.x.xxxxxxxx' } }],
+  ],
+};
+
 export const CANZONI = {
   titolo,
   preparazione,
@@ -205,4 +269,6 @@ export const CANZONI = {
   fine_basso: fineBasso,
   fine_medio: fineMedio,
   fine_alto: fineAlto,
+  incubo,
+  assalto,
 };

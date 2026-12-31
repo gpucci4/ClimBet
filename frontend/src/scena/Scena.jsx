@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { suona } from '../title/sfx.js';
 import posizioni from '../assets/posizioni.json';
 import dimensioni from '../assets/sprite-dimensioni.json';
@@ -14,16 +14,29 @@ export const px = (v) => `calc(${v} * var(--u))`;
 export const box = ([x, y, w, h]) => ({ left: px(x), top: px(y), width: px(w), height: px(h) });
 
 const ASSET = '/assets';
+
+// Modalità finale (il nono riquadro della scelta della materia): tutte le materie mescolate, con la grafica scura
+// "casinò malvagio" (public/assets/sfondi_hard/, stesse coordinate) e il nano malvagio "mago_pensa" nelle schermate
+// indicate in posizioni.json → modalita_hard. App la attiva con <TemaFinale.Provider value={true}>: le schermate non
+// devono sapere niente.
+export const TemaFinale = createContext(false);
+const HARD = posizioni.modalita_hard;
 export const sfondo = (nome) => `${ASSET}/sfondi/${nome}.webp`;
 export const sprite = (nome) => `${ASSET}/sprite/${nome}.webp`;
+// Nella modalità finale le barre delle risposte (normale, hover, selezionata) sono ricolorate in rosso scuro
+// (public/assets/sprite_hard/); giusta e sbagliata restano verde e rossa
+const SPRITE_SCURI = /^0[24]_risposta\d?_(normale|hover|selezionata)$/;
+export const spriteDelTema = (nome, finale) => (finale && SPRITE_SCURI.test(nome) ? `${ASSET}/sprite_hard/${nome}.webp` : sprite(nome));
 
 // posizione (angolo in alto a sinistra) e misura naturale di uno sprite, in pixel 4K
 export const spriteBox = (nome, x, y) => box([x, y, ...dimensioni[nome]]);
 
 // Scena a tutto schermo: mantiene il 16:9 e riempie i bordi con lo sfondo sfocato.
-export default function Scena({ sfondo: bg, error, children }) {
+export default function Scena({ sfondo: normale, error, children }) {
+  const finale = useContext(TemaFinale);
+  const bg = finale ? normale.replace(`${ASSET}/sfondi/`, `${ASSET}/${HARD.sfondi}/`) : normale;
   return (
-    <div className="scena-screen" style={{ '--bg': `url(${bg})` }}>
+    <div className={`scena-screen${finale ? ' scena-screen--finale' : ''}`} style={{ '--bg': `url(${bg})` }}>
       <div className="scena-backdrop" aria-hidden="true" />
       <div className="scena-frame">
         <div className="scena">
@@ -88,7 +101,10 @@ export function BottoneSprite({ nome, pos, label, onClick, disabled, autoFocus, 
 // volte senza sfumare i pixel. Animazione e posizione per ogni schermata in posizioni.json → nani_animati.
 export function NanoAnimato({ schermata, animazione, dx = 0, dy = 0 }) {
   const N = posizioni.nani_animati;
-  const s = N.schermate[schermata];
+  const finale = useContext(TemaFinale);
+  // nella modalità finale alcune schermate hanno il nano malvagio (stessa posizione del nano verde)
+  const s = (finale && HARD.nani[schermata]) || N.schermate[schermata];
+  if (finale && HARD.nani[schermata]) animazione = HARD.nani[schermata].animazione;
   const nome = animazione ?? s.animazione;
   const a = N.animazioni[nome];
   const [fw, fh] = a.fotogramma.map((v) => v * N.scala);

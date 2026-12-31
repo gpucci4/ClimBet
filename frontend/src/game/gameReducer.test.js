@@ -129,4 +129,13 @@ describe('progressLabel', () => {
   it('in partita mostra il numero di domanda', () => {
     expect(progressLabel({ ...session, phase: 'playing', questionsAnswered: 9 })).toBe('Domanda 10');
   });
+
+  it('dal titolo alla scelta della materia, poi la partita con la materia scelta', () => {
+    const scelta = gameReducer(initialState, { type: 'CHOOSE_SUBJECT', nickname: 'Ada' });
+    expect(scelta).toMatchObject({ screen: 'scelta', nickname: 'Ada', session: null });
+    const fis = gameReducer(scelta, { type: 'SESSION_STARTED', session, category: 'Fisica' });
+    expect(fis).toMatchObject({ screen: 'intro', category: 'Fisica' });
+    const finale = gameReducer(scelta, { type: 'SESSION_STARTED', session, category: null });
+    expect(finale.category).toBeNull();
+  });
 });

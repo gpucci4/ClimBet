@@ -1,10 +1,12 @@
 // Stati di gioco:
-//   start → intro (tutorial) → question ⇄ feedback → tutorialDone → question ⇄ feedback → result
+//   start → scelta (materia) → intro (tutorial) → question ⇄ feedback → tutorialDone → question ⇄ feedback → result
 // La fase (calibration / playing / ended) arriva sempre dal backend; il client non la decide.
 // "Tutorial" è il nome mostrato al giocatore per la fase di calibrazione.
 
 export const initialState = {
-  screen: 'start', // start | intro | question | feedback | tutorialDone | result
+  screen: 'start', // start | scelta | intro | question | feedback | tutorialDone | result
+  nickname: '', // scritto sul titolo, usato quando si sceglie la materia
+  category: undefined, // materia della partita (game/materie.js); null = modalità finale, tutte le materie
   loading: false,
   tutorialJustEnded: false, // l'ultima risposta ha chiuso la calibrazione
   error: null,
@@ -22,10 +24,15 @@ export function gameReducer(state, action) {
     case 'FAILED':
       return { ...state, loading: false, error: action.message };
 
+    // Dal titolo alla scelta della materia: la partita si crea solo dopo la scelta
+    case 'CHOOSE_SUBJECT':
+      return { ...initialState, screen: 'scelta', nickname: action.nickname ?? '' };
+
     case 'SESSION_STARTED':
       return {
         ...initialState,
         session: action.session,
+        category: action.category === undefined ? null : action.category,
         // Se il backend riparte già in partita (es. calibrazione saltata) niente introduzione
         screen: action.session.phase === 'calibration' ? 'intro' : 'start',
       };

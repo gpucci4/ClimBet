@@ -3,6 +3,9 @@ import { api, useMock } from './api/client.js';
 import { gameReducer, initialState } from './game/gameReducer.js';
 import { resumeSession, savedSession } from './game/resume.js';
 import { createSessionForPlayer } from './game/player.js';
+import { categoriaDellaPartita, savedCategory } from './game/materie.js';
+import SceltaMateriaScreen from './screens/SceltaMateriaScreen.jsx';
+import { TemaFinale } from './scena/Scena.jsx';
 import StartScreen from './screens/StartScreen.jsx';
 import QuestionScreen from './screens/QuestionScreen.jsx';
 import ResultScreen from './screens/ResultScreen.jsx';
@@ -14,7 +17,7 @@ import { levelOf } from './game/results.js';
 
 export default function App() {
   const [state, dispatch] = useReducer(gameReducer, initialState);
-  const { screen, session, question, lastAnswer, result, loading, error, tutorialJustEnded } = state;
+  const { screen, session, question, lastAnswer, result, loading, error, tutorialJustEnded, nickname, category } = state;
 
   // Se c'è una partita salvata, al caricamento della pagina si prova a riprenderla
   const [restoring, setRestoring] = useState(() => savedSession.get() !== null);
@@ -30,7 +33,7 @@ export default function App() {
           savedSession.clear(); // la partita non esiste più: si riparte dal titolo
           return;
         }
-        dispatch({ type: 'SESSION_STARTED', session: r.session });
+        dispatch({ type: 'SESSION_STARTED', session: r.session, category: categoriaDellaPartita(r.session, savedCategory.get()) });
         if (r.result) dispatch({ type: 'RESULT_LOADED', result: r.result });
         else dispatch({ type: 'QUESTION_LOADED', question: r.question });
       })
@@ -66,11 +69,16 @@ export default function App() {
     }
   };
 
-  const start = (nickname) =>
+  // GIOCA sul titolo: prima si sceglie su cosa mettersi alla prova
+  const start = (nick) => dispatch({ type: 'CHOOSE_SUBJECT', nickname: nick });
+
+  // Materia scelta (null = modalità finale, tutte le materie): ora si crea la partita
+  const choose = (scelta) =>
     run(async () => {
-      const s = await createSessionForPlayer(api, nickname);
+      const s = await createSessionForPlayer(api, nickname, scelta);
       savedSession.save(s.sessionId);
-      dispatch({ type: 'SESSION_STARTED', session: s });
+      savedCategory.save(scelta);
+      dispatch({ type: 'SESSION_STARTED', session: s, category: categoriaDellaPartita(s, scelta) });
       // In calibrazione si passa prima dalla schermata del tutorial
       if (s.phase !== 'calibration') await loadNextQuestion(s.sessionId);
     });
@@ -94,6 +102,7 @@ export default function App() {
 
   const restart = () => {
     savedSession.clear();
+    savedCategory.clear();
     dispatch({ type: 'RESET' });
   };
 
@@ -111,7 +120,7 @@ export default function App() {
 
   // Canzone della schermata (spartiti in title/canzoni.js): tutorial tranquillo, partita movimentata, fine partita
   // più o meno trionfale secondo il livello
-  const traccia = canzonePer(screen, question, result);
+  const traccia = canzonePer(screen, question, result, category === null);
   useEffect(() => playTrack(traccia), [traccia]);
 
   if (restoring) {
@@ -126,6 +135,8 @@ export default function App() {
   let schermata;
   if (screen === 'start') {
     schermata = <StartScreen onStart={start} loading={loading} error={error} />;
+  } else if (screen === 'scelta') {
+    schermata = <SceltaMateriaScreen onChoose={choose} onBack={restart} loading={loading} error={error} />;
   } else if (screen === 'result') {
     schermata = <ResultScreen result={result} onRestart={restart} />;
   } else if (screen === 'intro' || screen === 'tutorialDone') {
@@ -152,7 +163,10 @@ export default function App() {
   const chiave = screen === 'question' || screen === 'feedback' ? 'domande' : screen;
   return (
     <>
-      <Transizione chiave={chiave}>{schermata}</Transizione>
+      {/* Modalità finale: grafica scura e nano malvagio in tutte le schermate della partita */}
+      <TemaFinale.Provider value={category === null && screen !== 'start' && screen !== 'scelta'}>
+        <Transizione chiave={chiave}>{schermata}</Transizione>
+      </TemaFinale.Provider>
       {screen !== 'start' && <TastoMusica />}
       {useMock && <footer className="mock-badge">Dati finti (mock)</footer>}
     </>
@@ -161,16 +175,19 @@ export default function App() {
 
 const FINE_PER_LIVELLO = { Principiante: 'fine_basso', Intermedio: 'fine_medio', Avanzato: 'fine_alto' };
 
-function canzonePer(screen, question, result) {
+// finale: modalità finale (grafica scura): tutorial "incubo" (cattiva e lenta), partita "assalto" (cattiva e veloce)
+function canzonePer(screen, question, result, finale) {
   if (screen === 'start') return 'titolo';
-  if (screen === 'intro') return 'preparazione'; // 01
-  if (screen === 'tutorialDone') return 'partita'; // 03
+  if (screen === 'scelta') return 'preparazione';
+  if (screen === 'intro') return finale ? 'incubo' : 'preparazione'; // 01
+  if (screen === 'tutorialDone') return finale ? 'assalto' : 'partita'; // 03
   if (screen === 'result') {
     if (result?.rated === false || result?.rating == null) return 'fine_basso'; // uscito nel tutorial: niente livello
     const livello = FINE_PER_LIVELLO[result?.level] ? result.level : levelOf(result?.rating ?? 0);
     return FINE_PER_LIVELLO[livello]; // 05
   }
-  return question?.phase === 'calibration' ? 'preparazione' : 'partita'; // 02 o 04
+  if (question?.phase === 'calibration') return finale ? 'incubo' : 'preparazione'; // 02
+  return finale ? 'assalto' : 'partita'; // 04
 }
 
 // Musica on/off nelle schermate di gioco (il titolo ha il suo pulsante); la scelta resta salvata nel browser

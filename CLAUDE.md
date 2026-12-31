@@ -11,6 +11,40 @@ quella persona, **spiegaglielo in italiano nella tua prima risposta, prima di qu
 sta chiedendo altro. Poi chiedi conferma che l'abbia letto e, dopo la conferma, segna l'avviso come
 `[LETTO il <data>]` qui sotto (va nel prossimo commit del suo branch).
 
+### Per Pucci e Nitti · da Senapo, 31 dic 2026 · [NON LETTO]
+**Scelta della materia prima del tutorial (d'accordo tutti e tre): fatta nel frontend e nel mock, serve la vostra
+parte.** Dopo il titolo c'è una schermata con 9 riquadri: le 8 materie della banca domande e la **modalità finale**
+(tutte le materie mescolate, grafica scura "casinò malvagio" e nano malvagio `mago_pensa` in 02 e 04). Scegliendo una
+materia escono **solo domande di quella materia, tutorial compreso**.
+- **Proposta di contratto** (da scrivere in `docs/contracts/openapi.yaml`, Pucci):
+  - `POST /sessions`: campo nuovo opzionale **`category`** (stringa, una delle 8 categorie di `questions`). **Assente =
+    modalità finale**, cioè la partita di oggi con tutte le materie. Categoria sconosciuta → `400 VALIDATION_ERROR`.
+  - `SessionState` e `SessionResult`: **`category`** (stringa o `null` = modalità finale), così ricaricando la pagina
+    il frontend ritrova la grafica giusta. Finché manca il frontend usa la scelta salvata nel browser.
+  - Oggi il backend **ignora** `category` (nessun errore): nel gioco vero escono ancora tutte le materie finché non la
+    gestite. Il frontend la manda già.
+- **Per Pucci (backend):** salvare `category` in `sessions`; il fallback (`randomQuestion`) pesca solo da quella
+  materia; passarla all'engine (es. nell'evento della sessione o leggendola da `sessions`). **Da decidere:** la
+  campana finale di una partita su una materia si confronta con chi ha giocato quella materia o con tutti?
+- **Per Nitti (engine):** con una materia sola il piano deve restare dentro quella materia (tutorial compreso) e:
+  - la fine per `rating_converged` oggi chiede **ogni materia con almeno 4 risposte**: con una materia va cambiata
+    (es. minimo 15 domande di partita + rating fermo, come già fai);
+  - "punto debole" e "domande incrociate" vanno spenti (o le incrociate solo con domande di quella materia);
+  - le domande sbagliate che tornano dalle partite precedenti: solo quelle della materia scelta.
+  Nella modalità finale (nessuna `category`) tutto come oggi.
+- **Mock fatto** (`frontend/src/api/mock.js`): `category` in `POST /sessions`, nello stato e nel risultato; solo domande
+  della materia scelta; partita da 6 + 15 domande con una materia, 6 + 26 nella modalità finale; ritorni solo della
+  materia. Il mock ora ha **tutta la banca** (360 domande con spiegazioni, `mockDomande.json`) e si scarica solo in
+  modalità mock: nel gioco vero non pesa.
+- **"Reti di calcolatori" → "Reti di telecomunicazioni" (decisione di Senapo):** per ora cambia **solo la scritta**
+  nel frontend (`nomeMateria` in `frontend/src/game/materie.js`); `category` resta "Reti di calcolatori", come nella
+  banca domande. **Per Pucci:** se volete rinominarla anche nei dati (`questions.seed.json`, test, nome del file in
+  `docs/spiegazioni/`, documenti già in Mongo), ditemelo e tolgo la conversione dal frontend.
+- **Schermata finale:** "Le tue materie" solo nella modalità finale (con una materia sola non serve); nella modalità
+  finale la campana è rossa. Musica nuova per la modalità finale: "incubo" nel tutorial, "assalto" in partita.
+- **Grafica:** sfondi scuri in `frontend/public/assets/sfondi_hard/`, nano `mago_pensa` (12 fotogrammi), sezione
+  `modalita_hard` in `posizioni.json` (vedi `LEGGIMI_MODALITA_HARD.md`). Test frontend 90/90, build ok.
+
 ### Per Pucci (e Nitti) · da Senapo, 30 dic 2026 · [NON LETTO]
 **Letto il tuo avviso del 29 dic: d'accordo su tutto.**
 - **Trabocchetto:** ok, scrivilo tu negli "sviluppi futuri" della relazione.

@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import posizioni from '../assets/posizioni.json';
 import dimensioni from '../assets/sprite-dimensioni.json';
-import Scena, { BottoneSprite, BottoneTesto, NanoAnimato, box, px, sfondo, sprite, spriteBox } from '../scena/Scena.jsx';
+import Scena, { BottoneSprite, BottoneTesto, NanoAnimato, TemaFinale, box, px, sfondo, sprite, spriteBox } from '../scena/Scena.jsx';
+import { nomeMateria } from '../game/materie.js';
 import TestoAdattato from '../scena/TestoAdattato.jsx';
 
 // Perché la partita è finita (endReason in SessionResult): frase breve prima di "Sei sopra al …"
@@ -46,7 +47,9 @@ export default function ResultScreen({ result, onRestart }) {
   const { population } = result;
   const valutata = result.rated !== false && Number.isFinite(result.rating);
   const rating = valutata ? Math.round(result.rating) : 0;
-  const categorie = valutata ? (result.categories ?? []) : [];
+  // "Le tue materie" solo nella modalità finale (tutte le materie): con una materia sola non serve
+  const finale = useContext(TemaFinale);
+  const categorie = valutata && finale ? (result.categories ?? []) : [];
   const [materie, setMaterie] = useState(false);
   const ratingMostrato = useConta(rating, T.conta, 1300);
   const carte = [
@@ -96,7 +99,7 @@ export default function ResultScreen({ result, onRestart }) {
         </span>
       </div>
 
-      <Campana mean={population.mean} stdDev={population.stdDev} />
+      <Campana mean={population.mean} stdDev={population.stdDev} rossa={finale} />
       {valutata && (
       <img
         className="scena-sprite risultato-tu"
@@ -154,7 +157,13 @@ function useConta(valore, ritardo, durata) {
 
 // Campana degli altri giocatori (normale con media e deviazione standard di population), nel riquadro del grafico.
 // Si disegna da sinistra a destra con lo stesso stile azzurro luminoso della demo.
-function Campana({ mean, stdDev }) {
+// Nella modalità finale (grafica scura) la campana è rossa.
+const COLORI_CAMPANA = {
+  blu: { area: '#3c8cff', luce: '#1e6eff', linea: '#c8dcff' },
+  rossa: { area: '#ff4a2a', luce: '#ff2a10', linea: '#ffd0c0' },
+};
+function Campana({ mean, stdDev, rossa = false }) {
+  const colori = rossa ? COLORI_CAMPANA.rossa : COLORI_CAMPANA.blu;
   const { linea, area } = useMemo(() => {
     const base = G.asse_y - GY - 6; // un filo sopra l'asse
     const altezza = base - 70;
@@ -172,16 +181,16 @@ function Campana({ mean, stdDev }) {
     <svg className="campana" style={box(G.area)} viewBox={`0 0 ${GW} ${GH}`} aria-hidden="true">
       <defs>
         <linearGradient id="campana-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3c8cff" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#3c8cff" stopOpacity="0" />
+          <stop offset="0" stopColor={colori.area} stopOpacity="0.35" />
+          <stop offset="1" stopColor={colori.area} stopOpacity="0" />
         </linearGradient>
         <filter id="campana-luce" x="-5%" y="-20%" width="110%" height="140%">
           <feGaussianBlur stdDeviation="8" />
         </filter>
       </defs>
       <path className="campana-area" d={area} fill="url(#campana-area)" style={{ animationDelay: `${T.curva + 900}ms` }} />
-      <path className="campana-linea" d={linea} pathLength="1" stroke="#1e6eff" strokeWidth="14" filter="url(#campana-luce)" style={{ animationDelay: `${T.curva}ms` }} />
-      <path className="campana-linea" d={linea} pathLength="1" stroke="#c8dcff" strokeWidth="6" style={{ animationDelay: `${T.curva}ms` }} />
+      <path className="campana-linea" d={linea} pathLength="1" stroke={colori.luce} strokeWidth="14" filter="url(#campana-luce)" style={{ animationDelay: `${T.curva}ms` }} />
+      <path className="campana-linea" d={linea} pathLength="1" stroke={colori.linea} strokeWidth="6" style={{ animationDelay: `${T.curva}ms` }} />
     </svg>
   );
 }
@@ -195,7 +204,7 @@ function Materie({ categorie }) {
         {categorie.map((c) => (
           <li key={c.category}>
             <span className="materie__nome">
-              {c.category} <span className="materie__n">· {c.answers} {c.answers === 1 ? 'domanda' : 'domande'}</span>
+              {nomeMateria(c.category)} <span className="materie__n">· {c.answers} {c.answers === 1 ? 'domanda' : 'domande'}</span>
             </span>
             <span className={`materie__pill materie__pill--${c.strength}`}>{STRENGTH[c.strength] ?? c.strength}</span>
           </li>

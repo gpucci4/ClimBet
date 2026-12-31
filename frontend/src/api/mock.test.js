@@ -46,8 +46,8 @@ describe('mock', () => {
     const a = await mockApi.createSession();
     const seen = new Set();
     let repeated = false;
-    // 96 domande: entro 97 partite dello stesso giocatore una deve tornare
-    for (let i = 0; i < 97 && !repeated; i++) {
+    // 360 domande: entro 361 partite dello stesso giocatore una deve tornare
+    for (let i = 0; i < 361 && !repeated; i++) {
       const s = await mockApi.createSession({ playerId: a.playerId });
       const q = await mockApi.nextQuestion(s.sessionId);
       expect(q.repeated).toBe(seen.has(q.questionId));
@@ -55,7 +55,7 @@ describe('mock', () => {
       seen.add(q.questionId);
     }
     expect(repeated).toBe(true);
-  });
+  }, 30000);
 
   it('una domanda azzeccata in una partita precedente non torna (finché ce ne sono altre)', async () => {
     const a = await mockApi.createSession();
@@ -122,5 +122,36 @@ describe('mock', () => {
     const r = await mockApi.getResult(s.sessionId);
     expect(r.accuracy).toBe(1);
     expect(r.questionsAnswered).toBe(32);
+  });
+
+  it('materia scelta: solo domande di quella materia, partita più corta; modalità finale: tutte', async () => {
+    const s = await mockApi.createSession({ category: 'Fisica' });
+    expect(s.category).toBe('Fisica');
+    let phase = s.phase;
+    let n = 0;
+    while (phase !== 'ended') {
+      const q = await mockApi.nextQuestion(s.sessionId);
+      expect(q.category).toBe('Fisica');
+      const opt = q.options.find((o) => o.optionId.endsWith('-o0'));
+      phase = (await mockApi.submitAnswer(s.sessionId, { servedId: q.servedId, optionId: opt.optionId, stake: 100 })).phase;
+      n += 1;
+    }
+    expect(n).toBe(6 + 15);
+    const r = await mockApi.getResult(s.sessionId);
+    expect(r.category).toBe('Fisica');
+    expect(r.categories.map((c) => c.category)).toEqual(['Fisica']);
+
+    const f = await mockApi.createSession();
+    expect(f.category).toBeNull();
+    const materie = new Set();
+    for (let i = 0; i < 8; i++) {
+      const q = await mockApi.nextQuestion(f.sessionId);
+      materie.add(q.category);
+      const opt = q.options.find((o) => o.optionId.endsWith('-o0'));
+      await mockApi.submitAnswer(f.sessionId, { servedId: q.servedId, optionId: opt.optionId, stake: 100 });
+    }
+    expect(materie.size).toBe(8);
+
+    await expect(mockApi.createSession({ category: 'Storia' })).rejects.toMatchObject({ status: 400 });
   });
 });

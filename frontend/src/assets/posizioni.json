@@ -564,6 +564,14 @@
           212
         ],
         "fps": 10
+      },
+      "mago_pensa": {
+        "fotogrammi": 12,
+        "fotogramma": [
+          149,
+          212
+        ],
+        "fps": 10
       }
     },
     "schermate": {
@@ -589,6 +597,37 @@
       },
       "05_fine_partita": {
         "animazione": "blu_esulta",
+        "x": -32,
+        "y": 562
+      }
+    }
+  },
+  "modalita_hard": {
+    "nota": "Modalità difficile: stessi layout e coordinate della modalità normale. Sfondi in public/assets/sfondi_hard/, nano malvagio in tutte le schermate. Per ora \"mago_pensa\" ovunque; quando arrivano le pose nuove: \"mago_spiega\" (senza libro, come il nano rosso) in 01 e 03, \"mago_indignato\" (scontento della vittoria) in 05.",
+    "sfondi": "sfondi_hard",
+    "nani": {
+      "01_tutorial_spiegazione": {
+        "animazione": "mago_pensa",
+        "x": 420,
+        "y": 562
+      },
+      "02_tutorial_domanda": {
+        "animazione": "mago_pensa",
+        "x": 228,
+        "y": 562
+      },
+      "03_tutorial_finito": {
+        "animazione": "mago_pensa",
+        "x": 420,
+        "y": 562
+      },
+      "04_domanda_puntata": {
+        "animazione": "mago_pensa",
+        "x": 228,
+        "y": 562
+      },
+      "05_fine_partita": {
+        "animazione": "mago_pensa",
         "x": -32,
         "y": 562
       }

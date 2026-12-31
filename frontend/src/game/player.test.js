@@ -46,4 +46,12 @@ describe('createSessionForPlayer', () => {
     await expect(createSessionForPlayer(api)).rejects.toThrow('giù');
     expect(savedPlayer.get()).toBe('p1');
   });
+
+  it('manda la materia scelta; la modalità finale (null) non la manda', async () => {
+    const api = { createSession: vi.fn(async () => ({ sessionId: 's', playerId: 'p' })) };
+    await createSessionForPlayer(api, 'Ada', 'Fisica');
+    expect(api.createSession).toHaveBeenLastCalledWith({ playerId: undefined, nickname: 'Ada', category: 'Fisica' });
+    await createSessionForPlayer(api, 'Ada', null);
+    expect(api.createSession).toHaveBeenLastCalledWith({ playerId: 'p', nickname: 'Ada', category: undefined });
+  });
 });
