@@ -1,0 +1,17 @@
+@page { size: A4; margin: 2.2cm 2cm; @bottom-center { content: counter(page); font-size: 9pt; color: #666; } }
+@page :first { @bottom-center { content: none; } }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #222; }
+h1 { font-size: 30pt; margin-top: 6cm; text-align: center; color: #8a1c1c; }
+h1 + h2 { text-align: center; border: none; font-size: 15pt; color: #444; page-break-before: avoid; margin-top: 0; }
+h1 + h2 + p, h1 + h2 + p + p, h1 + h2 + p + p + p, h1 + h2 + p + p + p + p { text-align: center; }
+h2 { font-size: 16pt; color: #8a1c1c; border-bottom: 1px solid #ccc; padding-bottom: 3pt; page-break-before: always; }
+h3 { font-size: 12pt; color: #333; margin-top: 14pt; }
+hr { display: none; }
+p, li { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 8.6pt; page-break-inside: avoid; }
+th, td { border: 1px solid #bbb; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #f1e6e6; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f4f4f4; padding: 0 2pt; }
+blockquote { margin: 6pt 2cm; font-family: "DejaVu Sans Mono", monospace; text-align: center; }
+img { width: 100%; }
+a { color: #8a1c1c; }
